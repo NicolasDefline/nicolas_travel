@@ -25,6 +25,6 @@
     "lint-staged": "^17.7.0"
   },
   "lint-staged": {
-    "*.html": "htmlhint"
+    "**/*.html": "htmlhint"
   }
 }

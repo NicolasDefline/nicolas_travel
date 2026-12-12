@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Indonésie : itinéraire de 14 jours — Itinéraires de voyages</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../../style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -92,36 +92,26 @@
 <body>
   <header class="navbar">
     <div class="container nav-content">
-      <a href="./index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
       <nav class="nav-links" aria-label="Régions">
-        <a href="./index.html#voyages">Destinations</a>
+        <a href="../../index.html#voyages">Destinations</a>
         <details class="nav-region">
           <summary>Europe</summary>
           <div class="nav-region-menu">
-            <a href="./norway_bergen.html">Norvège - Bergen</a>
-          </div>
-        </details>
-        <details class="nav-region">
-          <summary>Asie Centrale</summary>
-          <div class="nav-region-menu">
-            <a href="./kirghizistan.html">Kirghizstan</a>
+            <a href="../Europe/norway_bergen.html">Norvège - Bergen</a>
+            <a href="../Europe/italie-dolomites.html">Italie - Dolomites</a>
           </div>
         </details>
         <details class="nav-region is-current">
-          <summary>Asie de l'Est &amp; du Sud-Est</summary>
+          <summary>Asie</summary>
           <div class="nav-region-menu">
+            <a href="./kirghizistan.html">Kirghizstan</a>
             <a href="./vietnam.html">Vietnam</a>
             <a href="./indonesie.html" aria-current="page">Indonésie</a>
           </div>
         </details>
         <details class="nav-region">
-          <summary>Amérique du Sud</summary>
-          <div class="nav-region-menu">
-            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
-          </div>
-        </details>
-        <details class="nav-region">
-          <summary>Amérique du Nord</summary>
+          <summary>Amérique</summary>
           <div class="nav-region-menu">
             <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
           </div>
@@ -139,9 +129,7 @@
   <header class="trip-hero" style="background-image: url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=80');">
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
-      <a href="./index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
-      <span class="card-tag" style="position: static; display: inline-block; margin-bottom: 12px;">Asie de l'Est &amp; du Sud-Est</span>
-      <span class="trip-status">À faire</span>
+      <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
       <h1 class="hero-title">Indonésie : Bali, Java et Komodo</h1>
       <p class="hero-description">Un itinéraire de 14 jours en août, entre temples, volcans, îles et deux journées de repos.</p>
     </div>
@@ -339,7 +327,7 @@
           <span>&larr; Itinéraire précédent</span>
           <strong>Vietnam</strong>
         </a>
-        <a href="./index.html#voyages" class="page-nav-card text-right">
+        <a href="../../index.html#voyages" class="page-nav-card text-right">
           <span>Retour &rarr;</span>
           <strong>Toutes les destinations</strong>
         </a>
@@ -350,7 +338,7 @@
   <footer class="footer">
     <div class="container footer-content">
       <p>&copy; 2026 Itinéraires de voyages.</p>
-      <div class="footer-links"><a href="./index.html">Toutes les destinations</a></div>
+      <div class="footer-links"><a href="../../index.html">Toutes les destinations</a></div>
     </div>
   </footer>
 
@@ -391,6 +379,30 @@
       });
     });
     updateBudget();
+  </script>
+  <script>
+    document.querySelectorAll('.nav-region').forEach(region => {
+      region.addEventListener('toggle', () => {
+        document.querySelectorAll('.nav-region').forEach(other => {
+          if (other !== region) other.open = false;
+        });
+        if (!region.open) return;
+
+        const navbar = document.querySelector('.navbar');
+        const summary = region.querySelector('summary');
+        const menu = region.querySelector('.nav-region-menu');
+        const navbarRect = navbar.getBoundingClientRect();
+        const summaryRect = summary.getBoundingClientRect();
+        let left = summaryRect.left;
+        const menuWidth = menu.offsetWidth || 190;
+
+        if (left + menuWidth > window.innerWidth - 12) left = window.innerWidth - menuWidth - 12;
+        if (left < 12) left = 12;
+
+        region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
+        region.style.setProperty('--nav-menu-left', `${left}px`);
+      });
+    });
   </script>
 </body>
 </html>

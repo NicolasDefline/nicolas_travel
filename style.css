@@ -118,16 +118,26 @@ body {
 }
 
 .nav-region-menu {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 0;
+  position: fixed;
+  top: var(--nav-menu-top, 80px);
+  left: var(--nav-menu-left, 0);
   z-index: 101;
+  display: none;
   min-width: 190px;
   padding: 6px;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 8px;
   box-shadow: 0 10px 24px rgba(31, 36, 33, 0.12);
+}
+
+.nav-region[open] > .nav-region-menu {
+  display: block;
+}
+
+.nav-region:last-child .nav-region-menu {
+  right: 0;
+  left: auto;
 }
 
 .nav-region-menu a,
@@ -235,13 +245,18 @@ body {
   padding: 72px 24px;
 }
 
+#voyages.section {
+  padding-top: 40px;
+}
+
 .section-header-flex {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;
   flex-wrap: wrap;
+  flex-direction: column;
   gap: 20px;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
 }
 
 .section-header-flex h1,
@@ -255,36 +270,160 @@ body {
   color: var(--text-muted);
 }
 
-.filter-bar {
+.itinerary-filters {
   display: flex;
-  gap: 8px;
+  align-items: flex-start;
   flex-wrap: wrap;
+  gap: 10px;
 }
 
-.filter-btn {
+.filter-dropdown {
+  position: relative;
+}
+
+.filter-dropdown[open] {
+  z-index: 5;
+}
+
+.filter-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 9px 16px;
+  border: 1px solid #aeb8c6;
+  border-radius: 999px;
   background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  color: var(--text-muted);
-  padding: 8px 14px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 500;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 600;
+  list-style: none;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.filter-btn:hover,
-.filter-btn.active {
-  background-color: var(--primary);
+.filter-pill::-webkit-details-marker {
+  display: none;
+}
+
+.filter-pill::after {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  content: "";
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.filter-dropdown[open] > .filter-pill::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.filter-pill:hover,
+.filter-dropdown[open] > .filter-pill {
+  border-color: var(--text-muted);
+  box-shadow: 0 2px 6px rgba(31, 36, 33, 0.08);
+}
+
+.filter-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 9px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-accent);
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-reset:hover {
+  transform: translateY(-1px);
+  background: var(--primary);
   border-color: var(--primary);
   color: #ffffff;
+  box-shadow: 0 4px 12px rgba(31, 36, 33, 0.14);
 }
 
-/* Grille des 4 voyages (2x2 sur grand écran) */
+.filter-reset:focus-visible {
+  outline: 3px solid rgba(184, 93, 59, 0.28);
+  outline-offset: 3px;
+}
+
+.filter-reset-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.filter-selected:not([hidden]) {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.filter-selected[hidden] {
+  display: none;
+}
+
+.filter-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  min-width: 190px;
+  padding: 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-card);
+  box-shadow: 0 10px 24px rgba(31, 36, 33, 0.14);
+}
+
+.filter-option {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.filter-option:hover,
+.filter-option.active {
+  background: var(--bg-accent);
+  color: var(--primary);
+}
+
+.filter-result-count {
+  margin-top: 20px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  text-align: right;
+}
+
+.filter-empty-state {
+  padding: 28px;
+  border: 1px dashed var(--border-color);
+  border-radius: 10px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Grille des 4 voyages */
 .articles-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .card {
@@ -297,18 +436,23 @@ body {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.card[hidden] {
+  display: none;
+}
+
 .card:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 28px rgba(31, 36, 33, 0.08);
 }
 
 .card-image-link {
+  display: block;
   text-decoration: none;
 }
 
 .card-image {
   position: relative;
-  height: 250px;
+  height: 140px;
   overflow: hidden;
 }
 
@@ -353,7 +497,7 @@ body {
 }
 
 .card-body {
-  padding: 26px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -366,9 +510,26 @@ body {
   margin-bottom: 8px;
 }
 
+.card-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+  list-style: none;
+}
+
+.card-types li {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--bg-accent);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
+
 .card-title {
   font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-size: 1.2rem;
   line-height: 1.3;
   margin-bottom: 12px;
 }
@@ -395,6 +556,7 @@ body {
   font-weight: 600;
   font-size: 0.92rem;
   align-self: flex-start;
+  margin-top: auto;
 }
 
 .card-link:hover {
@@ -629,6 +791,12 @@ body {
 }
 
 /* Responsive */
+@media (max-width: 980px) {
+  .articles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 860px) {
   .trip-layout {
     grid-template-columns: 1fr;
@@ -653,11 +821,20 @@ body {
   .nav-links {
     justify-content: flex-start;
     gap: 8px 14px;
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2px;
   }
   .nav-region-menu {
-    position: static;
+    position: fixed;
+    top: var(--nav-menu-top, 80px);
+    left: var(--nav-menu-left, 0);
     min-width: 0;
-    margin-top: 6px;
-    box-shadow: none;
+    width: 190px;
+  }
+  .nav-region:last-child .nav-region-menu {
+    right: 0;
+    left: auto;
   }
 }

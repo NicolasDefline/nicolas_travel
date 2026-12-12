@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Italie - Dolomites (8 jours) — Itinéraires de voyages</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .dolomites-day {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-color);
+      scroll-margin-top: 90px;
+    }
+    .dolomites-day h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+    }
+    .route-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration-color: var(--primary);
+      text-underline-offset: 3px;
+    }
+    .dolomites-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .dolomites-gallery figure { margin: 0; }
+    .dolomites-gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .dolomites-gallery-cropped img {
+      aspect-ratio: 5 / 6;
+      object-fit: cover;
+      object-position: center;
+    }
+    .dolomites-gallery-seceda {
+      align-items: stretch;
+    }
+    .dolomites-gallery-seceda .seceda-ridge-frame {
+      align-self: start;
+      aspect-ratio: 20 / 27;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .seceda-ridge-crop {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .dolomites-gallery-seceda img.seceda-ridge {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 57.3%;
+      transform: scale(1.02);
+      transform-origin: center 60%;
+    }
+    .seceda-photo-stack {
+      display: grid;
+      gap: 16px;
+    }
+    .dolomites-gallery figcaption {
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .dolomites-day-with-photo {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 38%);
+      column-gap: 24px;
+      align-items: start;
+    }
+    .dolomites-day-with-photo h3 { grid-column: 1 / -1; }
+    .dolomites-day-with-photo > .styled-list { grid-column: 1; }
+    .dolomites-day-with-photo > .dolomites-gallery {
+      grid-column: 2;
+      grid-row: 2;
+      grid-template-columns: minmax(0, 1fr);
+      width: 85%;
+      justify-self: end;
+      margin-top: 0;
+    }
+    .trip-data-table-wrap { overflow-x: auto; }
+    .trip-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+    }
+    .trip-data-table th,
+    .trip-data-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: top;
+    }
+    .trip-data-table th {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+    .trip-data-table tfoot td { font-weight: 700; }
+    .budget-panel {
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .budget-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--bg-accent);
+    }
+    .budget-total span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .budget-total output {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .budget-total p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .budget-amount {
+      width: 100px;
+      padding: 7px 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: inherit;
+      text-align: right;
+    }
+    @media (max-width: 720px) {
+      .budget-panel { padding: 12px; }
+      .budget-amount { width: 84px; }
+      .dolomites-gallery-seceda { grid-template-columns: minmax(0, 1fr); }
+      .dolomites-gallery-seceda .seceda-ridge-frame {
+        align-self: stretch;
+        aspect-ratio: auto;
+        display: block;
+        height: auto;
+      }
+      .seceda-ridge-crop {
+        overflow: visible;
+      }
+      .dolomites-gallery-seceda img.seceda-ridge {
+        height: auto;
+        transform: none;
+      }
+      .dolomites-day-with-photo { grid-template-columns: minmax(0, 1fr); }
+      .dolomites-day-with-photo h3 { grid-column: 1; }
+      .dolomites-day-with-photo > .styled-list,
+      .dolomites-day-with-photo > .dolomites-gallery {
+        grid-column: 1;
+        grid-row: auto;
+      }
+      .dolomites-day-with-photo > .dolomites-gallery {
+        width: 100%;
+        margin-top: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <nav class="nav-links" aria-label="Régions">
+        <a href="../../index.html#voyages">Destinations</a>
+        <details class="nav-region is-current">
+          <summary>Europe</summary>
+          <div class="nav-region-menu">
+            <a href="./norway_bergen.html">Norvège - Bergen</a>
+            <a href="./italie-dolomites.html" aria-current="page">Italie - Dolomites</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Asie</summary>
+          <div class="nav-region-menu">
+            <a href="../Asie/kirghizistan.html">Kirghizstan</a>
+            <a href="../Asie/vietnam.html">Vietnam</a>
+            <a href="../Asie/indonesie.html">Indonésie</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Amérique</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Afrique &amp; Moyen-Orient</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <header class="trip-hero" style="background-image: url('../../images/italie-dolomites/couverture-dolomites.jpg'); background-position: center 70%;">
+    <div class="hero-overlay"></div>
+    <div class="container trip-hero-content">
+      <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
+      <h1 class="hero-title">Italie - Dolomites</h1>
+      <p class="hero-description">Road trip de 8 jours dans les Dolomites, en deuxième quinzaine d’août 2026 : 4 nuits à Auronzo di Cadore, dans la région de Cortina d’Ampezzo, puis 3 nuits à Siusi, côté Val Gardena.</p>
+    </div>
+  </header>
+
+  <main class="container trip-layout">
+    <aside class="trip-sidebar">
+      <div class="info-box">
+        <h3>Repères du voyage</h3>
+        <ul class="info-list">
+          <li><strong>Dates :</strong> août 2026</li>
+          <li><strong>Durée :</strong> 8 jours</li>
+          <li><strong>Transport :</strong> voiture de location</li>
+          <li><strong>Étapes :</strong> 4 nuits à Auronzo, puis 3 nuits à Siusi</li>
+          <li><strong>Budget total :</strong> 1 600 €</li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="trip-content">
+      <section id="vue-ensemble" class="trip-step">
+        <h2>Vue d’ensemble</h2>
+        <div class="trip-data-table-wrap">
+          <table class="trip-data-table">
+            <thead>
+              <tr><th>Jour</th><th>Étape</th><th>Activité principale</th><th>Nuit</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="#jour-1">J1</a></td><td>Vérone → Auronzo</td><td>Récupération de la voiture dès 16 h et route</td><td>Auronzo</td></tr>
+              <tr><td><a href="#jour-2">J2</a></td><td>Auronzo</td><td>Randonnée au lac Sorapis</td><td>Auronzo</td></tr>
+              <tr><td><a href="#jour-3">J3</a></td><td>Auronzo</td><td>Tre Cime di Lavaredo et Cadini di Misurina</td><td>Auronzo</td></tr>
+              <tr><td><a href="#jour-4">J4</a></td><td>Auronzo</td><td>Lacs de Misurina (journée écourtée par la pluie)</td><td>Auronzo</td></tr>
+              <tr><td><a href="#jour-5">J5</a></td><td>Auronzo → Val Gardena</td><td>Transfert par les cols sous la pluie</td><td>Siusi</td></tr>
+              <tr><td><a href="#jour-6">J6</a></td><td>Val Gardena</td><td>Téléphérique de Seceda, crête et vallon</td><td>Siusi</td></tr>
+              <tr><td><a href="#jour-7">J7</a></td><td>Val Gardena</td><td>Refuge Friedrich August et tour du Sassolungo</td><td>Siusi</td></tr>
+              <tr><td><a href="#jour-8">J8</a></td><td>Val Gardena → Vérone</td><td>Retour tranquille, voiture rendue vers 15 h</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="auronzo" class="trip-step">
+        <h2>📍 Région 1 : Auronzo / Cortina d’Ampezzo (4 nuits)</h2>
+        <div class="dolomites-day" id="jour-1">
+          <h3>J1 — Vérone → Auronzo</h3>
+          <ul class="styled-list">
+            <li>Récupération de la voiture à Vérone à partir de 16 h.</li>
+            <li>Route vers Auronzo, près de Cortina d’Ampezzo, notre base pour quatre nuits.</li>
+          </ul>
+        </div>
+        <div class="dolomites-day" id="jour-2">
+          <h3>J2 — Lac Sorapis</h3>
+          <ul class="styled-list">
+            <li><strong>Lien de la randonnée :</strong> <a class="route-link" href="https://www.alltrails.com/fr/randonnee/italy/veneto/passo-tre-croci-lago-sorapis" target="_blank" rel="noopener noreferrer">voir l’itinéraire du lac Sorapis sur AllTrails</a>.</li>
+            <li>Randonnée intense : 12 km et un peu moins de 900 m de dénivelé positif.</li>
+            <li>Choix de l’itinéraire plus sportif plutôt que du chemin principal, plus tranquille.</li>
+            <li>Passage assez abrupt : à éviter ou à aborder avec prudence si l’on est sujet au vertige.</li>
+            <li>À l’arrivée, un lac vraiment magnifique.</li>
+          </ul>
+          <div class="dolomites-gallery dolomites-gallery-cropped">
+            <figure>
+              <img src="../../images/italie-dolomites/jour-1-lac-alpin.jpg" alt="Lac alpin turquoise au pied d’une montagne rocheuse." loading="lazy" decoding="async">
+              <figcaption>L’eau turquoise du Lago Sorapis.</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/italie-dolomites/jour-1-sommets-dolomites.jpg" alt="Sommets rocheux des Dolomites au-dessus d’une forêt de conifères." loading="lazy" decoding="async">
+              <figcaption>Les sommets des Dolomites au-dessus de la forêt.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="dolomites-day" id="jour-3">
+          <h3>J3 — Tre Cime di Lavaredo et Cadini di Misurina</h3>
+          <ul class="styled-list">
+            <li>Se réveiller tôt pour éviter le monde, tant sur le tour que sur les points de vue.</li>
+            <li><strong>À réserver :</strong> le <a href="https://auronzo.info/en/parking-tre-cime-di-lavaredo/" target="_blank" rel="noopener noreferrer">parking des Tre Cime</a> ouvre ses réservations un mois avant et permet de se garer près du refuge.</li>
+            <li><strong>Liens des randonnées :</strong> <a class="route-link" href="https://www.alltrails.com/fr/explore/trail/italy/veneto/tre-cime-di-lavaredo-drei-zinnen" target="_blank" rel="noopener noreferrer">itinéraire des Tre Cime di Lavaredo sur AllTrails</a> · <a class="route-link" href="https://www.alltrails.com/fr/explore/trail/italy/veneto/rifugio-auronzo-cadini-di-misurina" target="_blank" rel="noopener noreferrer">itinéraire de Cadini di Misurina sur AllTrails</a>.</li>
+            <li>Paysage incroyable et tour du massif des Tre Cime, avec de nombreux refuges pour pique-niquer ou faire une pause.</li>
+            <li>Cadini di Misurina : environ 20 minutes de marche jusqu’à un beau point de vue.</li>
+            <li>Option non retenue : via ferrata, potentiellement très spectaculaire.</li>
+          </ul>
+          <div class="dolomites-gallery">
+            <figure>
+              <img src="../../images/italie-dolomites/jour-2-panorama.jpg" alt="Panorama de sommets rocheux des Dolomites sous un ciel bleu." loading="lazy" decoding="async">
+              <figcaption>Tre Cime di Lavaredo</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/italie-dolomites/jour-2-sommets-brume.jpg" alt="Sommets rocheux des Dolomites enveloppés par la brume matinale." loading="lazy" decoding="async">
+              <figcaption>Cadini di Misurina</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="dolomites-day" id="jour-4">
+          <h3>J4 — Lacs de Misurina</h3>
+          <ul class="styled-list">
+            <li>Petite randonnée autour des deux lacs de Misurina.</li>
+            <li>Journée écourtée à cause de la pluie.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="val-gardena" class="trip-step">
+        <h2>📍 Région 2 : Val Gardena (3 nuits)</h2>
+        <p><strong>Logement :</strong> choisi directement à Siusi.</p>
+        <div class="dolomites-day" id="jour-5">
+          <h3>J5 — Transfert vers le Val Gardena</h3>
+          <ul class="styled-list">
+            <li>Pluie continue : aucune randonnée possible.</li>
+            <li>Nombreux cols franchis, paysages somptueux et ambiance mystique dans la brume.</li>
+            <li>À refaire probablement à vélo : ce serait très sympa.</li>
+          </ul>
+        </div>
+        <div class="dolomites-day" id="jour-6">
+          <h3>J6 — Seceda</h3>
+          <ul class="styled-list">
+            <li><strong>Lien de la randonnée :</strong> <a class="route-link" href="https://www.alltrails.com/fr/explore/trail/italy/south-tyrol/seceda-rifugio-firenze-col-raiser-mastle" target="_blank" rel="noopener noreferrer">voir l’itinéraire de Seceda sur AllTrails</a>.</li>
+            <li>Téléphérique jusqu’à la crête de Seceda, sans réservation nécessaire.</li>
+            <li>Crête magnifique ; poursuite dans le vallon pour une randonnée très sympa plutôt que de faire seulement le tour classique.</li>
+            <li>Nombreux refuges pour déjeuner, prendre un café ou un goûter.</li>
+            <li>Le secteur est très touristique, le téléphérique arrivant directement en haut, mais la vue vaut le détour.</li>
+          </ul>
+          <div class="dolomites-gallery dolomites-gallery-seceda">
+            <figure class="seceda-ridge-frame">
+              <div class="seceda-ridge-crop">
+                <img class="seceda-ridge" src="../../images/italie-dolomites/jour-6-seceda-crete.jpg" alt="Crête herbeuse de Seceda devant des sommets rocheux." loading="lazy" decoding="async">
+              </div>
+              <figcaption>La crête de Seceda et ses reliefs découpés.</figcaption>
+            </figure>
+            <div class="seceda-photo-stack">
+              <figure>
+                <img src="../../images/italie-dolomites/jour-6-seceda-alpages.jpg" alt="Chalets dans les alpages face aux sommets des Dolomites." loading="lazy" decoding="async">
+                <figcaption>Chalets et alpages au pied des sommets.</figcaption>
+              </figure>
+              <figure>
+                <img src="../../images/italie-dolomites/jour-6-seceda-vallon.jpg" alt="Vallon verdoyant entouré de hautes parois rocheuses." loading="lazy" decoding="async">
+                <figcaption>Le vallon entouré de parois calcaires.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="dolomites-day dolomites-day-with-photo" id="jour-7">
+          <h3>J7 — Sassolungo</h3>
+          <ul class="styled-list">
+            <li><strong>Lien de la randonnée :</strong> <a class="route-link" href="https://www.alltrails.com/fr/explore/trail/italy/south-tyrol/giro-del-gruppo-del-sassolungo" target="_blank" rel="noopener noreferrer">voir l’itinéraire du Sassolungo sur AllTrails</a>.</li>
+            <li>Réveil très tôt pour les beignets du refuge Friedrich August.</li>
+            <li>Tour du Sassolungo : longue boucle de 15 km, très sympa et pas compliquée techniquement, même si les randonnées peuvent sembler difficiles sur le papier.</li>
+            <li>Variante : couper par le milieu du Sassolungo, avec beaucoup plus de dénivelé mais des vues encore plus spectaculaires.</li>
+          </ul>
+          <div class="dolomites-gallery">
+            <figure>
+              <img src="../../images/italie-dolomites/jour-7-beignets-refuge.jpg" alt="Beignets saupoudrés de sucre glace exposés devant les sommets." loading="lazy" decoding="async">
+              <figcaption>Les beignets du refuge Friedrich August.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="dolomites-day" id="jour-8">
+          <h3>J8 — Retour à Vérone</h3>
+          <ul class="styled-list">
+            <li>Retour tranquille jusqu’à Vérone.</li>
+            <li>Voiture rendue vers 15 h.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="conseils" class="trip-step">
+        <h2>💡 Conseils</h2>
+        <ul class="styled-list">
+          <li>Venir en train avec une étape à Milan (liaison directe depuis Paris).</li>
+          <li>Profiter de Vérone pour visiter la ville, très sympa.</li>
+          <li>Faire un tour à Venise.</li>
+          <li>Réserver le parking des Tre Cime un mois à l’avance.</li>
+          <li>Prévoir un plan B en cas de pluie : les J4 et J5 ont été fortement affectés par la météo.</li>
+        </ul>
+      </section>
+
+      <section id="budget" class="trip-step">
+        <h2>💶 Budget</h2>
+        <div class="budget-panel">
+          <p><strong>Nombre de personnes :</strong> 5</p>
+          <div class="budget-total" aria-live="polite">
+            <div>
+              <span>Total calculé</span>
+              <output id="budget-total">1 610 €</output>
+            </div>
+            <p>Modifiez les montants pour recalculer le budget en direct. Les postes et leurs détails sont arrondis séparément à la dizaine d’euros.</p>
+          </div>
+          <div class="trip-data-table-wrap">
+            <table class="trip-data-table">
+              <thead>
+                <tr><th>Catégorie</th><th>Montant (€)</th><th>Détail</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">🏨 Hébergement</th>
+                  <td><input class="budget-amount" type="number" min="0" step="10" value="770" aria-label="Montant hébergement en euros" required></td>
+                  <td>Cortina 290 €, Ortisei 240 €, Vérone 150 €, Milan 90 €</td>
+                </tr>
+                <tr>
+                  <th scope="row">🍝 Nourriture</th>
+                  <td><input class="budget-amount" type="number" min="0" step="10" value="400" aria-label="Montant nourriture en euros" required></td>
+                  <td>Repas et refuges</td>
+                </tr>
+                <tr>
+                  <th scope="row">🚗 Transports</th>
+                  <td><input class="budget-amount" type="number" min="0" step="10" value="350" aria-label="Montant transports en euros" required></td>
+                  <td>Aller-retour Paris 160 €, voiture 80 €, essence, péages et parkings 50 €, Venise et divers 60 €</td>
+                </tr>
+                <tr>
+                  <th scope="row">🎟️ Activités</th>
+                  <td><input class="budget-amount" type="number" min="0" step="10" value="90" aria-label="Montant activités en euros" required></td>
+                  <td>Téléphérique Seceda 30 €, opéra à Venise 10 €, divers 40 €</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <div class="footer-links">
+        <a href="https://github.com/NicolasDefline/nicolas_travel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const amounts = document.querySelectorAll('.budget-amount');
+      const total = document.querySelector('#budget-total');
+      const currency = new Intl.NumberFormat('fr-FR', {
+        style: 'currency',
+        currency: 'EUR',
+        maximumFractionDigits: 0
+      });
+
+      const updateBudgetTotal = () => {
+        if ([...amounts].some(input => !input.value || !input.validity.valid)) {
+          total.textContent = 'Vérifiez les montants';
+          return;
+        }
+
+        const sum = [...amounts].reduce((value, input) => value + input.valueAsNumber, 0);
+        total.textContent = currency.format(sum);
+      };
+
+      amounts.forEach(input => input.addEventListener('input', updateBudgetTotal));
+      updateBudgetTotal();
+    })();
+  </script>
+  <script>
+    document.querySelectorAll('.nav-region').forEach(region => {
+      region.addEventListener('toggle', () => {
+        document.querySelectorAll('.nav-region').forEach(other => {
+          if (other !== region) other.open = false;
+        });
+        if (!region.open) return;
+
+        const navbar = document.querySelector('.navbar');
+        const summary = region.querySelector('summary');
+        const menu = region.querySelector('.nav-region-menu');
+        const navbarRect = navbar.getBoundingClientRect();
+        const summaryRect = summary.getBoundingClientRect();
+        let left = summaryRect.left;
+        const menuWidth = menu.offsetWidth || 190;
+
+        if (left + menuWidth > window.innerWidth - 12) left = window.innerWidth - menuWidth - 12;
+        if (left < 12) left = 12;
+
+        region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
+        region.style.setProperty('--nav-menu-left', `${left}px`);
+      });
+    });
+  </script>
+</body>
+</html>

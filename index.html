@@ -20,30 +20,20 @@
         <details class="nav-region">
           <summary>Europe</summary>
           <div class="nav-region-menu">
-            <a href="./norway_bergen.html">Norvège - Bergen</a>
+            <a href="./travel/Europe/norway_bergen.html">Norvège - Bergen</a>
+            <a href="./travel/Europe/italie-dolomites.html">Italie - Dolomites</a>
           </div>
         </details>
         <details class="nav-region">
-          <summary>Asie Centrale</summary>
+          <summary>Asie</summary>
           <div class="nav-region-menu">
-            <a href="./kirghizistan.html">Kirghizstan</a>
+            <a href="./travel/Asie/kirghizistan.html">Kirghizstan</a>
+            <a href="./travel/Asie/vietnam.html">Vietnam</a>
+            <a href="./travel/Asie/indonesie.html">Indonésie</a>
           </div>
         </details>
         <details class="nav-region">
-          <summary>Asie de l'Est &amp; du Sud-Est</summary>
-          <div class="nav-region-menu">
-            <a href="./vietnam.html">Vietnam</a>
-            <a href="./indonesie.html">Indonésie</a>
-          </div>
-        </details>
-        <details class="nav-region">
-          <summary>Amérique du Sud</summary>
-          <div class="nav-region-menu">
-            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
-          </div>
-        </details>
-        <details class="nav-region">
-          <summary>Amérique du Nord</summary>
+          <summary>Amérique</summary>
           <div class="nav-region-menu">
             <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
           </div>
@@ -58,108 +48,122 @@
     </div>
   </header>
 
-  <!-- Bannière Hero -->
-  <section class="hero">
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <p class="hero-subtitle">Itinéraires de voyages (à venir ou passés)</p>
-      <a href="#voyages" class="btn-primary">Explorer les 4 itinéraires</a>
-    </div>
-  </section>
-
-  <!-- Grille des 4 voyages -->
+  <!-- Itinéraires et filtres -->
   <main id="voyages" class="container section">
     <div class="section-header-flex">
-      <div>
-        <h1>Mes itinéraires de voyage</h1>
-        <p>Sélectionnez une destination pour consulter l'itinéraire complet et les notes pratiques.</p>
+      <div class="itinerary-filters" aria-label="Filtres des itinéraires">
+        <details class="filter-dropdown" data-filter-dropdown="region">
+          <summary class="filter-pill">
+            <span>Région</span>
+            <span class="filter-selected" hidden></span>
+          </summary>
+          <div class="filter-menu" role="group" aria-label="Région">
+            <button class="filter-option active" type="button" data-filter-group="region" data-filter-value="all" data-filter-label="Toutes" aria-pressed="true">Toutes</button>
+            <button class="filter-option" type="button" data-filter-group="region" data-filter-value="europe" data-filter-label="Europe" aria-pressed="false">Europe</button>
+            <button class="filter-option" type="button" data-filter-group="region" data-filter-value="asie" data-filter-label="Asie" aria-pressed="false">Asie</button>
+          </div>
+        </details>
+        <details class="filter-dropdown" data-filter-dropdown="status">
+          <summary class="filter-pill">
+            <span>Statut</span>
+            <span class="filter-selected" hidden></span>
+          </summary>
+          <div class="filter-menu" role="group" aria-label="Statut du voyage">
+            <button class="filter-option active" type="button" data-filter-group="status" data-filter-value="all" data-filter-label="Tous" aria-pressed="true">Tous</button>
+            <button class="filter-option" type="button" data-filter-group="status" data-filter-value="upcoming" data-filter-label="À venir" aria-pressed="false">À venir</button>
+            <button class="filter-option" type="button" data-filter-group="status" data-filter-value="past" data-filter-label="Passés" aria-pressed="false">Passés</button>
+          </div>
+        </details>
+        <details class="filter-dropdown" data-filter-dropdown="type">
+          <summary class="filter-pill">
+            <span>Type de voyage</span>
+            <span class="filter-selected" hidden></span>
+          </summary>
+          <div class="filter-menu" role="group" aria-label="Type de voyage">
+            <button class="filter-option active" type="button" data-filter-group="type" data-filter-value="all" data-filter-label="Tous" aria-pressed="true">Tous</button>
+            <button class="filter-option" type="button" data-filter-group="type" data-filter-value="roadtrip" data-filter-label="Roadtrip" aria-pressed="false">Roadtrip</button>
+            <button class="filter-option" type="button" data-filter-group="type" data-filter-value="citytrip" data-filter-label="City Trip" aria-pressed="false">City Trip</button>
+          </div>
+        </details>
+        <button class="filter-reset" type="button">
+          <svg class="filter-reset-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>Réinitialiser les filtres</span>
+        </button>
       </div>
-      <!-- Filtres rapides -->
-      <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all">Tous (4)</button>
-        <button class="filter-btn" data-filter="europe">Europe</button>
-        <button class="filter-btn" data-filter="asie-centrale">Asie Centrale</button>
-        <button class="filter-btn" data-filter="asie-est-sud-est">Asie de l'Est &amp; du Sud-Est</button>
-      </div>
+      <p>Sélectionnez une destination pour consulter l'itinéraire complet et les notes pratiques.</p>
     </div>
 
     <div class="articles-grid">
       <!-- 1. Norvège -->
-      <article class="card" data-region="europe">
-        <a href="./norway_bergen.html" class="card-image-link">
+      <article class="card" data-region="europe" data-status="upcoming" data-types="roadtrip">
+        <a href="./travel/Europe/norway_bergen.html" class="card-image-link">
           <div class="card-image">
             <img src="https://www.hostelworld.com/blog/wp-content/uploads/mike-benna-zxVAtwtxv1Q-unsplash-1-scaled.jpg" alt="Paysage de fjord en Norvège">
-            <span class="card-tag">Europe</span>
-            <span class="card-status">À faire</span>
           </div>
         </a>
         <div class="card-body">
-          <div class="card-meta">Bergen • Sognefjord • Hardangerfjord</div>
-          <h3 class="card-title"><a href="./norway_bergen.html">Norvège : Bergen et les Fjords</a></h3>
-          <p class="card-excerpt">
-            Entre maisons colorées hanséatiques, trains panoramiques et randonnées au-dessus des bras de mer glaciaires.
-          </p>
-          <a href="./norway_bergen.html" class="card-link">Voir l'itinéraire &rarr;</a>
+          <h3 class="card-title"><a href="./travel/Europe/norway_bergen.html">Norvège : Bergen et les Fjords</a></h3>
+          <a href="./travel/Europe/norway_bergen.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
 
-      <!-- 2. Kirghizstan -->
-      <article class="card" data-region="asie-centrale">
-        <a href="./kirghizistan.html" class="card-image-link">
+      <!-- 2. Italie - Dolomites -->
+      <article class="card" data-region="europe" data-status="past" data-types="roadtrip">
+        <a href="./travel/Europe/italie-dolomites.html" class="card-image-link">
+          <div class="card-image">
+            <img src="./images/italie-dolomites/couverture-dolomites.jpg" alt="Crête de montagne des Dolomites au-dessus des nuages" style="object-position: center 70%;">
+          </div>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a href="./travel/Europe/italie-dolomites.html">Italie - Dolomites</a></h3>
+          <a href="./travel/Europe/italie-dolomites.html" class="card-link">Voir l'itinéraire &rarr;</a>
+        </div>
+      </article>
+
+      <!-- 3. Kirghizstan -->
+      <article class="card" data-region="asie" data-status="upcoming" data-types="roadtrip">
+        <a href="./travel/Asie/kirghizistan.html" class="card-image-link">
           <div class="card-image">
             <img src="https://cdn.sanity.io/images/nu6yntji/production/98a2fc56ae24ad937fc6bb72b278ab7f7ecea884-799x533.jpg" alt="Paysage montagneux au Kirghizstan">
-            <span class="card-tag">Asie Centrale</span>
-            <span class="card-status">À faire</span>
           </div>
         </a>
         <div class="card-body">
-          <div class="card-meta">Bichkek • Lac Song-Koul • Karakol</div>
-          <h3 class="card-title"><a href="./kirghizistan.html">Kirghizstan : Steppes & Hauts Plateaux</a></h3>
-          <p class="card-excerpt">
-            Immersion nomade à plus de 3 000 mètres d'altitude, nuits en yourte, randonnées équestres et cols des monts Tian Shan.
-          </p>
-          <a href="./kirghizistan.html" class="card-link">Voir l'itinéraire &rarr;</a>
+          <h3 class="card-title"><a href="./travel/Asie/kirghizistan.html">Kirghizstan : Steppes & Hauts Plateaux</a></h3>
+          <a href="./travel/Asie/kirghizistan.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
 
-      <!-- 3. Vietnam -->
-      <article class="card" data-region="asie-est-sud-est">
-        <a href="./vietnam.html" class="card-image-link">
+      <!-- 4. Vietnam -->
+      <article class="card" data-region="asie" data-status="upcoming" data-types="roadtrip">
+        <a href="./travel/Asie/vietnam.html" class="card-image-link">
           <div class="card-image">
             <img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80" alt="Baie de Lan Ha et rizières du Vietnam">
-            <span class="card-tag">Asie de l'Est &amp; du Sud-Est</span>
-            <span class="card-status">À faire</span>
           </div>
         </a>
         <div class="card-body">
-          <div class="card-meta">Hanoï • Ha Giang • Hoi An</div>
-          <h3 class="card-title"><a href="./vietnam.html">Vietnam : Du Nord karstique au Centre</a></h3>
-          <p class="card-excerpt">
-            Routes de montagne sur la boucle de Ha Giang, brumes de la baie de Lan Ha et lanternes de la vieille ville de Hoi An.
-          </p>
-          <a href="./vietnam.html" class="card-link">Voir l'itinéraire &rarr;</a>
+          <h3 class="card-title"><a href="./travel/Asie/vietnam.html">Vietnam : Du Nord karstique au Centre</a></h3>
+          <a href="./travel/Asie/vietnam.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
 
-      <!-- 4. Indonésie -->
-      <article class="card" data-region="asie-est-sud-est">
-        <a href="./indonesie.html" class="card-image-link">
+      <!-- 5. Indonésie -->
+      <article class="card" data-region="asie" data-status="upcoming" data-types="roadtrip">
+        <a href="./travel/Asie/indonesie.html" class="card-image-link">
           <div class="card-image">
             <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Rizières et volcans d'Indonésie">
-            <span class="card-tag">Asie de l'Est &amp; du Sud-Est</span>
-            <span class="card-status">À faire</span>
           </div>
         </a>
         <div class="card-body">
-          <div class="card-meta">Java • Bali • Komodo</div>
-          <h3 class="card-title"><a href="./indonesie.html">Indonésie : Volcans et Archipels</a></h3>
-          <p class="card-excerpt">
-            Lever de soleil sur les cratères fumants de Java Est, rizières en terrasses et navigation dans l'archipel de Flores.
-          </p>
-          <a href="./indonesie.html" class="card-link">Voir l'itinéraire &rarr;</a>
+          <h3 class="card-title"><a href="./travel/Asie/indonesie.html">Indonésie : Java, Bali et Komodo</a></h3>
+          <a href="./travel/Asie/indonesie.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
     </div>
+    <p class="filter-result-count" role="status" aria-live="polite"></p>
+    <p class="filter-empty-state" hidden>Aucun itinéraire ne correspond à ces filtres.</p>
   </main>
 
   <footer class="footer">
@@ -171,24 +175,95 @@
     </div>
   </footer>
 
-  <!-- Script léger pour filtrer les destinations par région -->
+  <!-- Filtres combinables des itinéraires -->
   <script>
-    const buttons = document.querySelectorAll('.filter-btn');
+    const buttons = document.querySelectorAll('.filter-option');
     const cards = document.querySelectorAll('.card');
+    const filters = { region: 'all', status: 'all', type: 'all' };
+    const resultCount = document.querySelector('.filter-result-count');
+    const emptyState = document.querySelector('.filter-empty-state');
+
+    const updateCards = () => {
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const matchesRegion = filters.region === 'all' || card.dataset.region === filters.region;
+        const matchesStatus = filters.status === 'all' || card.dataset.status === filters.status;
+        const types = card.dataset.types.split(' ');
+        const matchesType = filters.type === 'all' || types.includes(filters.type);
+        const isVisible = matchesRegion && matchesStatus && matchesType;
+        card.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      resultCount.textContent = `${visibleCount} itinéraire${visibleCount > 1 ? 's' : ''}`;
+      emptyState.hidden = visibleCount > 0;
+    };
 
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-
-        cards.forEach(card => {
-          if (filter === 'all' || card.dataset.region === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
+        const { filterGroup, filterValue } = btn.dataset;
+        filters[filterGroup] = filterValue;
+        document.querySelectorAll(`[data-filter-group="${filterGroup}"]`).forEach(groupButton => {
+          const isActive = groupButton === btn;
+          groupButton.classList.toggle('active', isActive);
+          groupButton.setAttribute('aria-pressed', String(isActive));
         });
+        const selectedLabel = btn.closest('.filter-dropdown').querySelector('.filter-selected');
+        selectedLabel.textContent = btn.dataset.filterLabel;
+        selectedLabel.hidden = filterValue === 'all';
+        document.querySelectorAll('.filter-dropdown').forEach(dropdown => {
+          dropdown.open = false;
+        });
+
+        updateCards();
+      });
+    });
+
+    document.querySelector('.filter-reset').addEventListener('click', () => {
+      Object.keys(filters).forEach(group => {
+        filters[group] = 'all';
+        document.querySelectorAll(`[data-filter-group="${group}"]`).forEach(option => {
+          const isActive = option.dataset.filterValue === 'all';
+          option.classList.toggle('active', isActive);
+          option.setAttribute('aria-pressed', String(isActive));
+        });
+      });
+      document.querySelectorAll('.filter-selected').forEach(label => {
+        label.textContent = '';
+        label.hidden = true;
+      });
+      document.querySelectorAll('.filter-dropdown').forEach(dropdown => {
+        dropdown.open = false;
+      });
+      updateCards();
+    });
+
+    updateCards();
+  </script>
+  <script>
+    document.querySelectorAll('.nav-region').forEach(region => {
+      region.addEventListener('toggle', () => {
+        document.querySelectorAll('.nav-region').forEach(other => {
+          if (other !== region) other.open = false;
+        });
+
+        if (!region.open) return;
+
+        const navbar = document.querySelector('.navbar');
+        const summary = region.querySelector('summary');
+        const menu = region.querySelector('.nav-region-menu');
+        const navbarRect = navbar.getBoundingClientRect();
+        const summaryRect = summary.getBoundingClientRect();
+        let left = summaryRect.left;
+        const menuWidth = menu.offsetWidth || 190;
+
+        if (left + menuWidth > window.innerWidth - 12) {
+          left = window.innerWidth - menuWidth - 12;
+        }
+        if (left < 12) left = 12;
+
+        region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
+        region.style.setProperty('--nav-menu-left', `${left}px`);
       });
     });
   </script>
