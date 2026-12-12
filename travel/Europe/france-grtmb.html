@@ -118,70 +118,13 @@
       font: inherit;
       text-align: right;
     }
-    .tmb-map {
-      width: 100%;
-      min-height: 340px;
-      aspect-ratio: 16 / 10;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border-color);
-      background: #e9eee4;
-    }
-    .tmb-map svg {
+    .tmb-map-frame {
       display: block;
       width: 100%;
-      height: 100%;
-    }
-    .tmb-map .map-contour {
-      fill: none;
-      stroke: #b6c4ac;
-      stroke-width: 1.5;
-      opacity: 0.62;
-    }
-    .tmb-map .map-route-outline {
-      fill: none;
-      stroke: #fffaf3;
-      stroke-width: 10;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .tmb-map .map-route {
-      fill: none;
-      stroke: #b85d3b;
-      stroke-width: 5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .tmb-map .map-stop {
-      fill: #b85d3b;
-      stroke: #fffaf3;
-      stroke-width: 3;
-    }
-    .tmb-map .map-label {
-      fill: #28342d;
-      font: 600 13px var(--font-sans);
-      paint-order: stroke;
-      stroke: #f8f6ee;
-      stroke-width: 4px;
-      stroke-linejoin: round;
-    }
-    .tmb-map .map-country {
-      fill: #758477;
-      font: italic 600 20px var(--font-serif);
-      letter-spacing: 0.08em;
-      opacity: 0.8;
-    }
-    .tmb-map .map-place {
-      fill: #536653;
-      font: 500 14px var(--font-sans);
-      paint-order: stroke;
-      stroke: #e9eee4;
-      stroke-width: 4px;
-    }
-    .tmb-map .map-title {
-      fill: #475b49;
-      font: 700 17px var(--font-sans);
-      letter-spacing: 0.04em;
+      height: min(88vh, 780px);
+      min-height: 620px;
+      border: 0;
+      border-radius: 10px;
     }
     .tmb-note {
       color: var(--text-muted);
@@ -197,6 +140,7 @@
       .tmb-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tmb-other-costs { grid-template-columns: 1fr; }
       .tmb-other-costs label { align-items: flex-start; flex-direction: column; }
+      .tmb-map-frame { min-height: 560px; }
     }
   </style>
 </head>
@@ -306,59 +250,10 @@
 
       <section id="carte" class="trip-step">
         <span class="step-badge">Parcours</span>
-        <h2>Carte schématique du Tour du Mont-Blanc</h2>
-        <p class="tmb-note">Cette réplique vectorielle intégrée au site reste visible sans Google Maps ni chargement de fond de carte. Le parcours suit les lieux de la variante choisie; les liaisons sont schématiques et ne remplacent pas une trace GPX.</p>
-        <div id="tmb-map" class="tmb-map">
-          <svg viewBox="0 0 960 600" role="img" aria-labelledby="tmb-map-title tmb-map-description" preserveAspectRatio="xMidYMid meet">
-            <title id="tmb-map-title">Carte schématique du Tour du Mont-Blanc</title>
-            <desc id="tmb-map-description">Représentation vectorielle des étapes autour du massif du Mont-Blanc, entre la France, l’Italie et la Suisse.</desc>
-            <defs>
-              <linearGradient id="tmb-map-background" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#f2f1e7"></stop>
-                <stop offset="1" stop-color="#dbe7d7"></stop>
-              </linearGradient>
-              <linearGradient id="tmb-map-mountain" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#d5ddcf"></stop>
-                <stop offset="1" stop-color="#a8baa4"></stop>
-              </linearGradient>
-            </defs>
-            <rect width="960" height="600" fill="url(#tmb-map-background)"></rect>
-            <path d="M0 465 Q150 390 288 440 T570 430 T960 390 V600 H0Z" fill="#d5e0d0"></path>
-            <path d="M0 520 Q190 455 340 488 T680 475 T960 430 V600 H0Z" fill="#c6d6c3"></path>
-            <path d="M32 170 Q140 95 240 158 T442 145 T634 102 T930 138" class="map-contour"></path>
-            <path d="M18 202 Q144 126 254 192 T455 178 T644 136 T948 173" class="map-contour"></path>
-            <path d="M-20 240 Q124 166 260 229 T468 220 T670 174 T978 211" class="map-contour"></path>
-            <path d="M-10 280 Q150 207 273 270 T482 259 T688 215 T970 252" class="map-contour"></path>
-            <path d="M40 340 Q175 282 305 332 T520 325 T725 284 T950 314" class="map-contour"></path>
-            <path d="M80 395 Q220 345 350 382 T565 380 T765 342 T940 366" class="map-contour"></path>
-            <path d="M650 0 Q600 90 650 170 T627 330 T678 465 T660 600" fill="none" stroke="#a9c5c6" stroke-width="16" opacity="0.48"></path>
-            <path d="M650 0 Q600 90 650 170 T627 330 T678 465 T660 600" fill="none" stroke="#f3f5e9" stroke-width="3" opacity="0.8"></path>
-            <path d="M420 330 L474 228 L510 275 L552 165 L595 233 L642 185 L690 280 L746 314 L704 385 L620 420 L533 398 L462 430Z" fill="url(#tmb-map-mountain)" opacity="0.84"></path>
-            <path d="M474 228 L510 275 L552 165 L595 233 L642 185 L690 280 L704 385" fill="none" stroke="#8da38f" stroke-width="2"></path>
-            <path d="M552 165 L536 218 L552 203 L566 224 L595 233" fill="#f7f6ec" opacity="0.94"></path>
-            <text x="559" y="146" text-anchor="middle" class="map-title">MONT BLANC</text>
-            <text x="120" y="546" class="map-country">FRANCE</text>
-            <text x="720" y="535" class="map-country">ITALIE</text>
-            <text x="770" y="95" class="map-country">SUISSE</text>
-            <text x="246" y="270" class="map-place">Les Contamines</text>
-            <text x="698" y="220" class="map-place">Val Ferret</text>
-            <text x="400" y="490" class="map-place">Beaufortain</text>
-            <path id="tmb-map-route-outline" class="map-route-outline" d="M309 287 L187 402 L279 465 L558 396 L683 313 L761 128 L534 139 L411 249"></path>
-            <path id="tmb-map-route" class="map-route" d="M309 287 L187 402 L279 465 L558 396 L683 313 L761 128 L534 139 L411 249"></path>
-            <g id="tmb-map-stops">
-              <circle class="map-stop" cx="309" cy="287" r="8"></circle><text class="map-label" x="321" y="279">Les Houches</text>
-              <circle class="map-stop" cx="187" cy="402" r="7"></circle><text class="map-label" x="112" y="395">Nant-Borrant</text>
-              <circle class="map-stop" cx="279" cy="465" r="7"></circle><text class="map-label" x="290" y="485">Les Mottets</text>
-              <circle class="map-stop" cx="558" cy="396" r="7"></circle><text class="map-label" x="570" y="412">Courmayeur</text>
-              <circle class="map-stop" cx="683" cy="313" r="7"></circle><text class="map-label" x="694" y="308">Refuge Elena</text>
-              <circle class="map-stop" cx="761" cy="128" r="7"></circle><text class="map-label" x="773" y="126">Champex</text>
-              <circle class="map-stop" cx="534" cy="139" r="7"></circle><text class="map-label" x="451" y="127">Col de Balme</text>
-              <circle class="map-stop" cx="411" cy="249" r="8"></circle><text class="map-label" x="423" y="246">Chamonix</text>
-            </g>
-            <text x="28" y="35" class="map-place">TOUR DU MONT-BLANC · ITINÉRAIRE SCHÉMATIQUE</text>
-          </svg>
-        </div>
-        <p id="tmb-map-status" class="tmb-note" aria-live="polite">Carte vectorielle locale — aucune dépendance à Google Maps.</p>
+        <h2>Carte interactive du Tour du Mont-Blanc</h2>
+        <p class="tmb-note">Tracé complet de référence, avec profil d’altitude et étapes interactives, indépendant de la durée choisie dans l’itinéraire. Il ne remplace pas une trace GPX.</p>
+        <iframe id="tmb-map-frame" class="tmb-map-frame" src="../../carte/france_grtmb_carte.html" title="Carte interactive, profil et étapes du GR TMB" loading="lazy"></iframe>
+        <p class="tmb-note"><a href="../../carte/france_grtmb_carte.html" target="_blank" rel="noopener noreferrer">Ouvrir la carte dans une nouvelle fenêtre ↗</a></p>
       </section>
 
       <section id="sources" class="trip-step">
@@ -471,112 +366,14 @@
     const formatDistance = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} km`;
     const formatMeters = value => `${value.toLocaleString('fr-FR')} m`;
     const formatMoney = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} €`;
-    const mapStatus = document.getElementById('tmb-map-status');
-    const mapSvg = document.querySelector('#tmb-map svg');
-    const mapRouteOutline = document.getElementById('tmb-map-route-outline');
-    const mapRoute = document.getElementById('tmb-map-route');
-    const mapStops = document.getElementById('tmb-map-stops');
-    const mapLocations = {
-      'Les Houches': [45.8915, 6.7991],
-      'Refuge du Nant-Borrant': [45.7916, 6.7162],
-      'Refuge de Nant Borrant': [45.7916, 6.7162],
-      'Refuge du Nant Borrant': [45.7916, 6.7162],
-      'Les Mottets': [45.7371, 6.7790],
-      'Col de la Croix Bonhomme': [45.7148, 6.7224],
-      'Courmayeur': [45.7966, 6.9689],
-      'Refuge Elena': [45.8686, 7.0538],
-      'Champex': [46.0294, 7.1072],
-      'Refuge du Col de la Balme': [46.0198, 6.9534],
-      'Chamonix': [45.9237, 6.8694],
-      'Refuge Bertone': [45.8174, 6.9894],
-      'Refuge de Bertone': [45.8174, 6.9894],
-      'La Fouly': [45.9361, 7.1009],
-      'Tré le Champ': [45.9994, 6.9279],
-      'Les Chapieux': [45.6963, 6.7333],
-      'La Ville des Glaciers': [45.7245, 6.8008],
-      'Refuge Elisabetta': [45.7042, 6.8867],
-      'Col de la Forclaz / Trient': [46.0550, 6.9990],
-      'La Flégère': [45.9740, 6.8878]
-    };
-    const mapShortNames = {
-      'Refuge du Nant-Borrant': 'Nant-Borrant',
-      'Refuge de Nant Borrant': 'Nant-Borrant',
-      'Refuge du Nant Borrant': 'Nant-Borrant',
-      'Col de la Croix Bonhomme': 'Croix Bonhomme',
-      'Refuge du Col de la Balme': 'Col de Balme',
-      'Refuge Bertone': 'Bertone',
-      'Refuge de Bertone': 'Bertone',
-      'Col de la Forclaz / Trient': 'Forclaz / Trient',
-      'La Ville des Glaciers': 'Ville des Glaciers',
-      'Refuge Elisabetta': 'Elisabetta',
-      'La Flégère': 'La Flégère'
-    };
-    const mapBounds = { minLat: 45.68, maxLat: 46.08, minLon: 6.65, maxLon: 7.18 };
-    const mapProject = ([latitude, longitude]) => [
-      70 + (longitude - mapBounds.minLon) / (mapBounds.maxLon - mapBounds.minLon) * 820,
-      55 + (mapBounds.maxLat - latitude) / (mapBounds.maxLat - mapBounds.minLat) * 490
-    ];
-    const createSvgElement = (name, attributes) => {
-      const element = document.createElementNS('http://www.w3.org/2000/svg', name);
-      Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
-      return element;
-    };
-
-    function updateMap(days) {
-      if (!mapSvg || !mapRoute || !mapRouteOutline || !mapStops) return;
-      const locationNames = [days[0].from, ...days.map(day => day.to)];
-      const missingLocations = locationNames.filter(name => !mapLocations[name]);
-      const routePoints = locationNames
-        .filter((name, index) => index === 0 || name !== locationNames[index - 1])
-        .filter(name => mapLocations[name]);
-      const projectedPoints = routePoints.map(name => ({ name, point: mapProject(mapLocations[name]) }));
-      const path = projectedPoints.map(({ point }, index) => `${index ? 'L' : 'M'}${point[0].toFixed(1)} ${point[1].toFixed(1)}`).join(' ');
-      mapRouteOutline.setAttribute('d', path);
-      mapRoute.setAttribute('d', path);
-      mapStops.replaceChildren();
-
-      const firstPoint = projectedPoints[0];
-      const lastPoint = projectedPoints[projectedPoints.length - 1];
-      const routeReturnsToStart = firstPoint && lastPoint
-        && firstPoint.point[0] === lastPoint.point[0]
-        && firstPoint.point[1] === lastPoint.point[1];
-      const seenCoordinates = new Set();
-      projectedPoints.forEach(({ name, point }, index) => {
-        const key = `${point[0]},${point[1]}`;
-        if (seenCoordinates.has(key)) return;
-        seenCoordinates.add(key);
-
-        const isFirst = index === 0;
-        const isLast = index === projectedPoints.length - 1;
-        const group = createSvgElement('g', { transform: `translate(${point[0]} ${point[1]})` });
-        group.append(createSvgElement('circle', {
-          class: 'map-stop',
-          r: isFirst || isLast ? 8 : 7
-        }));
-        const label = createSvgElement('text', {
-          class: 'map-label',
-          x: isFirst ? 12 : -12,
-          y: isFirst ? -10 : 18,
-          'text-anchor': isFirst ? 'start' : 'end'
-        });
-        const placeName = mapShortNames[name] || name;
-        label.textContent = routeReturnsToStart && isFirst
-          ? `Départ / arrivée · ${placeName}`
-          : isFirst
-            ? `Départ · ${placeName}`
-            : isLast
-              ? `Arrivée · ${placeName}`
-              : placeName;
-        group.append(label);
-        mapStops.append(group);
-      });
-
-      if (missingLocations.length) {
-        mapStatus.textContent = `Lieux non positionnés : ${[...new Set(missingLocations)].join(', ')}.`;
-      } else {
-        mapStatus.textContent = `Carte vectorielle locale — ${routePoints.length - 1} étapes affichées pour la variante ${days.length} jours.`;
+    const mapFrame = document.getElementById('tmb-map-frame');
+    window.addEventListener('message', event => {
+      if (event.source !== mapFrame.contentWindow || event.data?.type !== 'grtmb-map-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 560 && height <= 10000) {
+        mapFrame.style.height = `${Math.ceil(height)}px`;
       }
-    }
+    });
 
     function updateAverageWalkingTime() {
       const durationInputs = [...itineraryRows.querySelectorAll('[data-duration-index]')];
@@ -682,7 +479,6 @@
       updateAverageWalkingTime();
       updateBudget();
       updateAccommodationLinks();
-      updateMap(days);
     }
 
     durationSelect.addEventListener('change', renderPage);
