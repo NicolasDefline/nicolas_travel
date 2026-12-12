@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indonésie : itinéraire de 14 jours — Itinéraires de voyages</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .day-plan { padding: 18px 0; border-bottom: 1px solid var(--border-color); }
+    .day-plan h3 { margin-bottom: 8px; font-family: var(--font-serif); }
+    .day-plan ul { padding-left: 20px; }
+    .day-plan li + li { margin-top: 6px; }
+    .budget-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .budget-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .budget-presets button {
+      padding: 8px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: inherit;
+      cursor: pointer;
+    }
+    .budget-presets button[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .budget-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    .budget-result {
+      padding: 16px;
+      border-radius: 8px;
+      background: var(--bg-accent);
+    }
+    .budget-result span { display: block; color: var(--text-muted); font-size: 0.88rem; }
+    .budget-result strong { display: block; margin-top: 4px; font-size: 1.35rem; }
+    .budget-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 18px;
+    }
+    .budget-field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .budget-field small { display: block; color: var(--text-muted); font-size: 0.78rem; }
+    .budget-field input {
+      width: 110px;
+      min-width: 0;
+      padding: 7px 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: inherit;
+      text-align: right;
+    }
+    .traveller-field { max-width: 320px; margin-top: 14px; }
+    .budget-note { margin-top: 14px; color: var(--text-muted); font-size: 0.88rem; }
+    .season-table { width: 100%; border-collapse: collapse; }
+    .season-table th, .season-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: top;
+    }
+    .season-table th { color: var(--text-muted); }
+    @media (max-width: 600px) {
+      .budget-fields, .budget-results { grid-template-columns: 1fr; }
+      .budget-field input { width: 96px; }
+      .season-table { min-width: 560px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="./index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <nav class="nav-links" aria-label="Régions">
+        <a href="./index.html#voyages">Destinations</a>
+        <details class="nav-region">
+          <summary>Europe</summary>
+          <div class="nav-region-menu">
+            <a href="./norway_bergen.html">Norvège - Bergen</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Asie Centrale</summary>
+          <div class="nav-region-menu">
+            <a href="./kirghizistan.html">Kirghizstan</a>
+          </div>
+        </details>
+        <details class="nav-region is-current">
+          <summary>Asie de l'Est &amp; du Sud-Est</summary>
+          <div class="nav-region-menu">
+            <a href="./vietnam.html">Vietnam</a>
+            <a href="./indonesie.html" aria-current="page">Indonésie</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Amérique du Sud</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Amérique du Nord</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Afrique &amp; Moyen-Orient</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <header class="trip-hero" style="background-image: url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=80');">
+    <div class="hero-overlay"></div>
+    <div class="container trip-hero-content">
+      <a href="./index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
+      <span class="card-tag" style="position: static; display: inline-block; margin-bottom: 12px;">Asie de l'Est &amp; du Sud-Est</span>
+      <span class="trip-status">À faire</span>
+      <h1 class="hero-title">Indonésie : Bali, Java et Komodo</h1>
+      <p class="hero-description">Un itinéraire de 14 jours en août, entre temples, volcans, îles et deux journées de repos.</p>
+    </div>
+  </header>
+
+  <main class="container trip-layout">
+    <aside class="trip-sidebar">
+      <div class="info-box">
+        <h3>Repères du voyage</h3>
+        <ul class="info-list">
+          <li><strong>Durée :</strong> 14 jours</li>
+          <li><strong>Période :</strong> août</li>
+          <li><strong>Parcours :</strong> Bali, Java et Komodo</li>
+          <li><strong>Vols intérieurs :</strong> plusieurs étapes aériennes</li>
+          <li><strong>Rythme :</strong> un volcan et deux jours de repos</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>Sommaire</h3>
+        <nav class="toc-links">
+          <a href="#saison">Saison et durée</a>
+          <a href="#incontournables">À découvrir</a>
+          <a href="#itineraire">Programme jour par jour</a>
+          <a href="#randonnees">Randonnées</a>
+          <a href="#budget">Simulateur de budget</a>
+          <a href="#a-savoir">À savoir</a>
+        </nav>
+      </div>
+    </aside>
+
+    <article class="trip-content">
+      <p class="lead-paragraph">Un parcours allégé de 14 jours à Bali, Java et Komodo, avec un seul volcan principal (le Bromo) et deux jours de repos. Depuis la France, le vol dure environ 20 h : le premier jour correspond souvent à une arrivée tardive. 🥾 indique une randonnée ou une marche.</p>
+
+      <section id="saison" class="trip-step">
+        <span class="step-badge">Préparer le voyage</span>
+        <h2>Saison idéale et durée conseillée</h2>
+        <div class="callout-box">
+          <p><strong>Saison sèche :</strong> avril à octobre. Mai à septembre est le meilleur créneau pour Bali, Java et Komodo.</p>
+          <p><strong>Saison des pluies :</strong> novembre à mars. Le voyage reste possible, mais les averses sont fréquentes et la mer parfois agitée.</p>
+        </div>
+        <ul class="styled-list">
+          <li>10 jours pour Bali seul, ou Bali et Java.</li>
+          <li>2 à 3 semaines pour combiner Bali, Java (Yogyakarta et volcans) et Komodo/Flores.</li>
+          <li>Les trajets entre îles prennent du temps : limiter le nombre d’étapes rend le séjour plus reposant.</li>
+        </ul>
+      </section>
+
+      <section id="incontournables" class="trip-step">
+        <span class="step-badge">Pourquoi l’Indonésie</span>
+        <h2>À découvrir</h2>
+        <ul class="styled-list">
+          <li>Plus de 17 000 îles : choisir quelques régions parmi Bali, Java, Komodo/Flores, Lombok et Sumatra.</li>
+          <li>À Bali : rizières d’Ubud, temples, plages et surf.</li>
+          <li>À Java : volcans Bromo et Ijen (lac turquoise et flammes bleues), temples de Borobudur et Prambanan.</li>
+          <li>À Komodo : dragons, eaux turquoise et plongée.</li>
+          <li>Des fonds marins parmi les plus riches du monde, notamment à Raja Ampat et Komodo.</li>
+          <li>Culture hindoue à Bali, musulmane à Java, et des paysages très variés d’une île à l’autre.</li>
+        </ul>
+      </section>
+
+      <section id="itineraire" class="trip-step">
+        <span class="step-badge">Août · 14 jours</span>
+        <h2>Programme jour par jour</h2>
+        <div class="day-plan" id="jour-1">
+          <h3>Jour 1 · Denpasar → Ubud</h3>
+          <ul><li>Arrivée, installation et balade à Ubud. Après le long vol, l’arrivée peut être tardive.</li></ul>
+        </div>
+        <div class="day-plan" id="jour-2">
+          <h3>Jour 2 · Ubud</h3>
+          <ul><li>Rizières de Tegallalang et temple Tirta Empul.</li></ul>
+        </div>
+        <div class="day-plan" id="jour-3">
+          <h3>Jour 3 · Ubud</h3>
+          <ul><li>🥾 En option, lever de soleil au mont Batur (environ 2 h de montée), ou journée cascades et repos.</li></ul>
+        </div>
+        <div class="day-plan" id="jour-4">
+          <h3>Jour 4 · Nusa Penida</h3>
+          <ul><li>Bateau depuis Sanur et découverte des falaises de Kelingking.</li></ul>
+        </div>
+        <div class="day-plan" id="jour-5">
+          <h3>Jour 5 · Nusa Penida → Yogyakarta</h3>
+          <ul><li>Raies manta en option, retour à Sanur puis vol en fin de journée vers Yogyakarta.</li></ul>
+        </div>
+        <div class="day-plan" id="jour-6">
+          <h3>Jour 6 · Yogyakarta</h3>
+          <ul><li>Visite de Borobudur au lever du soleil et de Prambanan.</li></ul>
+        </div>
+        <div class="day-plan" id="jour-7">
+          <h3>Jour 7 · Yogyakarta → Bromo</h3>
+          <ul><li>Train ou vol, puis route vers Cemoro Lawang.</li></ul>
+        </div>
+        <div class="day-plan" id="jour-8">
+          <h3>Jour 8 · Bromo → Surabaya</h3>
+          <ul><li>🥾 Lever du soleil et découverte du cratère du Bromo (facile, environ 1 h), puis route vers Surabaya.</li></ul>
+        </div>
+        <div class="day-plan" id="jour-9">
+          <h3>Jour 9 · Surabaya → Labuan Bajo</h3>
+          <ul><li>Vol direct ou via Bali, embarquement et première nuit à bord.</li></ul>
+        </div>
+        <div class="day-plan" id="jour-10">
+          <h3>Jour 10 · Croisière Komodo</h3>
+          <ul><li>🥾 Montée à Padar au lever du soleil (environ 30 min), observation des dragons de Komodo et arrêt à Pink Beach.</li></ul>
+        </div>
+        <div class="day-plan" id="jour-11">
+          <h3>Jour 11 · Labuan Bajo</h3>
+          <ul><li>Snorkeling et retour à terre vers midi.</li></ul>
+        </div>
+        <div class="day-plan" id="jour-12">
+          <h3>Jour 12 · Labuan Bajo → Bali</h3>
+          <ul><li>Vol vers Bali et installation à Sanur ou Seminyak.</li></ul>
+        </div>
+        <div class="day-plan" id="jour-13">
+          <h3>Jour 13 · Bali</h3>
+          <ul><li>Plage, spa et repos.</li></ul>
+        </div>
+        <div class="day-plan" id="jour-14">
+          <h3>Jour 14 · Départ</h3>
+          <ul><li>Vol retour.</li></ul>
+        </div>
+      </section>
+
+      <section id="randonnees" class="trip-step">
+        <span class="step-badge">Marche et nature</span>
+        <h2>Randonnées</h2>
+        <ul class="styled-list">
+          <li>Au programme : Bromo (facile, environ 1 h), Padar (environ 30 min, vue célèbre), balades avec un ranger à Komodo, et Batur en option (environ 2 h de montée).</li>
+          <li>L’Ijen et ses flammes bleues est la plus belle randonnée de nuit de Java : départ vers 1 h du matin et environ 1 h 30 de montée. À ajouter après le Bromo en prenant 1 à 2 jours sur les journées de repos.</li>
+          <li>Pour une vraie randonnée : trek du Rinjani à Lombok (2 à 3 jours), à la place de Yogyakarta et du Bromo. Ouvert en général d’avril à décembre, à vérifier.</li>
+        </ul>
+      </section>
+
+      <section id="budget" class="trip-step">
+        <span class="step-badge">Estimation modifiable</span>
+        <h2>Simulateur de budget · 14 jours</h2>
+        <p>Choisissez une base puis ajustez chaque poste selon vos réservations. Les montants sont estimés par personne ; le total du groupe se met à jour avec le nombre de voyageurs.</p>
+        <div class="budget-panel">
+          <div class="budget-presets" aria-label="Scénario de budget">
+            <button type="button" data-preset="petit" aria-pressed="true">Petit budget</button>
+            <button type="button" data-preset="confort" aria-pressed="false">Confort</button>
+          </div>
+          <div class="budget-results" aria-live="polite">
+            <div class="budget-result"><span>Estimation par personne</span><strong id="budget-person">—</strong></div>
+            <div class="budget-result"><span>Estimation pour le groupe</span><strong id="budget-group">—</strong></div>
+          </div>
+          <div class="budget-fields">
+            <label class="budget-field" for="budget-flight">
+              <span>Vol Paris – Denpasar A/R · août<small>Petit budget : 900–1 100 € · Confort : 1 000–1 300 €</small></span>
+              <input id="budget-flight" type="number" min="0" step="10" value="1000">
+            </label>
+            <label class="budget-field" for="budget-lodging">
+              <span>Hébergement · 13 nuits<small>Petit budget : 250–400 € · Confort : 600–900 €</small></span>
+              <input id="budget-lodging" type="number" min="0" step="10" value="325">
+            </label>
+            <label class="budget-field" for="budget-meals">
+              <span>Repas<small>Petit budget : 120–200 € · Confort : 250–400 €</small></span>
+              <input id="budget-meals" type="number" min="0" step="10" value="160">
+            </label>
+            <label class="budget-field" for="budget-transport">
+              <span>Vols intérieurs et transports<small>Petit budget : 200–300 € · Confort : 300–400 €</small></span>
+              <input id="budget-transport" type="number" min="0" step="10" value="250">
+            </label>
+            <label class="budget-field" for="budget-cruise">
+              <span>Croisière Komodo · 3 jours, 2 nuits<small>Petit budget : 150–250 € · Confort : 350–550 €</small></span>
+              <input id="budget-cruise" type="number" min="0" step="10" value="200">
+            </label>
+            <label class="budget-field" for="budget-activities">
+              <span>Visites et activités<small>Petit budget : 100–150 € · Confort : 150–300 €</small></span>
+              <input id="budget-activities" type="number" min="0" step="10" value="125">
+            </label>
+          </div>
+          <label class="budget-field traveller-field" for="travellers">
+            <span>Nombre de voyageurs</span>
+            <input id="travellers" type="number" min="1" step="1" value="1">
+          </label>
+          <p class="budget-note">Les présélections utilisent le milieu de chaque fourchette comme point de départ. Fourchettes de référence : 1 700–2 400 € en petit budget et 2 650–3 850 € en confort, par personne. Hors assurance, visa, taxe touristique de Bali (environ 8 €), vaccins, shopping et extras. Les droits d’entrée du parc de Komodo sont souvent en supplément.</p>
+        </div>
+      </section>
+
+      <section id="a-savoir" class="trip-step">
+        <span class="step-badge">Avant de partir</span>
+        <h2>À savoir</h2>
+        <ul class="styled-list">
+          <li><strong>Haute saison en août :</strong> réserver tôt les hébergements à Ubud et Labuan Bajo, et surtout le bateau pour Komodo.</li>
+          <li><strong>Météo attendue :</strong> chaud et sec, environ 28 à 32 °C sur la côte. Il peut faire 5 à 10 °C avant l’aube au Bromo : prévoir une veste chaude.</li>
+          <li><strong>Variante plus tranquille :</strong> supprimer Java et ajouter 3 jours à Lombok ou aux îles Gili.</li>
+          <li><strong>À vérifier avant de réserver :</strong> conditions d’entrée et visa, horaires des vols intérieurs et des bateaux rapides, accès à Borobudur (billets limités).</li>
+        </ul>
+        <div class="callout-box">
+          Les estimations sont fondées sur des enquêtes de budget voyageurs et des prix publiés en 2026 ; à affiner avec les prix réels au moment de réserver. Août est la période où les vols pour Bali sont les plus chers : réserver tôt. Le coût de la croisière varie fortement selon le bateau et le type de cabine.
+        </div>
+      </section>
+
+      <nav class="trip-pagination">
+        <a href="./vietnam.html" class="page-nav-card">
+          <span>&larr; Itinéraire précédent</span>
+          <strong>Vietnam</strong>
+        </a>
+        <a href="./index.html#voyages" class="page-nav-card text-right">
+          <span>Retour &rarr;</span>
+          <strong>Toutes les destinations</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <div class="footer-links"><a href="./index.html">Toutes les destinations</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const budgetPresets = {
+      petit: { flight: 1000, lodging: 325, meals: 160, transport: 250, cruise: 200, activities: 125 },
+      confort: { flight: 1150, lodging: 750, meals: 325, transport: 350, cruise: 450, activities: 225 }
+    };
+    const budgetFields = Object.keys(budgetPresets.petit);
+    const euro = value => `${Math.round(value).toLocaleString('fr-FR')} €`;
+
+    function updateBudget() {
+      const perPerson = budgetFields.reduce((total, field) => {
+        return total + Math.max(0, Number(document.getElementById(`budget-${field}`).value) || 0);
+      }, 0);
+      const travellers = Math.max(1, Math.floor(Number(document.getElementById('travellers').value) || 1));
+      document.getElementById('budget-person').textContent = euro(perPerson);
+      document.getElementById('budget-group').textContent = euro(perPerson * travellers);
+    }
+
+    document.querySelectorAll('[data-preset]').forEach(button => {
+      button.addEventListener('click', () => {
+        const preset = budgetPresets[button.dataset.preset];
+        budgetFields.forEach(field => {
+          document.getElementById(`budget-${field}`).value = preset[field];
+        });
+        document.querySelectorAll('[data-preset]').forEach(option => {
+          option.setAttribute('aria-pressed', String(option === button));
+        });
+        updateBudget();
+      });
+    });
+
+    document.querySelectorAll('#budget input').forEach(input => {
+      input.addEventListener('input', () => {
+        document.querySelectorAll('[data-preset]').forEach(button => button.setAttribute('aria-pressed', 'false'));
+        updateBudget();
+      });
+    });
+    updateBudget();
+  </script>
+</body>
+</html>
