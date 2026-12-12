@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>France : GR TMB — Tour du Mont-Blanc — Itinéraires de voyages</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .tmb-hero {
+      background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85');
+      background-position: center 54%;
+    }
+    .tmb-page {
+      padding-top: 56px;
+      padding-bottom: 80px;
+    }
+    .tmb-page .trip-content { max-width: none; }
+    .tmb-duration {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .tmb-duration select,
+    .tmb-table input {
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: inherit;
+    }
+    .tmb-duration select { min-width: 150px; }
+    .tmb-table-wrap { overflow-x: auto; }
+    .tmb-table {
+      width: 100%;
+      min-width: 1420px;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+    }
+    .tmb-table th,
+    .tmb-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .tmb-table th {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .tmb-table input {
+      max-width: 190px;
+      padding: 7px 8px;
+    }
+    .tmb-table input[type="number"] { width: 90px; text-align: right; }
+    .tmb-table input[type="text"] { width: 82px; text-align: center; }
+    .tmb-table input[type="url"] { width: 175px; }
+    .tmb-table .cumulative-column {
+      min-width: 125px;
+      padding-right: 16px;
+      padding-left: 16px;
+    }
+    .tmb-table .elevation-column {
+      min-width: 100px;
+      padding-right: 12px;
+      padding-left: 12px;
+    }
+    .tmb-table .accommodation-link-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tmb-table .accommodation-link-cell a[hidden] { display: none; }
+    .tmb-totals {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .tmb-total {
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--bg-accent);
+    }
+    .tmb-total span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .tmb-total strong { display: block; margin-top: 4px; }
+    .tmb-other-costs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      margin: 16px 0;
+    }
+    .tmb-other-costs label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .tmb-other-costs input {
+      width: 130px;
+      min-width: 0;
+      padding: 7px 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: inherit;
+      text-align: right;
+    }
+    .tmb-map {
+      width: 100%;
+      min-height: 340px;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: #e9eee4;
+    }
+    .tmb-map svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .tmb-map .map-contour {
+      fill: none;
+      stroke: #b6c4ac;
+      stroke-width: 1.5;
+      opacity: 0.62;
+    }
+    .tmb-map .map-route-outline {
+      fill: none;
+      stroke: #fffaf3;
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tmb-map .map-route {
+      fill: none;
+      stroke: #b85d3b;
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tmb-map .map-stop {
+      fill: #b85d3b;
+      stroke: #fffaf3;
+      stroke-width: 3;
+    }
+    .tmb-map .map-label {
+      fill: #28342d;
+      font: 600 13px var(--font-sans);
+      paint-order: stroke;
+      stroke: #f8f6ee;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .tmb-map .map-country {
+      fill: #758477;
+      font: italic 600 20px var(--font-serif);
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+    }
+    .tmb-map .map-place {
+      fill: #536653;
+      font: 500 14px var(--font-sans);
+      paint-order: stroke;
+      stroke: #e9eee4;
+      stroke-width: 4px;
+    }
+    .tmb-map .map-title {
+      fill: #475b49;
+      font: 700 17px var(--font-sans);
+      letter-spacing: 0.04em;
+    }
+    .tmb-note {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .tmb-sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding-left: 20px;
+    }
+    @media (max-width: 720px) {
+      .tmb-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tmb-other-costs { grid-template-columns: 1fr; }
+      .tmb-other-costs label { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <nav class="nav-links" aria-label="Régions">
+        <a href="../../index.html#voyages">Destinations</a>
+        <details class="nav-region is-current">
+          <summary>Europe</summary>
+          <div class="nav-region-menu">
+            <a href="./norway_bergen.html">Norvège - Bergen</a>
+            <a href="./italie-dolomites.html">Italie - Dolomites</a>
+            <a href="./france-gr54.html">France - GR 54</a>
+            <a href="./france-grtmb.html" aria-current="page">France - GR TMB</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Asie</summary>
+          <div class="nav-region-menu">
+            <a href="../Asie/kirghizistan.html">Kirghizstan</a>
+            <a href="../Asie/vietnam.html">Vietnam</a>
+            <a href="../Asie/indonesie.html">Indonésie</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Amérique</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Afrique &amp; Moyen-Orient</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <header class="trip-hero tmb-hero">
+    <div class="hero-overlay"></div>
+    <div class="container trip-hero-content">
+      <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
+      <h1 class="hero-title">France : GR TMB — Tour du Mont-Blanc</h1>
+      <p class="hero-description">Une randonnée itinérante autour du massif du Mont-Blanc, à choisir en 5, 6, 7, 8 ou 9 jours.</p>
+    </div>
+  </header>
+
+  <main class="container tmb-page">
+    <article class="trip-content">
+      <section id="itineraire" class="trip-step">
+        <span class="step-badge">Cinq variantes</span>
+        <div class="tmb-totals" aria-live="polite">
+          <div class="tmb-total"><span>Distance / jour</span><strong id="distance-per-day">—</strong></div>
+          <div class="tmb-total"><span>D+ / jour</span><strong id="ascent-per-day">—</strong></div>
+          <div class="tmb-total"><span>Temps moyen / jour</span><strong id="average-time-per-day">—</strong></div>
+          <div class="tmb-total"><span>Budget total / personne</span><strong id="budget-total-summary">—</strong></div>
+        </div>
+        <h2>Itinéraire et budget dynamique</h2>
+        <div class="tmb-duration">
+          <label for="duration-select"><strong>Durée du parcours</strong></label>
+          <select id="duration-select">
+            <option value="7" selected>7 jours</option>
+            <option value="6">6 jours</option>
+            <option value="5">5 jours</option>
+            <option value="8">8 jours</option>
+            <option value="9">9 jours</option>
+          </select>
+        </div>
+        <div class="tmb-table-wrap">
+          <table class="tmb-table">
+            <thead>
+              <tr>
+                <th scope="col">Étape</th>
+                <th scope="col">Départ</th>
+                <th scope="col">Arrivée</th>
+                <th scope="col">Km (étape)</th>
+                <th scope="col" class="cumulative-column">Km (cumulé)</th>
+                <th scope="col">D+</th>
+                <th scope="col">D−</th>
+                <th scope="col">Durée</th>
+                <th scope="col" class="elevation-column">Altitude</th>
+                <th scope="col">Prix / nuit / personne (€)</th>
+                <th scope="col">Lien hébergement</th>
+              </tr>
+            </thead>
+            <tbody id="itinerary-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="budget" class="trip-step">
+        <span class="step-badge">Autres dépenses</span>
+        <h2>Autres frais</h2>
+        <p class="tmb-note">Montants à saisir par personne pour l’ensemble du séjour.</p>
+        <div class="tmb-other-costs">
+          <label for="transport-cost"><strong>Transport A/R (€)</strong><input id="transport-cost" type="number" min="0" step="1" aria-label="Coût du transport aller-retour par personne en euros" placeholder="À renseigner"></label>
+          <label for="other-lodging-cost"><strong>Autres logements (€)</strong><input id="other-lodging-cost" type="number" min="0" step="1" aria-label="Coût des autres logements par personne en euros" placeholder="À renseigner"></label>
+          <label for="food-cost"><strong>Nourriture (€)</strong><input id="food-cost" type="number" min="0" step="1" aria-label="Coût de la nourriture par personne en euros" placeholder="À renseigner"></label>
+          <label for="traveller-count"><strong>Nombre de personnes</strong><input id="traveller-count" type="number" min="1" step="1" value="1" aria-label="Nombre de personnes"></label>
+        </div>
+        <p><strong>Total pour le groupe :</strong> <output id="budget-group" aria-live="polite">—</output></p>
+      </section>
+
+      <section id="carte" class="trip-step">
+        <span class="step-badge">Parcours</span>
+        <h2>Carte schématique du Tour du Mont-Blanc</h2>
+        <p class="tmb-note">Cette réplique vectorielle intégrée au site reste visible sans Google Maps ni chargement de fond de carte. Le parcours suit les lieux de la variante choisie; les liaisons sont schématiques et ne remplacent pas une trace GPX.</p>
+        <div id="tmb-map" class="tmb-map">
+          <svg viewBox="0 0 960 600" role="img" aria-labelledby="tmb-map-title tmb-map-description" preserveAspectRatio="xMidYMid meet">
+            <title id="tmb-map-title">Carte schématique du Tour du Mont-Blanc</title>
+            <desc id="tmb-map-description">Représentation vectorielle des étapes autour du massif du Mont-Blanc, entre la France, l’Italie et la Suisse.</desc>
+            <defs>
+              <linearGradient id="tmb-map-background" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f2f1e7"></stop>
+                <stop offset="1" stop-color="#dbe7d7"></stop>
+              </linearGradient>
+              <linearGradient id="tmb-map-mountain" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#d5ddcf"></stop>
+                <stop offset="1" stop-color="#a8baa4"></stop>
+              </linearGradient>
+            </defs>
+            <rect width="960" height="600" fill="url(#tmb-map-background)"></rect>
+            <path d="M0 465 Q150 390 288 440 T570 430 T960 390 V600 H0Z" fill="#d5e0d0"></path>
+            <path d="M0 520 Q190 455 340 488 T680 475 T960 430 V600 H0Z" fill="#c6d6c3"></path>
+            <path d="M32 170 Q140 95 240 158 T442 145 T634 102 T930 138" class="map-contour"></path>
+            <path d="M18 202 Q144 126 254 192 T455 178 T644 136 T948 173" class="map-contour"></path>
+            <path d="M-20 240 Q124 166 260 229 T468 220 T670 174 T978 211" class="map-contour"></path>
+            <path d="M-10 280 Q150 207 273 270 T482 259 T688 215 T970 252" class="map-contour"></path>
+            <path d="M40 340 Q175 282 305 332 T520 325 T725 284 T950 314" class="map-contour"></path>
+            <path d="M80 395 Q220 345 350 382 T565 380 T765 342 T940 366" class="map-contour"></path>
+            <path d="M650 0 Q600 90 650 170 T627 330 T678 465 T660 600" fill="none" stroke="#a9c5c6" stroke-width="16" opacity="0.48"></path>
+            <path d="M650 0 Q600 90 650 170 T627 330 T678 465 T660 600" fill="none" stroke="#f3f5e9" stroke-width="3" opacity="0.8"></path>
+            <path d="M420 330 L474 228 L510 275 L552 165 L595 233 L642 185 L690 280 L746 314 L704 385 L620 420 L533 398 L462 430Z" fill="url(#tmb-map-mountain)" opacity="0.84"></path>
+            <path d="M474 228 L510 275 L552 165 L595 233 L642 185 L690 280 L704 385" fill="none" stroke="#8da38f" stroke-width="2"></path>
+            <path d="M552 165 L536 218 L552 203 L566 224 L595 233" fill="#f7f6ec" opacity="0.94"></path>
+            <text x="559" y="146" text-anchor="middle" class="map-title">MONT BLANC</text>
+            <text x="120" y="546" class="map-country">FRANCE</text>
+            <text x="720" y="535" class="map-country">ITALIE</text>
+            <text x="770" y="95" class="map-country">SUISSE</text>
+            <text x="246" y="270" class="map-place">Les Contamines</text>
+            <text x="698" y="220" class="map-place">Val Ferret</text>
+            <text x="400" y="490" class="map-place">Beaufortain</text>
+            <path id="tmb-map-route-outline" class="map-route-outline" d="M309 287 L187 402 L279 465 L558 396 L683 313 L761 128 L534 139 L411 249"></path>
+            <path id="tmb-map-route" class="map-route" d="M309 287 L187 402 L279 465 L558 396 L683 313 L761 128 L534 139 L411 249"></path>
+            <g id="tmb-map-stops">
+              <circle class="map-stop" cx="309" cy="287" r="8"></circle><text class="map-label" x="321" y="279">Les Houches</text>
+              <circle class="map-stop" cx="187" cy="402" r="7"></circle><text class="map-label" x="112" y="395">Nant-Borrant</text>
+              <circle class="map-stop" cx="279" cy="465" r="7"></circle><text class="map-label" x="290" y="485">Les Mottets</text>
+              <circle class="map-stop" cx="558" cy="396" r="7"></circle><text class="map-label" x="570" y="412">Courmayeur</text>
+              <circle class="map-stop" cx="683" cy="313" r="7"></circle><text class="map-label" x="694" y="308">Refuge Elena</text>
+              <circle class="map-stop" cx="761" cy="128" r="7"></circle><text class="map-label" x="773" y="126">Champex</text>
+              <circle class="map-stop" cx="534" cy="139" r="7"></circle><text class="map-label" x="451" y="127">Col de Balme</text>
+              <circle class="map-stop" cx="411" cy="249" r="8"></circle><text class="map-label" x="423" y="246">Chamonix</text>
+            </g>
+            <text x="28" y="35" class="map-place">TOUR DU MONT-BLANC · ITINÉRAIRE SCHÉMATIQUE</text>
+          </svg>
+        </div>
+        <p id="tmb-map-status" class="tmb-note" aria-live="polite">Carte vectorielle locale — aucune dépendance à Google Maps.</p>
+      </section>
+
+      <section id="sources" class="trip-step">
+        <span class="step-badge">Préparation</span>
+        <h2>Liens utiles</h2>
+        <ul class="tmb-sources">
+          <li><a href="https://gr-go.fr/blog/itineraire-etapes-tour-du-mont-blanc-7-jours/" target="_blank" rel="noopener noreferrer">Construire le GR TMB en 7 jours (GR-Go)</a></li>
+          <li><a href="https://hellolaroux.com/tmb-preparation-tour-du-mont-blanc-parcours/" target="_blank" rel="noopener noreferrer">Préparer le Tour du Mont-Blanc (Hello Laroux)</a></li>
+          <li><a href="https://toporando.fr/gr-tour-du-mont-blanc-en-8-jours/#etapes-du-tour-du-mont-blanc-en-7-8-9-ou-10-jours-grr-tmb" target="_blank" rel="noopener noreferrer">Variantes 8 et 9 jours sur TopoRando</a></li>
+        </ul>
+      </section>
+
+      <nav class="trip-pagination">
+        <a href="./france-gr54.html" class="page-nav-card">
+          <span>&larr; Autre itinéraire en France</span>
+          <strong>GR 54 — Tour des Écrins</strong>
+        </a>
+        <a href="../../index.html#voyages" class="page-nav-card text-right">
+          <span>Retour &rarr;</span>
+          <strong>Toutes les destinations</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <nav class="footer-tools" aria-label="Outils">
+        <strong>Outils</strong>
+        <a href="../../outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
+      </nav>
+      <div class="footer-links"><a href="../../index.html">Toutes les destinations</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const itineraries = {
+      7: {
+        days: [
+          { from: 'Les Houches', to: 'Refuge du Nant-Borrant', distance: 22.15, cumulative: 22.15, ascent: 1460, descent: 1022, duration: '7h35', altitude: 1460, price: 57, link: 'https://www.montourdumontblanc.com/fr/il4-refuge_i32362-refuge-de-nant-borrant.aspx' },
+          { from: 'Refuge du Nant-Borrant', to: 'Les Mottets', distance: 19.44, cumulative: 41.59, ascent: 1489, descent: 1088, duration: '7h10', altitude: 1870, price: 50, link: 'http://www.lesmottets.com/tour-du-mont-blanc/tarifs/' },
+          { from: 'Les Mottets', to: 'Courmayeur', distance: 22.75, cumulative: 64.34, ascent: 1270, descent: 1926, duration: '7h30', altitude: 1226, price: 60, link: 'https://www.montourdumontblanc.com/uk/il4-refuge_i32389-gite-le-randonneur-du-mont-blanc.aspx' },
+          { from: 'Courmayeur', to: 'Refuge Elena', distance: 18.81, cumulative: 83.15, ascent: 1679, descent: 848, duration: '7h00', altitude: 2054, price: 58, link: 'http://www.rifugioelena.it/pagine/ilrifugiofr.html' },
+          { from: 'Refuge Elena', to: 'Champex', distance: 27.13, cumulative: 110.28, ascent: 1202, descent: 1801, duration: '7h00', altitude: 1466, price: 71, link: 'https://www.montourdumontblanc.com/fr/il4-refuge_i32400-auberge-gite-bon-abri.aspx' },
+          { from: 'Champex', to: 'Refuge du Col de la Balme', distance: 21.49, cumulative: 131.77, ascent: 1835, descent: 1110, duration: '8h10', altitude: 2204, price: 50, link: 'https://www.valleedutrient.ch/fr/refuge-du-col-de-balme-fp210' },
+          { from: 'Refuge du Col de la Balme', to: 'Chamonix', distance: 16.8, cumulative: 148.57, ascent: 100, descent: 1250, duration: '8h45', altitude: 1034 }
+        ]
+      },
+      6: {
+        days: [
+          { from: 'Les Houches', to: 'Refuge de Nant Borrant', distance: 21, cumulative: 21, ascent: 1460, descent: 910, duration: '7h30', altitude: 1460, price: 57, link: 'https://www.montourdumontblanc.com/fr/il4-refuge_i32362-refuge-de-nant-borrant.aspx' },
+          { from: 'Refuge de Nant Borrant', to: 'Les Mottets', distance: 19, cumulative: 40, ascent: 1290, descent: 955, duration: '7h00', altitude: 1554, price: 50, link: 'http://www.lesmottets.com/tour-du-mont-blanc/tarifs/' },
+          { from: 'Les Mottets', to: 'Refuge Bertone', distance: 27.5, cumulative: 67.5, ascent: 1880, descent: 1900, duration: '7h45', altitude: 1989, price: 65, link: 'https://www.montourdumontblanc.com/fr/il4-refuge_i32385-rifugio-g-bertone.aspx' },
+          { from: 'Refuge Bertone', to: 'Champex', distance: 40.5, cumulative: 108, ascent: 1810, descent: 2250, duration: '7h05', altitude: 1989, price: 58, link: 'http://www.rifugioelena.it/pagine/ilrifugiofr.html' },
+          { from: 'Champex', to: 'Tré le Champ', distance: 27, cumulative: 135, ascent: 2080, descent: 1400, duration: '8h25', altitude: 1593, price: 71, link: 'https://www.montourdumontblanc.com/fr/il4-refuge_i32400-auberge-gite-bon-abri.aspx' },
+          { from: 'Tré le Champ', to: 'Les Houches', distance: 27, cumulative: 162, ascent: 1600, descent: 2800, duration: '9h30', altitude: 1526 }
+        ]
+      },
+      5: {
+        days: [
+          { from: 'Les Houches', to: 'Col de la Croix Bonhomme', distance: 30.47, cumulative: 30.47, ascent: 2374, descent: 910, duration: '8h05', altitude: 1460, price: 57, link: 'https://www.montourdumontblanc.com/fr/il4-refuge_i32362-refuge-de-nant-borrant.aspx' },
+          { from: 'Col de la Croix Bonhomme', to: 'Refuge Bertone', distance: 38.16, cumulative: 68.63, ascent: 2232, descent: 2705, duration: '10h20', altitude: 1989, price: 65, link: 'https://www.montourdumontblanc.com/fr/il4-refuge_i32385-rifugio-g-bertone.aspx' },
+          { from: 'Refuge Bertone', to: 'La Fouly', distance: 26.78, cumulative: 95.41, ascent: 1273, descent: 1603, duration: '6h10', altitude: 1989, price: 65, link: 'https://www.montourdumontblanc.com/fr/il4-refuge_i32385-rifugio-g-bertone.aspx' },
+          { from: 'La Fouly', to: 'Champex', distance: 40.5, cumulative: 135.91, ascent: 1810, descent: 2250, duration: '7h05', altitude: 1989, price: 58, link: 'http://www.rifugioelena.it/pagine/ilrifugiofr.html' },
+          { from: 'Champex', to: 'Les Houches', distance: 27, cumulative: 162.91, ascent: 2080, descent: 1400, duration: '8h25', altitude: 1593 }
+        ]
+      },
+      8: {
+        days: [
+          { from: 'Les Houches', to: 'Refuge de Nant Borrant', distance: 21, cumulative: 21, ascent: 1460, descent: 910, duration: '7h30', altitude: 1460, price: 52, link: 'https://www.montourdumontblanc.com/fr/il4-refuge_i32362-refuge-de-nant-borrant.aspx' },
+          { from: 'Refuge de Nant Borrant', to: 'Les Chapieux', distance: 13, cumulative: 34, ascent: 950, descent: 925, duration: '6h30', altitude: 1554, price: 65, link: 'https://refugelanova.com/tarifs/' },
+          { from: 'Les Chapieux', to: 'Refuge Elisabetta', distance: 13.5, cumulative: 47.5, ascent: 1020, descent: 380, duration: '5h30', altitude: 2200, price: 47, link: 'https://www.autourdumontblanc.com/hebergements/liste-des-hebergements/rifugio-elisabetta-soldini' },
+          { from: 'Refuge Elisabetta', to: 'Refuge de Bertone', distance: 20, cumulative: 67.5, ascent: 1200, descent: 1550, duration: '7h05', altitude: 1989, price: 60, link: 'https://www.montourdumontblanc.com/fr/il4-refuge_i32385-rifugio-g-bertone.aspx' },
+          { from: 'Refuge de Bertone', to: 'La Fouly', distance: 26.5, cumulative: 94, ascent: 1210, descent: 1600, duration: '8h25', altitude: 1593, price: 60 },
+          { from: 'La Fouly', to: 'Col de la Forclaz / Trient', distance: 29, cumulative: 123, ascent: 1550, descent: 1570, duration: '9h30', altitude: 1526, price: 70, link: 'https://www.montourdumontblanc.com/fr/il4-refuge_i32404-hotel-du-col-de-la-forclaz.aspx' },
+          { from: 'Col de la Forclaz / Trient', to: 'La Flégère', distance: 22.5, cumulative: 145.5, ascent: 1880, descent: 1580, duration: '10h15', altitude: 1877, price: 69, link: 'https://www.refuge-de-la-flegere.com/tarifs/' },
+          { from: 'La Flégère', to: 'Les Houches', distance: 16.5, cumulative: 162, ascent: 850, descent: 1700, duration: '6h50', altitude: 1008 }
+        ]
+      },
+      9: {
+        days: [
+          { from: 'Les Houches', to: 'Refuge de Nant Borrant', distance: 21, cumulative: 21, ascent: 1460, descent: 910, duration: '7h30', altitude: 1460 },
+          { from: 'Refuge de Nant Borrant', to: 'La Ville des Glaciers', distance: 17.5, cumulative: 38.5, ascent: 1190, descent: 925, duration: '7h45', altitude: 1554 },
+          { from: 'La Ville des Glaciers', to: 'Refuge Elisabetta', distance: 9, cumulative: 47.5, ascent: 780, descent: 380, duration: '4h15', altitude: 2200 },
+          { from: 'Refuge Elisabetta', to: 'Refuge de Bertone', distance: 20, cumulative: 67.5, ascent: 1200, descent: 1550, duration: '7h05', altitude: 1989 },
+          { from: 'Refuge de Bertone', to: 'La Fouly', distance: 26.5, cumulative: 94, ascent: 1210, descent: 1600, duration: '8h25', altitude: 1593 },
+          { from: 'La Fouly', to: 'Champex', distance: 15.5, cumulative: 109.5, ascent: 650, descent: 670, duration: '4h45', altitude: 1434 },
+          { from: 'Champex', to: 'Col de la Forclaz / Trient', distance: 13.5, cumulative: 123, ascent: 900, descent: 900, duration: '4h45', altitude: 1526 },
+          { from: 'Col de la Forclaz / Trient', to: 'La Flégère', distance: 22.5, cumulative: 145.5, ascent: 1880, descent: 1580, duration: '10h15', altitude: 1877 },
+          { from: 'La Flégère', to: 'Les Houches', distance: 16.5, cumulative: 162, ascent: 850, descent: 1700, duration: '6h50', altitude: 1008 }
+        ]
+      }
+    };
+
+    const budgetValues = {
+      7: { prices: {}, links: {} },
+      6: { prices: {}, links: {} },
+      5: { prices: {}, links: {} },
+      8: { prices: {}, links: {} },
+      9: { prices: {}, links: {} }
+    };
+    const durationValues = { 7: {}, 6: {}, 5: {}, 8: {}, 9: {} };
+    const durationSelect = document.getElementById('duration-select');
+    const itineraryRows = document.getElementById('itinerary-rows');
+    const transportCost = document.getElementById('transport-cost');
+    const otherLodgingCost = document.getElementById('other-lodging-cost');
+    const foodCost = document.getElementById('food-cost');
+    const travellerCount = document.getElementById('traveller-count');
+    const formatDistance = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} km`;
+    const formatMeters = value => `${value.toLocaleString('fr-FR')} m`;
+    const formatMoney = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} €`;
+    const mapStatus = document.getElementById('tmb-map-status');
+    const mapSvg = document.querySelector('#tmb-map svg');
+    const mapRouteOutline = document.getElementById('tmb-map-route-outline');
+    const mapRoute = document.getElementById('tmb-map-route');
+    const mapStops = document.getElementById('tmb-map-stops');
+    const mapLocations = {
+      'Les Houches': [45.8915, 6.7991],
+      'Refuge du Nant-Borrant': [45.7916, 6.7162],
+      'Refuge de Nant Borrant': [45.7916, 6.7162],
+      'Refuge du Nant Borrant': [45.7916, 6.7162],
+      'Les Mottets': [45.7371, 6.7790],
+      'Col de la Croix Bonhomme': [45.7148, 6.7224],
+      'Courmayeur': [45.7966, 6.9689],
+      'Refuge Elena': [45.8686, 7.0538],
+      'Champex': [46.0294, 7.1072],
+      'Refuge du Col de la Balme': [46.0198, 6.9534],
+      'Chamonix': [45.9237, 6.8694],
+      'Refuge Bertone': [45.8174, 6.9894],
+      'Refuge de Bertone': [45.8174, 6.9894],
+      'La Fouly': [45.9361, 7.1009],
+      'Tré le Champ': [45.9994, 6.9279],
+      'Les Chapieux': [45.6963, 6.7333],
+      'La Ville des Glaciers': [45.7245, 6.8008],
+      'Refuge Elisabetta': [45.7042, 6.8867],
+      'Col de la Forclaz / Trient': [46.0550, 6.9990],
+      'La Flégère': [45.9740, 6.8878]
+    };
+    const mapShortNames = {
+      'Refuge du Nant-Borrant': 'Nant-Borrant',
+      'Refuge de Nant Borrant': 'Nant-Borrant',
+      'Refuge du Nant Borrant': 'Nant-Borrant',
+      'Col de la Croix Bonhomme': 'Croix Bonhomme',
+      'Refuge du Col de la Balme': 'Col de Balme',
+      'Refuge Bertone': 'Bertone',
+      'Refuge de Bertone': 'Bertone',
+      'Col de la Forclaz / Trient': 'Forclaz / Trient',
+      'La Ville des Glaciers': 'Ville des Glaciers',
+      'Refuge Elisabetta': 'Elisabetta',
+      'La Flégère': 'La Flégère'
+    };
+    const mapBounds = { minLat: 45.68, maxLat: 46.08, minLon: 6.65, maxLon: 7.18 };
+    const mapProject = ([latitude, longitude]) => [
+      70 + (longitude - mapBounds.minLon) / (mapBounds.maxLon - mapBounds.minLon) * 820,
+      55 + (mapBounds.maxLat - latitude) / (mapBounds.maxLat - mapBounds.minLat) * 490
+    ];
+    const createSvgElement = (name, attributes) => {
+      const element = document.createElementNS('http://www.w3.org/2000/svg', name);
+      Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+      return element;
+    };
+
+    function updateMap(days) {
+      if (!mapSvg || !mapRoute || !mapRouteOutline || !mapStops) return;
+      const locationNames = [days[0].from, ...days.map(day => day.to)];
+      const missingLocations = locationNames.filter(name => !mapLocations[name]);
+      const routePoints = locationNames
+        .filter((name, index) => index === 0 || name !== locationNames[index - 1])
+        .filter(name => mapLocations[name]);
+      const projectedPoints = routePoints.map(name => ({ name, point: mapProject(mapLocations[name]) }));
+      const path = projectedPoints.map(({ point }, index) => `${index ? 'L' : 'M'}${point[0].toFixed(1)} ${point[1].toFixed(1)}`).join(' ');
+      mapRouteOutline.setAttribute('d', path);
+      mapRoute.setAttribute('d', path);
+      mapStops.replaceChildren();
+
+      const firstPoint = projectedPoints[0];
+      const lastPoint = projectedPoints[projectedPoints.length - 1];
+      const routeReturnsToStart = firstPoint && lastPoint
+        && firstPoint.point[0] === lastPoint.point[0]
+        && firstPoint.point[1] === lastPoint.point[1];
+      const seenCoordinates = new Set();
+      projectedPoints.forEach(({ name, point }, index) => {
+        const key = `${point[0]},${point[1]}`;
+        if (seenCoordinates.has(key)) return;
+        seenCoordinates.add(key);
+
+        const isFirst = index === 0;
+        const isLast = index === projectedPoints.length - 1;
+        const group = createSvgElement('g', { transform: `translate(${point[0]} ${point[1]})` });
+        group.append(createSvgElement('circle', {
+          class: 'map-stop',
+          r: isFirst || isLast ? 8 : 7
+        }));
+        const label = createSvgElement('text', {
+          class: 'map-label',
+          x: isFirst ? 12 : -12,
+          y: isFirst ? -10 : 18,
+          'text-anchor': isFirst ? 'start' : 'end'
+        });
+        const placeName = mapShortNames[name] || name;
+        label.textContent = routeReturnsToStart && isFirst
+          ? `Départ / arrivée · ${placeName}`
+          : isFirst
+            ? `Départ · ${placeName}`
+            : isLast
+              ? `Arrivée · ${placeName}`
+              : placeName;
+        group.append(label);
+        mapStops.append(group);
+      });
+
+      if (missingLocations.length) {
+        mapStatus.textContent = `Lieux non positionnés : ${[...new Set(missingLocations)].join(', ')}.`;
+      } else {
+        mapStatus.textContent = `Carte vectorielle locale — ${routePoints.length - 1} étapes affichées pour la variante ${days.length} jours.`;
+      }
+    }
+
+    function updateAverageWalkingTime() {
+      const durationInputs = [...itineraryRows.querySelectorAll('[data-duration-index]')];
+      const durations = durationInputs.map(input => {
+        const match = input.value.trim().match(/^(\d{1,2})h([0-5]\d)$/);
+        return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+      });
+
+      if (!durations.length || durations.some(duration => duration === null)) {
+        document.getElementById('average-time-per-day').textContent = '—';
+        return;
+      }
+
+      const average = Math.round(durations.reduce((sum, duration) => sum + duration, 0) / durations.length);
+      const hours = Math.floor(average / 60);
+      const minutes = average % 60;
+      document.getElementById('average-time-per-day').textContent = `${hours}h${String(minutes).padStart(2, '0')}`;
+    }
+
+    function updateBudget() {
+      const duration = durationSelect.value;
+      const state = budgetValues[duration];
+      const priceInputs = [...itineraryRows.querySelectorAll('[data-price-index]')];
+      const lodgingTotal = priceInputs.reduce((sum, input) => sum + (input.valueAsNumber || 0), 0);
+      const transport = transportCost.valueAsNumber || 0;
+      const otherLodging = otherLodgingCost.valueAsNumber || 0;
+      const food = foodCost.valueAsNumber || 0;
+      const travellers = Math.max(1, travellerCount.valueAsNumber || 1);
+      const totalPerPerson = lodgingTotal + transport + otherLodging + food;
+
+      document.getElementById('budget-total-summary').textContent = formatMoney(totalPerPerson);
+      document.getElementById('budget-group').textContent = formatMoney(totalPerPerson * travellers);
+      priceInputs.forEach(input => {
+        state.prices[input.dataset.priceIndex] = input.value;
+      });
+    }
+
+    function updateAccommodationLinks() {
+      itineraryRows.querySelectorAll('[data-link-index]').forEach(input => {
+        const link = input.parentElement.querySelector('a');
+        const value = input.value.trim();
+        const validHttpUrl = /^https?:\/\/\S+$/i.test(value);
+        link.hidden = !validHttpUrl;
+        if (validHttpUrl) link.href = value;
+        else link.removeAttribute('href');
+        budgetValues[durationSelect.value].links[input.dataset.linkIndex] = value;
+      });
+    }
+
+    function renderPage() {
+      const duration = durationSelect.value;
+      const days = itineraries[duration].days;
+
+      itineraryRows.innerHTML = days.map((day, index) => {
+        const hasLodging = index < days.length - 1;
+        const lodgingCells = hasLodging
+          ? `<td><input type="number" data-price-index="${index}" aria-label="Prix de la nuit ${index + 1} à ${day.to}, par personne" min="0" step="0.01" placeholder="À renseigner"></td>
+            <td>
+              <div class="accommodation-link-cell">
+                <input type="url" data-link-index="${index}" aria-label="Lien hébergement nuit ${index + 1} à ${day.to}" placeholder="Coller une URL">
+                <a href="#" target="_blank" rel="noopener noreferrer" hidden>Ouvrir</a>
+              </div>
+            </td>`
+          : '<td>—</td><td>—</td>';
+        return `
+          <tr>
+            <th scope="row">${index + 1}</th>
+            <td>${day.from}</td>
+            <td>${day.to}</td>
+            <td>${formatDistance(day.distance)}</td>
+            <td class="cumulative-column">${formatDistance(day.cumulative)}</td>
+            <td>+${formatMeters(day.ascent)}</td>
+            <td>-${formatMeters(day.descent)}</td>
+            <td><input type="text" data-duration-index="${index}" aria-label="Durée du jour ${index + 1}, format 0h00" pattern="[0-9]{1,2}h[0-5][0-9]" placeholder="0h00"></td>
+            <td class="elevation-column">${formatMeters(day.altitude)}</td>
+            ${lodgingCells}
+          </tr>
+        `;
+      }).join('');
+
+      itineraryRows.querySelectorAll('[data-duration-index]').forEach(input => {
+        const index = input.dataset.durationIndex;
+        input.value = durationValues[duration][index] ?? days[index].duration;
+        input.addEventListener('input', () => {
+          durationValues[duration][index] = input.value;
+          updateAverageWalkingTime();
+        });
+      });
+      itineraryRows.querySelectorAll('[data-link-index]').forEach(input => {
+        const index = input.dataset.linkIndex;
+        input.value = budgetValues[duration].links[index] ?? days[index].link ?? '';
+        input.addEventListener('input', updateAccommodationLinks);
+      });
+      itineraryRows.querySelectorAll('[data-price-index]').forEach(input => {
+        const index = input.dataset.priceIndex;
+        input.value = budgetValues[duration].prices[index] ?? days[index].price ?? '65';
+        input.addEventListener('input', updateBudget);
+      });
+
+      const totalAscent = days.reduce((total, day) => total + day.ascent, 0);
+      document.getElementById('distance-per-day').textContent = formatDistance(days[days.length - 1].cumulative / days.length);
+      document.getElementById('ascent-per-day').textContent = formatMeters(Math.round(totalAscent / days.length));
+      updateAverageWalkingTime();
+      updateBudget();
+      updateAccommodationLinks();
+      updateMap(days);
+    }
+
+    durationSelect.addEventListener('change', renderPage);
+    transportCost.addEventListener('input', updateBudget);
+    otherLodgingCost.addEventListener('input', updateBudget);
+    foodCost.addEventListener('input', updateBudget);
+    travellerCount.addEventListener('input', updateBudget);
+    renderPage();
+  </script>
+  <script>
+    const navRegions = document.querySelectorAll('.nav-region');
+    navRegions.forEach(region => {
+      region.querySelector('summary').addEventListener('click', () => {
+        navRegions.forEach(other => {
+          if (other !== region) other.open = false;
+        });
+      });
+
+      region.addEventListener('toggle', () => {
+        if (!region.open) return;
+
+        const navbar = document.querySelector('.navbar');
+        const summary = region.querySelector('summary');
+        const menu = region.querySelector('.nav-region-menu');
+        const navbarRect = navbar.getBoundingClientRect();
+        const summaryRect = summary.getBoundingClientRect();
+        let left = summaryRect.left;
+        const menuWidth = menu.offsetWidth || 190;
+
+        if (left + menuWidth > window.innerWidth - 12) left = window.innerWidth - menuWidth - 12;
+        if (left < 12) left = 12;
+
+        region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
+        region.style.setProperty('--nav-menu-left', `${left}px`);
+      });
+    });
+  </script>
+</body>
+</html>
