@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nicolas Travel — Carnets de route</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation globale -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="./index.html" class="logo">Nicolas <span>Travel</span></a>
+      <nav class="nav-links">
+        <a href="./index.html#voyages" class="active">Destinations</a>
+        <a href="./norway_bergen.html">Norvège - Bergen</a>
+        <a href="./kirghizistan.html">Kirghizstan</a>
+        <a href="./vietnam.html">Vietnam</a>
+        <a href="./indonesie.html">Indonésie</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Bannière Hero -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p class="hero-subtitle">Carnets d'itinéraires & récits de terrain</p>
+      <h1 class="hero-title">Quatre destinations, autant d'horizons.</h1>
+      <p class="hero-description">
+        Des fjords escarpés de Norvège aux yourtes d'altitude du Kirghizstan, en passant par les rizières du Vietnam et les volcans d'Indonésie.
+      </p>
+      <a href="#voyages" class="btn-primary">Explorer les 4 carnets</a>
+    </div>
+  </section>
+
+  <!-- Grille des 4 voyages -->
+  <main id="voyages" class="container section">
+    <div class="section-header-flex">
+      <div>
+        <h2>Mes carnets de voyage</h2>
+        <p>Sélectionnez une destination pour consulter l'itinéraire complet et les notes pratiques.</p>
+      </div>
+      <!-- Filtres rapides -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Tous (4)</button>
+        <button class="filter-btn" data-filter="europe">Europe</button>
+        <button class="filter-btn" data-filter="asie-centrale">Asie Centrale</button>
+        <button class="filter-btn" data-filter="asie-sud-est">Asie du Sud-Est</button>
+      </div>
+    </div>
+
+    <div class="articles-grid">
+      <!-- 1. Norvège -->
+      <article class="card" data-region="europe">
+        <a href="./norway_bergen.html" class="card-image-link">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80" alt="Bryggen à Bergen et fjords de Norvège">
+            <span class="card-tag">Europe</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-meta">Bergen • Sognefjord • Hardangerfjord</div>
+          <h3 class="card-title"><a href="./norway_bergen.html">Norvège : Bergen et les Fjords</a></h3>
+          <p class="card-excerpt">
+            Entre maisons colorées hanséatiques, trains panoramiques et randonnées au-dessus des bras de mer glaciaires.
+          </p>
+          <a href="./norway_bergen.html" class="card-link">Ouvrir le carnet &rarr;</a>
+        </div>
+      </article>
+
+      <!-- 2. Kirghizstan -->
+      <article class="card" data-region="asie-centrale">
+        <a href="./kirghizistan.html" class="card-image-link">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&fit=crop&w=800&q=80" alt="Montagnes et steppes du Kirghizstan">
+            <span class="card-tag">Asie Centrale</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-meta">Bichkek • Lac Song-Koul • Karakol</div>
+          <h3 class="card-title"><a href="./kirghizistan.html">Kirghizstan : Steppes & Hauts Plateaux</a></h3>
+          <p class="card-excerpt">
+            Immersion nomade à plus de 3 000 mètres d'altitude, nuits en yourte, randonnées équestres et cols des monts Tian Shan.
+          </p>
+          <a href="./kirghizistan.html" class="card-link">Ouvrir le carnet &rarr;</a>
+        </div>
+      </article>
+
+      <!-- 3. Vietnam -->
+      <article class="card" data-region="asie-sud-est">
+        <a href="./vietnam.html" class="card-image-link">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80" alt="Baie de Lan Ha et rizières du Vietnam">
+            <span class="card-tag">Asie du Sud-Est</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-meta">Hanoï • Ha Giang • Hoi An</div>
+          <h3 class="card-title"><a href="./vietnam.html">Vietnam : Du Nord karstique au Centre</a></h3>
+          <p class="card-excerpt">
+            Routes de montagne sur la boucle de Ha Giang, brumes de la baie de Lan Ha et lanternes de la vieille ville de Hoi An.
+          </p>
+          <a href="./vietnam.html" class="card-link">Ouvrir le carnet &rarr;</a>
+        </div>
+      </article>
+
+      <!-- 4. Indonésie -->
+      <article class="card" data-region="asie-sud-est">
+        <a href="./indonesie.html" class="card-image-link">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Rizières et volcans d'Indonésie">
+            <span class="card-tag">Asie du Sud-Est</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-meta">Java • Bali • Komodo</div>
+          <h3 class="card-title"><a href="./indonesie.html">Indonésie : Volcans et Archipels</a></h3>
+          <p class="card-excerpt">
+            Lever de soleil sur les cratères fumants de Java Est, rizières en terrasses et navigation dans l'archipel de Flores.
+          </p>
+          <a href="./indonesie.html" class="card-link">Ouvrir le carnet &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Nicolas Travel — Carnets de route personnels.</p>
+      <div class="footer-links">
+        <a href="https://github.com/NicolasDefline/nicolas_travel" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script léger pour filtrer les destinations par région -->
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.region === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
