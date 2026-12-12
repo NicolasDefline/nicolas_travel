@@ -121,7 +121,7 @@
     .tmb-map-frame {
       display: block;
       width: 100%;
-      height: min(88vh, 780px);
+      height: min(78vh, 700px);
       min-height: 620px;
       border: 0;
       border-radius: 10px;
@@ -206,9 +206,9 @@
         <div class="tmb-duration">
           <label for="duration-select"><strong>Durée du parcours</strong></label>
           <select id="duration-select">
-            <option value="7" selected>7 jours</option>
-            <option value="6">6 jours</option>
             <option value="5">5 jours</option>
+            <option value="6">6 jours</option>
+            <option value="7" selected>7 jours</option>
             <option value="8">8 jours</option>
             <option value="9">9 jours</option>
           </select>
@@ -248,12 +248,10 @@
         <p><strong>Total pour le groupe :</strong> <output id="budget-group" aria-live="polite">—</output></p>
       </section>
 
-      <section id="carte" class="trip-step">
+      <section id="carte" class="trip-step" aria-label="Carte du GR TMB">
         <span class="step-badge">Parcours</span>
-        <h2>Carte interactive du Tour du Mont-Blanc</h2>
-        <p class="tmb-note">Tracé complet de référence, avec profil d’altitude et étapes interactives, indépendant de la durée choisie dans l’itinéraire. Il ne remplace pas une trace GPX.</p>
-        <iframe id="tmb-map-frame" class="tmb-map-frame" src="../../carte/france_grtmb_carte.html" title="Carte interactive, profil et étapes du GR TMB" loading="lazy"></iframe>
-        <p class="tmb-note"><a href="../../carte/france_grtmb_carte.html" target="_blank" rel="noopener noreferrer">Ouvrir la carte dans une nouvelle fenêtre ↗</a></p>
+        <iframe id="tmb-map-frame" class="tmb-map-frame" src="../../carte/france_grtmb_carte.html" title="Carte et profil du GR TMB" loading="lazy"></iframe>
+        <p class="tmb-note"><a id="tmb-map-open-link" href="../../carte/france_grtmb_carte.html" target="_blank" rel="noopener noreferrer">Ouvrir la carte dans une nouvelle fenêtre ↗</a></p>
       </section>
 
       <section id="sources" class="trip-step">
@@ -367,6 +365,13 @@
     const formatMeters = value => `${value.toLocaleString('fr-FR')} m`;
     const formatMoney = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} €`;
     const mapFrame = document.getElementById('tmb-map-frame');
+    const mapOpenLink = document.getElementById('tmb-map-open-link');
+    function syncMapLodgings(days) {
+      const lodgings = days.slice(0, -1).map(day => day.to);
+      mapFrame.contentWindow?.postMessage({ type: 'grtmb-map-lodgings', lodgings }, '*');
+      mapOpenLink.href = `../../carte/france_grtmb_carte.html?lodgings=${encodeURIComponent(lodgings.join('|'))}`;
+    }
+    mapFrame.addEventListener('load', () => syncMapLodgings(itineraries[durationSelect.value].days));
     window.addEventListener('message', event => {
       if (event.source !== mapFrame.contentWindow || event.data?.type !== 'grtmb-map-height') return;
       const height = Number(event.data.height);
@@ -479,6 +484,7 @@
       updateAverageWalkingTime();
       updateBudget();
       updateAccommodationLinks();
+      syncMapLodgings(days);
     }
 
     durationSelect.addEventListener('change', renderPage);
