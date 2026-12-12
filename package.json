@@ -1,0 +1,30 @@
+{
+  "name": "nicolas_travel",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NicolasDefline/nicolas_travel.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/NicolasDefline/nicolas_travel/issues"
+  },
+  "homepage": "https://github.com/NicolasDefline/nicolas_travel#readme",
+  "devDependencies": {
+    "htmlhint": "^1.9.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0"
+  },
+  "lint-staged": {
+    "*.html": "htmlhint"
+  }
+}
