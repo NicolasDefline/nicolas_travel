@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculateur poids du sac — Itinéraires de voyages</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .backpack-page {
+      max-width: 1160px;
+      padding-top: 48px;
+      padding-bottom: 80px;
+    }
+    .backpack-intro { margin-bottom: 28px; }
+    .backpack-intro h1 {
+      margin: 4px 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+    }
+    .backpack-kicker {
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .backpack-note {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .backpack-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 24px 0 18px;
+      padding: 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .backpack-controls label { font-weight: 600; }
+    .backpack-page input,
+    .backpack-page select,
+    .backpack-page button {
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: inherit;
+    }
+    .backpack-page button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .backpack-page button:hover { border-color: var(--primary); }
+    .backpack-controls select { min-width: 210px; }
+    .backpack-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 30px;
+    }
+    .backpack-total {
+      padding: 18px;
+      border-radius: 10px;
+      background: var(--bg-accent);
+    }
+    .backpack-total span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .backpack-total strong {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+    }
+    .backpack-section {
+      margin: 30px 0;
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .backpack-section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .backpack-section h2 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      line-height: 1.25;
+    }
+    .backpack-kit-toggle {
+      margin-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+    .backpack-kit-toggle summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .backpack-kit-summary-text { min-width: 0; }
+    .backpack-kit-hint {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 400;
+    }
+    .backpack-kit-total { white-space: nowrap; }
+    .backpack-kit-content { padding: 8px 0 4px; }
+    .backpack-kit-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .backpack-kit-heading h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .backpack-table-wrap { overflow-x: auto; }
+    .backpack-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      margin: 10px 0;
+    }
+    .backpack-table th,
+    .backpack-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .backpack-table th {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .backpack-table input[type="text"] { width: 100%; }
+    .backpack-table input[type="number"] {
+      width: 112px;
+      text-align: right;
+    }
+    .backpack-table .weight-cell { white-space: nowrap; }
+    .backpack-table .weight-input { width: 105px; }
+    .backpack-table .remove-cell { width: 1%; }
+    .backpack-table .remove-row {
+      padding: 5px 8px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .backpack-footer {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+    @media (max-width: 720px) {
+      .backpack-summary { grid-template-columns: 1fr; }
+      .backpack-section { padding: 14px; }
+      .backpack-controls { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="../index.html#voyages">Destinations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container backpack-page">
+    <header class="backpack-intro">
+      <span class="backpack-kicker">Outil randonnée</span>
+      <h1>Calculateur poids du sac</h1>
+      <p class="backpack-note">Modifie les poids, ajoute du matériel et choisis ton mode de nuit pour recalculer le poids du sac.</p>
+    </header>
+
+    <section class="backpack-controls" aria-label="Paramètres du calculateur">
+      <label for="sleeping-mode">Mode de randonnée</label>
+      <select id="sleeping-mode">
+        <option value="refuge">Refuge Only</option>
+        <option value="mixed" selected>Refuge &amp; Camping</option>
+        <option value="camping">Camping Only</option>
+      </select>
+      <span class="backpack-note">Camping Only masque le sac à viande. Refuge Only masque la tente, le duvet et le tapis de sol.</span>
+    </section>
+
+    <section class="backpack-summary" aria-live="polite" aria-label="Poids total du sac">
+      <div class="backpack-total">
+        <span>Poids sans eau</span>
+        <strong id="weight-without-water">0,000 kg</strong>
+      </div>
+      <div class="backpack-total">
+        <span>Poids avec eau</span>
+        <strong id="weight-with-water">0,000 kg</strong>
+      </div>
+    </section>
+
+    <section class="backpack-section">
+      <div class="backpack-section-heading">
+        <h2>Matériel</h2>
+        <button id="add-gear-row" type="button">Ajouter une ligne</button>
+      </div>
+      <p class="backpack-note">La poche à eau est comptée pleine : 3 050 g, dont 3 000 g d’eau et environ 50 g à vide. Déroule les lignes des trousses pour afficher et modifier leur composition; leur poids est inclus dans le total.</p>
+      <div class="backpack-table-wrap">
+        <table class="backpack-table">
+          <thead>
+            <tr>
+              <th scope="col">Matériel</th>
+              <th scope="col">Poids (g)</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="gear-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="backpack-footer">
+      <a href="../index.html#voyages">← Retour aux destinations</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <nav class="footer-tools" aria-label="Outils">
+        <strong>Outils</strong>
+        <a href="./calculateur-poids-sac.html">Calculateur poids du sac</a>
+      </nav>
+      <div class="footer-links"><a href="../index.html">Toutes les destinations</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const gearItems = [
+      { name: 'Sac — Gregory Paragon 48L', weight: 1600 },
+      { name: 'Tente', weight: 1950, hideMode: 'refuge' },
+      { name: 'Duvet', weight: 1350, hideMode: 'refuge' },
+      { name: 'Tapis de sol', weight: 415, hideMode: 'refuge' },
+      { name: 'Sac à viande', weight: 275, hideMode: 'camping' },
+      { name: 'Polaire — Millet KlightGrid', weight: 275 },
+      { name: 'T-Shirt', weight: 150 },
+      { name: 'K-Way', weight: 500 },
+      { name: 'Pantalon/Short', weight: 410 },
+      { name: 'Doudoune/Soft-shell', weight: 200 },
+      { name: 'Leggin', weight: 100 },
+      { name: 'Caleçons sport', weight: 100 },
+      { name: 'Chaussettes rando', weight: 50 },
+      { name: 'Tongs', weight: 150 },
+      { name: 'Tour de cou', weight: 50 },
+      { name: 'Poche à eau 3L', weight: 3050, waterGrams: 3000 },
+      { name: 'Gourde légère', weight: 265 },
+      { name: 'Frontale', weight: 50 },
+      { name: 'Trousse de secours', derivedKit: 'first-aid' },
+      { name: 'Trousse de toilette', derivedKit: 'toiletry' }
+    ];
+
+    const gearRows = document.getElementById('gear-rows');
+    let toiletryRows;
+    let firstAidRows;
+    const sleepingMode = document.getElementById('sleeping-mode');
+    const numberFormat = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+
+    function createInput(type, value, label, className = '') {
+      const input = document.createElement('input');
+      input.type = type;
+      input.value = value ?? '';
+      input.setAttribute('aria-label', label);
+      if (className) input.className = className;
+      if (type === 'number') {
+        input.min = '0';
+        input.step = '1';
+      }
+      return input;
+    }
+
+    function addRemoveButton(row, label) {
+      const cell = document.createElement('td');
+      cell.className = 'remove-cell';
+      if (!row.dataset.derivedKit) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'remove-row';
+        button.textContent = 'Retirer';
+        button.setAttribute('aria-label', `Retirer ${label || 'cette ligne'}`);
+        button.addEventListener('click', () => {
+          row.remove();
+          updateTotals();
+        });
+        cell.appendChild(button);
+      }
+      row.appendChild(cell);
+    }
+
+    function createGearRow(item = {}) {
+      const row = document.createElement('tr');
+      if (item.hideMode) row.dataset.hideMode = item.hideMode;
+      if (item.waterGrams) row.dataset.waterGrams = String(item.waterGrams);
+      if (item.derivedKit) {
+        row.dataset.derivedKit = item.derivedKit;
+        const cell = document.createElement('td');
+        cell.colSpan = 3;
+
+        const details = document.createElement('details');
+        details.className = 'backpack-kit-toggle';
+        const summary = document.createElement('summary');
+        const summaryText = document.createElement('span');
+        summaryText.className = 'backpack-kit-summary-text';
+        const title = document.createElement('span');
+        title.textContent = item.name;
+        const hint = document.createElement('span');
+        hint.className = 'backpack-kit-hint';
+        hint.textContent = 'Dérouler pour afficher et modifier le contenu';
+        summaryText.append(title, hint);
+
+        const total = document.createElement('span');
+        total.className = 'backpack-kit-total';
+        total.append('Total : ');
+        const output = document.createElement('output');
+        output.id = item.derivedKit === 'toiletry' ? 'toiletry-total' : 'first-aid-total';
+        output.dataset.weightOutput = '';
+        output.textContent = '0';
+        total.append(output, ' g');
+        summary.append(summaryText, total);
+
+        const content = document.createElement('div');
+        content.className = 'backpack-kit-content';
+        const heading = document.createElement('div');
+        heading.className = 'backpack-kit-heading';
+        const headingTitle = document.createElement('h3');
+        headingTitle.textContent = 'Contenu de la trousse';
+        const addButton = document.createElement('button');
+        addButton.id = item.derivedKit === 'toiletry' ? 'add-toiletry-row' : 'add-first-aid-row';
+        addButton.type = 'button';
+        addButton.textContent = 'Ajouter une ligne';
+        heading.append(headingTitle, addButton);
+
+        const tableWrap = document.createElement('div');
+        tableWrap.className = 'backpack-table-wrap';
+        const table = document.createElement('table');
+        table.className = 'backpack-table';
+        const tableHead = document.createElement('thead');
+        const headerRow = document.createElement('tr');
+        ['Matériel', 'Poids (g)', 'Actions'].forEach(label => {
+          const header = document.createElement('th');
+          header.scope = 'col';
+          header.textContent = label;
+          headerRow.appendChild(header);
+        });
+        tableHead.appendChild(headerRow);
+        const rows = document.createElement('tbody');
+        rows.id = item.derivedKit === 'toiletry' ? 'toiletry-rows' : 'first-aid-rows';
+        if (item.derivedKit === 'toiletry') toiletryRows = rows;
+        else firstAidRows = rows;
+        table.append(tableHead, rows);
+        tableWrap.appendChild(table);
+        content.append(heading, tableWrap);
+        details.append(summary, content);
+        cell.appendChild(details);
+        row.appendChild(cell);
+        gearRows.appendChild(row);
+        return row;
+      }
+
+      const nameCell = document.createElement('td');
+      nameCell.appendChild(createInput('text', item.name, 'Nom du matériel'));
+      const weightCell = document.createElement('td');
+      weightCell.className = 'weight-cell';
+      weightCell.appendChild(createInput('number', item.weight ?? 0, 'Poids en grammes', 'weight-input'));
+      weightCell.append(' g');
+
+      row.append(nameCell, weightCell);
+      addRemoveButton(row, item.name);
+      gearRows.appendChild(row);
+      return row;
+    }
+
+    function createKitRow(container, item = {}) {
+      const row = document.createElement('tr');
+      const nameCell = document.createElement('td');
+      nameCell.appendChild(createInput('text', item.name, 'Nom du matériel de la trousse'));
+
+      const weightCell = document.createElement('td');
+      weightCell.className = 'weight-cell';
+      weightCell.appendChild(createInput('number', item.weight, 'Poids en grammes'));
+      weightCell.append(' g');
+
+      row.append(nameCell, weightCell);
+      addRemoveButton(row, item.name);
+      container.appendChild(row);
+      return row;
+    }
+
+    function getKitWeight(container) {
+      return [...container.querySelectorAll('input[type="number"]')]
+        .reduce((total, input) => total + (input.valueAsNumber || 0), 0);
+    }
+
+    function updateTotals() {
+      const toiletryWeight = getKitWeight(toiletryRows);
+      const firstAidWeight = getKitWeight(firstAidRows);
+      document.getElementById('toiletry-total').textContent = numberFormat.format(toiletryWeight);
+      document.getElementById('first-aid-total').textContent = numberFormat.format(firstAidWeight);
+
+      let totalWithWater = 0;
+      let waterWeight = 0;
+      gearRows.querySelectorAll(':scope > tr').forEach(row => {
+        if (row.hidden) return;
+        const weight = row.dataset.derivedKit
+          ? Number(row.querySelector('[data-weight-output]').textContent.replace(/\s/g, '')) || 0
+          : row.querySelector('.weight-input').valueAsNumber || 0;
+        totalWithWater += weight;
+        if (row.dataset.waterGrams) waterWeight += Math.min(weight, Number(row.dataset.waterGrams));
+      });
+
+      document.getElementById('weight-without-water').textContent = `${(Math.max(0, totalWithWater - waterWeight) / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} kg`;
+      document.getElementById('weight-with-water').textContent = `${(totalWithWater / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} kg`;
+    }
+
+    function updateMode() {
+      gearRows.querySelectorAll('[data-hide-mode]').forEach(row => {
+        row.hidden = row.dataset.hideMode === sleepingMode.value;
+      });
+      updateTotals();
+    }
+
+    gearItems.forEach(createGearRow);
+    [
+      { name: 'Savon dur', weight: 200 },
+      { name: 'Déo', weight: 100 },
+      { name: 'Brosse à dent', weight: 50 },
+      { name: 'Dentifrice', weight: 60 }
+    ].forEach(item => createKitRow(toiletryRows, item));
+    [
+      { name: 'Doliprane' },
+      { name: 'Anti-ampoules' }
+    ].forEach(item => createKitRow(firstAidRows, item));
+
+    document.getElementById('add-gear-row').addEventListener('click', () => {
+      const row = createGearRow();
+      row.querySelector('input[type="text"]').focus();
+      updateTotals();
+    });
+    document.getElementById('add-toiletry-row').addEventListener('click', () => {
+      const row = createKitRow(toiletryRows);
+      row.querySelector('input[type="text"]').focus();
+      updateTotals();
+    });
+    document.getElementById('add-first-aid-row').addEventListener('click', () => {
+      const row = createKitRow(firstAidRows);
+      row.querySelector('input[type="text"]').focus();
+      updateTotals();
+    });
+
+    gearRows.addEventListener('input', updateTotals);
+    toiletryRows.addEventListener('input', updateTotals);
+    firstAidRows.addEventListener('input', updateTotals);
+    sleepingMode.addEventListener('change', updateMode);
+    updateMode();
+  </script>
+</body>
+</html>
