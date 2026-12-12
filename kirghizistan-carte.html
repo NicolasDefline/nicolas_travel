@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carte des étapes — Kirghizstan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#faf8f4;--fg:#1f2a2e;--mut:#5d6b70;--card:#fff;--bd:#e0dcd2;--ac:#c2410c;--ac2:#0f766e;--lake:#9fd3e6;--land:#efe9da;--ne:#f6f3ec}
+@media(prefers-color-scheme:dark){:root{--bg:#14191b;--fg:#e8ecec;--mut:#9aa8ac;--card:#1d2427;--bd:#303b3f;--ac:#fb923c;--ac2:#5eead4;--lake:#1e4a5a;--land:#2b332f;--ne:#1a2022}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,serif;padding:12px}
+h2{font-size:1.2rem;margin:1.2em 0 .5em;border-bottom:2px solid var(--ac);padding-bottom:.2em}
+.mut{color:var(--mut);font-size:.88rem}.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.ov{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:left}td.r,th.r{text-align:right;white-space:nowrap}
+.sim{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}.sim>div{flex:1 1 150px}
+label{display:block;font:.82rem system-ui,sans-serif;color:var(--mut)}input,select,button{font:1rem system-ui,sans-serif;padding:5px 6px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg);box-sizing:border-box}
+.sim input,.sim select{width:100%}td input{width:72px;text-align:right}button{cursor:pointer}
+.tot{font:700 1.2rem system-ui,sans-serif;color:var(--ac)}
+svg{width:100%;height:auto;display:block;background:var(--ne);border:1px solid var(--bd);border-radius:10px}
+.mk{cursor:pointer}.mk circle{fill:var(--ac);stroke:#fff;stroke-width:1.5}.mk text{fill:#fff;font:700 10px system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+.lb{fill:var(--fg);font:600 12px system-ui,sans-serif;paint-order:stroke;stroke:var(--land);stroke-width:3px}.nb{fill:var(--mut);font:600 11px system-ui,sans-serif;letter-spacing:2px;opacity:.6}.ct{fill:var(--mut);font:10px system-ui,sans-serif}
+</style>
+</head>
+<body><h2>Carte des étapes</h2>
+<p class="mut">Frontière réelle (Natural Earth), étapes positionnées à quelques km près. Trait plein : route, pointillé : trek ou cheval. Clique sur un numéro pour voir les jours.</p>
+<svg id="map" viewBox="0 0 840 430" role="img" aria-label="Carte du Kirghizistan et de l’itinéraire"></svg>
+<div id="info" class="card" style="margin-top:10px">Clique sur un numéro pour voir l’étape.</div>
+<script>
+var S=100,K=0.752,LON0=69.2,LAT0=43.4;
+function P(o,a){return[(o-LON0)*K*S,(LAT0-a)*S]}
+var C="M828 121l1 6 2 5 -1 5 -4 1 -19 0 -7 2 -2 2 -2 7 -3 3 -10 1 -17 10 -8 -1 -6 5 -8 3 -9 6 -4 1 -9 5 -11 5 -3 5 -8 3 -11 7 -2 4 2 5 -1 2 -6 4 -6 11 -9 8 -18 -2 -14 6 -11 2 -12 -4 -7 1 -10 0 -8 -3 -11 3 -7 7 0 9 -9 9 -2 15 -5 4 -6 13 -11 9 -2 -1 -2 -7 -2 -1 -7 7 -8 -2 -6 3 -5 6 -10 -1 -7 2 -3 -10 2 -6 -3 -4 -1 -8 -4 -6 -6 2 -21 17 -4 -2 -6 2 -5 -1 -9 -6 -3 0 -4 9 5 6 1 3 -12 0 -11 8 -6 8 -11 8 -12 -2 -8 4 -5 1 -3 3 -1 6 -4 5 -1 5 -4 6 0 6 5 4 2 12 -4 4 -1 6 -3 2 -14 2 -11 -1 -9 2 -1 1 -2 4 -12 3 -7 -1 -5 2 -8 -1 -5 0 -15 -3 -4 3 -4 -2 -4 3 -6 0 -6 2 -6 14 -2 -5 -8 -4 -2 -6 -2 -3 -7 2 -11 8 -4 0 -3 -5 3 -6 -1 -7 -3 -1 -11 2 -3 -2 -2 -3 3 -6 -1 -3 -4 -3 -7 2 -9 8 -5 -1 -6 1 -3 1 -4 9 -2 2 -6 -3 -10 4 -4 -2 -1 -7 -4 -2 -2 -7 -2 -2 -5 0 -4 -2 -7 3 -4 0 -8 5 -1 0 0 -7 -1 -3 -4 7 -8 -2 -4 4 -6 -2 -6 1 -12 -4 -6 1 -8 4 -5 0 -4 -2 -4 3 -2 -2 1 -14 -5 -7 1 -8 6 -16 3 3 3 6 8 -2 -3 -11 4 -10 2 3 2 0 30 -11 3 0 10 7 7 1 7 5 15 5 0 1 -1 3 -3 2 -2 3 0 3 2 1 2 -4 6 -1 2 -3 2 -10 2 -2 5 -2 5 -4 10 -1 3 -2 1 -2 -2 -3 3 -3 15 1 4 -6 3 2 6 1 6 3 2 4 4 2 5 0 3 -6 2 4 1 7 3 1 5 -4 4 -7 14 1 0 -2 -5 -3 0 -3 7 -3 4 -8 5 -2 7 -1 0 2 -4 1 5 1 7 3 2 0 3 -7 -5 -5 0 -5 -1 -4 2 -1 5 5 5 1 6 4 3 0 3 -7 4 2 2 -2 1 -6 2 -3 21 -9 6 -5 0 -2 -7 -1 -4 -3 -10 5 0 -4 -16 -1 -3 -1 -5 -8 -5 -1 0 -4 -7 -1 -4 -5 -4 5 -9 2 2 -6 -3 -13 -3 -1 -6 4 -4 -4 -6 2 -2 -1 -2 -15 -8 -11 -1 3 -2 -3 -2 2 1 -6 -1 -6 -3 1 -3 5 3 6 -4 11 -4 2 -8 -5 0 22 -2 2 -5 -5 -4 5 -2 -7 -3 -1 -2 1 0 7 -4 -5 -8 -3 -8 0 -7 -6 -4 1 -1 -3 1 -8 -8 -12 -16 6 -4 -5 -4 -3 -13 -3 -2 -3 2 -3 21 -13 4 -8 11 -10 12 -3 3 -11 10 -1 10 -8 9 -4 1 -4 -13 -8 -5 -1 -5 4 -3 -1 -4 -5 6 -7 0 -3 2 -6 2 -1 4 3 2 -2 0 -2 -4 -4 0 -3 9 -3 1 -3 1 -7 4 -2 4 -4 6 1 5 -5 7 0 5 3 10 -5 11 -2 19 8 5 -2 10 1 13 8 19 3 4 3 3 5 4 3 5 0 13 -1 6 3 8 1 2 8 14 3 -7 -16 0 -7 7 -16 -1 -10 6 -14 17 -8 8 -2 2 -7 2 -2 6 4 12 -2 1 -2 -3 -4 17 10 12 4 4 6 8 6 11 2 24 13 28 2 5 2 6 -2 5 -10 2 -1 5 0 10 2 5 -1 14 1 7 2 3 -1 2 2 5 -3 8 3 10 -2 9 -6 9 -2 13 3 4 5 11 1 7 -2 6 1 5 2 6 -2 5 0 5 1 2 3 6 -2 11 4 15 -2 6 2 9 -3 12 3 7 5 10 0 13 4 12 -3 3 1 -1 7 2 5 12 8 5 11 11 2 9 -1 17 4 12 11 7 10 3 2zM194 341l-7 3 -2 2 1 1 6 3 2 -9zM149 336l-8 -4 -3 -7 -2 -1 -2 2 -2 8 3 5 4 2 0 3 -3 5 0 2 4 -1 1 0 2 2 8 -1 1 -4 -3 -4 -1 -2 6 -6 -2 -1 -3 2zM98 352l-1 0 0 3 7 8 9 -5 0 -4 -6 1 -9 -3z",IK="M681 80l5 0 0 3 -2 1 -11 -1 -3 2 -6 7 -10 2 -5 3 -1 1 0 2 6 1 1 2 -4 1 -5 7 -8 8 -15 5 -2 -2 -5 1 -8 -1 -11 3 -7 -1 -6 -3 -2 2 -2 -3 -7 -2 -5 -4 -4 1 -2 -2 -8 -1 -13 -7 -2 0 -4 3 -3 0 -3 -2 -2 -5 1 -1 -2 -4 1 -2 1 -1 6 -1 12 1 3 -4 7 0 6 -6 23 -4 3 0 5 -3 7 -1 3 0 10 -3 6 3 7 0 4 -3 16 -4 3 0 7 -1 4 2 10 -2 2 -1 13 0 -4 2 -4 0 -3 5 -3 0 -3 5 2 2 11 0z",TK="M308 162l1 1 -1 1 -4 0 -5 2 -10 -4 -11 5 -6 -3 -3 0 -5 7 -5 2 -2 0 -2 -3 1 -1 2 2 3 -1 0 -2 3 -2 2 -4 -6 -9 -2 0 -3 -5 1 -1 7 3 11 1 6 -1 2 4 2 -1 7 2 1 4 16 3z";
+var ST={bsk:[74.58,42.87,"Bishkek",1],cho:[77.08,42.65,"Cholpon-Ata",1,[2]],kar:[78.38,42.49,"Karakol",1],alk:[78.54,42.27,"Ala-Kul",1],bok:[76.99,42.13,"Bokonbaevo",1],nar:[75.99,41.43,"Naryn",1],tas:[75.29,40.82,"Tash Rabat",1],kol:[76.41,40.64,"Kol-Suu",1],son:[75.18,41.8,"Song-Kul",1],koc:[75.77,42.21,"Kochkor",-1]};
+var D=[["bsk","Bishkek : la capitale soviétique","Arrivée, repos, premier contact"],["kar","Bishkek → Karakol","≈ 400 km, 7–8 h par la rive nord"],["kar","Karakol : ville et préparatifs","Marche en ville, courses"],["alk","Trek Ala-Kul, jour 1 : vers Altyn Arashan","Taxi jusqu’à Ak-Suu, puis 4–5 h de marche"],["alk","Trek Ala-Kul, jour 2 : le lac","Montée vers ~3 500 m, aller-retour"],["kar","Trek Ala-Kul, jour 3 : descente","Retour à Ak-Suu vers midi"],["bok","Karakol → Bokonbaevo","≈ 3,5 h par la rive sud"],["nar","Bokonbaevo → Kochkor → Naryn","≈ 5–6 h de route"],["tas","Naryn → Tash Rabat","≈ 2 h de piste"],["kol","Kol-Suu, jour 1","Transfert piste puis début du trek"],["kol","Kol-Suu, jour 2","Journée au bord du lac"],["nar","Kol-Suu, jour 3 : retour","Trek de retour, puis route"],["son","Song-Kul, jour 1 : départ à cheval","Départ de Kyzart"],["son","Song-Kul, jour 2 : autour du lac","Journée à cheval"],["koc","Song-Kul, jour 3 : retour","Descente vers Kochkor"],["bsk","Kochkor → Bishkek","≈ 4 h de route"]];
+var NS="http://www.w3.org/2000/svg";
+function ce(a,h){var e=document.createElementNS(NS,a.n);for(var k in a)if(k!="n")e.setAttribute(k,a[k]);if(h)e.textContent=h;return e}
+(function(){var s=document.getElementById("map");
+s.appendChild(ce({n:"path",d:C,fill:"var(--land)","fill-rule":"evenodd",stroke:"var(--mut)","stroke-width":1.2,"stroke-linejoin":"round"}));
+s.appendChild(ce({n:"path",d:IK,fill:"var(--lake)",stroke:"var(--mut)","stroke-width":.5}));
+s.appendChild(ce({n:"path",d:TK,fill:"var(--lake)",stroke:"var(--mut)","stroke-width":.5}));
+[[75.18,41.81,.17,.07],[75.23,40.61,.2,.04]].forEach(function(l){var c=P(l[0],l[1]);s.appendChild(ce({n:"ellipse",cx:c[0],cy:c[1],rx:l[2]*K*S,ry:l[3]*S,fill:"var(--lake)",stroke:"var(--mut)","stroke-width":.5}))});
+[["KAZAKHSTAN",73.6,43.3],["CHINE",78.6,40.3],["TADJIKISTAN",71.4,39.4],["OUZBÉKISTAN",70.1,40.55]].forEach(function(n){var c=P(n[1],n[2]);s.appendChild(ce({n:"text",x:c[0],y:c[1],class:"nb"},n[0]))});
+[["Osh",72.79,40.54],["Jalal-Abad",73,40.94],["Talas",72.24,42.52]].forEach(function(n){var c=P(n[1],n[2]);s.appendChild(ce({n:"circle",cx:c[0],cy:c[1],r:2.5,fill:"var(--mut)"}));s.appendChild(ce({n:"text",x:c[0]+6,y:c[1]+3,class:"ct"},n[0]))});
+var seg=[["bsk","cho",0],["cho","kar",0],["kar","alk",1],["kar","bok",0],["bok","koc",0],["koc","nar",0],["nar","tas",0],["tas","kol",1],["kol","nar",0],["nar","son",1],["son","koc",1],["koc","bsk",0]];
+seg.forEach(function(g){var a=P(ST[g[0]][0],ST[g[0]][1]),b=P(ST[g[1]][0],ST[g[1]][1]);s.appendChild(ce(g[2]?{n:"line",x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"var(--ac)","stroke-width":2.5,"stroke-dasharray":"5 4"}:{n:"line",x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"var(--ac2)","stroke-width":2.5}))});
+Object.keys(ST).forEach(function(k){var c=P(ST[k][0],ST[k][1]),r=ST[k][3]<0,extraDays=ST[k][4]||[];
+s.appendChild(ce({n:"text",x:c[0]+(r?-12:12),y:c[1]+(k=="alk"?16:4),class:"lb","text-anchor":r?"end":"start"},ST[k][2]));
+var first=D.findIndex(function(d,i){return d[0]==k||extraDays.indexOf(i+1)>=0});
+var g=ce({n:"g",class:"mk"});g.appendChild(ce({n:"circle",cx:c[0],cy:c[1],r:9}));g.appendChild(ce({n:"text",x:c[0],y:c[1]+3.5},String(first+1)));
+g.onclick=function(){var h="<b>"+ST[k][2]+"</b>";D.forEach(function(d,i){if(d[0]==k||extraDays.indexOf(i+1)>=0)h+="<br>Jour "+(i+1)+" · "+d[1]+" — "+d[2]});document.getElementById("info").innerHTML=h};s.appendChild(g)})})();
+</script></body></html>

@@ -1,4 +1,4 @@
-name: Déployer Nicolas Travel sur GitHub Pages
+name: Déployer Itinéraires de voyages sur GitHub Pages
 
 on:
   push:
