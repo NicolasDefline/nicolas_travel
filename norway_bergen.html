@@ -111,26 +111,15 @@
           </div>
         </details>
         <details class="nav-region">
-          <summary>Asie Centrale</summary>
+          <summary>Asie</summary>
           <div class="nav-region-menu">
             <a href="./kirghizistan.html">Kirghizstan</a>
-          </div>
-        </details>
-        <details class="nav-region">
-          <summary>Asie de l'Est &amp; du Sud-Est</summary>
-          <div class="nav-region-menu">
             <a href="./vietnam.html">Vietnam</a>
             <a href="./indonesie.html">Indonésie</a>
           </div>
         </details>
         <details class="nav-region">
-          <summary>Amérique du Sud</summary>
-          <div class="nav-region-menu">
-            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
-          </div>
-        </details>
-        <details class="nav-region">
-          <summary>Amérique du Nord</summary>
+          <summary>Amérique</summary>
           <div class="nav-region-menu">
             <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
           </div>
@@ -149,8 +138,6 @@
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="./index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
-      <span class="card-tag" style="position: static; display: inline-block; margin-bottom: 12px;">Europe</span>
-      <span class="trip-status">À faire</span>
       <h1 class="hero-title">Norvège : Bergen et les fjords</h1>
       <p class="hero-description">Un itinéraire de 15 jours entre fjords, glaciers, routes panoramiques et randonnées.</p>
     </div>
@@ -494,6 +481,30 @@
 
     document.querySelectorAll('#budget input').forEach(input => input.addEventListener('input', updateBudget));
     updateBudget();
+  </script>
+  <script>
+    document.querySelectorAll('.nav-region').forEach(region => {
+      region.addEventListener('toggle', () => {
+        document.querySelectorAll('.nav-region').forEach(other => {
+          if (other !== region) other.open = false;
+        });
+        if (!region.open) return;
+
+        const navbar = document.querySelector('.navbar');
+        const summary = region.querySelector('summary');
+        const menu = region.querySelector('.nav-region-menu');
+        const navbarRect = navbar.getBoundingClientRect();
+        const summaryRect = summary.getBoundingClientRect();
+        let left = summaryRect.left;
+        const menuWidth = menu.offsetWidth || 190;
+
+        if (left + menuWidth > window.innerWidth - 12) left = window.innerWidth - menuWidth - 12;
+        if (left < 12) left = 12;
+
+        region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
+        region.style.setProperty('--nav-menu-left', `${left}px`);
+      });
+    });
   </script>
 </body>
 </html>
