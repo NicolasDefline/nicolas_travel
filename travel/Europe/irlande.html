@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Irlande : road trip en août 2025 — Itinéraires de voyages</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .ireland-hero {
+      background-image: url('https://images.elasticrates.com/c0/74/d3/21/c074d321-1887-490b-8f0f-770ce5e7cf8d/trekking-connemara.jpg');
+      background-position: center 55%;
+    }
+    .ireland-budget-toggle {
+      margin-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+    .ireland-budget-toggle summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ireland-budget-toggle-summary { min-width: 0; }
+    .ireland-budget-toggle-hint {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 400;
+    }
+    .ireland-budget-toggle-total {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .ireland-budget-toggle-total output { font-weight: 700; }
+    .ireland-budget-toggle-content,
+    .ireland-budget-other {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      padding: 8px 0 4px;
+    }
+    .ireland-budget-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .ireland-budget input {
+      width: 120px;
+      max-width: 100%;
+      padding: 7px 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: inherit;
+      text-align: right;
+    }
+    .ireland-budget-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--bg-accent);
+    }
+    .ireland-budget-total output { font-size: 1.2rem; font-weight: 700; }
+    .ireland-photo {
+      display: block;
+      width: min(100%, 360px);
+      height: auto;
+      border-radius: 8px;
+    }
+    .ireland-day figure { margin: 14px 0 0; }
+    .ireland-day figcaption {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .ireland-day-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .ireland-day-columns > h3,
+    .ireland-day-with-photo > h3 { grid-column: 1 / -1; }
+    .ireland-day-copy { min-width: 0; }
+    .ireland-day-columns figure { margin: 0; }
+    .ireland-day-columns .ireland-photo-kylemore {
+      width: 100%;
+      max-width: none;
+      height: 270px;
+      object-fit: cover;
+    }
+    .ireland-day-columns .ireland-photo-diamond {
+      width: 100%;
+      max-width: none;
+      height: calc(100% + 20px);
+      object-fit: cover;
+      object-position: center 82%;
+      transform: translateY(-20px);
+    }
+    .ireland-photo-diamond-frame {
+      height: 370px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .ireland-day-with-photo {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 38%);
+      gap: 24px;
+      align-items: start;
+    }
+    .ireland-day-with-photo > ul { grid-column: 1; margin: 0; }
+    .ireland-day-with-photo > figure {
+      grid-column: 2;
+      grid-row: 2;
+      margin: 0;
+    }
+    .ireland-day-with-photo .ireland-photo {
+      width: 100%;
+      max-width: none;
+      height: 280px;
+      object-fit: cover;
+      object-position: center 80%;
+    }
+    .ireland-day {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .ireland-day h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-serif);
+    }
+    .ireland-day ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (max-width: 680px) {
+      .ireland-budget-toggle-content,
+      .ireland-budget-other { grid-template-columns: 1fr; }
+      .ireland-day-columns,
+      .ireland-day-with-photo { grid-template-columns: 1fr; }
+      .ireland-day-columns > h3,
+      .ireland-day-with-photo > h3,
+      .ireland-day-with-photo > ul,
+      .ireland-day-with-photo > figure { grid-column: 1; grid-row: auto; }
+      .ireland-photo-diamond-frame { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <nav class="nav-links" aria-label="Régions">
+        <a href="../../index.html#voyages">Destinations</a>
+        <details class="nav-region is-current">
+          <summary>Europe</summary>
+          <div class="nav-region-menu">
+            <a href="./norway_bergen.html">Norvège - Bergen</a>
+            <a href="./italie-dolomites.html">Italie - Dolomites</a>
+            <a href="./france-gr54.html">France - GR 54</a>
+            <a href="./france-grtmb.html">France - GR TMB</a>
+            <a href="./irlande.html" aria-current="page">Irlande</a>
+            <a href="./ecosse.html">Écosse</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Asie</summary>
+          <div class="nav-region-menu">
+            <a href="../Asie/kirghizistan.html">Kirghizstan</a>
+            <a href="../Asie/vietnam.html">Vietnam</a>
+            <a href="../Asie/indonesie.html">Indonésie</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Amérique</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Afrique &amp; Moyen-Orient</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <header class="trip-hero ireland-hero">
+    <div class="hero-overlay"></div>
+    <div class="container trip-hero-content">
+      <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
+      <h1 class="hero-title">Irlande : road trip en août 2025</h1>
+      <p class="hero-description">De Dublin au Connemara, puis jusqu’au Kerry et à Dingle, avant le retour dans la capitale.</p>
+    </div>
+  </header>
+
+  <main class="container trip-layout">
+    <aside class="trip-sidebar">
+      <div class="info-box">
+        <h3>Repères du voyage</h3>
+        <ul class="info-list">
+          <li><strong>Dates :</strong> août 2025</li>
+          <li><strong>Durée :</strong> 6 jours</li>
+          <li><strong>Étapes :</strong> Dublin, Clifden et Killarney</li>
+          <li><strong>Budget total :</strong> <output id="sidebar-total">—</output></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="trip-content">
+      <section id="itineraire" class="trip-step">
+        <span class="step-badge">6 jours : itinéraire jour par jour</span>
+
+        <div class="ireland-day">
+          <h3>Jour 1 – Dublin</h3>
+          <ul>
+            <li>Arrivée le matin en ferry.</li>
+            <li>Visite de la ville : les différentes cathédrales, passage près de la Guinness Factory et découverte des quartiers historiques.</li>
+          </ul>
+        </div>
+
+        <div class="ireland-day">
+          <h3>Jour 2 – Dublin → Connemara</h3>
+          <ul>
+            <li>Prise de la voiture et départ en direction du Connemara.</li>
+            <li>Arrêt en chemin pour visiter un site néolithique.</li>
+            <li>Route scénique : la Sky Road, à faire depuis Clifden.</li>
+            <li>Visite d’un autre château.</li>
+            <li>Arrivée dans le Connemara et première nuit à Clifden.</li>
+          </ul>
+        </div>
+
+        <div class="ireland-day ireland-day-columns">
+          <h3>Jour 3 – Connemara</h3>
+          <div class="ireland-day-copy">
+            <ul>
+              <li>Randonnée de Diamond Hill dans le Connemara : <a href="https://www.alltrails.com/trail/ireland/county-galway/connemara-and-diamond-hill-loop" target="_blank" rel="noopener noreferrer">voir le parcours sur AllTrails</a>.</li>
+              <li>Passage devant l’abbaye de Kylemore.</li>
+            </ul>
+            <figure>
+              <img class="ireland-photo ireland-photo-kylemore" src="https://images.partir.com/bwopqSktDSBCJXaP2_wXI93saco=/800x600/filters:sharpen(0.3,0.3,true)/lieux-interet/irlande/irlande-connemara-kylemore-castle.jpg" alt="Abbaye de Kylemore au bord du lac dans le Connemara" loading="lazy">
+              <figcaption>L’abbaye de Kylemore</figcaption>
+            </figure>
+          </div>
+          <figure>
+            <div class="ireland-photo-diamond-frame">
+              <img class="ireland-photo ireland-photo-diamond" src="../../images/irlande/diamond-hill.jpg" alt="Sentier sur la crête de Diamond Hill dans le Connemara" loading="lazy">
+            </div>
+            <figcaption>Diamond Hill, dans le Connemara</figcaption>
+          </figure>
+        </div>
+
+        <div class="ireland-day ireland-day-with-photo">
+          <h3>Jour 4 – Connemara → Killarney</h3>
+          <ul>
+            <li>Descente vers Killarney en passant par les Cliffs of Moher.</li>
+            <li>Randonnée jusqu’à un point de vue sur les Cliffs of Moher : <a href="https://www.alltrails.com/fr/randonnee/ireland/county-clare/doolin-cliffs-to-luogh-point" target="_blank" rel="noopener noreferrer">voir le parcours sur AllTrails</a>.</li>
+            <li>Les randonnées autour des Cliffs of Moher permettent d’avoir une meilleure vue sur les falaises qu’en arrivant par le haut.</li>
+            <li>Les petites routes sont toujours très bucoliques et le trajet est très agréable.</li>
+          </ul>
+          <figure>
+            <img class="ireland-photo" src="../../images/irlande/cliffs-of-moher.jpg" alt="Falaises des Cliffs of Moher au-dessus de l’océan" loading="lazy">
+            <figcaption>Les Cliffs of Moher</figcaption>
+          </figure>
+        </div>
+
+        <div class="ireland-day ireland-day-with-photo">
+          <h3>Jour 5 – Randonnée autour de Killarney</h3>
+          <ul>
+            <li>Le Ring of Kerry était initialement prévu, mais le choix s’est finalement porté sur la randonnée.</li>
+            <li>Ascension du Carrauntoohil, le toit de l’Irlande, en passant par le Devil’s Ladder : <a href="https://www.alltrails.com/fr/randonnee/ireland/county-kerry/carrauntoohil-via-devils-ladder-and-zigzags" target="_blank" rel="noopener noreferrer">voir le parcours sur AllTrails</a>.</li>
+            <li>La montée par le Devil’s Ladder est technique et exigeante, et peut donner le vertige. Avis aux traileurs : c’est un passage très sympa.</li>
+          </ul>
+          <figure>
+            <img class="ireland-photo" src="../../images/irlande/devils-ladder.jpg" alt="Vallée et lacs près de l’itinéraire du Devil’s Ladder" loading="lazy">
+            <figcaption>Vue sur la vallée depuis Devil’s Ladder</figcaption>
+          </figure>
+        </div>
+
+        <div class="ireland-day">
+          <h3>Dernier jour – Dingle puis retour à Dublin</h3>
+          <ul>
+            <li>Détour par Dingle avant de rentrer à Dublin.</li>
+            <li>Visite de Trinity College : penser à réserver en amont.</li>
+            <li>Balade dans Dublin.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="budget" class="trip-step">
+        <span class="step-badge">Budget : montants indicatifs</span>
+        <div class="ireland-budget">
+          <details class="ireland-budget-toggle">
+            <summary>
+              <span class="ireland-budget-toggle-summary">
+                <span>Transports</span>
+                <span class="ireland-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="ireland-budget-toggle-total">Total : <output id="transport-total">—</output></span>
+            </summary>
+            <div class="ireland-budget-toggle-content">
+              <label class="ireland-budget-line">Train Paris-Cherbourg<input type="number" min="0" step="1" value="60" data-budget-group="transport" aria-label="Train Paris-Cherbourg, en euros"></label>
+              <label class="ireland-budget-line">Ferry (aller)<input type="number" min="0" step="1" value="190" data-budget-group="transport" aria-label="Ferry aller, en euros"></label>
+              <label class="ireland-budget-line">Avion (retour)<input type="number" min="0" step="1" value="100" data-budget-group="transport" aria-label="Avion retour, en euros"></label>
+              <label class="ireland-budget-line">Voiture (location, reste, essence, péage)<input type="number" min="0" step="1" value="140" data-budget-group="transport" aria-label="Voiture, en euros"></label>
+            </div>
+          </details>
+          <details class="ireland-budget-toggle">
+            <summary>
+              <span class="ireland-budget-toggle-summary">
+                <span>Logements</span>
+                <span class="ireland-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="ireland-budget-toggle-total">Total : <output id="lodgings-total">—</output></span>
+            </summary>
+            <div class="ireland-budget-toggle-content">
+              <label class="ireland-budget-line">Dublin (1er soir)<input type="number" min="0" step="1" value="70" data-budget-group="lodgings" aria-label="Dublin, premier soir, en euros"></label>
+              <label class="ireland-budget-line">Clifden (Connemara)<input type="number" min="0" step="1" value="150" data-budget-group="lodgings" aria-label="Clifden, en euros"></label>
+              <label class="ireland-budget-line">Killarney<input type="number" min="0" step="1" value="120" data-budget-group="lodgings" aria-label="Killarney, en euros"></label>
+              <label class="ireland-budget-line">Dublin (dernier soir)<input type="number" min="0" step="1" value="70" data-budget-group="lodgings" aria-label="Dublin, dernier soir, en euros"></label>
+            </div>
+          </details>
+          <div class="ireland-budget-other">
+            <label class="ireland-budget-line">Food (courses, pubs, restaurants)<input type="number" min="0" step="1" value="350" aria-label="Nourriture, en euros"></label>
+            <label class="ireland-budget-line">Activités<input type="number" min="0" step="1" value="30" aria-label="Activités, en euros"></label>
+            <label class="ireland-budget-line">Autre<input type="number" min="0" step="1" value="30" aria-label="Autre, en euros"></label>
+          </div>
+          <div class="ireland-budget-total" aria-live="polite">
+            <strong>Total global</strong>
+            <output id="global-total">—</output>
+          </div>
+        </div>
+      </section>
+
+      <nav class="trip-pagination">
+        <a href="../../index.html#voyages" class="page-nav-card">
+          <span>&larr; Retour</span>
+          <strong>Toutes les destinations</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <nav class="footer-tools" aria-label="Outils">
+        <strong>Outils</strong>
+        <a href="../../outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
+      </nav>
+      <div class="footer-links"><a href="../../index.html">Toutes les destinations</a></div>
+    </div>
+  </footer>
+  <script>
+    const budgetInputs = document.querySelectorAll('.ireland-budget input');
+    const groupedBudgetOutputs = {
+      transport: document.getElementById('transport-total'),
+      lodgings: document.getElementById('lodgings-total')
+    };
+    const euroFormatter = new Intl.NumberFormat('fr-FR', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    });
+
+    function updateBudgetTotals() {
+      const groupedTotals = { transport: 0, lodgings: 0 };
+      const total = [...budgetInputs].reduce((sum, input) => {
+        const amount = input.value === '' ? 0 : Number(input.value);
+        if (!Number.isFinite(amount)) return sum;
+        const group = input.dataset.budgetGroup;
+        if (group in groupedTotals) groupedTotals[group] += amount;
+        return sum + amount;
+      }, 0);
+      Object.entries(groupedBudgetOutputs).forEach(([group, output]) => {
+        output.textContent = euroFormatter.format(groupedTotals[group]);
+      });
+      document.getElementById('global-total').textContent = euroFormatter.format(total);
+      document.getElementById('sidebar-total').textContent = euroFormatter.format(total);
+    }
+
+    budgetInputs.forEach(input => input.addEventListener('input', updateBudgetTotals));
+    updateBudgetTotals();
+  </script>
+</body>
+</html>
