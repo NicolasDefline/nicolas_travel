@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Écosse : road trip en août 2023 — Itinéraires de voyages</title>
+  <title>Écosse : road trip — Itinéraires de voyages</title>
   <link rel="stylesheet" href="../../style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +53,23 @@
       margin: 8px 0 0;
       color: var(--text-muted);
       font-size: 0.75rem;
+    }
+    .scotland-map-frame {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 720 / 630;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .scotland-map-step { margin-bottom: 0; }
+    .scotland-map-step > p { margin-bottom: 0; }
+    .scotland-map-step + .trip-step { margin-top: 24px; }
+    .scotland-map-step + .trip-step > .step-badge { display: block; }
+    .nav-region:last-child .nav-region-menu {
+      right: auto;
+      left: var(--nav-menu-left, 0);
     }
     .scotland-budget-toggle {
       margin-top: 16px;
@@ -171,8 +188,8 @@
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
-      <h1 class="hero-title">Écosse : road trip en août 2023</h1>
-      <p class="hero-description">Circuit : Édimbourg, puis Cairngorms, Inverness, Loch Ness, Skye, Glenfinnan, Glencoe, Loch Lomond et Stirling, avant le retour à Édimbourg.</p>
+      <h1 class="hero-title">Ecosse : road trip</h1>
+      <p class="hero-description">Circuit : Edimbourg, puis Cairngorms, Inverness, Loch Ness, Skye, Glenfinnan, Glencoe, Loch Lomond et Stirling, avant le retour à Edimbourg.</p>
     </div>
   </header>
 
@@ -183,13 +200,19 @@
         <ul class="info-list">
           <li><strong>Dates :</strong> août 2023</li>
           <li><strong>Durée :</strong> 9 jours</li>
-          <li><strong>Étapes :</strong> Édimbourg, Cairngorms, Inverness, Loch Ness, Skye, Glencoe, Loch Lomond et Stirling</li>
+          <li><strong>Étapes :</strong> Edimbourg, Cairngorms, Inverness, Loch Ness, Skye, Glencoe, Loch Lomond et Stirling</li>
           <li><strong>Budget total :</strong> <output id="sidebar-total">—</output></li>
         </ul>
       </div>
     </aside>
 
     <article class="trip-content">
+      <section id="carte" class="trip-step scotland-map-step">
+        <span class="step-badge">Carte interactive</span>
+        <iframe class="scotland-map-frame" src="../../carte/ecosse_carte.html" title="Carte interactive du road trip en Écosse" loading="lazy"></iframe>
+        <p><a href="../../carte/ecosse_carte.html" target="_blank" rel="noopener noreferrer">Ouvrir la carte dans une nouvelle fenêtre ↗</a></p>
+      </section>
+
       <section id="itineraire" class="trip-step">
         <span class="step-badge">9 jours, de J0 à J8</span>
 
@@ -201,21 +224,21 @@
         </div>
 
         <div class="scotland-day">
-          <h3>Jour 1 : Arrivée à Édimbourg</h3>
+          <h3>Jour 1 : Arrivée à Edimbourg</h3>
           <ul>
-            <li>Train de Londres à Édimbourg.</li>
+            <li>Train de Londres à Edimbourg.</li>
             <li>Visite de la ville et de son château.</li>
             <li>Découverte de Stockbridge et Dean Village, un petit quartier très sympa et bucolique, en contrebas du château.</li>
             <li>Visite de la cathédrale.</li>
           </ul>
           <div class="scotland-day-photos">
             <figure>
-              <img src="../../images/ecosse/edinburgh-castle.jpg" alt="Le château d’Édimbourg vu depuis l’Esplanade">
-              <figcaption>Château d’Édimbourg</figcaption>
+              <img src="../../images/ecosse/edinburgh-castle.jpg" alt="Le château d’Edimbourg vu depuis l’Esplanade">
+              <figcaption>Château d’Edimbourg</figcaption>
             </figure>
             <figure>
-              <img src="../../images/ecosse/edinburgh-street.jpeg" alt="Rue pavée bordée de bâtiments anciens à Édimbourg">
-              <figcaption>Dean Village, quartier bucolique d’Édimbourg</figcaption>
+              <img src="../../images/ecosse/edinburgh-street.jpeg" alt="Rue pavée bordée de bâtiments anciens à Edimbourg">
+              <figcaption>Dean Village, quartier bucolique d’Edimbourg</figcaption>
             </figure>
           </div>
         </div>
@@ -334,10 +357,10 @@
         </div>
 
         <div class="scotland-day">
-          <h3>Jour 7 : Loch Lomond et retour à Édimbourg</h3>
+          <h3>Jour 7 : Loch Lomond et retour à Edimbourg</h3>
           <ul>
             <li>Montée au Ben Coric le matin.</li>
-            <li>Retour à Édimbourg en passant par Stirling.</li>
+            <li>Retour à Edimbourg en passant par Stirling.</li>
             <li>Ancienne capitale du royaume d’Écosse, Stirling est célèbre pour son château royal, perché sur un piton volcanique.</li>
           </ul>
           <div class="scotland-day-photos">
@@ -353,18 +376,18 @@
         </div>
 
         <div class="scotland-day">
-          <h3>Jour 8 : Édimbourg</h3>
+          <h3>Jour 8 : Edimbourg</h3>
           <ul>
-            <li>Dernière journée pour profiter d’Édimbourg.</li>
+            <li>Dernière journée pour profiter d’Edimbourg.</li>
           </ul>
           <div class="scotland-day-photos">
             <figure>
-              <img src="../../images/ecosse/edinburgh-view.jpeg" alt="Vue panoramique sur le centre d’Édimbourg">
-              <figcaption>Vue sur Édimbourg</figcaption>
+              <img src="../../images/ecosse/edinburgh-view.jpeg" alt="Vue panoramique sur le centre d’Edimbourg">
+              <figcaption>Vue sur Edimbourg</figcaption>
             </figure>
             <figure>
-              <img src="../../images/ecosse/edinburgh-palace.jpg" alt="Façade d’un palais historique à Édimbourg">
-              <figcaption>Un palais historique d’Édimbourg</figcaption>
+              <img src="../../images/ecosse/edinburgh-palace.jpg" alt="Façade d’un palais historique à Edimbourg">
+              <figcaption>Un palais historique d’Edimbourg</figcaption>
             </figure>
           </div>
         </div>
@@ -383,13 +406,13 @@
             </summary>
             <div class="scotland-budget-toggle-content">
               <label class="scotland-budget-line">J0 Londres<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J0 Londres, en euros"></label>
-              <label class="scotland-budget-line">J1, Édimbourg<input type="number" min="0" step="10" value="60" data-budget-group="lodgings" aria-label="Logement J1, Édimbourg, en euros"></label>
+              <label class="scotland-budget-line">J1, Edimbourg<input type="number" min="0" step="10" value="60" data-budget-group="lodgings" aria-label="Logement J1, Edimbourg, en euros"></label>
               <label class="scotland-budget-line">J2, Cairngorms<input type="number" min="0" step="10" value="50" data-budget-group="lodgings" aria-label="Logement J2, Cairngorms, en euros"></label>
               <label class="scotland-budget-line">J3 et J4, Skye<input type="number" min="0" step="10" value="170" data-budget-group="lodgings" aria-label="Logement J3 et J4, Skye, en euros"></label>
               <label class="scotland-budget-line">J5, Glencoe<input type="number" min="0" step="10" value="80" data-budget-group="lodgings" aria-label="Logement J5, Glencoe, en euros"></label>
               <label class="scotland-budget-line">J6, Loch Lomond<input type="number" min="0" step="10" value="60" data-budget-group="lodgings" aria-label="Logement J6, Loch Lomond, en euros"></label>
-              <label class="scotland-budget-line">J7, Édimbourg<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J7, Édimbourg, en euros"></label>
-              <label class="scotland-budget-line">J8, Édimbourg<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J8, Édimbourg, en euros"></label>
+              <label class="scotland-budget-line">J7, Edimbourg<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J7, Edimbourg, en euros"></label>
+              <label class="scotland-budget-line">J8, Edimbourg<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J8, Edimbourg, en euros"></label>
             </div>
           </details>
           <details class="scotland-budget-toggle">
@@ -401,13 +424,13 @@
               <span class="scotland-budget-toggle-total">Total : <output id="transport-total">—</output></span>
             </summary>
             <div class="scotland-budget-toggle-content">
-              <label class="scotland-budget-line">Trains (de Paris à Londres et de Londres à Édimbourg)<input type="number" min="0" step="10" value="180" data-budget-group="transport" aria-label="Trains, en euros"></label>
+              <label class="scotland-budget-line">Trains (de Paris à Londres et de Londres à Edimbourg)<input type="number" min="0" step="10" value="180" data-budget-group="transport" aria-label="Trains, en euros"></label>
               <label class="scotland-budget-line">Voiture (location 6 jours et essence)<input type="number" min="0" step="10" value="170" data-budget-group="transport" aria-label="Voiture et essence, en euros"></label>
               <label class="scotland-budget-line">Autres transports<input type="number" min="0" step="10" value="20" data-budget-group="transport" aria-label="Autres transports, en euros"></label>
             </div>
           </details>
           <div class="scotland-budget-other">
-            <label class="scotland-budget-line">Activités (dont château d’Édimbourg)<input type="number" min="0" step="10" value="40" aria-label="Activités et château d’Édimbourg, en euros"></label>
+            <label class="scotland-budget-line">Activités (dont château d’Edimbourg)<input type="number" min="0" step="10" value="40" aria-label="Activités et château d’Edimbourg, en euros"></label>
             <label class="scotland-budget-line">Nourriture<input type="number" min="0" step="10" value="230" aria-label="Nourriture, en euros"></label>
           </div>
           <div class="scotland-budget-total" aria-live="polite">
@@ -429,7 +452,7 @@
   <footer class="footer">
     <div class="container footer-content">
       <p>&copy; 2026 Itinéraires de voyages.</p>
-      <p class="scotland-photo-credit">Photo du château d’Édimbourg : <a href="https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_Esplanade_20211019.jpg">Daniel Kraft / Wikimedia Commons</a> — <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+      <p class="scotland-photo-credit">Photo du château d’Edimbourg : <a href="https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_Esplanade_20211019.jpg">Daniel Kraft / Wikimedia Commons</a> — <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
       <nav class="footer-tools" aria-label="Outils">
         <strong>Outils</strong>
         <a href="../../outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
@@ -450,6 +473,17 @@
       maximumFractionDigits: 2
     });
 
+    const scotlandMapFrame = document.querySelector('.scotland-map-frame');
+    function resizeScotlandMapFrame() {
+      const mapContent = scotlandMapFrame.contentDocument?.querySelector('main');
+      if (!mapContent) return;
+      scotlandMapFrame.style.height = `${mapContent.scrollHeight + 2}px`;
+    }
+
+    scotlandMapFrame.addEventListener('load', resizeScotlandMapFrame);
+    window.addEventListener('resize', resizeScotlandMapFrame);
+    resizeScotlandMapFrame();
+
     function updateBudgetTotals() {
       const groupedTotals = { lodgings: 0, transport: 0 };
       const total = [...budgetInputs].reduce((sum, input) => {
@@ -468,6 +502,39 @@
 
     budgetInputs.forEach(input => input.addEventListener('input', updateBudgetTotals));
     updateBudgetTotals();
+
+    document.querySelectorAll('.nav-region').forEach(region => {
+      region.addEventListener('toggle', () => {
+        document.querySelectorAll('.nav-region').forEach(other => {
+          if (other !== region) other.open = false;
+        });
+        positionNavMenu(region);
+      });
+    });
+
+    function positionNavMenu(region) {
+      if (!region.open) return;
+
+      const navbarRect = document.querySelector('.navbar').getBoundingClientRect();
+      const summaryRect = region.querySelector('summary').getBoundingClientRect();
+      const menu = region.querySelector('.nav-region-menu');
+      const menuWidth = menu.offsetWidth || 190;
+      const rightmostLeft = Math.max(12, window.innerWidth - menuWidth - 12);
+      const left = Math.min(
+        Math.max(summaryRect.left, 12),
+        rightmostLeft
+      );
+
+      region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
+      region.style.setProperty('--nav-menu-left', `${left}px`);
+    }
+
+    function positionOpenNavMenus() {
+      document.querySelectorAll('.nav-region[open]').forEach(positionNavMenu);
+    }
+
+    window.addEventListener('resize', positionOpenNavMenus);
+    positionOpenNavMenus();
   </script>
 </body>
 </html>
