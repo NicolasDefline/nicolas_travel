@@ -29,7 +29,10 @@ jobs:
         with:
           # Publie tout le dépôt; index.html reste à la racine.
           path: "."
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Déployer sur GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
