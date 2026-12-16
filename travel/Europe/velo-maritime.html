@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vélo Maritime : Le Havre-Le Touquet — Itinéraires de voyages</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .maritime-hero {
+      background-image: url("../../images/velo-maritime-fecamp.jpg");
+      background-position: center 48%;
+    }
+    .maritime-map-frame {
+      display: block;
+      width: 100%;
+      height: 650px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .maritime-steps-table {
+      width: 100%;
+      margin-top: 12px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .maritime-steps-table th,
+    .maritime-steps-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: top;
+    }
+    .maritime-steps-table th {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .maritime-budget {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .maritime-budget-line,
+    .maritime-budget-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .maritime-budget-total {
+      margin-top: 8px;
+      padding: 14px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--bg-accent);
+      font-size: 1.05rem;
+    }
+    .maritime-photo-credit {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+    @media (max-width: 680px) {
+      .maritime-steps-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .maritime-map-frame { height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <nav class="nav-links" aria-label="Régions">
+        <a href="../../index.html#voyages">Destinations</a>
+        <details class="nav-region is-current">
+          <summary>Europe</summary>
+          <div class="nav-region-menu">
+            <a href="./norway_bergen.html">Norvège - Bergen</a>
+            <a href="./italie-dolomites.html">Italie - Dolomites</a>
+            <a href="./france-gr54.html">France - GR 54</a>
+            <a href="./france-grtmb.html">France - GR TMB</a>
+            <a href="./irlande.html">Irlande</a>
+            <a href="./ecosse.html">Écosse</a>
+            <a href="./velo-maritime.html" aria-current="page">Vélo Maritime</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Asie</summary>
+          <div class="nav-region-menu">
+            <a href="../Asie/kirghizistan.html">Kirghizstan</a>
+            <a href="../Asie/vietnam.html">Vietnam</a>
+            <a href="../Asie/indonesie.html">Indonésie</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Amérique</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Afrique &amp; Moyen-Orient</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <header class="trip-hero maritime-hero">
+    <div class="hero-overlay"></div>
+    <div class="container trip-hero-content">
+      <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
+      <h1 class="hero-title">Vélo Maritime : Le Havre-Le Touquet</h1>
+      <p class="hero-description">Trois étapes à vélo du Havre au Touquet-Paris-Plage, par Saint-Valery-en-Caux et Ault : environ 260 km le long de la côte normande et picarde.</p>
+    </div>
+  </header>
+
+  <main class="container trip-layout">
+    <aside class="trip-sidebar">
+      <div class="info-box">
+        <h3>Repères du voyage</h3>
+        <ul class="info-list">
+          <li><strong>Dates :</strong> mai 2026</li>
+          <li><strong>Étapes :</strong> 3</li>
+          <li><strong>Distance GPX :</strong> 259,7 km</li>
+          <li><strong>Trajet :</strong> Le Havre → Le Touquet-Paris-Plage</li>
+          <li><strong>Budget renseigné :</strong> 450 €</li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="trip-content">
+      <section id="trajet" class="trip-step maritime-journey">
+        <span class="step-badge">Parcours GPS</span>
+        <iframe class="maritime-map-frame" src="../../carte/velo_maritime_carte.html" title="Carte interactive du parcours du Havre au Touquet" loading="lazy"></iframe>
+        <p><a href="../../carte/velo_maritime_carte.html" target="_blank" rel="noopener noreferrer">Ouvrir la carte dans une nouvelle fenêtre ↗</a></p>
+      </section>
+
+      <section id="detail-etapes" class="trip-step">
+        <span class="step-badge">Détail des étapes</span>
+        <table class="maritime-steps-table">
+          <thead>
+            <tr>
+              <th>Départ</th>
+              <th>Arrivée</th>
+              <th>Distance</th>
+              <th>Cumul</th>
+              <th>Étape</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Le Havre</td><td>Saint-Valery-en-Caux</td><td>92,1 km</td><td>92,1 km</td><td>1</td></tr>
+            <tr><td>Saint-Valery-en-Caux</td><td>Ault</td><td>81,5 km</td><td>173,6 km</td><td>2</td></tr>
+            <tr><td>Ault</td><td>Le Touquet-Paris-Plage</td><td>86,1 km</td><td>259,7 km</td><td>3</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="budget" class="trip-step">
+        <span class="step-badge">Dépenses arrondies à la dizaine d’euros</span>
+        <div class="maritime-budget">
+          <div class="maritime-budget-line"><span>Logement 1</span><strong>140 €</strong></div>
+          <div class="maritime-budget-line"><span>Logement 2</span><strong>120 €</strong></div>
+          <div class="maritime-budget-line"><span>Logement 3</span><strong>130 €</strong></div>
+          <div class="maritime-budget-line"><span>Trains aller-retour</span><strong>60 €</strong></div>
+          <div class="maritime-budget-total"><strong>Total des dépenses renseignées</strong><strong>450 €</strong></div>
+        </div>
+      </section>
+
+      <nav class="trip-pagination">
+        <a href="../../index.html#voyages" class="page-nav-card">
+          <span>&larr; Retour</span>
+          <strong>Toutes les destinations</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <p class="maritime-photo-credit">Image de la côte d’Albâtre : <a href="https://asset-prod.france.fr/Cote_d_albatre_Normandie_Fecamp_4b347f984e.jpg">France.fr</a></p>
+      <nav class="footer-tools" aria-label="Outils">
+        <strong>Outils</strong>
+        <a href="../../outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
+      </nav>
+      <div class="footer-links"><a href="../../index.html">Toutes les destinations</a></div>
+    </div>
+  </footer>
+</body>
+</html>
