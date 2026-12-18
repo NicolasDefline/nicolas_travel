@@ -134,6 +134,28 @@
       white-space: nowrap;
     }
     .budget-section-actions { padding: 6px 0 16px; }
+    .budget-section-note { margin: -4px 0 8px; }
+    .budget-row.has-link { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; }
+    .budget-row input[type="url"] { width: 100%; }
+    .budget-row-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .budget-row-link a { white-space: nowrap; font-size: 0.85rem; }
+    .budget-row-link a[hidden] { display: none; }
+    .budget-section summary::-webkit-details-marker { display: none; }
+    .budget-section summary h2::before {
+      content: "▸";
+      display: inline-block;
+      margin-right: 8px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: transform 0.15s;
+    }
+    .budget-section[open] summary h2::before { transform: rotate(90deg); }
+    .budget-section summary { list-style: none; }
     .budget-other {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -173,7 +195,9 @@
       .budget-summary,
       .budget-other { grid-template-columns: 1fr; }
       .budget-section { padding: 4px 14px; }
-      .budget-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .budget-row,
+      .budget-row.has-link { grid-template-columns: minmax(0, 1fr) auto; }
+      .budget-row-link { grid-column: 1 / -1; grid-row: 2; }
       .budget-row .remove-row { grid-column: 1 / -1; justify-self: start; }
     }
   </style>
@@ -205,19 +229,20 @@
       <div class="budget-total-card"><span>Total / personne</span><output id="person-total">—</output></div>
     </section>
 
-    <details class="budget-section" data-group="transport" open>
+    <details class="budget-section" data-group="transport">
       <summary><h2>Transports</h2><span class="budget-section-total">Total : <output>—</output></span></summary>
       <div class="budget-rows"></div>
       <div class="budget-section-actions"><button type="button" class="add-row">Ajouter une ligne</button></div>
     </details>
 
-    <details class="budget-section" data-group="lodgings" open>
+    <details class="budget-section" data-group="lodgings">
       <summary><h2>Logements</h2><span class="budget-section-total">Total : <output>—</output></span></summary>
+      <p class="budget-note budget-section-note">Indique le total par nuit (pour tout le groupe), avec une ligne par nuit.</p>
       <div class="budget-rows"></div>
       <div class="budget-section-actions"><button type="button" class="add-row">Ajouter une ligne</button></div>
     </details>
 
-    <details class="budget-section" data-group="activities" open>
+    <details class="budget-section" data-group="activities">
       <summary><h2>Activités</h2><span class="budget-section-total">Total : <output>—</output></span></summary>
       <div class="budget-rows"></div>
       <div class="budget-section-actions"><button type="button" class="add-row">Ajouter une ligne</button></div>
@@ -246,8 +271,11 @@
       <nav class="footer-tools" aria-label="Outils">
         <strong>Outils</strong>
         <a href="./calculateur-poids-sac.html">Calculateur poids du sac</a>
-        <a href="./liste-gr.html">Liste des GR</a>
         <a href="./calculateur-budget.html" aria-current="page">Calculateur de budget</a>
+      </nav>
+      <nav class="footer-tools" aria-label="Randonnée">
+        <strong>Randonnée</strong>
+        <a href="./liste-gr.html">Liste des GR</a>
       </nav>
       <div class="footer-links"><a href="../index.html">Toutes les destinations</a></div>
     </div>
@@ -260,6 +288,7 @@
       lodgings: 'Ex. Dublin (1er soir)',
       activities: 'Ex. Visite guidée'
     };
+    const linkGroups = ['transport', 'lodgings'];
     const tripName = document.getElementById('trip-name');
     const travellerCount = document.getElementById('traveller-count');
     const foodCost = document.getElementById('food-cost');
@@ -272,7 +301,7 @@
       return Number.isFinite(value) ? value : 0;
     };
 
-    function addRow(group, label = '', amount = '') {
+    function addRow(group, label = '', amount = '', link = '') {
       const row = document.createElement('div');
       row.className = 'budget-row';
       const labelInput = document.createElement('input');
@@ -297,7 +326,34 @@
         row.remove();
         update();
       });
-      row.append(labelInput, amountInput, remove);
+      if (linkGroups.includes(group)) {
+        row.classList.add('has-link');
+        const linkCell = document.createElement('div');
+        linkCell.className = 'budget-row-link';
+        const linkInput = document.createElement('input');
+        linkInput.type = 'url';
+        linkInput.className = 'row-link';
+        linkInput.placeholder = 'Lien (réservation, site…)';
+        linkInput.value = link;
+        linkInput.setAttribute('aria-label', 'Lien');
+        const open = document.createElement('a');
+        open.target = '_blank';
+        open.rel = 'noopener noreferrer';
+        open.textContent = 'Ouvrir ↗';
+        const syncLink = () => {
+          const value = linkInput.value.trim();
+          const valid = /^https?:\/\/\S+$/i.test(value);
+          open.hidden = !valid;
+          if (valid) open.href = value;
+          else open.removeAttribute('href');
+        };
+        linkInput.addEventListener('input', syncLink);
+        syncLink();
+        linkCell.append(linkInput, open);
+        row.append(labelInput, linkCell, amountInput, remove);
+      } else {
+        row.append(labelInput, amountInput, remove);
+      }
       sectionFor(group).querySelector('.budget-rows').append(row);
       return labelInput;
     }
@@ -306,8 +362,12 @@
       const state = { n: tripName.value, p: travellerCount.value, f: foodCost.value, o: otherCost.value };
       groups.forEach(group => {
         state[group] = [...sectionFor(group).querySelectorAll('.budget-row')]
-          .map(row => [row.querySelector('.row-label').value, row.querySelector('.row-amount').value])
-          .filter(([label, amount]) => label !== '' || amount !== '');
+          .map(row => {
+            const values = [row.querySelector('.row-label').value, row.querySelector('.row-amount').value];
+            const link = row.querySelector('.row-link')?.value ?? '';
+            return link ? [...values, link] : values;
+          })
+          .filter(values => values.some(value => value !== ''));
       });
       return state;
     }
@@ -353,7 +413,7 @@
           state = null;
         }
       }
-      const text = value => (typeof value === 'string' ? value.slice(0, 200) : '');
+      const text = value => (typeof value === 'string' ? value.slice(0, 500) : '');
       tripName.value = text(state?.n);
       travellerCount.value = text(state?.p) || '1';
       foodCost.value = text(state?.f);
@@ -361,7 +421,7 @@
       groups.forEach(group => {
         sectionFor(group).querySelector('.budget-rows').replaceChildren();
         const rows = Array.isArray(state?.[group]) ? state[group].slice(0, 100) : [];
-        if (rows.length) rows.forEach(row => Array.isArray(row) && addRow(group, text(row[0]), text(row[1])));
+        if (rows.length) rows.forEach(row => Array.isArray(row) && addRow(group, text(row[0]), text(row[1]), text(row[2])));
         else addRow(group);
       });
       update();
