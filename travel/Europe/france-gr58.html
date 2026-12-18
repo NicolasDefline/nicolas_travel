@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>France : GR 58 — Tour du Queyras — Itinéraires de voyages</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .gr58-hero {
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Col_Agnel_depuis_le_flanc_du-pic-de-Caramantran-Queyras-DSC_0787.jpg/1920px-Col_Agnel_depuis_le_flanc_du-pic-de-Caramantran-Queyras-DSC_0787.jpg');
+      background-position: center 54%;
+    }
+    .gr58-page {
+      padding-top: 56px;
+      padding-bottom: 80px;
+    }
+    .gr58-page .trip-content { max-width: none; }
+    .gr58-duration {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .gr58-duration select,
+    .gr58-table input {
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: inherit;
+    }
+    .gr58-duration select { min-width: 150px; }
+    .gr58-table-wrap { overflow-x: auto; }
+    .gr58-table {
+      width: 100%;
+      min-width: 1180px;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+    }
+    .gr58-table th,
+    .gr58-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .gr58-table th {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .gr58-table input {
+      max-width: 190px;
+      padding: 7px 8px;
+    }
+    .gr58-table input[type="number"] { width: 90px; text-align: right; }
+    .gr58-table input[type="text"] { width: 82px; text-align: center; }
+    .gr58-table input[type="url"] { width: 175px; }
+    .gr58-table .cumulative-column {
+      min-width: 125px;
+      padding-right: 16px;
+      padding-left: 16px;
+    }
+    .gr58-table .accommodation-link-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .gr58-table .accommodation-link-cell a[hidden] { display: none; }
+    .gr58-totals {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .gr58-total {
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--bg-accent);
+    }
+    .gr58-total span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .gr58-total strong { display: block; margin-top: 4px; }
+    .gr58-other-costs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      margin: 16px 0;
+    }
+    .gr58-other-costs label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .gr58-other-costs input {
+      width: 130px;
+      min-width: 0;
+      padding: 7px 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: inherit;
+      text-align: right;
+    }
+    .gr58-note {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .gr58-sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding-left: 20px;
+    }
+    @media (max-width: 720px) {
+      .gr58-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gr58-other-costs { grid-template-columns: 1fr; }
+      .gr58-other-costs label { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <nav class="nav-links" aria-label="Régions">
+        <a href="../../index.html#voyages">Destinations</a>
+        <details class="nav-region is-current">
+          <summary>Europe</summary>
+          <div class="nav-region-menu">
+            <a href="./norway_bergen.html">Norvège - Bergen</a>
+            <a href="./italie-dolomites.html">Italie - Dolomites</a>
+            <a href="./france-gr52.html">France - GR 52</a>
+            <a href="./france-gr54.html">France - GR 54</a>
+            <a href="./france-gr58.html" aria-current="page">France - GR 58</a>
+            <a href="./france-grtmb.html">France - GR TMB</a>
+            <a href="./irlande.html">Irlande</a>
+            <a href="./ecosse.html">Écosse</a>
+            <a href="./velo-maritime.html">Vélo Maritime</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Asie</summary>
+          <div class="nav-region-menu">
+            <a href="../Asie/kirghizistan.html">Kirghizstan</a>
+            <a href="../Asie/vietnam.html">Vietnam</a>
+            <a href="../Asie/indonesie.html">Indonésie</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Amérique</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Afrique &amp; Moyen-Orient</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <header class="trip-hero gr58-hero">
+    <div class="hero-overlay"></div>
+    <div class="container trip-hero-content">
+      <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
+      <h1 class="hero-title">France : GR 58 — Tour du Queyras</h1>
+      <p class="hero-description">Une boucle autour du Queyras au départ de Ceillac, à choisir en 4 ou 5 jours.</p>
+    </div>
+  </header>
+
+  <main class="container gr58-page">
+    <article class="trip-content">
+      <section id="itineraire" class="trip-step">
+        <span class="step-badge">Deux variantes</span>
+        <div class="gr58-totals" aria-live="polite">
+          <div class="gr58-total"><span>Distance / jour</span><strong id="distance-per-day">—</strong></div>
+          <div class="gr58-total"><span>D+ / jour</span><strong id="ascent-per-day">—</strong></div>
+          <div class="gr58-total"><span>Temps moyen / jour</span><strong id="average-time-per-day">—</strong></div>
+          <div class="gr58-total"><span>Budget total / personne</span><strong id="budget-total-summary">—</strong></div>
+        </div>
+        <h2>Itinéraire et budget dynamique</h2>
+        <div class="gr58-duration">
+          <label for="duration-select"><strong>Durée du parcours</strong></label>
+          <select id="duration-select">
+            <option value="4" selected>4 jours (hébergements réservés)</option>
+            <option value="5">5 jours</option>
+          </select>
+        </div>
+        <div class="gr58-table-wrap">
+          <table class="gr58-table">
+            <thead>
+              <tr>
+                <th scope="col">Étape</th>
+                <th scope="col">Départ</th>
+                <th scope="col">Arrivée</th>
+                <th scope="col">Km (étape)</th>
+                <th scope="col" class="cumulative-column">Km (cumulé)</th>
+                <th scope="col">D+</th>
+                <th scope="col">D−</th>
+                <th scope="col">Durée</th>
+                <th scope="col">Prix / nuit / personne (€)</th>
+                <th scope="col">Lien hébergement</th>
+              </tr>
+            </thead>
+            <tbody id="itinerary-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="budget" class="trip-step">
+        <span class="step-badge">Autres dépenses</span>
+        <h2>Autres frais</h2>
+        <p class="gr58-note">Montants à saisir par personne pour l’ensemble du séjour.</p>
+        <div class="gr58-other-costs">
+          <label for="transport-cost"><strong>Transport A/R (€)</strong><input id="transport-cost" type="number" min="0" step="1" aria-label="Coût du transport aller-retour par personne en euros" placeholder="À renseigner"></label>
+          <label for="other-lodging-cost"><strong>Autres logements (€)</strong><input id="other-lodging-cost" type="number" min="0" step="1" aria-label="Coût des autres logements par personne en euros" placeholder="À renseigner"></label>
+          <label for="food-cost"><strong>Nourriture (€)</strong><input id="food-cost" type="number" min="0" step="1" aria-label="Coût de la nourriture par personne en euros" placeholder="À renseigner"></label>
+          <label for="traveller-count"><strong>Nombre de personnes</strong><input id="traveller-count" type="number" min="1" step="1" value="1" aria-label="Nombre de personnes"></label>
+        </div>
+        <p><strong>Total pour le groupe :</strong> <output id="budget-group" aria-live="polite">—</output></p>
+      </section>
+
+      <section id="sources" class="trip-step">
+        <span class="step-badge">Préparation</span>
+        <h2>Liens utiles</h2>
+        <ul class="gr58-sources">
+          <li><a href="https://gr-go.fr/blog/gr58-tour-du-queyras-en-5-jours/" target="_blank" rel="noopener noreferrer">Le Tour du Queyras en 5 jours (GR-Go)</a></li>
+          <li><a href="https://gr-go.fr/abonnements-gr58-tour-du-queyras/" target="_blank" rel="noopener noreferrer">Détail des étapes du GR 58 (GR-Go)</a></li>
+          <li><a href="https://www.gr-infos.com/divers/ign/gr58.jpg" target="_blank" rel="noopener noreferrer">Carte topographique IGN du GR 58 (GR-Infos)</a></li>
+          <li><a href="https://lacompagniedescartes.fr/cdn/shop/files/topoguide-de-randonnee-tour-du-queyras-gr58-ffr-guide-de-randonnee-ffr-federation-francaise-de-randonnee-870896.jpg?v=1717780057&amp;width=900" target="_blank" rel="noopener noreferrer">Carte du topoguide FFRandonnée GR 58</a></li>
+        </ul>
+      </section>
+
+      <nav class="trip-pagination">
+        <a href="../../index.html#voyages" class="page-nav-card">
+          <span>&larr; Retour</span>
+          <strong>Toutes les destinations</strong>
+        </a>
+        <a href="./france-grtmb.html" class="page-nav-card text-right">
+          <span>Autre itinéraire en France &rarr;</span>
+          <strong>GR TMB — Tour du Mont-Blanc</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <nav class="footer-tools" aria-label="Outils">
+        <strong>Outils</strong>
+        <a href="../../outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
+      </nav>
+      <div class="footer-links"><a href="../../index.html">Toutes les destinations</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const itineraries = {
+      4: {
+        days: [
+          { from: 'Ceillac', to: 'Refuge Agnel', distance: 24, cumulative: 24, ascent: 1980, descent: 1060, duration: '8h00', price: 60, link: 'https://www.montourduqueyras.fr/fr/il4-refuge_i38275-refuge-agnel.aspx' },
+          { from: 'Refuge Agnel', to: 'Abriès (Gîte Ancolie Bleue)', distance: 26, cumulative: 50, ascent: 1170, descent: 2170, duration: '7h30', price: 62 },
+          { from: 'Abriès', to: 'Brunissard (La Teppio)', distance: 35, cumulative: 84, ascent: 2330, descent: 2230, duration: '11h30', price: 50, link: 'https://teppio.fr/' },
+          { from: 'Brunissard', to: 'Ceillac', distance: 27, cumulative: 111, ascent: 2030, descent: 2060, duration: '8h35' }
+        ]
+      },
+      5: {
+        days: [
+          { from: 'Ceillac', to: 'Refuge Agnel', distance: 24, cumulative: 24, ascent: 1980, descent: 1060, duration: '8h00', price: 56, link: 'https://www.montourduqueyras.fr/fr/il4-refuge_i38275-refuge-agnel.aspx' },
+          { from: 'Refuge Agnel', to: 'Abriès', distance: 26, cumulative: 50, ascent: 1170, descent: 2170, duration: '7h30', price: 83, link: 'https://lequeyras.com/offres/ledelweiss-abries-ristolas-fr-3263196/' },
+          { from: 'Abriès', to: 'Souliers', distance: 30, cumulative: 80, ascent: 2014, descent: 1734, duration: '9h10', price: 60, link: 'https://www.montourduqueyras.fr/fr/il4-refuge_i38266-le-grand-rochebrune.aspx' },
+          { from: 'Souliers', to: 'Refuge de Furfande', distance: 18, cumulative: 98, ascent: 1428, descent: 1026, duration: '5h40', price: 60, link: 'https://www.refugedefurfande.com/reservation' },
+          { from: 'Refuge de Furfande', to: 'Ceillac', distance: 17, cumulative: 115, ascent: 1073, descent: 1693, duration: '5h15' }
+        ]
+      }
+    };
+
+    const budgetValues = {
+      4: { prices: {}, links: {} },
+      5: { prices: {}, links: {} }
+    };
+    const durationValues = { 4: {}, 5: {} };
+    const durationSelect = document.getElementById('duration-select');
+    const itineraryRows = document.getElementById('itinerary-rows');
+    const transportCost = document.getElementById('transport-cost');
+    const otherLodgingCost = document.getElementById('other-lodging-cost');
+    const foodCost = document.getElementById('food-cost');
+    const travellerCount = document.getElementById('traveller-count');
+    const formatDistance = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 1 })} km`;
+    const formatMeters = value => `${value.toLocaleString('fr-FR')} m`;
+    const formatMoney = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} €`;
+
+    function updateAverageWalkingTime() {
+      const durationInputs = [...itineraryRows.querySelectorAll('[data-duration-index]')];
+      const durations = durationInputs.map(input => {
+        const match = input.value.trim().match(/^(\d{1,2})h([0-5]\d)$/);
+        return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+      });
+
+      if (!durations.length || durations.some(duration => duration === null)) {
+        document.getElementById('average-time-per-day').textContent = '—';
+        return;
+      }
+
+      const average = Math.round(durations.reduce((sum, duration) => sum + duration, 0) / durations.length);
+      const hours = Math.floor(average / 60);
+      const minutes = average % 60;
+      document.getElementById('average-time-per-day').textContent = `${hours}h${String(minutes).padStart(2, '0')}`;
+    }
+
+    function updateBudget() {
+      const duration = durationSelect.value;
+      const state = budgetValues[duration];
+      const priceInputs = [...itineraryRows.querySelectorAll('[data-price-index]')];
+      const lodgingTotal = priceInputs.reduce((sum, input) => sum + (input.valueAsNumber || 0), 0);
+      const transport = transportCost.valueAsNumber || 0;
+      const otherLodging = otherLodgingCost.valueAsNumber || 0;
+      const food = foodCost.valueAsNumber || 0;
+      const travellers = Math.max(1, travellerCount.valueAsNumber || 1);
+      const totalPerPerson = lodgingTotal + transport + otherLodging + food;
+
+      document.getElementById('budget-total-summary').textContent = formatMoney(totalPerPerson);
+      document.getElementById('budget-group').textContent = formatMoney(totalPerPerson * travellers);
+      priceInputs.forEach(input => {
+        state.prices[input.dataset.priceIndex] = input.value;
+      });
+    }
+
+    function updateAccommodationLinks() {
+      itineraryRows.querySelectorAll('[data-link-index]').forEach(input => {
+        const link = input.parentElement.querySelector('a');
+        const value = input.value.trim();
+        const validHttpUrl = /^https?:\/\/\S+$/i.test(value);
+        link.hidden = !validHttpUrl;
+        if (validHttpUrl) link.href = value;
+        else link.removeAttribute('href');
+        budgetValues[durationSelect.value].links[input.dataset.linkIndex] = value;
+      });
+    }
+
+    function renderPage() {
+      const duration = durationSelect.value;
+      const days = itineraries[duration].days;
+
+      itineraryRows.innerHTML = days.map((day, index) => {
+        const hasLodging = index < days.length - 1;
+        const lodgingCells = hasLodging
+          ? `<td><input type="number" data-price-index="${index}" aria-label="Prix de la nuit ${index + 1} à ${day.to}, par personne" min="0" step="0.01" placeholder="À renseigner"></td>
+            <td>
+              <div class="accommodation-link-cell">
+                <input type="url" data-link-index="${index}" aria-label="Lien hébergement nuit ${index + 1} à ${day.to}" placeholder="Coller une URL">
+                <a href="#" target="_blank" rel="noopener noreferrer" hidden>Ouvrir</a>
+              </div>
+            </td>`
+          : '<td>—</td><td>—</td>';
+        return `
+          <tr>
+            <th scope="row">${index + 1}</th>
+            <td>${day.from}</td>
+            <td>${day.to}</td>
+            <td>${formatDistance(day.distance)}</td>
+            <td class="cumulative-column">${formatDistance(day.cumulative)}</td>
+            <td>+${formatMeters(day.ascent)}</td>
+            <td>-${formatMeters(day.descent)}</td>
+            <td><input type="text" data-duration-index="${index}" aria-label="Durée du jour ${index + 1}, format 0h00" pattern="[0-9]{1,2}h[0-5][0-9]" placeholder="0h00"></td>
+            ${lodgingCells}
+          </tr>
+        `;
+      }).join('');
+
+      itineraryRows.querySelectorAll('[data-duration-index]').forEach(input => {
+        const index = input.dataset.durationIndex;
+        input.value = durationValues[duration][index] ?? days[index].duration ?? '';
+        input.addEventListener('input', () => {
+          durationValues[duration][index] = input.value;
+          updateAverageWalkingTime();
+        });
+      });
+      itineraryRows.querySelectorAll('[data-link-index]').forEach(input => {
+        const index = input.dataset.linkIndex;
+        input.value = budgetValues[duration].links[index] ?? days[index].link ?? '';
+        input.addEventListener('input', updateAccommodationLinks);
+      });
+      itineraryRows.querySelectorAll('[data-price-index]').forEach(input => {
+        const index = input.dataset.priceIndex;
+        input.value = budgetValues[duration].prices[index] ?? days[index].price ?? '';
+        input.addEventListener('input', updateBudget);
+      });
+
+      const totalAscent = days.reduce((total, day) => total + day.ascent, 0);
+      document.getElementById('distance-per-day').textContent = formatDistance(days[days.length - 1].cumulative / days.length);
+      document.getElementById('ascent-per-day').textContent = formatMeters(Math.round(totalAscent / days.length));
+      updateAverageWalkingTime();
+      updateBudget();
+      updateAccommodationLinks();
+    }
+
+    durationSelect.addEventListener('change', renderPage);
+    transportCost.addEventListener('input', updateBudget);
+    otherLodgingCost.addEventListener('input', updateBudget);
+    foodCost.addEventListener('input', updateBudget);
+    travellerCount.addEventListener('input', updateBudget);
+    renderPage();
+  </script>
+  <script>
+    const navRegions = document.querySelectorAll('.nav-region');
+    navRegions.forEach(region => {
+      region.querySelector('summary').addEventListener('click', () => {
+        navRegions.forEach(other => {
+          if (other !== region) other.open = false;
+        });
+      });
+
+      region.addEventListener('toggle', () => {
+        if (!region.open) return;
+
+        const navbar = document.querySelector('.navbar');
+        const summary = region.querySelector('summary');
+        const menu = region.querySelector('.nav-region-menu');
+        const navbarRect = navbar.getBoundingClientRect();
+        const summaryRect = summary.getBoundingClientRect();
+        let left = summaryRect.left;
+        const menuWidth = menu.offsetWidth || 190;
+
+        if (left + menuWidth > window.innerWidth - 12) left = window.innerWidth - menuWidth - 12;
+        if (left < 12) left = 12;
+
+        region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
+        region.style.setProperty('--nav-menu-left', `${left}px`);
+      });
+    });
+  </script>
+</body>
+</html>
