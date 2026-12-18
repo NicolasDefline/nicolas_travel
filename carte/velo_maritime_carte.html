@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Carte Vélo Maritime</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     html, body, #map { width: 100%; height: 100%; margin: 0; }
-    body { font-family: Inter, system-ui, sans-serif; }
+    body { font-family: Inter,system-ui,sans-serif; }
     #map { background: #dcecf2; }
     .route-legend { padding: 9px 11px; border: 1px solid #d5dfdc; border-radius: 8px; background: rgba(255,255,255,.94); color: #1f2421; box-shadow: 0 1px 5px rgba(0,0,0,.2); font-size: 13px; line-height: 1.5; }
     .route-legend-row { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
     .route-swatch { width: 19px; height: 4px; border-radius: 3px; }
-    .leaflet-popup-content { font: 14px/1.45 Inter, system-ui, sans-serif; }
-    .region-label { color: #708078; font: 600 12px/1.2 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 1px 0 #f7f4ec, 1px 0 0 #f7f4ec, 0 -1px 0 #f7f4ec, -1px 0 0 #f7f4ec; }
-    .sea-label { color: #548192; font: italic 14px/1.2 Georgia, serif; white-space: nowrap; }
+    .leaflet-popup-content { font: 14px/1.45 Inter,system-ui,sans-serif; }
+    .region-label { color: #708078; font: 600 12px/1.2 Inter,system-ui,sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 1px 0 #f7f4ec, 1px 0 0 #f7f4ec, 0 -1px 0 #f7f4ec, -1px 0 0 #f7f4ec; }
+    .sea-label { color: #548192; font: italic 14px/1.2 Inter,system-ui,sans-serif; white-space: nowrap; }
   </style>
 </head>
 <body>

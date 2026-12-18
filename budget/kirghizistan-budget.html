@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
 <title>Simulateur de budget — Kirghizstan</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{--bg:#faf8f4;--fg:#1f2a2e;--mut:#5d6b70;--card:#fff;--bd:#e0dcd2;--ac:#c2410c;--ac2:#0f766e;--lake:#9fd3e6;--land:#efe9da;--ne:#f6f3ec}
 @media(prefers-color-scheme:dark){:root{--bg:#14191b;--fg:#e8ecec;--mut:#9aa8ac;--card:#1d2427;--bd:#303b3f;--ac:#fb923c;--ac2:#5eead4;--lake:#1e4a5a;--land:#2b332f;--ne:#1a2022}}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,serif;padding:12px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif;padding:12px}
 h2{font-size:1.2rem;margin:1.2em 0 .5em;border-bottom:2px solid var(--ac);padding-bottom:.2em}
 .mut{color:var(--mut);font-size:.88rem}.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
 .ov{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:left}td.r,th.r{text-align:right;white-space:nowrap}
 .sim{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}.sim>div{flex:1 1 150px}
-label{display:block;font:.82rem system-ui,sans-serif;color:var(--mut)}input,select,button{font:1rem system-ui,sans-serif;padding:5px 6px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg);box-sizing:border-box}
+label{display:block;font:.82rem Inter,system-ui,sans-serif;color:var(--mut)}input,select,button{font:1rem Inter,system-ui,sans-serif;padding:5px 6px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg);box-sizing:border-box}
 .sim input,.sim select{width:100%}td input{width:72px;text-align:right}button{cursor:pointer}
-.tot{font:700 1.2rem system-ui,sans-serif;color:var(--ac)}
+.tot{font:700 1.2rem Inter,system-ui,sans-serif;color:var(--ac)}
 svg{width:100%;height:auto;display:block;background:var(--ne);border:1px solid var(--bd);border-radius:10px}
-.mk{cursor:pointer}.mk circle{fill:var(--ac);stroke:#fff;stroke-width:1.5}.mk text{fill:#fff;font:700 10px system-ui,sans-serif;text-anchor:middle;pointer-events:none}
-.lb{fill:var(--fg);font:600 12px system-ui,sans-serif;paint-order:stroke;stroke:var(--land);stroke-width:3px}.nb{fill:var(--mut);font:600 11px system-ui,sans-serif;letter-spacing:2px;opacity:.6}.ct{fill:var(--mut);font:10px system-ui,sans-serif}
+.mk{cursor:pointer}.mk circle{fill:var(--ac);stroke:#fff;stroke-width:1.5}.mk text{fill:#fff;font:700 10px Inter,system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+.lb{fill:var(--fg);font:600 12px Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--land);stroke-width:3px}.nb{fill:var(--mut);font:600 11px Inter,system-ui,sans-serif;letter-spacing:2px;opacity:.6}.ct{fill:var(--mut);font:10px Inter,system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -47,4 +47,4 @@ function pre(){var k=+$("pre").value;$("pu1").value=DEF.hb[k];$("pu2").value=DEF
 $("pre").addEventListener("change",pre);
 $("rz").onclick=function(){ROWS.forEach(function(r,i){$("pu"+i).value=r[2];$("q"+i).value=r[3]});$("p").value=2;$("im").value=10;$("pre").value=1;calc()};
 T.addEventListener("input",calc);$("p").addEventListener("input",calc);$("im").addEventListener("input",calc);calc();
-</script><footer style="margin-top:18px;padding-top:12px;border-top:1px solid var(--bd);color:var(--mut);font:13px/1.5 system-ui,sans-serif"><strong style="display:block;margin-bottom:6px;color:var(--fg)">Outils</strong><nav aria-label="Outils" style="display:flex;flex-wrap:wrap;gap:6px 16px"><a href="../outil/calculateur-poids-sac.html" target="_blank" rel="noopener" style="color:var(--fg)">Calculateur poids du sac</a></nav></footer></body></html>
+</script><footer style="margin-top:18px;padding-top:12px;border-top:1px solid var(--bd);color:var(--mut);font:13px/1.5 Inter,system-ui,sans-serif"><strong style="display:block;margin-bottom:6px;color:var(--fg)">Outils</strong><nav aria-label="Outils" style="display:flex;flex-wrap:wrap;gap:6px 16px"><a href="../outil/calculateur-poids-sac.html" target="_blank" rel="noopener" style="color:var(--fg)">Calculateur poids du sac</a></nav></footer></body></html>

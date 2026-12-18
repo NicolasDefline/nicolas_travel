@@ -1,9 +1,9 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carte des étapes — Norvège (7 logements)</title>
 <style>
 :root{--bg:#fff;--fg:#1f2430;--mut:#667085;--sea:#cfe4f5;--land:#f3efe4;--bd:#d7dbe2;--card:#f5f6f8;--van:#0f766e;--ab:#c2410c;--tr:#7c3aed;--ai:#2563eb;--car:#334155}
 @media(prefers-color-scheme:dark){:root{--bg:#161a22;--fg:#e8eaf0;--mut:#9aa3b2;--sea:#142638;--land:#26302f;--bd:#333b49;--card:#1f2530;--van:#2dd4bf;--ab:#fb923c;--tr:#a78bfa;--ai:#60a5fa;--car:#cbd5e1}}
-*{box-sizing:border-box}body{margin:0;padding:12px;background:var(--bg);color:var(--fg);font:14px/1.45 Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;padding:12px;background:var(--bg);color:var(--fg);font:14px/1.45 Inter,system-ui,sans-serif}
 h1{font-size:18px;margin:0 0 2px}.sub{color:var(--mut);font-size:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 button{font:inherit;padding:6px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
@@ -60,4 +60,4 @@ function sel(i,keep){if(!keep)cur=cur==i?-1:i;$('#map').firstChild.classList.tog
 function setView(v){view=v;$('#v0').classList.toggle('on',!v);$('#v1').classList.toggle('on',!!v);draw()}
 $('#v0').onclick=()=>setView(0);$('#v1').onclick=()=>setView(1);
 strip();list();draw();
-</script><footer style="margin-top:16px;padding:12px 0;border-top:1px solid var(--bd);font:13px/1.5 Arial,sans-serif;color:var(--mut)"><strong style="display:block;margin-bottom:6px;color:var(--fg)">Outils</strong><nav aria-label="Outils" style="display:flex;flex-wrap:wrap;gap:6px 16px"><a href="../outil/calculateur-poids-sac.html" target="_blank" rel="noopener" style="color:var(--fg)">Calculateur poids du sac</a></nav></footer></body></html>
+</script><footer style="margin-top:16px;padding:12px 0;border-top:1px solid var(--bd);font:13px/1.5 Inter,system-ui,sans-serif;color:var(--mut)"><strong style="display:block;margin-bottom:6px;color:var(--fg)">Outils</strong><nav aria-label="Outils" style="display:flex;flex-wrap:wrap;gap:6px 16px"><a href="../outil/calculateur-poids-sac.html" target="_blank" rel="noopener" style="color:var(--fg)">Calculateur poids du sac</a></nav></footer></body></html>
