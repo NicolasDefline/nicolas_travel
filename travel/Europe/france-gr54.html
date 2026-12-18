@@ -39,47 +39,40 @@
     .gr54-table-wrap { overflow-x: auto; }
     .gr54-table {
       width: 100%;
+      min-width: 1180px;
       border-collapse: collapse;
       margin: 12px 0 20px;
     }
-    .gr54-table { min-width: 1080px; }
     .gr54-table th,
-    .gr54-table td,
-    .gr54-table tfoot th,
-    .gr54-table tfoot td {
+    .gr54-table td {
       padding: 9px 8px;
       border-bottom: 1px solid var(--border-color);
       text-align: left;
       vertical-align: middle;
+      white-space: nowrap;
     }
     .gr54-table th {
       color: var(--text-muted);
       font-size: 0.82rem;
     }
     .gr54-table input {
-      max-width: 180px;
+      max-width: 190px;
       padding: 7px 8px;
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      background: var(--bg-page);
-      color: var(--text-main);
-      font: inherit;
     }
-    .gr54-table input[type="number"] { width: 110px; text-align: right; }
-    .gr54-table input[type="text"] { width: 86px; text-align: center; }
-    .gr54-table input[type="url"] { width: 165px; }
+    .gr54-table input[type="number"] { width: 90px; text-align: right; }
+    .gr54-table input[type="text"] { width: 82px; text-align: center; }
+    .gr54-table input[type="url"] { width: 175px; }
     .gr54-table .cumulative-column {
       min-width: 125px;
       padding-right: 16px;
       padding-left: 16px;
-      white-space: nowrap;
     }
-    .gr54-table .ascent-column {
-      min-width: 110px;
-      padding-right: 16px;
-      padding-left: 16px;
-      white-space: nowrap;
+    .gr54-table .accommodation-link-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
+    .gr54-table .accommodation-link-cell a[hidden] { display: none; }
     .gr54-totals {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -193,29 +186,30 @@
       <section id="itineraire" class="trip-step">
         <span class="step-badge">Deux variantes</span>
         <div class="gr54-totals" aria-live="polite">
-          <div class="gr54-total"><span>Distance / jour</span><strong id="distance-per-day">18,7 km</strong></div>
-          <div class="gr54-total"><span>D+ / jour</span><strong id="ascent-per-day">1 433 m</strong></div>
-          <div class="gr54-total"><span>Temps moyen / jour</span><strong id="average-time-per-day">6h38</strong></div>
-          <div class="gr54-total"><span>Budget total / personne</span><strong id="budget-total-summary">À renseigner</strong></div>
+          <div class="gr54-total"><span>Distance / jour</span><strong id="distance-per-day">—</strong></div>
+          <div class="gr54-total"><span>D+ / jour</span><strong id="ascent-per-day">—</strong></div>
+          <div class="gr54-total"><span>Temps moyen / jour</span><strong id="average-time-per-day">—</strong></div>
+          <div class="gr54-total"><span>Budget total / personne</span><strong id="budget-total-summary">—</strong></div>
         </div>
         <h2>Itinéraire et budget dynamique</h2>
         <div class="gr54-duration">
           <label for="duration-select"><strong>Durée du parcours</strong></label>
           <select id="duration-select">
-            <option value="10" selected>10 jours</option>
-            <option value="7">7 jours</option>
+            <option value="7" selected>7 jours</option>
+            <option value="10">10 jours</option>
           </select>
         </div>
         <div class="gr54-table-wrap">
           <table class="gr54-table">
             <thead>
               <tr>
-                <th scope="col">Jour</th>
+                <th scope="col">Étape</th>
                 <th scope="col">Départ</th>
                 <th scope="col">Arrivée</th>
-                <th scope="col">Longueur</th>
-                <th scope="col" class="cumulative-column">Cumul</th>
-                <th scope="col" class="ascent-column">D+</th>
+                <th scope="col">Km (étape)</th>
+                <th scope="col" class="cumulative-column">Km (cumulé)</th>
+                <th scope="col">D+</th>
+                <th scope="col" class="cumulative-column">D+ (cumulé)</th>
                 <th scope="col">Durée</th>
                 <th scope="col">Prix / nuit / personne (€)</th>
                 <th scope="col">Lien hébergement</th>
@@ -236,7 +230,7 @@
           <label for="food-cost"><strong>Nourriture (€)</strong><input id="food-cost" type="number" min="0" step="1" aria-label="Coût de la nourriture par personne en euros" placeholder="À renseigner"></label>
           <label for="traveller-count"><strong>Nombre de personnes</strong><input id="traveller-count" type="number" min="1" step="1" value="1" aria-label="Nombre de personnes"></label>
         </div>
-        <p><strong>Total pour le groupe :</strong> <output id="budget-group" aria-live="polite">À renseigner</output></p>
+        <p><strong>Total pour le groupe :</strong> <output id="budget-group" aria-live="polite">—</output></p>
       </section>
 
       <section id="sources" class="trip-step">
@@ -245,8 +239,8 @@
         <ul class="gr54-sources">
           <li><a href="https://www.mongr.fr/trouver-prochaine-randonnee/parcours/gr-54-tour-de-l-oisans-et-des-ecrins" target="_blank" rel="noopener noreferrer">Présentation du GR 54 sur MonGR</a></li>
           <li><a href="https://gr-go.fr/grande-randonnee/gr54-tour-de-l-oisans-et-des-ecrins/" target="_blank" rel="noopener noreferrer">Présentation du Tour de l’Oisans et des Écrins sur GR-Go</a></li>
-          <li><a href="https://gr-go.fr/blog/gr54-en-10-jours/" target="_blank" rel="noopener noreferrer">Construire le GR 54 en 10 jours (GR-Go)</a></li>
           <li><a href="https://gr-go.fr/blog/gr54-en-7-jours/" target="_blank" rel="noopener noreferrer">Construire le GR 54 en 7 jours (GR-Go)</a></li>
+          <li><a href="https://gr-go.fr/blog/gr54-en-10-jours/" target="_blank" rel="noopener noreferrer">Construire le GR 54 en 10 jours (GR-Go)</a></li>
           <li><a href="https://www.toporando.fr/gr54-tour-des-ecrins/" target="_blank" rel="noopener noreferrer">Variante 7 jours sur TopoRando</a></li>
         </ul>
       </section>
@@ -256,9 +250,9 @@
           <span>&larr; Retour</span>
           <strong>Toutes les destinations</strong>
         </a>
-        <a href="./italie-dolomites.html" class="page-nav-card text-right">
-          <span>Autre itinéraire en Europe &rarr;</span>
-          <strong>Italie - Dolomites</strong>
+        <a href="./france-grtmb.html" class="page-nav-card text-right">
+          <span>Autre itinéraire en France &rarr;</span>
+          <strong>GR TMB — Tour du Mont-Blanc</strong>
         </a>
       </nav>
     </article>
@@ -277,40 +271,38 @@
 
   <script>
     const itineraries = {
-      10: {
-        totalAscent: 14329,
+      7: {
         days: [
-          { from: "Le Bourg d'Oisans", to: 'Besse', distance: 23.6, cumulative: 23.6, ascent: 1964, duration: '08:20:00' },
-          { from: 'Besse', to: "Villar d'Arêne", distance: 19.9, cumulative: 43.5, ascent: 1404, duration: '06:55:00' },
-          { from: "Villar d'Arêne", to: 'Le Monetier-les-bains', distance: 20.4, cumulative: 63.9, ascent: 965, duration: '06:05:00' },
-          { from: 'Le Monetier-les-bains', to: 'Vallouise', distance: 19.3, cumulative: 83.2, ascent: 1073, duration: '06:15:00' },
-          { from: 'Vallouise', to: 'Refuge du Pré de la Chaumette', distance: 24.8, cumulative: 108.0, ascent: 1939, duration: '08:35:00' },
-          { from: 'Refuge du Pré de la Chaumette', to: 'Refuge du Clot Xavier Blanc', distance: 18.2, cumulative: 126.2, ascent: 1341, duration: '06:40:00' },
-          { from: 'Refuge du Clot Xavier Blanc', to: 'Refuge des Souffles', distance: 16.9, cumulative: 143.1, ascent: 1267, duration: '05:40:00' },
-          { from: 'Refuge des Souffles', to: 'Le Désert en Valjouffrey', distance: 11.1, cumulative: 154.1, ascent: 846, duration: '04:25:00' },
-          { from: 'Le Désert en Valjouffrey', to: 'Refuge de la Muzelle', distance: 16.2, cumulative: 170.3, ascent: 2263, duration: '07:45:00' },
-          { from: 'Refuge de la Muzelle', to: "Le Bourg d'Oisans", distance: 16.9, cumulative: 187.1, ascent: 1267, duration: '05:40:00' }
+          { from: "Le Bourg d'Oisans", to: 'Besse', distance: 23.6, cumulative: 23.6, ascent: 1964, duration: '8h20' },
+          { from: 'Besse', to: 'Arsine', distance: 22.6, cumulative: 46.2, ascent: 1539, duration: '6h15' },
+          { from: 'Arsine', to: 'Vallouise', distance: 37.1, cumulative: 83.2, ascent: 1903, duration: '9h50' },
+          { from: 'Vallouise', to: 'Refuge du Pré de la Chaumette', distance: 24.8, cumulative: 108.0, ascent: 1939, duration: '7h05', price: 54, link: 'https://refugepredelachaumette.ffcam.fr/reservation.html' },
+          { from: 'Refuge du Pré de la Chaumette', to: 'La Chapelle en Valgaudémar', distance: 25.3, cumulative: 133.4, ascent: 1524, duration: '7h15' },
+          { from: 'La Chapelle en Valgaudémar', to: 'Le Désert en Valjouffrey', distance: 20.8, cumulative: 154.1, ascent: 1930, duration: '6h45', price: 51, link: 'https://gite-etape-arias-desert-valjouffrey-gr54.fr/contact-2/' },
+          { from: 'Le Désert en Valjouffrey', to: "Le Bourg d'Oisans", distance: 34.9, cumulative: 189.0, ascent: 2962, duration: '11h15' }
         ]
       },
-      7: {
-        totalAscent: 13761,
+      10: {
         days: [
-          { from: "Le Bourg d'Oisans", to: 'Besse', distance: 23.6, cumulative: 23.6, ascent: 1964, duration: '08:20:00' },
-          { from: 'Besse', to: 'Arsine', distance: 22.6, cumulative: 46.2, ascent: 1539, duration: '06:15:00' },
-          { from: 'Arsine', to: 'Vallouise', distance: 37.1, cumulative: 83.2, ascent: 1903, duration: '09:50:00' },
-          { from: 'Vallouise', to: 'Refuge du Pré de la Chaumette', distance: 24.8, cumulative: 108.0, ascent: 1939, duration: '07:05:00' },
-          { from: 'Refuge du Pré de la Chaumette', to: 'La Chapelle en Valgaudémar', distance: 25.3, cumulative: 133.4, ascent: 1524, duration: '07:15:00' },
-          { from: 'La Chapelle en Valgaudémar', to: 'Le Désert en Valjouffrey', distance: 20.8, cumulative: 154.1, ascent: 1930, duration: '06:45:00' },
-          { from: 'Le Désert en Valjouffrey', to: "Le Bourg d'Oisans", distance: 34.9, cumulative: 189.0, ascent: 2962, duration: '11:15:00' }
+          { from: "Le Bourg d'Oisans", to: 'Besse', distance: 23.6, cumulative: 23.6, ascent: 1964, duration: '8h20' },
+          { from: 'Besse', to: "Villar d'Arêne", distance: 19.9, cumulative: 43.5, ascent: 1404, duration: '6h55' },
+          { from: "Villar d'Arêne", to: 'Le Monetier-les-bains', distance: 20.4, cumulative: 63.9, ascent: 965, duration: '6h05' },
+          { from: 'Le Monetier-les-bains', to: 'Vallouise', distance: 19.3, cumulative: 83.2, ascent: 1073, duration: '6h15' },
+          { from: 'Vallouise', to: 'Refuge du Pré de la Chaumette', distance: 24.8, cumulative: 108.0, ascent: 1939, duration: '8h35', price: 54, link: 'https://refugepredelachaumette.ffcam.fr/reservation.html' },
+          { from: 'Refuge du Pré de la Chaumette', to: 'Refuge du Clot Xavier Blanc', distance: 18.2, cumulative: 126.2, ascent: 1341, duration: '6h40' },
+          { from: 'Refuge du Clot Xavier Blanc', to: 'Refuge des Souffles', distance: 16.9, cumulative: 143.1, ascent: 1267, duration: '5h40' },
+          { from: 'Refuge des Souffles', to: 'Le Désert en Valjouffrey', distance: 11.1, cumulative: 154.1, ascent: 846, duration: '4h25' },
+          { from: 'Le Désert en Valjouffrey', to: 'Refuge de la Muzelle', distance: 16.2, cumulative: 170.3, ascent: 2263, duration: '7h45' },
+          { from: 'Refuge de la Muzelle', to: "Le Bourg d'Oisans", distance: 16.9, cumulative: 187.1, ascent: 1267, duration: '5h40' }
         ]
       }
     };
 
     const budgetValues = {
-      10: { prices: {}, links: {} },
-      7: { prices: {}, links: {} }
+      7: { prices: {}, links: {} },
+      10: { prices: {}, links: {} }
     };
-    const durationValues = { 10: {}, 7: {} };
+    const durationValues = { 7: {}, 10: {} };
     const durationSelect = document.getElementById('duration-select');
     const itineraryRows = document.getElementById('itinerary-rows');
     const transportCost = document.getElementById('transport-cost');
@@ -320,10 +312,6 @@
     const formatDistance = value => `${value.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km`;
     const formatMeters = value => `${value.toLocaleString('fr-FR')} m`;
     const formatMoney = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} €`;
-    const formatDuration = value => {
-      const [hours, minutes] = value.split(':');
-      return `${Number(hours)}h${minutes}`;
-    };
 
     function updateAverageWalkingTime() {
       const durationInputs = [...itineraryRows.querySelectorAll('[data-duration-index]')];
@@ -353,9 +341,9 @@
       const food = foodCost.valueAsNumber || 0;
       const travellers = Math.max(1, travellerCount.valueAsNumber || 1);
       const totalPerPerson = lodgingTotal + transport + otherLodging + food;
+
       document.getElementById('budget-total-summary').textContent = formatMoney(totalPerPerson);
       document.getElementById('budget-group').textContent = formatMoney(totalPerPerson * travellers);
-
       priceInputs.forEach(input => {
         state.prices[input.dataset.priceIndex] = input.value;
       });
@@ -375,10 +363,11 @@
 
     function renderPage() {
       const duration = durationSelect.value;
-      const route = itineraries[duration];
-      const days = route.days;
+      const days = itineraries[duration].days;
+      let cumulativeAscent = 0;
 
       itineraryRows.innerHTML = days.map((day, index) => {
+        cumulativeAscent += day.ascent;
         const hasLodging = index < days.length - 1;
         const lodgingCells = hasLodging
           ? `<td><input type="number" data-price-index="${index}" aria-label="Prix de la nuit ${index + 1} à ${day.to}, par personne" min="0" step="0.01" placeholder="À renseigner"></td>
@@ -396,7 +385,8 @@
             <td>${day.to}</td>
             <td>${formatDistance(day.distance)}</td>
             <td class="cumulative-column">${formatDistance(day.cumulative)}</td>
-            <td class="ascent-column">${formatMeters(day.ascent)}</td>
+            <td>+${formatMeters(day.ascent)}</td>
+            <td class="cumulative-column">+${formatMeters(cumulativeAscent)}</td>
             <td><input type="text" data-duration-index="${index}" aria-label="Durée du jour ${index + 1}, format 0h00" pattern="[0-9]{1,2}h[0-5][0-9]" placeholder="0h00"></td>
             ${lodgingCells}
           </tr>
@@ -405,23 +395,26 @@
 
       itineraryRows.querySelectorAll('[data-duration-index]').forEach(input => {
         const index = input.dataset.durationIndex;
-        input.value = durationValues[duration][index] ?? formatDuration(days[index].duration);
+        input.value = durationValues[duration][index] ?? days[index].duration;
         input.addEventListener('input', () => {
           durationValues[duration][index] = input.value;
           updateAverageWalkingTime();
         });
       });
       itineraryRows.querySelectorAll('[data-link-index]').forEach(input => {
-        input.value = budgetValues[duration].links[input.dataset.linkIndex] || '';
+        const index = input.dataset.linkIndex;
+        input.value = budgetValues[duration].links[index] ?? days[index].link ?? '';
         input.addEventListener('input', updateAccommodationLinks);
       });
       itineraryRows.querySelectorAll('[data-price-index]').forEach(input => {
-        input.value = budgetValues[duration].prices[input.dataset.priceIndex] ?? '65';
+        const index = input.dataset.priceIndex;
+        input.value = budgetValues[duration].prices[index] ?? days[index].price ?? '';
         input.addEventListener('input', updateBudget);
       });
 
+      const totalAscent = days.reduce((total, day) => total + day.ascent, 0);
       document.getElementById('distance-per-day').textContent = formatDistance(days[days.length - 1].cumulative / days.length);
-      document.getElementById('ascent-per-day').textContent = formatMeters(Math.round(route.totalAscent / days.length));
+      document.getElementById('ascent-per-day').textContent = formatMeters(Math.round(totalAscent / days.length));
       updateAverageWalkingTime();
       updateBudget();
       updateAccommodationLinks();
