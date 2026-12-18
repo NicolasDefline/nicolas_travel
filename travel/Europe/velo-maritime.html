@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vélo Maritime : Le Havre-Le Touquet — Itinéraires de voyages</title>
+  <title>Vélo Maritime : Le Havre-Calais — Itinéraires de voyages</title>
   <link rel="stylesheet" href="../../style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
     .maritime-map-frame {
       display: block;
       width: 100%;
-      height: 650px;
+      height: 500px;
       border: 1px solid var(--border-color);
       border-radius: 10px;
       background: var(--bg-card);
@@ -61,17 +61,20 @@
       background: var(--bg-accent);
       font-size: 1.05rem;
     }
-    .maritime-photo-credit {
-      color: var(--text-muted);
-      font-size: 0.75rem;
+    .maritime-day {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-color);
     }
+    .maritime-day:last-child { border-bottom: 0; }
+    .maritime-day h3 { margin-bottom: 8px; }
+    .maritime-day p { margin: 0 0 10px; }
     @media (max-width: 680px) {
       .maritime-steps-table {
         display: block;
         overflow-x: auto;
         white-space: nowrap;
       }
-      .maritime-map-frame { height: 520px; }
+      .maritime-map-frame { height: 420px; }
     }
   </style>
 </head>
@@ -124,8 +127,8 @@
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
       <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>France</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Vélo</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>Passé</li></ul>
-      <h1 class="hero-title">Vélo Maritime : Le Havre-Le Touquet</h1>
-      <p class="hero-description">Trois étapes à vélo du Havre au Touquet-Paris-Plage, par Saint-Valery-en-Caux et Ault : environ 260 km le long de la côte normande et picarde.</p>
+      <h1 class="hero-title">Vélo Maritime : Le Havre-Calais</h1>
+      <p class="hero-description">Quatre étapes à vélo du Havre à Calais, par Saint-Valery-en-Caux, Ault et Le Touquet-Paris-Plage, le long des côtes de Normandie et des Hauts-de-France.</p>
     </div>
   </header>
 
@@ -135,65 +138,78 @@
         <h3>Repères du voyage</h3>
         <ul class="info-list">
           <li><strong>Dates :</strong> mai 2026</li>
-          <li><strong>Étapes :</strong> 3</li>
-          <li><strong>Distance GPX :</strong> 259,7 km</li>
-          <li><strong>Trajet :</strong> Le Havre → Le Touquet-Paris-Plage</li>
-          <li><strong>Budget renseigné :</strong> 450 €</li>
+          <li><strong>Étapes :</strong> 4</li>
+          <li><strong>Distance :</strong> 345 km</li>
+          <li><strong>Trajet :</strong> du Havre à Calais</li>
+          <li><strong>Budget :</strong> 450 €</li>
         </ul>
       </div>
     </aside>
 
     <article class="trip-content">
-      <section id="trajet" class="trip-step maritime-journey">
-        <span class="step-badge">Parcours GPS</span>
-        <iframe class="maritime-map-frame" src="../../carte/velo_maritime_carte.html" title="Carte interactive du parcours du Havre au Touquet" loading="lazy"></iframe>
-        <p><a href="../../carte/velo_maritime_carte.html" target="_blank" rel="noopener noreferrer">Ouvrir la carte dans une nouvelle fenêtre ↗</a></p>
-      </section>
-
       <section id="detail-etapes" class="trip-step">
         <span class="step-badge">Détail des étapes</span>
         <table class="maritime-steps-table">
           <thead>
             <tr>
+              <th>Étape</th>
               <th>Départ</th>
               <th>Arrivée</th>
               <th>Distance</th>
               <th>Cumul</th>
-              <th>Étape</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Le Havre</td><td>Saint-Valery-en-Caux</td><td>92,1 km</td><td>92,1 km</td><td>1</td></tr>
-            <tr><td>Saint-Valery-en-Caux</td><td>Ault</td><td>81,5 km</td><td>173,6 km</td><td>2</td></tr>
-            <tr><td>Ault</td><td>Le Touquet-Paris-Plage</td><td>86,1 km</td><td>259,7 km</td><td>3</td></tr>
+            <tr><td>1</td><td>Le Havre</td><td>Saint-Valery-en-Caux</td><td>92 km</td><td>92 km</td></tr>
+            <tr><td>2</td><td>Saint-Valery-en-Caux</td><td>Ault</td><td>82 km</td><td>174 km</td></tr>
+            <tr><td>3</td><td>Ault</td><td>Le Touquet-Paris-Plage</td><td>86 km</td><td>260 km</td></tr>
+            <tr><td>4</td><td>Le Touquet-Paris-Plage</td><td>Calais</td><td>85 km</td><td>345 km</td></tr>
           </tbody>
         </table>
+
+        <div class="maritime-day">
+          <h3>Jour 1 – Du Havre à Saint-Valery-en-Caux</h3>
+          <p>Train depuis Paris jusqu’au Havre, puis première journée à vélo jusqu’à Saint-Valery-en-Caux. On se prend une drache, avec un peu de grêle, mais plus rien ensuite. On traverse la Normandie, avec ses falaises, notamment à Étretat, et plein de petits villages au milieu de la campagne normande.</p>
+          <p>Très sympa : c’est le genre d’endroit très romantique, où il faudra sûrement revenir une autre fois.</p>
+        </div>
+
+        <div class="maritime-day">
+          <h3>Jour 2 – De Saint-Valery-en-Caux à Ault</h3>
+          <p>Une journée plutôt calme, avec peu de dénivelé. C’est là qu’on rejoint le reste du groupe, juste avant d’arriver à Ault. Sur ces deux premières journées, on a quand même eu un peu de dénivelé.</p>
+        </div>
+
+        <div class="maritime-day">
+          <h3>Jour 3 – D’Ault au Touquet-Paris-Plage</h3>
+          <p>C’est là que je me blesse un peu au genou, mais j’arrive quand même à tenir. La journée est relativement plate, mais pas de chance : plusieurs crevaisons dans le groupe.</p>
+          <p>Le matin, on va jusqu’à la pointe du Hourdel, puis on déjeune à Saint-Valery-sur-Somme, très sympa. On remonte ensuite la baie de Somme en passant par le parc du Marquenterre, jusqu’au Touquet. Petite bière le soir au Touquet pour décompresser : une très bonne journée, et du plat, ça fait du bien.</p>
+        </div>
+
+        <div class="maritime-day">
+          <h3>Jour 4 – Du Touquet-Paris-Plage à Calais</h3>
+          <p>Direction Calais, sauf pour moi : j’abandonne le groupe et je rentre directement à Paris. Le groupe passe par Boulogne-sur-Mer, Wimereux et Wissant, jusqu’à l’arrivée à Calais. Une étape plus accidentée, avec pas mal de dénivelé, mais très sympa elle aussi.</p>
+        </div>
+      </section>
+
+      <section id="trajet" class="trip-step maritime-journey">
+        <span class="step-badge">Parcours GPS</span>
+        <iframe class="maritime-map-frame" src="../../carte/velo_maritime_carte.html" title="Carte interactive du parcours du Havre à Calais" loading="lazy"></iframe>
       </section>
 
       <section id="budget" class="trip-step">
-        <span class="step-badge">Dépenses arrondies à la dizaine d’euros</span>
+        <span class="step-badge">Budget</span>
         <div class="maritime-budget">
-          <div class="maritime-budget-line"><span>Logement 1</span><strong>140 €</strong></div>
-          <div class="maritime-budget-line"><span>Logement 2</span><strong>120 €</strong></div>
-          <div class="maritime-budget-line"><span>Logement 3</span><strong>130 €</strong></div>
-          <div class="maritime-budget-line"><span>Trains aller-retour</span><strong>60 €</strong></div>
+          <div class="maritime-budget-line"><span>Logement</span><strong>390 €</strong></div>
+          <div class="maritime-budget-line"><span>Train aller-retour</span><strong>60 €</strong></div>
           <div class="maritime-budget-total"><strong>Total des dépenses renseignées</strong><strong>450 €</strong></div>
         </div>
       </section>
 
-      <nav class="trip-pagination">
-        <a href="../../index.html#voyages" class="page-nav-card">
-          <span>&larr; Retour</span>
-          <strong>Toutes les destinations</strong>
-        </a>
-      </nav>
     </article>
   </main>
 
   <footer class="footer">
     <div class="container footer-content">
       <p>&copy; 2026 Itinéraires de voyages.</p>
-      <p class="maritime-photo-credit">Image de la côte d’Albâtre : <a href="https://asset-prod.france.fr/Cote_d_albatre_Normandie_Fecamp_4b347f984e.jpg">France.fr</a></p>
       <nav class="footer-tools" aria-label="Outils">
         <strong>Outils</strong>
         <a href="../../outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
