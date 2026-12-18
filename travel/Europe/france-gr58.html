@@ -204,11 +204,33 @@
         <p class="gr58-note">Montants à saisir par personne pour l’ensemble du séjour.</p>
         <div class="gr58-other-costs">
           <label for="transport-cost"><strong>Transport A/R (€)</strong><input id="transport-cost" type="number" min="0" step="1" aria-label="Coût du transport aller-retour par personne en euros" placeholder="À renseigner"></label>
-          <label for="other-lodging-cost"><strong>Autres logements (€)</strong><input id="other-lodging-cost" type="number" min="0" step="1" aria-label="Coût des autres logements par personne en euros" placeholder="À renseigner"></label>
           <label for="food-cost"><strong>Nourriture (€)</strong><input id="food-cost" type="number" min="0" step="1" aria-label="Coût de la nourriture par personne en euros" placeholder="À renseigner"></label>
           <label for="traveller-count"><strong>Nombre de personnes</strong><input id="traveller-count" type="number" min="1" step="1" value="1" aria-label="Nombre de personnes"></label>
         </div>
         <p><strong>Total pour le groupe :</strong> <output id="budget-group" aria-live="polite">—</output></p>
+      </section>
+
+      <section id="acces" class="trip-step">
+        <span class="step-badge">Accès</span>
+        <h2>Comment venir</h2>
+        <p>Le plus simple depuis Paris est le <strong>train de nuit Intercités Paris-Austerlitz → Briançon</strong>, qui circule tous les jours via Die et Gap. On part le soir de Paris et on arrive le lendemain matin dans les Hautes-Alpes, sans perdre de journée.</p>
+        <p>Pour le Queyras, on descend à la gare de <strong>Montdauphin-Guillestre</strong>, à l’entrée de la vallée, avant le terminus de Briançon. Il reste ensuite à remonter jusqu’à Ceillac, point de départ de la boucle : en navette (horaires sur le site de l’office de tourisme du Queyras) ou en stop, comme je l’ai fait.</p>
+        <p class="gr58-note">Les horaires et la réservation du train sont à vérifier sur SNCF Connect.</p>
+      </section>
+
+      <section id="recit" class="trip-step">
+        <span class="step-badge">Juin 2026</span>
+        <h2>Mon Tour du Queyras</h2>
+        <h3>Jour 0 — Paris → Montdauphin-Guillestre → Ceillac</h3>
+        <p>Départ le soir de Paris, directement dans le train de nuit en direction de Briançon. Arrivée au petit matin à la gare de Montdauphin-Guillestre, puis du stop pour remonter la vallée jusqu’à Ceillac, où commence le tour.</p>
+        <h3>Jour 1 — Ceillac → Refuge Agnel</h3>
+        <p>Première étape, la plus longue en dénivelé : 24 km et près de 2 000 m de D+ pour rejoindre le refuge Agnel, juste sous le col Agnel à la frontière italienne. La boucle passe par Saint-Véran, l’un des plus hauts villages habités d’Europe. Première nuit au refuge.</p>
+        <h3>Jour 2 — Refuge Agnel → Abriès</h3>
+        <p>Départ le lendemain matin vers Abriès en passant par une série de lacs de montagne, comme le lac Égorgeou : un cadre vraiment magnifique. Le sentier redescend ensuite longuement vers Abriès, où l’on dort au gîte Ancolie Bleue.</p>
+        <h3>Jour 3 — Abriès → Brunissard</h3>
+        <p>La grosse journée du tour : 35 km et plus de 2 300 m de D+. On quitte Abriès vers les Fonds de Cervières, où je croise beaucoup de traileurs qui arrivent des Fonds, une ambiance très sympa. On remonte ensuite des Fonds jusqu’au plateau, avant de redescendre sur Brunissard, au pied du col d’Izoard. Nuit à La Teppio.</p>
+        <h3>Jour 4 — Brunissard → Ceillac</h3>
+        <p>Dernière étape de 27 km pour boucler le tour et retrouver Ceillac.</p>
       </section>
 
       <section id="sources" class="trip-step">
@@ -217,6 +239,7 @@
         <ul class="gr58-sources">
           <li><a href="https://gr-go.fr/blog/gr58-tour-du-queyras-en-5-jours/" target="_blank" rel="noopener noreferrer">Le Tour du Queyras en 5 jours (GR-Go)</a></li>
           <li><a href="https://gr-go.fr/abonnements-gr58-tour-du-queyras/" target="_blank" rel="noopener noreferrer">Détail des étapes du GR 58 (GR-Go)</a></li>
+          <li><a href="https://lequeyras.com/navettes-queyras-guillestrois/" target="_blank" rel="noopener noreferrer">Navettes du Queyras et du Guillestrois</a></li>
           <li><a href="https://www.gr-infos.com/divers/ign/gr58.jpg" target="_blank" rel="noopener noreferrer">Carte topographique IGN du GR 58 (GR-Infos)</a></li>
           <li><a href="https://lacompagniedescartes.fr/cdn/shop/files/topoguide-de-randonnee-tour-du-queyras-gr58-ffr-guide-de-randonnee-ffr-federation-francaise-de-randonnee-870896.jpg?v=1717780057&amp;width=900" target="_blank" rel="noopener noreferrer">Carte du topoguide FFRandonnée GR 58</a></li>
         </ul>
@@ -257,7 +280,6 @@
     const durationValues = {};
     const itineraryRows = document.getElementById('itinerary-rows');
     const transportCost = document.getElementById('transport-cost');
-    const otherLodgingCost = document.getElementById('other-lodging-cost');
     const foodCost = document.getElementById('food-cost');
     const travellerCount = document.getElementById('traveller-count');
     const formatDistance = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 1 })} km`;
@@ -285,10 +307,9 @@
 
     function updateBudget() {
       const transport = transportCost.valueAsNumber || 0;
-      const otherLodging = otherLodgingCost.valueAsNumber || 0;
       const food = foodCost.valueAsNumber || 0;
       const travellers = Math.max(1, travellerCount.valueAsNumber || 1);
-      const totalPerPerson = lodgingTotal + transport + otherLodging + food;
+      const totalPerPerson = lodgingTotal + transport + food;
 
       document.getElementById('budget-total-summary').textContent = formatMoney(totalPerPerson);
       document.getElementById('budget-group').textContent = formatMoney(totalPerPerson * travellers);
@@ -332,7 +353,6 @@
     }
 
     transportCost.addEventListener('input', updateBudget);
-    otherLodgingCost.addEventListener('input', updateBudget);
     foodCost.addEventListener('input', updateBudget);
     travellerCount.addEventListener('input', updateBudget);
     renderPage();
