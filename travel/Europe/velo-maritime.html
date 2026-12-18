@@ -123,7 +123,7 @@
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
-      <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Pays : </span>France</li><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Vélo</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>Passé</li></ul>
+      <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>France</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Vélo</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>Passé</li></ul>
       <h1 class="hero-title">Vélo Maritime : Le Havre-Le Touquet</h1>
       <p class="hero-description">Trois étapes à vélo du Havre au Touquet-Paris-Plage, par Saint-Valery-en-Caux et Ault : environ 260 km le long de la côte normande et picarde.</p>
     </div>
@@ -206,5 +206,32 @@
       </nav>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('.nav-region').forEach(region => {
+      region.addEventListener('toggle', () => {
+        document.querySelectorAll('.nav-region').forEach(other => {
+          if (other !== region) other.open = false;
+        });
+
+        if (!region.open) return;
+
+        const navbar = document.querySelector('.navbar');
+        const summary = region.querySelector('summary');
+        const menu = region.querySelector('.nav-region-menu');
+        const navbarRect = navbar.getBoundingClientRect();
+        const summaryRect = summary.getBoundingClientRect();
+        let left = summaryRect.left;
+        const menuWidth = menu.offsetWidth || 190;
+
+        if (left + menuWidth > window.innerWidth - 12) {
+          left = window.innerWidth - menuWidth - 12;
+        }
+        if (left < 12) left = 12;
+
+        region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
+        region.style.setProperty('--nav-menu-left', `${left}px`);
+      });
+    });
+  </script>
 </body>
 </html>
