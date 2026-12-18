@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liste des GR — Itinéraires de voyages</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .gr-list-page {
+      max-width: 1240px;
+      padding-top: 48px;
+      padding-bottom: 80px;
+    }
+    .gr-list-intro { margin-bottom: 24px; }
+    .gr-list-intro h1 {
+      margin: 4px 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+    }
+    .gr-list-kicker {
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .gr-list-note {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .gr-list-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+    .gr-list-total {
+      padding: 18px;
+      border-radius: 10px;
+      background: var(--bg-accent);
+    }
+    .gr-list-total span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .gr-list-total strong {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+    }
+    .gr-list-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 0 14px;
+    }
+    .gr-list-controls label { font-weight: 600; }
+    .gr-list-controls select,
+    .gr-list-controls input {
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: inherit;
+    }
+    .gr-list-controls input { min-width: 220px; }
+    .gr-list-section {
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .gr-list-table-wrap { overflow-x: auto; }
+    .gr-list-table {
+      width: 100%;
+      min-width: 1100px;
+      border-collapse: collapse;
+    }
+    .gr-list-table th,
+    .gr-list-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .gr-list-table th {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .gr-list-table td { white-space: nowrap; }
+    .gr-list-table td:first-child { white-space: normal; min-width: 220px; }
+    .gr-list-table .num { text-align: right; }
+    .gr-list-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg-accent);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .gr-list-badge.is-done {
+      background: var(--primary);
+      color: #fff;
+    }
+    .gr-list-code { font-weight: 600; }
+    .gr-list-empty {
+      padding: 18px 8px;
+      color: var(--text-muted);
+    }
+    .gr-list-footer {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 18px;
+    }
+    @media (max-width: 720px) {
+      .gr-list-summary { grid-template-columns: 1fr; }
+      .gr-list-section { padding: 14px; }
+      .gr-list-controls { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="../index.html#voyages">Destinations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container gr-list-page">
+    <header class="gr-list-intro">
+      <span class="gr-list-kicker">Randonnée</span>
+      <h1>Liste des GR</h1>
+      <p class="gr-list-note">Les grandes randonnées déjà faites et celles qui restent à faire, avec leurs principales caractéristiques. « Durée choisie » est la durée faite ou prévue.</p>
+    </header>
+
+    <section class="gr-list-summary" aria-live="polite" aria-label="Résumé">
+      <div class="gr-list-total"><span>GR faits</span><strong id="done-count">—</strong></div>
+      <div class="gr-list-total"><span>Kilomètres parcourus</span><strong id="done-distance">—</strong></div>
+      <div class="gr-list-total"><span>Dénivelé positif cumulé</span><strong id="done-ascent">—</strong></div>
+    </section>
+
+    <section class="gr-list-section">
+      <div class="gr-list-controls">
+        <label for="status-filter">Afficher</label>
+        <select id="status-filter">
+          <option value="all">Tous les GR</option>
+          <option value="done">GR faits</option>
+          <option value="todo">GR à faire</option>
+        </select>
+        <label for="search">Rechercher</label>
+        <input id="search" type="search" placeholder="Nom, GR, ville…">
+      </div>
+      <div class="gr-list-table-wrap">
+        <table class="gr-list-table">
+          <thead>
+            <tr>
+              <th scope="col">Nom</th>
+              <th scope="col">GR</th>
+              <th scope="col">Statut</th>
+              <th scope="col" class="num">Distance</th>
+              <th scope="col" class="num">D+</th>
+              <th scope="col">Durée recommandée</th>
+              <th scope="col">Durée choisie</th>
+              <th scope="col" class="num">Distance / jour</th>
+              <th scope="col" class="num">D+ / jour</th>
+              <th scope="col">Départ</th>
+              <th scope="col">Arrivée</th>
+            </tr>
+          </thead>
+          <tbody id="gr-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="gr-list-footer">
+      <a href="../index.html#voyages">← Retour aux destinations</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <nav class="footer-tools" aria-label="Outils">
+        <strong>Outils</strong>
+        <a href="./calculateur-poids-sac.html">Calculateur poids du sac</a>
+        <a href="./calculateur-budget.html">Calculateur de budget</a>
+      </nav>
+      <nav class="footer-tools" aria-label="Listes de voyages">
+        <strong>Listes de voyages</strong>
+        <a href="./liste-gr.html" aria-current="page">Tous les GRs</a>
+        <a href="../index.html">Toutes les destinations</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const grs = [
+      { name: 'Tour du Mont-Blanc', code: 'GR TMB', done: false, distance: 170, ascent: 10383, recommended: '7 - 10 jours', days: 7, start: 'Les Houches', end: 'Les Houches', page: '../travel/Europe/france-grtmb.html' },
+      { name: 'Traversée de la Corse', code: 'GR20', done: true, distance: 180, ascent: 11000, recommended: '16 jours', days: 11, start: 'Calenzana', end: 'Conca' },
+      { name: 'Littoral de la Normandie', code: 'GR223', done: false, distance: 446 },
+      { name: 'Sentier des Falaises en Seine-Maritime', code: 'GR21', done: false, distance: 180, ascent: 2782, recommended: '8 - 10 jours', days: 7, start: 'Le Havre', end: 'Le Tréport' },
+      { name: 'Tour du Queyras', code: 'GR58', done: true, distance: 111, ascent: 7500, recommended: '9 jours', days: 4, start: 'Ceillac', end: 'Ceillac', page: '../travel/Europe/france-gr58.html' },
+      { name: 'Chemin de Saint-Jacques de Compostelle', code: 'GR65', done: false, distance: 605, recommended: '1 - 2 mois', days: 30, end: 'Saint-Jacques de Compostelle' },
+      { name: 'Chemin de Stevenson', code: 'GR70', done: false, distance: 220, recommended: '13 jours', days: 10 },
+      { name: 'Traversée de l’île de la Réunion', code: 'GR R2', done: false, distance: 142, ascent: 10918, recommended: '10 - 12 jours', days: 10, start: 'Saint-Denis' },
+      { name: 'Traversée des Pyrénées', code: 'GR10', done: false, distance: 920, ascent: 55000, recommended: '47 jours', days: 47, start: 'Hendaye', end: 'Banyuls' },
+      { name: 'Traversée des Alpes', code: 'GR5', done: false, distance: 2280, ascent: 50000, recommended: '100 jours', days: 100, start: 'Berg-op-Zoom', end: 'Nice' },
+      { name: 'Sentier des douaniers', code: 'GR34', done: false, distance: 2000, ascent: 20782, recommended: '80 jours', days: 80, start: 'Saint-Nazaire', end: 'Le Mont Saint-Michel' },
+      { name: 'Vallée des Merveilles', code: 'GR52', done: false, distance: 118, ascent: 12900, recommended: '16 jours', days: 6, start: 'Saint-Dalmas-de-Valdeblore', end: 'Menton', page: '../travel/Europe/france-gr52.html' },
+      { name: 'Tour du Larzac', code: 'GR71', done: false, distance: 88, ascent: 3000, recommended: '5 jours', days: 3, start: 'Millau', end: 'Millau' },
+      { name: 'Tour de l’Oisans', code: 'GR54', done: false, distance: 200, ascent: 12000, recommended: '9 jours', days: 9, start: "Bourg-d'Oisans", page: '../travel/Europe/france-gr54.html' },
+      { name: 'Tour de Belle-Île-en-Mer', code: 'GR340', done: false, distance: 73, ascent: 3000, recommended: '3,5 jours', days: 3, start: 'Le Palais', end: 'Le Palais' },
+      { name: 'Tour du volcan cantalien', code: 'GR400', done: false, distance: 140, ascent: 6100, recommended: '8 jours', days: 7, start: 'Murat', end: 'Murat' },
+      { name: 'Tour du Beaufortain', code: 'GRP', done: false, distance: 100, ascent: 5700, recommended: '7 jours', days: 4, start: 'Albertville' },
+      { name: 'Tour des Glaciers de la Vanoise', code: '', done: true, distance: 75, ascent: 5000, recommended: '4 - 7 jours', days: 2, start: 'Aussois', end: 'Aussois' }
+    ];
+
+    const rows = document.getElementById('gr-rows');
+    const statusFilter = document.getElementById('status-filter');
+    const search = document.getElementById('search');
+    const fmt = value => value.toLocaleString('fr-FR', { maximumFractionDigits: 0 });
+    const dash = value => value || '—';
+    const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+
+    function render() {
+      const status = statusFilter.value;
+      const query = search.value.trim().toLowerCase();
+      const visible = grs.filter(gr => {
+        if (status === 'done' && !gr.done) return false;
+        if (status === 'todo' && gr.done) return false;
+        if (!query) return true;
+        return [gr.name, gr.code, gr.start, gr.end].filter(Boolean).join(' ').toLowerCase().includes(query);
+      });
+
+      rows.innerHTML = visible.length ? visible.map(gr => {
+        const name = gr.page ? `<a href="${gr.page}">${escapeHtml(gr.name)}</a>` : escapeHtml(gr.name);
+        const perDay = gr.days ? `${fmt(gr.distance / gr.days)} km` : '—';
+        const ascentPerDay = gr.days && gr.ascent ? `+${fmt(gr.ascent / gr.days)} m` : '—';
+        return `
+          <tr>
+            <td>${name}</td>
+            <td class="gr-list-code">${escapeHtml(dash(gr.code))}</td>
+            <td><span class="gr-list-badge${gr.done ? ' is-done' : ''}">${gr.done ? 'Fait' : 'À faire'}</span></td>
+            <td class="num">${fmt(gr.distance)} km</td>
+            <td class="num">${gr.ascent ? `+${fmt(gr.ascent)} m` : '—'}</td>
+            <td>${escapeHtml(dash(gr.recommended))}</td>
+            <td>${gr.days ? `${gr.days} jours` : '—'}</td>
+            <td class="num">${perDay}</td>
+            <td class="num">${ascentPerDay}</td>
+            <td>${escapeHtml(dash(gr.start))}</td>
+            <td>${escapeHtml(dash(gr.end))}</td>
+          </tr>`;
+      }).join('') : '<tr><td class="gr-list-empty" colspan="11">Aucun GR ne correspond à ta recherche.</td></tr>';
+    }
+
+    const done = grs.filter(gr => gr.done);
+    document.getElementById('done-count').textContent = `${done.length} / ${grs.length}`;
+    document.getElementById('done-distance').textContent = `${fmt(done.reduce((sum, gr) => sum + gr.distance, 0))} km`;
+    document.getElementById('done-ascent').textContent = `+${fmt(done.reduce((sum, gr) => sum + (gr.ascent || 0), 0))} m`;
+    statusFilter.addEventListener('change', render);
+    search.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

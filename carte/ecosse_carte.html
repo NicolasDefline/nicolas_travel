@@ -1,30 +1,30 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Road trip en Écosse</title>
 <meta name="claude:search" content="Carte simplifiée d’un road trip en boucle en Écosse au départ et à l’arrivée d’Édimbourg. Elle montre les deux parcs nationaux, neuf étapes numérotées (Balmoral, Inverness, Skye, Glenfinnan, Glencoe, Loch Lomond, Stirling), trois lieux à voir en chemin et le tracé du parcours.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf8f5;--sea:#f1ece4;--land:#fff;--coast:#d7c8b3;--route:#b85d3b;--ink:#1f2421;--mute:#5c635e;--halo:#fffffff2;--line:#e5dfd5;--park:#8a9b79;--parkink:#60704f;--loch:#8aa8b2;--lochink:#5c7d88;--seaink:#717b75}
-*{box-sizing:border-box}html,body{margin:0}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}body{background:var(--bg);color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 main{max-width:780px;margin:0 auto;padding:28px 16px 16px}
-h1{font:600 clamp(1.8rem,6vw,2.6rem)/1.1 Fraunces,Georgia,serif;margin:0 0 6px}
+h1{font:600 clamp(1.8rem,6vw,2.6rem)/1.1 Inter,system-ui,sans-serif;margin:0 0 6px}
 .sub{margin:0 0 18px;color:var(--mute)}
 svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--sea)}
 .land{fill:var(--land);stroke:var(--coast);stroke-width:1;stroke-linejoin:round}
 .park{fill:var(--park);fill-opacity:.28;stroke:var(--park);stroke-width:1.5;stroke-dasharray:5 3}
-.pl{font:italic 600 14px 'Instrument Sans',sans-serif;fill:var(--parkink);stroke:var(--halo);stroke-width:3.5;paint-order:stroke}
+.pl{font:italic 600 14px Inter,system-ui,sans-serif;fill:var(--parkink);stroke:var(--halo);stroke-width:3.5;paint-order:stroke}
 .lk{fill:none;stroke:var(--loch);stroke-linecap:round;stroke-linejoin:round}
-.ll{font:italic 600 14px 'Instrument Sans',sans-serif;fill:var(--lochink);stroke:var(--halo);stroke-width:3.5;paint-order:stroke}
-.sl{font:italic 600 14px 'Instrument Sans',sans-serif;letter-spacing:.08em;fill:var(--seaink)}
+.ll{font:italic 600 14px Inter,system-ui,sans-serif;fill:var(--lochink);stroke:var(--halo);stroke-width:3.5;paint-order:stroke}
+.sl{font:italic 600 14px Inter,system-ui,sans-serif;letter-spacing:.08em;fill:var(--seaink)}
 .case{fill:none;stroke:var(--halo);stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
 .rt{fill:none;stroke:var(--route);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
 .m{cursor:pointer;outline:none}.m circle{fill:var(--ink);stroke:var(--halo);stroke-width:2.5;transition:fill .15s}
 .m.s circle{fill:var(--land);stroke:var(--ink);stroke-width:2.5}
-.n{fill:var(--bg);font:600 14px 'Instrument Sans',sans-serif}
-.l{font:600 16px 'Instrument Sans',sans-serif;fill:var(--ink);stroke:var(--halo);stroke-width:4;paint-order:stroke;stroke-linejoin:round}
+.n{fill:var(--bg);font:600 14px Inter,system-ui,sans-serif}
+.l{font:600 16px Inter,system-ui,sans-serif;fill:var(--ink);stroke:var(--halo);stroke-width:4;paint-order:stroke;stroke-linejoin:round}
 .m.on circle,.m:focus-visible circle{fill:var(--route)}.m.s.on circle,.m.s:focus-visible circle{fill:var(--route);stroke:var(--halo)}
 .cols{display:grid;grid-template-columns:1fr;gap:6px 32px;margin-top:22px}
 @media(min-width:640px){.cols{grid-template-columns:1fr 1fr}}
-h2{font:600 1.05rem Fraunces,Georgia,serif;margin:0 0 8px}
+h2{font:600 1.05rem Inter,system-ui,sans-serif;margin:0 0 8px}
 ol,ul{list-style:none;margin:0;padding:0}
 ol{counter-reset:s}ol li{counter-increment:s}
 li{display:grid;grid-template-columns:28px 1fr;column-gap:8px;padding:8px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:6px}

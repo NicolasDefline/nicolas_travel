@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculateur de budget — Itinéraires de voyages</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .budget-page {
+      max-width: 1240px;
+      padding-top: 48px;
+      padding-bottom: 80px;
+    }
+    .budget-intro { margin-bottom: 24px; }
+    .budget-intro h1 {
+      margin: 4px 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+    }
+    .budget-kicker {
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .budget-note {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .budget-page input,
+    .budget-page button {
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: inherit;
+    }
+    .budget-page button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .budget-page button:hover { border-color: var(--primary); }
+    .budget-page input[type="number"] {
+      width: 120px;
+      text-align: right;
+    }
+    .budget-settings {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 12px 18px;
+      margin: 0 0 18px;
+      padding: 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .budget-settings label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .budget-settings input { width: 100%; }
+    .budget-settings input[type="number"] { width: 100%; text-align: left; }
+    .budget-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .budget-sidebar {
+      position: sticky;
+      top: 96px;
+      display: grid;
+      gap: 12px;
+    }
+    .budget-total-card {
+      padding: 18px;
+      border-radius: 10px;
+      background: var(--bg-accent);
+    }
+    .budget-total-card span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .budget-total-card output {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+    }
+    .budget-section {
+      margin: 0 0 14px;
+      padding: 4px 20px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .budget-section summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      cursor: pointer;
+      list-style: none;
+    }
+    .budget-section summary::-webkit-details-marker { display: none; }
+    .budget-section summary h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+    .budget-section-total { white-space: nowrap; }
+    .budget-section-total output { font-weight: 700; }
+    .budget-rows {
+      display: grid;
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+    .budget-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .budget-row input[type="text"] { width: 100%; }
+    .budget-row .remove-row {
+      padding: 5px 8px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .budget-section-actions { padding: 6px 0 16px; }
+    .budget-section-note { margin: -4px 0 8px; }
+    .budget-row.has-link { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; }
+    .budget-row input[type="url"] { width: 100%; }
+    .budget-row-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .budget-row-link a { white-space: nowrap; font-size: 0.85rem; }
+    .budget-row-link a[hidden] { display: none; }
+    .budget-other {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      margin: 0 0 14px;
+      padding: 12px 20px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .budget-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-weight: 600;
+    }
+    .budget-share {
+      display: grid;
+      gap: 10px;
+      padding: 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .budget-share .budget-note { margin: 0; }
+    .budget-footer { padding-top: 18px; }
+    @media (max-width: 860px) {
+      .budget-layout { grid-template-columns: 1fr; }
+      .budget-sidebar { position: static; }
+    }
+    @media (max-width: 720px) {
+      .budget-settings,
+      .budget-other { grid-template-columns: 1fr; }
+      .budget-section { padding: 4px 14px; }
+      .budget-row,
+      .budget-row.has-link { grid-template-columns: minmax(0, 1fr) auto; }
+      .budget-row-link { grid-column: 1 / -1; grid-row: 2; }
+      .budget-row .remove-row { grid-column: 1 / -1; justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="../index.html#voyages">Destinations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container budget-page">
+    <header class="budget-intro">
+      <span class="budget-kicker">Outil voyage</span>
+      <h1>Calculateur de budget</h1>
+      <p class="budget-note">Planifie le budget d’un voyage : ajoute tes transports, logements et activités, puis partage le lien pour retrouver exactement les mêmes valeurs.</p>
+    </header>
+
+    <div class="budget-layout">
+      <aside class="budget-sidebar" aria-label="Totaux et partage">
+        <section class="budget-total-card" aria-live="polite"><span>Total global</span><output id="global-total">—</output></section>
+        <section class="budget-total-card" aria-live="polite"><span>Total / personne</span><output id="person-total">—</output></section>
+        <section class="budget-share" aria-label="Partage">
+          <p class="budget-note">Le lien de la page enregistre toutes les valeurs saisies : envoie-le pour que quelqu’un retrouve exactement le même budget.</p>
+          <button id="copy-link" type="button">Copier le lien de partage</button>
+          <button id="reset-budget" type="button">Tout effacer</button>
+          <span id="copy-status" class="budget-note" aria-live="polite"></span>
+        </section>
+      </aside>
+
+      <div class="budget-main">
+        <section class="budget-settings" aria-label="Voyage">
+          <label for="trip-name">Nom du voyage<input id="trip-name" type="text" placeholder="Ex. Road trip en Irlande"></label>
+          <label for="traveller-count">Nombre de personnes<input id="traveller-count" type="number" min="1" step="1" value="1"></label>
+        </section>
+
+        <details class="budget-section" data-group="transport">
+          <summary><h2>Transports</h2><span class="budget-section-total">Total : <output>—</output></span></summary>
+          <div class="budget-rows"></div>
+          <div class="budget-section-actions"><button type="button" class="add-row">Ajouter une ligne</button></div>
+        </details>
+
+        <details class="budget-section" data-group="lodgings">
+          <summary><h2>Logements</h2><span class="budget-section-total">Total : <output>—</output></span></summary>
+          <p class="budget-note budget-section-note">Indique le total par nuit (pour tout le groupe), avec une ligne par nuit.</p>
+          <div class="budget-rows"></div>
+          <div class="budget-section-actions"><button type="button" class="add-row">Ajouter une ligne</button></div>
+        </details>
+
+        <details class="budget-section" data-group="activities">
+          <summary><h2>Activités</h2><span class="budget-section-total">Total : <output>—</output></span></summary>
+          <div class="budget-rows"></div>
+          <div class="budget-section-actions"><button type="button" class="add-row">Ajouter une ligne</button></div>
+        </details>
+
+        <section class="budget-other" aria-label="Autres dépenses">
+          <label class="budget-line" for="food-cost">Nourriture<input id="food-cost" type="number" min="0" step="1" placeholder="0"></label>
+          <label class="budget-line" for="other-cost">Autre<input id="other-cost" type="number" min="0" step="1" placeholder="0"></label>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="budget-footer">
+      <a href="../index.html#voyages">← Retour aux destinations</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <nav class="footer-tools" aria-label="Outils">
+        <strong>Outils</strong>
+        <a href="./calculateur-poids-sac.html">Calculateur poids du sac</a>
+        <a href="./calculateur-budget.html" aria-current="page">Calculateur de budget</a>
+      </nav>
+      <nav class="footer-tools" aria-label="Listes de voyages">
+        <strong>Listes de voyages</strong>
+        <a href="./liste-gr.html">Tous les GRs</a>
+        <a href="../index.html">Toutes les destinations</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const groups = ['transport', 'lodgings', 'activities'];
+    const placeholders = {
+      transport: 'Ex. Train Paris-Cherbourg',
+      lodgings: 'Ex. Dublin (1er soir)',
+      activities: 'Ex. Visite guidée'
+    };
+    const linkGroups = ['transport', 'lodgings'];
+    const tripName = document.getElementById('trip-name');
+    const travellerCount = document.getElementById('traveller-count');
+    const foodCost = document.getElementById('food-cost');
+    const otherCost = document.getElementById('other-cost');
+    const copyStatus = document.getElementById('copy-status');
+    const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const sectionFor = group => document.querySelector(`.budget-section[data-group="${group}"]`);
+    const amountOf = input => {
+      const value = input.value === '' ? 0 : Number(input.value);
+      return Number.isFinite(value) ? value : 0;
+    };
+
+    function addRow(group, label = '', amount = '', link = '') {
+      const row = document.createElement('div');
+      row.className = 'budget-row';
+      const labelInput = document.createElement('input');
+      labelInput.type = 'text';
+      labelInput.className = 'row-label';
+      labelInput.placeholder = placeholders[group];
+      labelInput.value = label;
+      labelInput.setAttribute('aria-label', 'Intitulé');
+      const amountInput = document.createElement('input');
+      amountInput.type = 'number';
+      amountInput.min = '0';
+      amountInput.step = '0.01';
+      amountInput.placeholder = '0 €';
+      amountInput.className = 'row-amount';
+      amountInput.value = amount;
+      amountInput.setAttribute('aria-label', 'Montant en euros');
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'remove-row';
+      remove.textContent = 'Supprimer';
+      remove.addEventListener('click', () => {
+        row.remove();
+        update();
+      });
+      if (linkGroups.includes(group)) {
+        row.classList.add('has-link');
+        const linkCell = document.createElement('div');
+        linkCell.className = 'budget-row-link';
+        const linkInput = document.createElement('input');
+        linkInput.type = 'url';
+        linkInput.className = 'row-link';
+        linkInput.placeholder = 'Lien (réservation, site…)';
+        linkInput.value = link;
+        linkInput.setAttribute('aria-label', 'Lien');
+        const open = document.createElement('a');
+        open.target = '_blank';
+        open.rel = 'noopener noreferrer';
+        open.textContent = 'Ouvrir ↗';
+        const syncLink = () => {
+          const value = linkInput.value.trim();
+          const valid = /^https?:\/\/\S+$/i.test(value);
+          open.hidden = !valid;
+          if (valid) open.href = value;
+          else open.removeAttribute('href');
+        };
+        linkInput.addEventListener('input', syncLink);
+        syncLink();
+        linkCell.append(linkInput, open);
+        row.append(labelInput, linkCell, amountInput, remove);
+      } else {
+        row.append(labelInput, amountInput, remove);
+      }
+      sectionFor(group).querySelector('.budget-rows').append(row);
+      return labelInput;
+    }
+
+    function readState() {
+      const state = { n: tripName.value, p: travellerCount.value, f: foodCost.value, o: otherCost.value };
+      groups.forEach(group => {
+        state[group] = [...sectionFor(group).querySelectorAll('.budget-row')]
+          .map(row => {
+            const values = [row.querySelector('.row-label').value, row.querySelector('.row-amount').value];
+            const link = row.querySelector('.row-link')?.value ?? '';
+            return link ? [...values, link] : values;
+          })
+          .filter(values => values.some(value => value !== ''));
+      });
+      return state;
+    }
+
+    const toBase64Url = text => {
+      const bytes = new TextEncoder().encode(text);
+      let binary = '';
+      bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    };
+    const fromBase64Url = value => {
+      const binary = atob(value.replace(/-/g, '+').replace(/_/g, '/'));
+      return new TextDecoder().decode(Uint8Array.from(binary, char => char.charCodeAt(0)));
+    };
+
+    function writeUrl() {
+      const encoded = toBase64Url(JSON.stringify(readState()));
+      history.replaceState(null, '', `${location.pathname}${location.search}#b=${encoded}`);
+    }
+
+    function update() {
+      let total = 0;
+      groups.forEach(group => {
+        const section = sectionFor(group);
+        const sum = [...section.querySelectorAll('.row-amount')].reduce((acc, input) => acc + amountOf(input), 0);
+        section.querySelector('.budget-section-total output').textContent = euro.format(sum);
+        total += sum;
+      });
+      total += amountOf(foodCost) + amountOf(otherCost);
+      const travellers = Math.max(1, Math.floor(amountOf(travellerCount)) || 1);
+      document.getElementById('global-total').textContent = euro.format(total);
+      document.getElementById('person-total').textContent = euro.format(total / travellers);
+      writeUrl();
+    }
+
+    function loadState() {
+      const match = location.hash.match(/^#b=([A-Za-z0-9_-]+)$/);
+      let state = null;
+      if (match) {
+        try {
+          state = JSON.parse(fromBase64Url(match[1]));
+        } catch {
+          state = null;
+        }
+      }
+      const text = value => (typeof value === 'string' ? value.slice(0, 500) : '');
+      tripName.value = text(state?.n);
+      travellerCount.value = text(state?.p) || '1';
+      foodCost.value = text(state?.f);
+      otherCost.value = text(state?.o);
+      groups.forEach(group => {
+        sectionFor(group).querySelector('.budget-rows').replaceChildren();
+        const rows = Array.isArray(state?.[group]) ? state[group].slice(0, 100) : [];
+        if (rows.length) rows.forEach(row => Array.isArray(row) && addRow(group, text(row[0]), text(row[1]), text(row[2])));
+        else addRow(group);
+      });
+      update();
+    }
+
+    document.querySelectorAll('.budget-section').forEach(section => {
+      section.querySelector('.add-row').addEventListener('click', () => {
+        addRow(section.dataset.group).focus();
+        update();
+      });
+    });
+    document.querySelector('.budget-page').addEventListener('input', update);
+    document.getElementById('copy-link').addEventListener('click', async () => {
+      writeUrl();
+      try {
+        await navigator.clipboard.writeText(location.href);
+        copyStatus.textContent = 'Lien copié !';
+      } catch {
+        copyStatus.textContent = 'Copie impossible : copie l’adresse de la page.';
+      }
+    });
+    document.getElementById('reset-budget').addEventListener('click', () => {
+      history.replaceState(null, '', `${location.pathname}${location.search}`);
+      copyStatus.textContent = '';
+      loadState();
+    });
+    window.addEventListener('hashchange', loadState);
+    loadState();
+  </script>
+</body>
+</html>

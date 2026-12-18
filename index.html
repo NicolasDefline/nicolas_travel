@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     .scotland-card-art {
       background-image: url("./images/ecosse/skye-header.jpg");
@@ -36,7 +36,9 @@
           <div class="nav-region-menu">
             <a href="./travel/Europe/norway_bergen.html">Norvège - Bergen</a>
             <a href="./travel/Europe/italie-dolomites.html">Italie - Dolomites</a>
+            <a href="./travel/Europe/france-gr52.html">France - GR 52</a>
             <a href="./travel/Europe/france-gr54.html">France - GR 54</a>
+            <a href="./travel/Europe/france-gr58.html">France - GR 58</a>
             <a href="./travel/Europe/france-grtmb.html">France - GR TMB</a>
             <a href="./travel/Europe/irlande.html">Irlande</a>
             <a href="./travel/Europe/ecosse.html">Écosse</a>
@@ -102,6 +104,7 @@
             <button class="filter-option active" type="button" data-filter-group="type" data-filter-value="all" data-filter-label="Tous" aria-pressed="true">Tous</button>
             <button class="filter-option" type="button" data-filter-group="type" data-filter-value="roadtrip" data-filter-label="Roadtrip" aria-pressed="false">Roadtrip</button>
             <button class="filter-option" type="button" data-filter-group="type" data-filter-value="randonnee" data-filter-label="Randonnée itinérante" aria-pressed="false">Randonnée itinérante</button>
+            <button class="filter-option" type="button" data-filter-group="type" data-filter-value="velo" data-filter-label="Vélo" aria-pressed="false">Vélo</button>
             <button class="filter-option" type="button" data-filter-group="type" data-filter-value="citytrip" data-filter-label="City Trip" aria-pressed="false">City Trip</button>
           </div>
         </details>
@@ -143,6 +146,19 @@
         </div>
       </article>
 
+      <!-- France - GR 52 -->
+      <article class="card" data-region="europe" data-status="upcoming" data-types="randonnee">
+        <a href="./travel/Europe/france-gr52.html" class="card-image-link">
+          <div class="card-image">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Lac_long_%28Parc_du_Mercantour%29.jpg/960px-Lac_long_%28Parc_du_Mercantour%29.jpg" alt="Lac d’altitude dans le parc du Mercantour" loading="lazy">
+          </div>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a href="./travel/Europe/france-gr52.html">France : GR 52 — Traversée du Mercantour</a></h3>
+          <a href="./travel/Europe/france-gr52.html" class="card-link">Voir l'itinéraire &rarr;</a>
+        </div>
+      </article>
+
       <!-- 3. France - GR 54 -->
       <article class="card" data-region="europe" data-status="upcoming" data-types="randonnee">
         <a href="./travel/Europe/france-gr54.html" class="card-image-link">
@@ -153,6 +169,19 @@
         <div class="card-body">
           <h3 class="card-title"><a href="./travel/Europe/france-gr54.html">France : GR 54 — Tour des Écrins</a></h3>
           <a href="./travel/Europe/france-gr54.html" class="card-link">Voir l'itinéraire &rarr;</a>
+        </div>
+      </article>
+
+      <!-- France - GR 58 -->
+      <article class="card" data-region="europe" data-status="past" data-types="randonnee">
+        <a href="./travel/Europe/france-gr58.html" class="card-image-link">
+          <div class="card-image">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Col_Agnel_depuis_le_flanc_du-pic-de-Caramantran-Queyras-DSC_0787.jpg/960px-Col_Agnel_depuis_le_flanc_du-pic-de-Caramantran-Queyras-DSC_0787.jpg" alt="Col Agnel dans le Queyras" loading="lazy">
+          </div>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a href="./travel/Europe/france-gr58.html">France : GR 58 — Tour du Queyras</a></h3>
+          <a href="./travel/Europe/france-gr58.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
 
@@ -194,7 +223,7 @@
       </article>
 
       <!-- Vélo Maritime -->
-      <article class="card" data-region="europe" data-status="past" data-types="roadtrip">
+      <article class="card" data-region="europe" data-status="past" data-types="velo">
         <a href="./travel/Europe/velo-maritime.html" class="card-image-link">
           <div class="card-image maritime-card-art" role="img" aria-label="Route côtière du Vélo Maritime"></div>
         </a>
@@ -253,10 +282,13 @@
       <nav class="footer-tools" aria-label="Outils">
         <strong>Outils</strong>
         <a href="./outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
+        <a href="./outil/calculateur-budget.html">Calculateur de budget</a>
       </nav>
-      <div class="footer-links">
-        <a href="https://github.com/NicolasDefline/nicolas_travel" target="_blank" rel="noopener">GitHub</a>
-      </div>
+      <nav class="footer-tools" aria-label="Listes de voyages">
+        <strong>Listes de voyages</strong>
+        <a href="./outil/liste-gr.html">Tous les GRs</a>
+        <a href="./index.html#voyages">Toutes les destinations</a>
+      </nav>
     </div>
   </footer>
 

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>France : GR 58 — Tour du Queyras — Itinéraires de voyages</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .gr58-hero {
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Col_Agnel_depuis_le_flanc_du-pic-de-Caramantran-Queyras-DSC_0787.jpg/1920px-Col_Agnel_depuis_le_flanc_du-pic-de-Caramantran-Queyras-DSC_0787.jpg');
+      background-position: center 54%;
+    }
+    .gr58-page {
+      padding-top: 56px;
+      padding-bottom: 80px;
+    }
+    .gr58-page .trip-content { max-width: none; }
+    .gr58-table input {
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: inherit;
+    }
+    .gr58-table-wrap { overflow-x: auto; }
+    .gr58-table {
+      width: 100%;
+      min-width: 1180px;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+    }
+    .gr58-table th,
+    .gr58-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .gr58-table th {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .gr58-table input {
+      max-width: 190px;
+      padding: 7px 8px;
+    }
+    .gr58-table input[type="text"] { width: 82px; text-align: center; }
+    .gr58-table .cumulative-column {
+      min-width: 125px;
+      padding-right: 16px;
+      padding-left: 16px;
+    }
+    .gr58-totals {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .gr58-total {
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--bg-accent);
+    }
+    .gr58-total span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .gr58-total strong { display: block; margin-top: 4px; }
+    .gr58-other-costs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      margin: 16px 0;
+    }
+    .gr58-other-costs label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .gr58-other-costs input {
+      width: 130px;
+      min-width: 0;
+      padding: 7px 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: inherit;
+      text-align: right;
+    }
+    .gr58-map-frame {
+      display: block;
+      width: 100%;
+      height: min(78vh, 760px);
+      min-height: 620px;
+      border: 0;
+      border-radius: 10px;
+    }
+    .gr58-day-photos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 14px 0 22px;
+    }
+    .gr58-day-photos-single { grid-template-columns: minmax(0, 1fr); }
+    .gr58-day-photos figure { margin: 0; }
+    .gr58-day-photos img {
+      display: block;
+      width: 100%;
+      height: 340px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .gr58-day-photos-single img { height: 380px; }
+    .gr58-day-photos figcaption {
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .gr58-note {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .gr58-sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding-left: 20px;
+    }
+    @media (max-width: 720px) {
+      .gr58-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gr58-other-costs { grid-template-columns: 1fr; }
+      .gr58-other-costs label { align-items: flex-start; flex-direction: column; }
+      .gr58-map-frame { min-height: 560px; }
+      .gr58-day-photos { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <nav class="nav-links" aria-label="Régions">
+        <a href="../../index.html#voyages">Destinations</a>
+        <details class="nav-region is-current">
+          <summary>Europe</summary>
+          <div class="nav-region-menu">
+            <a href="./norway_bergen.html">Norvège - Bergen</a>
+            <a href="./italie-dolomites.html">Italie - Dolomites</a>
+            <a href="./france-gr52.html">France - GR 52</a>
+            <a href="./france-gr54.html">France - GR 54</a>
+            <a href="./france-gr58.html" aria-current="page">France - GR 58</a>
+            <a href="./france-grtmb.html">France - GR TMB</a>
+            <a href="./irlande.html">Irlande</a>
+            <a href="./ecosse.html">Écosse</a>
+            <a href="./velo-maritime.html">Vélo Maritime</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Asie</summary>
+          <div class="nav-region-menu">
+            <a href="../Asie/kirghizistan.html">Kirghizstan</a>
+            <a href="../Asie/vietnam.html">Vietnam</a>
+            <a href="../Asie/indonesie.html">Indonésie</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Amérique</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Afrique &amp; Moyen-Orient</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <header class="trip-hero gr58-hero">
+    <div class="hero-overlay"></div>
+    <div class="container trip-hero-content">
+      <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
+      <h1 class="hero-title">France : GR 58 — Tour du Queyras</h1>
+      <p class="hero-description">Une boucle de 4 jours autour du Queyras au départ de Ceillac, réalisée en juin 2026.</p>
+    </div>
+  </header>
+
+  <main class="container gr58-page">
+    <article class="trip-content">
+      <div class="gr58-totals" aria-live="polite">
+        <div class="gr58-total"><span>Distance / jour</span><strong id="distance-per-day">—</strong></div>
+        <div class="gr58-total"><span>D+ / jour</span><strong id="ascent-per-day">—</strong></div>
+        <div class="gr58-total"><span>Temps moyen / jour</span><strong id="average-time-per-day">—</strong></div>
+        <div class="gr58-total"><span>Budget total / personne</span><strong id="budget-total-summary">—</strong></div>
+      </div>
+
+      <section id="acces" class="trip-step">
+        <span class="step-badge">Accès</span>
+        <h2>Comment venir</h2>
+        <p>Le plus simple depuis Paris est le <strong>train de nuit Intercités de Paris-Austerlitz jusqu’à Briançon</strong>, qui circule tous les jours via Die et Gap. On part le soir de Paris et on arrive le lendemain matin dans les Hautes-Alpes, sans perdre de journée.</p>
+        <p>Pour le Queyras, on descend à la gare de <strong>Montdauphin-Guillestre</strong>, à l’entrée de la vallée, avant le terminus de Briançon. Il reste ensuite à remonter jusqu’à Ceillac, point de départ de la boucle : en navette (horaires sur le site de l’office de tourisme du Queyras) ou en stop, comme je l’ai fait.</p>
+      </section>
+
+      <section id="recit" class="trip-step">
+        <span class="step-badge">Juin 2026</span>
+        <h2>Mon Tour du Queyras</h2>
+        <h3>Jour 0 — Paris jusqu’à Ceillac</h3>
+        <p>Départ le soir de Paris, directement dans le train de nuit en direction de Briançon. Arrivée au petit matin à la gare de Montdauphin-Guillestre, puis du stop pour remonter la vallée jusqu’à Ceillac, où commence le tour.</p>
+        <h3>Jour 1 — Ceillac jusqu’au refuge Agnel</h3>
+        <p>Première étape, la plus longue en dénivelé : 24 km et près de 2 000 m de D+. On monte d’abord au <strong>col des Estronques</strong> (2 651 m), qui sépare Ceillac de Saint-Véran, l’un des plus hauts villages habités d’Europe. On remonte ensuite jusqu’au <strong>col de Chamoussière</strong> (2 884 m), point culminant du tour, avant de redescendre vers le refuge Agnel, juste sous le col Agnel à la frontière italienne. Arrivée vers 15h, ce qui laisse le temps de bien profiter de la fin de journée. Première nuit au refuge, qui n’avait ouvert que quelques jours plus tôt : on s’y retrouve en petit comité.</p>
+        <div class="gr58-day-photos">
+            <figure>
+              <img src="../../images/gr58/jour-3-plateau.jpg" alt="Large alpage au pied d’une crête rocheuse striée de neige" loading="lazy">
+              <figcaption>Les alpages sur la route du refuge Agnel</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/gr58/jour-1-refuge-agnel-soir.jpg" alt="Montagnes enneigées éclairées par le soleil couchant au-dessus d’alpages et d’une passerelle" loading="lazy">
+              <figcaption>Lumière du soir sur les sommets, aux abords du refuge Agnel</figcaption>
+            </figure>
+        </div>
+        <h3>Jour 2 — Refuge Agnel jusqu’à Abriès</h3>
+        <p>Départ le lendemain matin par le <strong>col Vieux</strong> (2 806 m), puis une série de lacs de montagne, comme le lac Égorgeou : un cadre vraiment magnifique. En chemin, je croise pas mal de chamois et de traileurs. Le sentier redescend ensuite longuement vers Abriès, où l’on dort au gîte Ancolie Bleue.</p>
+        <h3>Jour 3 — Abriès jusqu’à Brunissard</h3>
+        <p>La grosse journée du tour : 35 km et plus de 2 300 m de D+. On quitte Abriès pour monter au <strong>col du Malrif</strong> (2 830 m), au-dessus du lac du Grand Laus, puis on bascule par le <strong>col de Péas</strong> (2 629 m) vers les Fonds de Cervières, où je croise beaucoup de traileurs qui arrivent des Fonds, une ambiance très sympa. On remonte ensuite des Fonds jusqu’au plateau, avant de redescendre sur Brunissard, au pied du col d’Izoard.</p>
+        <div class="gr58-day-photos">
+            <figure>
+              <img src="../../images/gr58/jour-2-lac-altitude.jpg" alt="Lac de montagne entouré de névés, avec une chaîne de sommets enneigés à l’horizon" loading="lazy">
+              <figcaption>Un lac d’altitude encore entouré de névés, en montant vers le col du Malrif</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/gr58/jour-3-vallon-torrent.jpg" alt="Torrent serpentant dans un vallon verdoyant parsemé de mélèzes, sous des sommets enneigés" loading="lazy">
+              <figcaption>Vallon et torrent sur la route des Fonds de Cervières</figcaption>
+            </figure>
+        </div>
+        <h3>Jour 4 — Brunissard jusqu’à Ceillac</h3>
+        <p>Dernière étape de 27 km pour boucler le tour et retrouver Ceillac.</p>
+        <p class="gr58-note">Étape non réalisée : une douleur au genou m’a obligé à m’arrêter à Brunissard. Elle s’avérera être un syndrome rotulien.</p>
+      </section>
+
+      <section id="itineraire" class="trip-step">
+        <span class="step-badge">Juin 2026 · 4 jours</span>
+        <h2>Itinéraire et budget</h2>
+        <div class="gr58-table-wrap">
+          <table class="gr58-table">
+            <thead>
+              <tr>
+                <th scope="col">Étape</th>
+                <th scope="col">Départ</th>
+                <th scope="col">Arrivée</th>
+                <th scope="col">Km (étape)</th>
+                <th scope="col" class="cumulative-column">Km (cumulé)</th>
+                <th scope="col">D+</th>
+                <th scope="col">D−</th>
+                <th scope="col">Durée</th>
+                <th scope="col">Prix / nuit (€)</th>
+                <th scope="col">Hébergement</th>
+              </tr>
+            </thead>
+            <tbody id="itinerary-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="budget" class="trip-step">
+        <span class="step-badge">Autres dépenses</span>
+        <h2>Autres frais</h2>
+        <p class="gr58-note">Montants à saisir par personne pour l’ensemble du séjour.</p>
+        <div class="gr58-other-costs">
+          <label for="transport-cost"><strong>Transport A/R (€)</strong><input id="transport-cost" type="number" min="0" step="1" value="95" aria-label="Coût du transport aller-retour par personne en euros" placeholder="À renseigner"></label>
+          <label for="food-cost"><strong>Nourriture — gels, barres… (€)</strong><input id="food-cost" type="number" min="0" step="1" value="55" aria-label="Coût de la nourriture par personne en euros" placeholder="À renseigner"></label>
+        </div>
+        <p><strong>Total / personne :</strong> <output id="budget-group" aria-live="polite">—</output></p>
+      </section>
+
+      <section id="carte" class="trip-step" aria-label="Carte du GR 58">
+        <span class="step-badge">Parcours</span>
+        <iframe id="gr58-map-frame" class="gr58-map-frame" src="../../carte/france_gr58_carte.html" title="Carte et profil du GR 58" loading="lazy"></iframe>
+        <p class="gr58-note"><a href="../../carte/france_gr58_carte.html" target="_blank" rel="noopener noreferrer">Ouvrir la carte dans une nouvelle fenêtre ↗</a></p>
+      </section>
+
+      <section id="sources" class="trip-step">
+        <span class="step-badge">Préparation</span>
+        <h2>Liens utiles</h2>
+        <ul class="gr58-sources">
+          <li><a href="https://gr-go.fr/blog/gr58-tour-du-queyras-en-5-jours/" target="_blank" rel="noopener noreferrer">Le Tour du Queyras en 5 jours (GR-Go)</a></li>
+          <li><a href="https://gr-go.fr/abonnements-gr58-tour-du-queyras/" target="_blank" rel="noopener noreferrer">Détail des étapes du GR 58 (GR-Go)</a></li>
+          <li><a href="https://lequeyras.com/navettes-queyras-guillestrois/" target="_blank" rel="noopener noreferrer">Navettes du Queyras et du Guillestrois</a></li>
+          <li><a href="https://www.gr-infos.com/divers/ign/gr58.jpg" target="_blank" rel="noopener noreferrer">Carte topographique IGN du GR 58 (GR-Infos)</a></li>
+          <li><a href="https://lacompagniedescartes.fr/cdn/shop/files/topoguide-de-randonnee-tour-du-queyras-gr58-ffr-guide-de-randonnee-ffr-federation-francaise-de-randonnee-870896.jpg?v=1717780057&amp;width=900" target="_blank" rel="noopener noreferrer">Carte du topoguide FFRandonnée GR 58</a></li>
+        </ul>
+      </section>
+
+      <nav class="trip-pagination">
+        <a href="../../index.html#voyages" class="page-nav-card">
+          <span>&larr; Retour</span>
+          <strong>Toutes les destinations</strong>
+        </a>
+        <a href="./france-grtmb.html" class="page-nav-card text-right">
+          <span>Autre itinéraire en France &rarr;</span>
+          <strong>GR TMB — Tour du Mont-Blanc</strong>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <nav class="footer-tools" aria-label="Outils">
+        <strong>Outils</strong>
+        <a href="../../outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
+        <a href="../../outil/calculateur-budget.html">Calculateur de budget</a>
+      </nav>
+      <nav class="footer-tools" aria-label="Listes de voyages">
+        <strong>Listes de voyages</strong>
+        <a href="../../outil/liste-gr.html">Tous les GRs</a>
+        <a href="../../index.html">Toutes les destinations</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const days = [
+      { from: 'Ceillac', to: 'Refuge Agnel', distance: 24, cumulative: 24, ascent: 1980, descent: 1060, duration: '8h00', price: 60, lodging: 'Refuge Agnel', link: 'https://www.montourduqueyras.fr/fr/il4-refuge_i38275-refuge-agnel.aspx' },
+      { from: 'Refuge Agnel', to: 'Abriès', distance: 26, cumulative: 50, ascent: 1170, descent: 2170, duration: '7h30', price: 62, lodging: 'Gîte Ancolie Bleue', link: 'https://www.montourduqueyras.fr/fr/il4-refuge_i38244-ancolie-bleue.aspx' },
+      { from: 'Abriès', to: 'Brunissard', distance: 35, cumulative: 84, ascent: 2330, descent: 2230, duration: '11h30', price: 50, lodging: 'Brunissard' },
+      { from: 'Brunissard', to: 'Ceillac', distance: 27, cumulative: 111, ascent: 2030, descent: 2060, duration: '8h35' }
+    ];
+
+    const durationValues = {};
+    const itineraryRows = document.getElementById('itinerary-rows');
+    const transportCost = document.getElementById('transport-cost');
+    const foodCost = document.getElementById('food-cost');
+    const formatDistance = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 1 })} km`;
+    const formatMeters = value => `${value.toLocaleString('fr-FR')} m`;
+    const formatMoney = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} €`;
+    const lodgingTotal = days.reduce((sum, day) => sum + (day.price || 0), 0);
+
+    function updateAverageWalkingTime() {
+      const durationInputs = [...itineraryRows.querySelectorAll('[data-duration-index]')];
+      const durations = durationInputs.map(input => {
+        const match = input.value.trim().match(/^(\d{1,2})h([0-5]\d)$/);
+        return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+      });
+
+      if (!durations.length || durations.some(duration => duration === null)) {
+        document.getElementById('average-time-per-day').textContent = '—';
+        return;
+      }
+
+      const average = Math.round(durations.reduce((sum, duration) => sum + duration, 0) / durations.length);
+      const hours = Math.floor(average / 60);
+      const minutes = average % 60;
+      document.getElementById('average-time-per-day').textContent = `${hours}h${String(minutes).padStart(2, '0')}`;
+    }
+
+    function updateBudget() {
+      const transport = transportCost.valueAsNumber || 0;
+      const food = foodCost.valueAsNumber || 0;
+      const totalPerPerson = lodgingTotal + transport + food;
+
+      document.getElementById('budget-total-summary').textContent = formatMoney(totalPerPerson);
+      document.getElementById('budget-group').textContent = formatMoney(totalPerPerson);
+    }
+
+    function renderPage() {
+      itineraryRows.innerHTML = days.map((day, index) => {
+        const lodgingCells = day.lodging
+          ? `<td>${formatMoney(day.price)}</td>
+            <td>${day.link ? `<a href="${day.link}" target="_blank" rel="noopener noreferrer">${day.lodging}</a>` : day.lodging}</td>`
+          : '<td>—</td><td>—</td>';
+        return `
+          <tr>
+            <th scope="row">${index + 1}</th>
+            <td>${day.from}</td>
+            <td>${day.to}</td>
+            <td>${formatDistance(day.distance)}</td>
+            <td class="cumulative-column">${formatDistance(day.cumulative)}</td>
+            <td>+${formatMeters(day.ascent)}</td>
+            <td>-${formatMeters(day.descent)}</td>
+            <td><input type="text" data-duration-index="${index}" aria-label="Durée du jour ${index + 1}, format 0h00" pattern="[0-9]{1,2}h[0-5][0-9]" placeholder="0h00"></td>
+            ${lodgingCells}
+          </tr>
+        `;
+      }).join('');
+
+      itineraryRows.querySelectorAll('[data-duration-index]').forEach(input => {
+        const index = input.dataset.durationIndex;
+        input.value = durationValues[index] ?? days[index].duration;
+        input.addEventListener('input', () => {
+          durationValues[index] = input.value;
+          updateAverageWalkingTime();
+        });
+      });
+
+      const totalAscent = days.reduce((total, day) => total + day.ascent, 0);
+      document.getElementById('distance-per-day').textContent = formatDistance(days[days.length - 1].cumulative / days.length);
+      document.getElementById('ascent-per-day').textContent = formatMeters(Math.round(totalAscent / days.length));
+      updateAverageWalkingTime();
+      updateBudget();
+    }
+
+    transportCost.addEventListener('input', updateBudget);
+    foodCost.addEventListener('input', updateBudget);
+    renderPage();
+
+    const mapFrame = document.getElementById('gr58-map-frame');
+    window.addEventListener('message', event => {
+      if (event.source !== mapFrame.contentWindow || event.data?.type !== 'gr58-map-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 560 && height <= 10000) {
+        mapFrame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
+  </script>
+  <script>
+    const navRegions = document.querySelectorAll('.nav-region');
+    navRegions.forEach(region => {
+      region.querySelector('summary').addEventListener('click', () => {
+        navRegions.forEach(other => {
+          if (other !== region) other.open = false;
+        });
+      });
+
+      region.addEventListener('toggle', () => {
+        if (!region.open) return;
+
+        const navbar = document.querySelector('.navbar');
+        const summary = region.querySelector('summary');
+        const menu = region.querySelector('.nav-region-menu');
+        const navbarRect = navbar.getBoundingClientRect();
+        const summaryRect = summary.getBoundingClientRect();
+        let left = summaryRect.left;
+        const menuWidth = menu.offsetWidth || 190;
+
+        if (left + menuWidth > window.innerWidth - 12) left = window.innerWidth - menuWidth - 12;
+        if (left < 12) left = 12;
+
+        region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
+        region.style.setProperty('--nav-menu-left', `${left}px`);
+      });
+    });
+  </script>
+</body>
+</html>

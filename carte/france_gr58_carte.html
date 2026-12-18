@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<title>Tour du Queyras</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf8f5;--ink:#1f2421;--mute:#5c635e;--card:#fff;--line:#e5dfd5;--accent:#b85d3b;--accent-hover:#9a4a2c;--tr:#4f6814;box-sizing:border-box}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:0 18px 20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:14px}
+svg{display:block;width:100%;height:auto;touch-action:none}
+#map{width:min(85%,700px);margin:0 auto;border-radius:6px}
+#card{margin:10px 4px 2px}
+#card .ch{display:grid;grid-template-columns:1fr 32px;gap:10px;align-items:center}
+#card .ch b{display:block;font:700 18px/1.2 Inter,system-ui,sans-serif}
+#card .ch span{color:var(--mute);font-size:14px}
+#card a{display:inline-block;margin:8px 16px 0 0;font-size:14px}
+#x{border:0;background:none;color:var(--mute);font-size:24px;line-height:1;cursor:pointer;border-radius:6px}
+#x:hover{color:var(--ink)}
+.shelter-marker,.profile-shelter-marker{cursor:pointer}.shelter-marker:focus,.profile-shelter-marker:focus{outline:none}.shelter-marker circle,.profile-shelter-marker circle{filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}.shelter-marker:focus-visible circle,.profile-shelter-marker:focus-visible circle{stroke:var(--ink);stroke-width:3}.shelter-marker.selected circle,.profile-shelter-marker.selected circle{fill:var(--accent-hover)}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<div class="panel">
+  <svg id="map" viewBox="0 0 825 735" role="img" aria-label="Tracé du Tour du Queyras et hébergements des trois nuits"></svg>
+  <div id="card" aria-live="polite" hidden></div>
+</div>
+<div class="panel"><svg id="prof" viewBox="0 0 900 230" role="img" aria-label="Profil d’altitude"></svg></div>
+</main>
+<script>
+const D=[[6.778,44.66835,1648,0],[6.78111,44.67044,1666,0.34],[6.78344,44.67176,1700,0.66],[6.78571,44.67364,1746,0.99],[6.78861,44.67473,1783,1.3],[6.79237,44.67536,1806,1.64],[6.79572,44.67658,1822,1.94],[6.79939,44.67776,1836,2.27],[6.80272,44.67657,1840,2.57],[6.80558,44.67608,1864,2.91],[6.80917,44.67505,1893,3.24],[6.81232,44.67398,1926,3.57],[6.81456,44.67273,1971,3.88],[6.81538,44.67446,2026,4.19],[6.81626,44.67534,2086,4.5],[6.817,44.67663,2158,4.81],[6.81968,44.67753,2223,5.12],[6.82217,44.67773,2280,5.43],[6.8256,44.67709,2348,5.73],[6.8261,44.67883,2420,6.04],[6.82604,44.68064,2488,6.35],[6.82631,44.68248,2559,6.66],[6.82689,44.68453,2628,6.97],[6.82818,44.68673,2578,7.3],[6.83018,44.68876,2519,7.6],[6.83005,44.69091,2452,7.91],[6.83335,44.69213,2382,8.23],[6.83587,44.69315,2309,8.53],[6.83777,44.69434,2255,8.84],[6.84145,44.69412,2190,9.16],[6.8454,44.695,2104,9.5],[6.84833,44.69494,2022,9.82],[6.85027,44.69427,1967,10.14],[6.85308,44.69647,1922,10.5],[6.85658,44.69731,1893,10.8],[6.86049,44.69677,1889,11.14],[6.86451,44.69557,1914,11.5],[6.86803,44.69423,1918,11.81],[6.871,44.69242,1923,12.13],[6.87367,44.69046,1938,12.44],[6.87551,44.68779,1956,12.78],[6.87841,44.68516,1975,13.16],[6.88092,44.68273,1991,13.5],[6.88385,44.68089,2016,13.81],[6.88673,44.67911,2045,14.12],[6.89039,44.67763,2076,14.46],[6.89418,44.67614,2102,14.8],[6.89755,44.67435,2121,15.14],[6.90144,44.6741,2150,15.46],[6.90529,44.67501,2167,15.78],[6.90901,44.6756,2190,16.08],[6.91271,44.67677,2203,16.41],[6.9164,44.67615,2237,16.74],[6.91914,44.67424,2289,17.06],[6.92144,44.67457,2333,17.37],[6.92396,44.67569,2356,17.67],[6.92756,44.67591,2397,17.99],[6.931,44.67707,2443,18.31],[6.93374,44.6773,2488,18.62],[6.93631,44.67836,2527,18.92],[6.93971,44.67909,2581,19.23],[6.94249,44.68003,2617,19.54],[6.94609,44.68001,2669,19.87],[6.94954,44.68056,2717,20.18],[6.95311,44.68081,2767,20.52],[6.95676,44.68101,2825,20.82],[6.95987,44.68197,2870,21.14],[6.96237,44.68159,2818,21.45],[6.96555,44.68101,2775,21.76],[6.96902,44.68135,2737,22.06],[6.97225,44.68241,2695,22.37],[6.97361,44.68405,2652,22.67],[6.97517,44.68569,2621,22.98],[6.97442,44.68834,2606,23.29],[6.97253,44.69057,2575,23.59],[6.97135,44.69099,2568,23.76],[6.97133,44.69264,2587,24.07],[6.97537,44.69273,2633,24.39],[6.97897,44.69258,2661,24.7],[6.98116,44.69238,2706,25.02],[6.9841,44.69402,2749,25.33],[6.98656,44.69574,2791,25.63],[6.9851,44.69849,2744,25.97],[6.98511,44.70017,2683,26.32],[6.98377,44.70288,2635,26.65],[6.98248,44.70607,2620,27.03],[6.98146,44.70864,2621,27.33],[6.98089,44.71135,2595,27.64],[6.97914,44.71396,2543,27.97],[6.9786,44.71655,2487,28.28],[6.9786,44.71843,2429,28.58],[6.97914,44.72111,2399,28.89],[6.97956,44.72385,2398,29.2],[6.98096,44.7263,2396,29.51],[6.98309,44.72825,2345,29.83],[6.98416,44.73031,2270,30.15],[6.98311,44.73297,2204,30.49],[6.98162,44.73544,2144,30.81],[6.98361,44.7371,2075,31.11],[6.98408,44.7398,2024,31.43],[6.98442,44.74245,2030,31.75],[6.98427,44.74515,2013,32.08],[6.98463,44.74746,1978,32.38],[6.98689,44.74956,1923,32.71],[6.989,44.75095,1864,33.01],[6.9912,44.75234,1796,33.32],[6.99188,44.75285,1746,33.62],[6.99101,44.75561,1713,33.94],[6.99167,44.75875,1696,34.3],[6.99031,44.76132,1684,34.62],[6.98667,44.76271,1673,34.95],[6.98377,44.76443,1668,35.25],[6.98351,44.76712,1676,35.64],[6.98651,44.76885,1723,35.97],[6.98453,44.77073,1760,36.28],[6.98446,44.77276,1823,36.58],[6.98655,44.77356,1892,36.89],[6.98982,44.77405,1972,37.2],[6.99067,44.77604,2057,37.52],[6.98989,44.77857,2119,37.85],[6.99098,44.78019,2207,38.15],[6.99069,44.7819,2287,38.47],[6.98959,44.78324,2352,38.79],[6.98663,44.78427,2396,39.1],[6.98411,44.78601,2408,39.4],[6.98407,44.78787,2462,39.7],[6.98153,44.7891,2511,40.02],[6.97788,44.79012,2532,40.33],[6.97416,44.78998,2541,40.64],[6.97022,44.79069,2556,40.97],[6.96708,44.79219,2531,41.28],[6.96396,44.79367,2460,41.58],[6.96129,44.79522,2381,41.89],[6.96167,44.79669,2338,42.2],[6.96419,44.79637,2293,42.5],[6.96598,44.79888,2234,42.84],[6.96666,44.80106,2170,43.16],[6.96736,44.80289,2116,43.47],[6.96787,44.80543,2050,43.78],[6.965,44.80629,2020,44.08],[6.96134,44.8067,2003,44.41],[6.95794,44.80795,1985,44.73],[6.95462,44.80892,1976,45.05],[6.95102,44.81007,1977,45.39],[6.94719,44.81151,1958,45.74],[6.94272,44.8106,1922,46.12],[6.94062,44.80839,1888,46.43],[6.938,44.8072,1825,46.73],[6.93659,44.80699,1788,47.09],[6.93479,44.80456,1775,47.41],[6.93477,44.80202,1767,47.72],[6.93288,44.80022,1710,48.04],[6.93189,44.79775,1665,48.35],[6.92967,44.79656,1601,48.67],[6.92806,44.79565,1556,48.99],[6.92788,44.79405,1551,49.2],[6.9256,44.79558,1569,49.51],[6.92192,44.79536,1613,49.84],[6.91834,44.79615,1642,50.15],[6.91491,44.79731,1703,50.48],[6.91129,44.79737,1705,50.79],[6.90784,44.79721,1714,51.09],[6.90413,44.7965,1738,51.41],[6.90066,44.79756,1763,51.73],[6.89805,44.79944,1784,52.03],[6.89563,44.801,1816,52.35],[6.89316,44.80285,1850,52.66],[6.89054,44.80481,1890,52.97],[6.8887,44.80726,1931,53.29],[6.88734,44.80957,1993,53.6],[6.88668,44.81244,2028,53.94],[6.88554,44.81509,2034,54.26],[6.88267,44.81624,2056,54.58],[6.88122,44.81867,2111,54.92],[6.88053,44.82114,2176,55.23],[6.8794,44.82323,2277,55.57],[6.87808,44.82365,2353,55.88],[6.87617,44.82174,2429,56.19],[6.87486,44.82047,2486,56.5],[6.87257,44.82043,2551,56.81],[6.87125,44.82238,2579,57.12],[6.86986,44.82492,2614,57.43],[6.86959,44.82741,2677,57.74],[6.86969,44.82961,2769,58.05],[6.86776,44.83075,2781,58.36],[6.86563,44.83204,2682,58.67],[6.86302,44.83281,2605,58.97],[6.85983,44.83371,2529,59.3],[6.85619,44.83465,2492,59.61],[6.8531,44.83591,2469,59.92],[6.84949,44.83613,2421,60.22],[6.84642,44.8376,2384,60.52],[6.84334,44.83949,2347,60.85],[6.83965,44.84033,2321,61.17],[6.83616,44.84129,2292,61.47],[6.83258,44.84134,2277,61.79],[6.82894,44.84181,2246,62.09],[6.82496,44.84201,2194,62.42],[6.82141,44.84194,2129,62.72],[6.81796,44.84285,2063,63.03],[6.81805,44.84115,2094,63.35],[6.817,44.83869,2134,63.65],[6.81465,44.83612,2167,64],[6.81275,44.83376,2180,64.31],[6.81119,44.83129,2203,64.62],[6.81012,44.82879,2255,64.92],[6.80785,44.827,2333,65.24],[6.80645,44.82511,2422,65.56],[6.80616,44.82238,2479,65.88],[6.80415,44.82007,2525,66.21],[6.80435,44.8179,2586,66.51],[6.80395,44.81509,2622,66.83],[6.80159,44.81275,2585,67.16],[6.80087,44.81015,2551,67.46],[6.79905,44.80718,2501,67.83],[6.79765,44.8047,2441,68.15],[6.79716,44.80233,2370,68.45],[6.79566,44.80115,2324,68.76],[6.79399,44.79952,2331,69.07],[6.79306,44.79712,2330,69.37],[6.79064,44.79496,2333,69.69],[6.7889,44.79235,2324,70.05],[6.78639,44.79021,2279,70.38],[6.78536,44.78873,2241,70.68],[6.78311,44.78666,2225,70.99],[6.78143,44.78392,2183,71.34],[6.77949,44.78113,2150,71.7],[6.77844,44.77822,2121,72.03],[6.77534,44.77695,2078,72.34],[6.77307,44.77829,2020,72.66],[6.77233,44.77744,1972,72.99],[6.77129,44.77707,1928,73.3],[6.76985,44.77747,1883,73.62],[6.76878,44.77552,1829,73.92],[6.76675,44.7777,1828,74.23],[6.76575,44.78034,1853,74.54],[6.7648,44.78292,1884,74.84],[6.76553,44.7858,1921,75.19],[6.76473,44.78837,1959,75.5],[6.76559,44.79125,2026,75.84],[6.76421,44.7935,2077,76.15],[6.7636,44.7953,2124,76.46],[6.76186,44.79554,2186,76.76],[6.75933,44.79568,2252,77.06],[6.7573,44.79589,2315,77.41],[6.7556,44.79759,2307,77.71],[6.75371,44.79761,2266,78.01],[6.75211,44.79631,2207,78.32],[6.74919,44.79785,2153,78.62],[6.74857,44.79642,2089,78.93],[6.7463,44.79608,2022,79.24],[6.74284,44.79574,1996,79.54],[6.73986,44.79547,1957,79.86],[6.73865,44.79555,1897,80.17],[6.73544,44.79404,1819,80.51],[6.73299,44.79274,1774,80.81],[6.73229,44.79029,1743,81.17],[6.73244,44.79001,1740,81.21],[6.73139,44.78796,1737,81.54],[6.73185,44.78506,1745,81.86],[6.73231,44.7822,1735,82.19],[6.73026,44.78088,1762,82.5],[6.73147,44.77856,1755,82.8],[6.73062,44.77577,1746,83.14],[6.73121,44.77517,1708,83.51],[6.73028,44.77392,1664,83.82],[6.72964,44.7729,1648,84.15],[6.73189,44.77205,1643,84.48],[6.73305,44.76954,1630,84.78],[6.72987,44.76833,1636,85.08],[6.72726,44.76651,1658,85.39],[6.72337,44.76397,1720,85.82],[6.72046,44.7621,1773,86.14],[6.71697,44.76105,1823,86.45],[6.7149,44.76046,1875,86.77],[6.71413,44.76008,1909,87.07],[6.71261,44.75831,1947,87.37],[6.71217,44.75604,1990,87.68],[6.71375,44.75425,2029,88],[6.71351,44.75157,2083,88.31],[6.71365,44.74945,2133,88.62],[6.71265,44.74686,2165,88.94],[6.71303,44.74406,2215,89.26],[6.71359,44.74209,2271,89.56],[6.71482,44.73984,2318,89.88],[6.71301,44.73786,2371,90.2],[6.71185,44.73648,2433,90.53],[6.71059,44.73524,2479,90.83],[6.71185,44.73401,2429,91.16],[6.71206,44.73251,2368,91.47],[6.71279,44.72982,2314,91.79],[6.71226,44.72772,2280,92.09],[6.71531,44.72656,2261,92.4],[6.71745,44.72443,2231,92.7],[6.71914,44.72201,2193,93.01],[6.7219,44.72011,2157,93.32],[6.7237,44.72027,2103,93.63],[6.72554,44.72012,2044,93.94],[6.72675,44.71986,1977,94.25],[6.72918,44.71969,1899,94.56],[6.7327,44.71923,1828,94.88],[6.73493,44.71899,1769,95.22],[6.7363,44.71916,1733,95.53],[6.73381,44.71716,1684,95.84],[6.73712,44.71734,1626,96.16],[6.73946,44.71932,1581,96.47],[6.74167,44.71801,1527,96.78],[6.74224,44.71645,1468,97.09],[6.74414,44.7173,1433,97.39],[6.74571,44.71693,1379,97.74],[6.74517,44.715,1312,98.04],[6.74397,44.71319,1234,98.34],[6.74349,44.71158,1204,98.66],[6.74288,44.71011,1275,98.96],[6.74537,44.70997,1336,99.28],[6.74786,44.70911,1400,99.59],[6.74906,44.7078,1456,99.89],[6.74787,44.7063,1511,100.21],[6.75077,44.70459,1571,100.52],[6.75384,44.70345,1605,100.82],[6.75573,44.70451,1651,101.17],[6.75818,44.70237,1751,101.49],[6.76072,44.70018,1816,101.82],[6.76326,44.69836,1854,102.13],[6.76638,44.69662,1904,102.45],[6.76895,44.69456,1965,102.77],[6.77222,44.69298,2037,103.09],[6.7744,44.69087,2096,103.4],[6.77727,44.69039,2147,103.72],[6.77958,44.68873,2211,104.03],[6.78093,44.68698,2233,104.33],[6.78095,44.68478,2188,104.64],[6.78025,44.68273,2125,104.97],[6.77896,44.6816,2085,105.27],[6.77744,44.68151,2050,105.58],[6.7771,44.67954,2011,105.89],[6.77487,44.67863,1962,106.2],[6.77348,44.67854,1888,106.5],[6.77227,44.67796,1821,106.81],[6.77149,44.67609,1764,107.13],[6.77011,44.67356,1705,107.44],[6.76959,44.67056,1658,107.78],[6.77325,44.67024,1649,108.1],[6.77691,44.66984,1646,108.41],[6.778,44.66835,1647,108.61]],LOD=[{"name":"Refuge Agnel","label":"Refuge Agnel","lng":6.97135,"lat":44.69099,"km":23.8,"alt":2568,"link":"https://www.montourduqueyras.fr/fr/il4-refuge_i38275-refuge-agnel.aspx","night":1},{"name":"Abriès — Gîte Ancolie Bleue","label":"Abriès","lng":6.92788,"lat":44.79405,"km":49.2,"alt":1551,"link":"https://www.montourduqueyras.fr/fr/il4-refuge_i38244-ancolie-bleue.aspx","night":2},{"name":"Brunissard","label":"Brunissard","lng":6.73244,"lat":44.79001,"km":81.2,"alt":1740,"link":null,"night":3}],M={"km":108.6,"up":7326,"down":7327,"max":2871,"min":1198};
+const W=825,H=735,S=143236.4,TX=-16715.05,TY=125750.29;
+const NS="http://www.w3.org/2000/svg";
+const fmt=n=>n.toLocaleString("fr-FR"),f1=n=>n.toFixed(1).replace(".",",");
+const el=(p,n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const TC="#4f6814";
+const mxf=lo=>TX+S*lo*Math.PI/180,myf=la=>TY-S*Math.log(Math.tan(Math.PI/4+la*Math.PI/360));
+const px=i=>mxf(D[i][0]),py=i=>myf(D[i][1]);
+const map=document.getElementById("map"),prof=document.getElementById("prof"),card=document.getElementById("card");
+const tot=D[D.length-1][3];
+const ki=km=>{let b=0,m=1e9;D.forEach((p,i)=>{const q=Math.abs(p[3]-km);if(q<m){m=q;b=i}});return b};
+el(map,"rect",{x:0,y:0,width:W,height:H,fill:"var(--bg)","pointer-events":"none"});
+el(map,"image",{href:"../images/gr58/relief-queyras.png",x:-0.74,y:-0.15,width:826.53,height:736.41,preserveAspectRatio:"none","pointer-events":"none"});
+let d="";D.forEach((p,i)=>d+=(i?"L":"M")+px(i).toFixed(1)+" "+py(i).toFixed(1));
+el(map,"path",{d,fill:"none",stroke:"var(--card)","stroke-width":10,"stroke-linecap":"round","stroke-linejoin":"round"});
+el(map,"path",{d,fill:"none",stroke:TC,"stroke-width":4.5,"stroke-linecap":"round","stroke-linejoin":"round"});
+for(let k=6;k<tot-3;k+=12){const i=Math.max(1,Math.min(D.length-2,ki(k)));
+ const a=Math.atan2(py(i+1)-py(i-1),px(i+1)-px(i-1))*180/Math.PI;
+ el(map,"path",{d:"M6 0L-5 -5.5L-5 5.5Z",transform:`translate(${px(i)} ${py(i)}) rotate(${a})`,fill:TC,stroke:"var(--card)","stroke-width":2,"stroke-linejoin":"round","paint-order":"stroke"})}
+// départ / arrivée
+const st=el(map,"g",{transform:`translate(${px(0).toFixed(1)} ${py(0).toFixed(1)})`});
+el(st,"circle",{r:9,fill:"var(--ink)",stroke:"var(--card)","stroke-width":3.5});
+el(st,"text",{x:-16,y:5,"text-anchor":"end","font-size":15,"font-weight":700,fill:"var(--ink)",stroke:"var(--card)","stroke-width":4.5,"paint-order":"stroke"}).textContent="Ceillac (départ / arrivée)";
+const dot=el(map,"circle",{r:8,fill:"var(--card)",stroke:"var(--accent)","stroke-width":3.5,visibility:"hidden","pointer-events":"none"});
+// profil
+const PW=900,PH=230,L=46,R=12,T=26,B=26,EMIN=1000,EMAX=3000;
+const gx=k=>L+k/tot*(PW-L-R),gy=e=>T+(1-(e-EMIN)/(EMAX-EMIN))*(PH-T-B);
+for(const e of [1500,2000,2500,3000]){el(prof,"line",{x1:L,x2:PW-R,y1:gy(e),y2:gy(e),stroke:"var(--line)"});el(prof,"text",{x:L-6,y:gy(e)+4,"font-size":12,"text-anchor":"end",fill:"currentColor",opacity:.7}).textContent=fmt(e)}
+for(let k=0;k<=tot;k+=10)el(prof,"text",{x:gx(k),y:PH-6,"font-size":12,"text-anchor":"middle",fill:"currentColor",opacity:.7}).textContent=k+" km";
+let a="M"+gx(0)+" "+gy(EMIN);D.forEach(p=>a+="L"+gx(p[3]).toFixed(1)+" "+gy(p[2]).toFixed(1));a+="L"+gx(tot)+" "+gy(EMIN)+"Z";
+el(prof,"path",{d:a,fill:TC,opacity:.16});
+let b2="";D.forEach((p,i)=>b2+=(i?"L":"M")+gx(p[3]).toFixed(1)+" "+gy(p[2]).toFixed(1));
+el(prof,"path",{d:b2,fill:"none",stroke:"var(--tr)","stroke-width":2.5,"stroke-linejoin":"round"});
+const cur=el(prof,"line",{y1:T,y2:PH-B,stroke:"var(--accent)","stroke-width":2,visibility:"hidden","pointer-events":"none"});
+const pdot=el(prof,"circle",{r:5,fill:"var(--card)",stroke:"var(--accent)","stroke-width":2.5,visibility:"hidden","pointer-events":"none"});
+const plab=el(prof,"text",{y:16,"font-size":13,"font-weight":600,fill:"var(--ink)",stroke:"var(--card)","stroke-width":4,"paint-order":"stroke",visibility:"hidden","pointer-events":"none"});
+function show(i){const p=D[i];dot.setAttribute("cx",px(i));dot.setAttribute("cy",py(i));dot.setAttribute("visibility","visible");
+ cur.setAttribute("x1",gx(p[3]));cur.setAttribute("x2",gx(p[3]));cur.setAttribute("visibility","visible");
+ pdot.setAttribute("cx",gx(p[3]));pdot.setAttribute("cy",gy(p[2]));pdot.setAttribute("visibility","visible");
+ const lx=gx(p[3]),right=lx>PW-200;plab.setAttribute("x",right?lx-8:lx+8);plab.setAttribute("text-anchor",right?"end":"start");plab.textContent=f1(p[3])+" km depuis Ceillac · "+fmt(p[2])+" m";plab.setAttribute("visibility","visible")}
+// hébergements
+let selected=[];
+function closeCard(){card.hidden=true;selected.forEach(m=>m.classList.remove("selected"));selected=[]}
+function openCard(l,markers){
+ closeCard();selected=markers;markers.forEach(m=>m.classList.add("selected"));
+ card.innerHTML='<div class="ch"><div><b></b><span></span></div><button id="x" aria-label="Fermer">×</button></div>';
+ card.querySelector("b").textContent=l.name;
+ card.querySelector("span").textContent=`Nuit ${l.night} · ${f1(l.km)} km depuis Ceillac · ${fmt(l.alt)} m d’altitude`;
+ const links=[];if(l.link){const site=document.createElement("a");site.href=l.link;site.target="_blank";site.rel="noopener noreferrer";site.textContent="Site de l’hébergement ↗";links.push(site)}
+ const gm=document.createElement("a");gm.href=`https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lng}`;gm.target="_blank";gm.rel="noopener noreferrer";gm.textContent="Ouvrir dans Google Maps ↗";
+ card.append(...links,gm);card.hidden=false;show(ki(l.km));
+ document.getElementById("x").onclick=closeCard;
+}
+const offsets=[{dx:16,dy:-14,anchor:"start"},{dx:16,dy:6,anchor:"start"},{dx:-16,dy:-14,anchor:"end"}];
+LOD.forEach((l,i)=>{
+ const o=offsets[i];
+ const g=el(map,"g",{class:"shelter-marker",tabindex:0,role:"button","aria-label":`Hébergement nuit ${l.night} : ${l.name}`,transform:`translate(${mxf(l.lng).toFixed(1)} ${myf(l.lat).toFixed(1)})`});
+ el(g,"circle",{r:12,fill:"var(--accent)",stroke:"var(--card)","stroke-width":4});
+ el(g,"path",{d:"M-7 2L0 -5L7 2V7H-7Z",fill:"var(--card)","pointer-events":"none"});
+ el(g,"text",{x:o.dx,y:o.dy,"text-anchor":o.anchor,"font-size":15,"font-weight":700,fill:"var(--ink)",stroke:"var(--card)","stroke-width":4.5,"paint-order":"stroke","pointer-events":"none"}).textContent=l.label;
+ const pm=el(prof,"g",{class:"profile-shelter-marker",tabindex:0,role:"button","aria-label":`Hébergement nuit ${l.night} : ${l.name}, ${f1(l.km)} km, ${fmt(l.alt)} m`});
+ el(pm,"line",{x1:gx(l.km),x2:gx(l.km),y1:gy(l.alt),y2:PH-B,stroke:"var(--accent)","stroke-width":1,"stroke-dasharray":"3 3",opacity:.45});
+ el(pm,"circle",{cx:gx(l.km),cy:gy(l.alt),r:6,fill:"var(--accent)",stroke:"var(--card)","stroke-width":2.5});
+ el(pm,"text",{x:gx(l.km),y:gy(l.alt)+24,"text-anchor":"middle","font-size":11,"font-weight":700,fill:"var(--ink)",stroke:"var(--card)","stroke-width":3.5,"paint-order":"stroke","pointer-events":"none"}).textContent=l.label;
+ for(const m of [g,pm]){
+  m.addEventListener("pointerenter",()=>show(ki(l.km)));
+  m.addEventListener("click",()=>openCard(l,[g,pm]));
+  m.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openCard(l,[g,pm])}});
+ }
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&selected.length)closeCard()});
+function pt(svg,e){const r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;return[(e.clientX-r.left)/r.width*v.width,(e.clientY-r.top)/r.height*v.height]}
+prof.addEventListener("pointermove",e=>show(ki((pt(prof,e)[0]-L)/(PW-L-R)*tot)));
+map.addEventListener("pointermove",e=>{const[x,y]=pt(map,e);let b=0,m=1e9;D.forEach((p,i)=>{const q=(px(i)-x)**2+(py(i)-y)**2;if(q<m){m=q;b=i}});show(b)});
+const reportHeight=()=>window.parent.postMessage({type:"gr58-map-height",height:document.documentElement.scrollHeight},"*");
+new ResizeObserver(reportHeight).observe(document.documentElement);
+window.addEventListener("load",reportHeight);
+</script>
+</body>
+</html>
