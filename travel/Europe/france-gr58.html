@@ -96,6 +96,14 @@
       font: inherit;
       text-align: right;
     }
+    .gr58-map-frame {
+      display: block;
+      width: 100%;
+      height: min(78vh, 760px);
+      min-height: 620px;
+      border: 0;
+      border-radius: 10px;
+    }
     .gr58-note {
       color: var(--text-muted);
       font-size: 0.88rem;
@@ -110,6 +118,7 @@
       .gr58-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .gr58-other-costs { grid-template-columns: 1fr; }
       .gr58-other-costs label { align-items: flex-start; flex-direction: column; }
+      .gr58-map-frame { min-height: 560px; }
     }
   </style>
 </head>
@@ -208,6 +217,12 @@
           <label for="traveller-count"><strong>Nombre de personnes</strong><input id="traveller-count" type="number" min="1" step="1" value="1" aria-label="Nombre de personnes"></label>
         </div>
         <p><strong>Total pour le groupe :</strong> <output id="budget-group" aria-live="polite">—</output></p>
+      </section>
+
+      <section id="carte" class="trip-step" aria-label="Carte du GR 58">
+        <span class="step-badge">Parcours</span>
+        <iframe id="gr58-map-frame" class="gr58-map-frame" src="../../carte/france_gr58_carte.html" title="Carte et profil du GR 58" loading="lazy"></iframe>
+        <p class="gr58-note"><a href="../../carte/france_gr58_carte.html" target="_blank" rel="noopener noreferrer">Ouvrir la carte dans une nouvelle fenêtre ↗</a> · <a href="https://www.komoot.com/fr-fr/tour/2739363931?share_token=azGpAym3AskbVAbO4MN7jAB5FTnSK6WAyySR1lsdvwRdB6Zd9T" target="_blank" rel="nofollow noopener noreferrer">Voir le tracé sur Komoot ↗</a></p>
       </section>
 
       <section id="acces" class="trip-step">
@@ -356,6 +371,15 @@
     foodCost.addEventListener('input', updateBudget);
     travellerCount.addEventListener('input', updateBudget);
     renderPage();
+
+    const mapFrame = document.getElementById('gr58-map-frame');
+    window.addEventListener('message', event => {
+      if (event.source !== mapFrame.contentWindow || event.data?.type !== 'gr58-map-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 560 && height <= 10000) {
+        mapFrame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
   </script>
   <script>
     const navRegions = document.querySelectorAll('.nav-region');
