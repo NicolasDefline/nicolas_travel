@@ -13,6 +13,12 @@
       background-image: url('https://images.elasticrates.com/c0/74/d3/21/c074d321-1887-490b-8f0f-770ce5e7cf8d/trekking-connemara.jpg');
       background-position: center 55%;
     }
+    .ireland-map-frame {
+      display: block;
+      width: 100%;
+      height: 560px;
+      border: 0;
+    }
     .ireland-budget-toggle {
       margin-top: 16px;
       border-top: 1px solid var(--border-color);
@@ -78,65 +84,44 @@
       background: var(--bg-accent);
     }
     .ireland-budget-total output { font-size: 1.2rem; font-weight: 700; }
-    .ireland-photo {
+    .ireland-day p { margin: 0 0 10px; }
+    .ireland-gallery {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .ireland-gallery-1 { --cols: 1; max-width: 420px; }
+    .ireland-gallery-2 { --cols: 2; }
+    .ireland-gallery-3 { --cols: 3; }
+    .ireland-gallery figure { margin: 0; }
+    .ireland-day-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      column-gap: 24px;
+      align-items: start;
+    }
+    .ireland-day-side > h3 { grid-column: 1 / -1; }
+    .ireland-day-side > p { grid-column: 1; }
+    .ireland-day-side > .ireland-gallery {
+      grid-column: 2;
+      grid-row: 2 / span 4;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 0;
+      max-width: none;
+    }
+    .ireland-day-side .ireland-gallery img { height: 230px; }
+    .ireland-gallery img {
       display: block;
-      width: min(100%, 360px);
-      height: auto;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
       border-radius: 8px;
     }
-    .ireland-day figure { margin: 14px 0 0; }
-    .ireland-day figcaption {
+    .ireland-gallery figcaption {
       margin-top: 6px;
       color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-    .ireland-day-columns {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      align-items: start;
-    }
-    .ireland-day-columns > h3,
-    .ireland-day-with-photo > h3 { grid-column: 1 / -1; }
-    .ireland-day-copy { min-width: 0; }
-    .ireland-day-columns figure { margin: 0; }
-    .ireland-day-columns .ireland-photo-kylemore {
-      width: 100%;
-      max-width: none;
-      height: 270px;
-      object-fit: cover;
-    }
-    .ireland-day-columns .ireland-photo-diamond {
-      width: 100%;
-      max-width: none;
-      height: calc(100% + 20px);
-      object-fit: cover;
-      object-position: center 82%;
-      transform: translateY(-20px);
-    }
-    .ireland-photo-diamond-frame {
-      height: 370px;
-      overflow: hidden;
-      border-radius: 8px;
-    }
-    .ireland-day-with-photo {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(220px, 38%);
-      gap: 24px;
-      align-items: start;
-    }
-    .ireland-day-with-photo > ul { grid-column: 1; margin: 0; }
-    .ireland-day-with-photo > figure {
-      grid-column: 2;
-      grid-row: 2;
-      margin: 0;
-    }
-    .ireland-day-with-photo .ireland-photo {
-      width: 100%;
-      max-width: none;
-      height: 280px;
-      object-fit: cover;
-      object-position: center 80%;
+      font-size: 0.88rem;
     }
     .ireland-day {
       padding: 18px 0;
@@ -155,13 +140,11 @@
     @media (max-width: 680px) {
       .ireland-budget-toggle-content,
       .ireland-budget-other { grid-template-columns: 1fr; }
-      .ireland-day-columns,
-      .ireland-day-with-photo { grid-template-columns: 1fr; }
-      .ireland-day-columns > h3,
-      .ireland-day-with-photo > h3,
-      .ireland-day-with-photo > ul,
-      .ireland-day-with-photo > figure { grid-column: 1; grid-row: auto; }
-      .ireland-photo-diamond-frame { height: 300px; }
+      .ireland-day-side { grid-template-columns: 1fr; }
+      .ireland-day-side > .ireland-gallery { grid-column: 1; grid-row: auto; margin-top: 14px; }
+      .ireland-gallery-2,
+      .ireland-gallery-3 { --cols: 1; }
+      .ireland-gallery img { height: 240px; }
     }
   </style>
 </head>
@@ -233,83 +216,105 @@
     </aside>
 
     <article class="trip-content">
-      <section id="itineraire" class="trip-step">
-        <span class="step-badge">6 jours : itinéraire jour par jour</span>
+      <section id="recit" class="trip-step">
+        <span class="step-badge">Mon road trip en Irlande : 6 jours</span>
 
         <div class="ireland-day">
+          <h3>Jour 0 – De Paris à Cherbourg, puis le ferry</h3>
+          <p>Départ en train de Paris jusqu’à Cherbourg, où l’on prend le ferry. Le ferry est vraiment agréable : on peut prendre une petite bière au soleil au début de la traversée. Le reste de la traversée se fait de nuit, dans un très bon confort, ce qui permet d’arriver directement à Dublin le matin.</p>
+        </div>
+
+        <div class="ireland-day ireland-day-side">
           <h3>Jour 1 – Dublin</h3>
-          <ul>
-            <li>Arrivée le matin en ferry.</li>
-            <li>Visite de la ville : les différentes cathédrales, passage près de la Guinness Factory et découverte des quartiers historiques.</li>
-          </ul>
+          <p>Arrivée à Dublin le matin, ce qui laisse toute la journée pour visiter la ville.</p>
+          <p>Balade autour de Trinity College, passage dans le quartier de Temple Bar, puis le Dublin Castle et les cathédrales : Christ Church et St Patrick’s. Le soir, dîner classique dans un pub, très sympa.</p>
+          <div class="ireland-gallery ireland-gallery-1">
+            <figure>
+              <img src="../../images/irlande/christ-church.jpg" style="object-position: center 75%;" alt="Christ Church Cathedral à Dublin sous un ciel bleu" loading="lazy">
+              <figcaption>Christ Church Cathedral</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/irlande/trinity-college.webp" alt="Trinity College, à Dublin" loading="lazy">
+              <figcaption>Trinity College</figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="ireland-day">
-          <h3>Jour 2 – Dublin → Connemara</h3>
-          <ul>
-            <li>Prise de la voiture et départ en direction du Connemara.</li>
-            <li>Arrêt en chemin pour visiter un site néolithique.</li>
-            <li>Route scénique : la Sky Road, à faire depuis Clifden.</li>
-            <li>Visite d’un autre château.</li>
-            <li>Arrivée dans le Connemara et première nuit à Clifden.</li>
-          </ul>
+          <h3>Jour 2 – De Dublin au Connemara</h3>
+          <p>On récupère la voiture et on part vers l’ouest, direction le Connemara. Premier arrêt à Clonmacnoise, au bord du Shannon : un monastère fondé en 544 par saint Ciarán, une étape importante de l’histoire irlandaise. Au IX<sup>e</sup> siècle, c’était un grand centre religieux, de savoir et d’artisanat, fréquenté par des érudits venus de toute l’Europe. De nombreux rois y sont enterrés et on y voit encore les ruines de la cathédrale et les hautes croix sculptées.</p>
+          <p>Arrivés près de Clifden, on passe par le château avant d’attaquer la Sky Road : ambiance très irlandaise, avec des moutons et du vert partout. On enchaîne avec une route panoramique autour de la péninsule de Clifden. Là, on est vraiment dans le Connemara, et on passe la première nuit aux alentours de Clifden.</p>
+          <div class="ireland-gallery ireland-gallery-2">
+            <figure>
+              <img src="../../images/irlande/clonmacnoise.jpg" style="object-position: center 45%;" alt="Haute croix celtique sculptée devant les ruines de la cathédrale de Clonmacnoise" loading="lazy">
+              <figcaption>Une haute croix devant la cathédrale de Clonmacnoise</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/irlande/moutons.jpg" style="object-position: center 60%;" alt="Moutons dans un pré au bord de l’eau, près de Clifden" loading="lazy">
+              <figcaption>Les moutons, près de Clifden</figcaption>
+            </figure>
+          </div>
         </div>
 
-        <div class="ireland-day ireland-day-columns">
+        <div class="ireland-day">
           <h3>Jour 3 – Connemara</h3>
-          <div class="ireland-day-copy">
-            <ul>
-              <li>Randonnée de Diamond Hill dans le Connemara : <a href="https://www.alltrails.com/trail/ireland/county-galway/connemara-and-diamond-hill-loop" target="_blank" rel="noopener noreferrer">voir le parcours sur AllTrails</a>.</li>
-              <li>Passage devant l’abbaye de Kylemore.</li>
-            </ul>
+          <p>Journée pour explorer un peu plus le Connemara. Première randonnée à Diamond Hill, dans le parc national : une petite boucle qui offre une très belle vue (<a href="https://www.alltrails.com/trail/ireland/county-galway/connemara-and-diamond-hill-loop" target="_blank" rel="noopener noreferrer">voir le parcours sur AllTrails</a>).</p>
+          <p>Après la randonnée, on s’arrête sur une plage : Renvyle Beach.</p>
+          <p>On passe ensuite devant l’abbaye de Kylemore, sans la visiter, puis on rentre tranquillement à l’Airbnb.</p>
+          <div class="ireland-gallery ireland-gallery-3">
             <figure>
-              <img class="ireland-photo ireland-photo-kylemore" src="https://images.partir.com/bwopqSktDSBCJXaP2_wXI93saco=/800x600/filters:sharpen(0.3,0.3,true)/lieux-interet/irlande/irlande-connemara-kylemore-castle.jpg" alt="Abbaye de Kylemore au bord du lac dans le Connemara" loading="lazy">
+              <img src="../../images/irlande/diamond-hill.jpg" style="object-position: center 82%;" alt="Sentier sur la crête de Diamond Hill dans le Connemara" loading="lazy">
+              <figcaption>Diamond Hill, dans le Connemara</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/irlande/renvyle-beach.jpg" style="object-position: center 60%;" alt="Plage de galets et de sable à Renvyle Beach, dans le Connemara" loading="lazy">
+              <figcaption>Renvyle Beach</figcaption>
+            </figure>
+            <figure>
+              <img src="https://images.partir.com/bwopqSktDSBCJXaP2_wXI93saco=/800x600/filters:sharpen(0.3,0.3,true)/lieux-interet/irlande/irlande-connemara-kylemore-castle.jpg" alt="Abbaye de Kylemore au bord du lac dans le Connemara" loading="lazy">
               <figcaption>L’abbaye de Kylemore</figcaption>
             </figure>
           </div>
-          <figure>
-            <div class="ireland-photo-diamond-frame">
-              <img class="ireland-photo ireland-photo-diamond" src="../../images/irlande/diamond-hill.jpg" alt="Sentier sur la crête de Diamond Hill dans le Connemara" loading="lazy">
-            </div>
-            <figcaption>Diamond Hill, dans le Connemara</figcaption>
-          </figure>
-        </div>
-
-        <div class="ireland-day ireland-day-with-photo">
-          <h3>Jour 4 – Connemara → Killarney</h3>
-          <ul>
-            <li>Descente vers Killarney en passant par les Cliffs of Moher.</li>
-            <li>Randonnée jusqu’à un point de vue sur les Cliffs of Moher : <a href="https://www.alltrails.com/fr/randonnee/ireland/county-clare/doolin-cliffs-to-luogh-point" target="_blank" rel="noopener noreferrer">voir le parcours sur AllTrails</a>.</li>
-            <li>Les randonnées autour des Cliffs of Moher permettent d’avoir une meilleure vue sur les falaises qu’en arrivant par le haut.</li>
-            <li>Les petites routes sont toujours très bucoliques et le trajet est très agréable.</li>
-          </ul>
-          <figure>
-            <img class="ireland-photo" src="../../images/irlande/cliffs-of-moher.jpg" alt="Falaises des Cliffs of Moher au-dessus de l’océan" loading="lazy">
-            <figcaption>Les Cliffs of Moher</figcaption>
-          </figure>
-        </div>
-
-        <div class="ireland-day ireland-day-with-photo">
-          <h3>Jour 5 – Randonnée autour de Killarney</h3>
-          <ul>
-            <li>Le Ring of Kerry était initialement prévu, mais le choix s’est finalement porté sur la randonnée.</li>
-            <li>Ascension du Carrauntoohil, le toit de l’Irlande, en passant par le Devil’s Ladder : <a href="https://www.alltrails.com/fr/randonnee/ireland/county-kerry/carrauntoohil-via-devils-ladder-and-zigzags" target="_blank" rel="noopener noreferrer">voir le parcours sur AllTrails</a>.</li>
-            <li>La montée par le Devil’s Ladder est technique et exigeante, et peut donner le vertige. Avis aux traileurs : c’est un passage très sympa.</li>
-          </ul>
-          <figure>
-            <img class="ireland-photo" src="../../images/irlande/devils-ladder.jpg" alt="Vallée et lacs près de l’itinéraire du Devil’s Ladder" loading="lazy">
-            <figcaption>Vue sur la vallée depuis Devil’s Ladder</figcaption>
-          </figure>
         </div>
 
         <div class="ireland-day">
-          <h3>Dernier jour – Dingle puis retour à Dublin</h3>
-          <ul>
-            <li>Détour par Dingle avant de rentrer à Dublin.</li>
-            <li>Visite de Trinity College : penser à réserver en amont.</li>
-            <li>Balade dans Dublin.</li>
-          </ul>
+          <h3>Jour 4 – Du Connemara à Killarney</h3>
+          <p>On descend vers Killarney. Petite pause à Galway pour découvrir un peu la ville, puis direction les Cliffs of Moher.</p>
+          <p>Sur place, on fait une randonnée très sympa autour des falaises (<a href="https://www.alltrails.com/fr/randonnee/ireland/county-clare/doolin-cliffs-to-luogh-point" target="_blank" rel="noopener noreferrer">voir le parcours sur AllTrails</a>). C’est bien plus agréable de les découvrir ainsi, depuis les sentiers autour, plutôt qu’en arrivant directement en haut.</p>
+          <p>Les petites routes de campagne sont très étroites, mais très agréables à conduire. Arrivée le soir à Killarney, avec un très bon resto.</p>
+          <div class="ireland-gallery ireland-gallery-1">
+            <figure>
+              <img src="../../images/irlande/cliffs-of-moher.jpg" style="object-position: center 70%;" alt="Falaises des Cliffs of Moher au-dessus de l’océan" loading="lazy">
+              <figcaption>Les Cliffs of Moher</figcaption>
+            </figure>
+          </div>
         </div>
+
+        <div class="ireland-day">
+          <h3>Jour 5 – Le Carrauntoohil</h3>
+          <p>Le Ring of Kerry était prévu, mais on choisit finalement la randonnée : l’ascension du Carrauntoohil, le toit de l’Irlande (1 039 m), en passant par le Devil’s Ladder (<a href="https://www.alltrails.com/fr/randonnee/ireland/county-kerry/carrauntoohil-via-devils-ladder-and-zigzags" target="_blank" rel="noopener noreferrer">voir le parcours sur AllTrails</a>).</p>
+          <p>Malheureusement, il ne fait pas très beau : en haut, une mer de nuages nous empêche de voir le paysage. La montée par le Devil’s Ladder est technique et exigeante, et très sympa pour la partie trail.</p>
+          <div class="ireland-gallery ireland-gallery-2">
+            <figure>
+              <img src="../../images/irlande/devils-ladder.jpg" style="object-position: center 70%;" alt="Vallée et lacs près de l’itinéraire du Devil’s Ladder" loading="lazy">
+              <figcaption>Vue sur la vallée depuis Devil’s Ladder</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/irlande/carrauntoohil-brouillard.jpg" style="object-position: center 62%;" alt="Crête herbeuse du Carrauntoohil noyée dans le brouillard" loading="lazy">
+              <figcaption>Le brouillard en haut du Carrauntoohil</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="ireland-day">
+          <h3>Dernier jour – De Dingle à Dublin</h3>
+          <p>On passe par Dingle, une petite ville très charmante, avant de rentrer à Dublin. Là, on en profite pour visiter Trinity College (pensez à réserver en amont), passer par la Guinness Storehouse et se balader dans un dernier parc, très sympa, avant de prendre l’avion du retour.</p>
+        </div>
+      </section>
+
+      <section id="carte" class="trip-step">
+        <span class="step-badge">Carte interactive</span>
+        <iframe id="ireland-map-frame" class="ireland-map-frame" src="../../carte/irlande_carte.html" title="Carte interactive du road trip en Irlande" loading="lazy"></iframe>
       </section>
 
       <section id="budget" class="trip-step">
@@ -357,12 +362,6 @@
         </div>
       </section>
 
-      <nav class="trip-pagination">
-        <a href="../../index.html#voyages" class="page-nav-card">
-          <span>&larr; Retour</span>
-          <strong>Toutes les destinations</strong>
-        </a>
-      </nav>
     </article>
   </main>
 
@@ -412,6 +411,15 @@
 
     budgetInputs.forEach(input => input.addEventListener('input', updateBudgetTotals));
     updateBudgetTotals();
+
+    const mapFrame = document.getElementById('ireland-map-frame');
+    window.addEventListener('message', event => {
+      if (event.source !== mapFrame.contentWindow || event.data?.type !== 'irlande-map-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 200 && height <= 10000) {
+        mapFrame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
   </script>
 </body>
 </html>
