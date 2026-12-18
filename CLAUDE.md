@@ -36,5 +36,4 @@ The site owner is not an engineer. Handle the Git and tooling conventions below 
 ## Guardrails
 
 - **No personal data or secrets in Git.** Booking confirmations, ticket PDFs, passport details, addresses and API keys stay out of the repository; the site is public.
-- **Images are committed only when the owner provides them** or when their licence allows reuse; external images are linked, not copied.
 - **Changes to `CLAUDE.md` and `.claude/`** affect every Claude session in this repository: make them only when asked.
