@@ -1,0 +1,20 @@
+# Dependabot propose chaque mois une pull request pour mettre à jour les outils de vérification
+# (htmlhint, husky, lint-staged) et les briques GitHub du déploiement. Les contrôles du site
+# tournent sur ces pull requests comme sur les autres.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      outils:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

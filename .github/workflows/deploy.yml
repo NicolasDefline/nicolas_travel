@@ -15,7 +15,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Mêmes vérifications que sur les pull requests : si l'une échoue, rien n'est mis en ligne.
+  check:
+    uses: ./.github/workflows/ci.yml
+
   deploy:
+    needs: check
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -24,11 +31,22 @@ jobs:
       - name: Récupérer les fichiers du dépôt
         uses: actions/checkout@v4
 
+      - name: Ne garder que les fichiers du site
+        # Les outils (node_modules, package.json), les consignes (CLAUDE.md, .claude) et
+        # les scripts de vérification ne sont pas publiés.
+        run: |
+          rsync -a ./ _site/ \
+            --exclude '_site' --exclude '.git' --exclude '.github' --exclude '.claude' --exclude '.husky' \
+            --exclude 'node_modules' --exclude 'scripts' \
+            --exclude 'package.json' --exclude 'package-lock.json' \
+            --exclude '.gitignore' --exclude '*.md'
+          test -f _site/index.html
+          find _site -maxdepth 1 | sort
+
       - name: Préparer l'artefact GitHub Pages
         uses: actions/upload-pages-artifact@v5
         with:
-          # Publie tout le dépôt; index.html reste à la racine.
-          path: "."
+          path: "_site"
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Déployer sur GitHub Pages
@@ -36,3 +54,30 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # Une fois en ligne : l'accueil et quelques pages doivent répondre,
+  # et les fichiers internes ne doivent pas être publiés.
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier le site en ligne
+        env:
+          SITE: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          SITE="${SITE%/}/"
+          expect() {
+            for attempt in 1 2 3 4 5 6 7 8 9 10; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$2" || true)
+              if [ "$code" = "$1" ]; then echo "OK  $code  $SITE$2"; return 0; fi
+              sleep 15
+            done
+            echo "::error::$SITE$2 répond $code au lieu de $1"
+            return 1
+          }
+          expect 200 ""
+          expect 200 "style.css"
+          expect 200 "travel/Europe/ecosse.html"
+          expect 200 "outil/liste-gr.html"
+          expect 404 "CLAUDE.md"
+          expect 404 "package.json"

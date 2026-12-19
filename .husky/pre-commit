@@ -1,1 +1,5 @@
+# htmlhint sur les pages modifiées, puis les contrôles du site entier (liens, fichiers, cohérence).
 npx lint-staged
+node scripts/check-links.js
+node scripts/check-files.js
+node scripts/check-consistency.js
