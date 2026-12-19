@@ -9,138 +9,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
-    .tmb-hero {
+    .rando-hero {
       background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85');
       background-position: center 54%;
     }
-    .tmb-page {
-      padding-top: 56px;
-      padding-bottom: 80px;
-    }
-    .tmb-page .trip-content { max-width: none; }
-    .tmb-duration {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 18px 0;
-    }
-    .tmb-duration select,
-    .tmb-table input {
-      min-width: 0;
-      padding: 8px 10px;
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      background: var(--bg-page);
-      color: var(--text-main);
-      font: inherit;
-    }
-    .tmb-duration select { min-width: 150px; }
-    .tmb-table-wrap { overflow-x: auto; }
-    .tmb-table {
+    .rando-table {
       width: 100%;
       min-width: 1420px;
       border-collapse: collapse;
       margin: 12px 0 20px;
     }
-    .tmb-table th,
-    .tmb-table td {
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--border-color);
-      text-align: left;
-      vertical-align: middle;
-      white-space: nowrap;
-    }
-    .tmb-table th {
-      color: var(--text-muted);
-      font-size: 0.82rem;
-    }
-    .tmb-table input {
+    .rando-table input {
       max-width: 190px;
       padding: 7px 8px;
     }
-    .tmb-table input[type="number"] { width: 90px; text-align: right; }
-    .tmb-table input[type="text"] { width: 82px; text-align: center; }
-    .tmb-table input[type="url"] { width: 175px; }
-    .tmb-table .cumulative-column {
-      min-width: 125px;
-      padding-right: 16px;
-      padding-left: 16px;
-    }
-    .tmb-table .elevation-column {
+    .rando-table .elevation-column {
       min-width: 100px;
       padding-right: 12px;
       padding-left: 12px;
     }
-    .tmb-table .accommodation-link-cell {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .tmb-table .accommodation-link-cell a[hidden] { display: none; }
-    .tmb-totals {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin: 18px 0;
-    }
-    .tmb-total {
-      padding: 12px;
-      border-radius: 8px;
-      background: var(--bg-accent);
-    }
-    .tmb-total span {
-      display: block;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-    }
-    .tmb-total strong { display: block; margin-top: 4px; }
-    .tmb-other-costs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 18px;
-      margin: 16px 0;
-    }
-    .tmb-other-costs label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .tmb-other-costs input {
-      width: 130px;
-      min-width: 0;
-      padding: 7px 8px;
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      background: var(--bg-page);
-      color: var(--text-main);
-      font: inherit;
-      text-align: right;
-    }
-    .tmb-map-frame {
+    .rando-map-frame {
       display: block;
       width: 100%;
       height: min(78vh, 700px);
       min-height: 620px;
       border: 0;
       border-radius: 10px;
-    }
-    .tmb-note {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-    .tmb-sources {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 20px;
-      padding-left: 20px;
-    }
-    @media (max-width: 720px) {
-      .tmb-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .tmb-other-costs { grid-template-columns: 1fr; }
-      .tmb-other-costs label { align-items: flex-start; flex-direction: column; }
-      .tmb-map-frame { min-height: 560px; }
     }
   </style>
 </head>
@@ -153,7 +47,7 @@
         <details class="nav-region is-current">
           <summary>Europe</summary>
           <div class="nav-region-menu">
-            <a href="./norway_bergen.html">Norvège - Bergen</a>
+            <a href="./norvege-bergen.html">Norvège - Bergen</a>
             <a href="./italie-dolomites.html">Italie - Dolomites</a>
             <a href="./italie-verone-venise.html">Italie - Vérone et Venise</a>
             <a href="./france-gr52.html">France - GR 52</a>
@@ -189,7 +83,7 @@
     </div>
   </header>
 
-  <header class="trip-hero tmb-hero">
+  <header class="trip-hero rando-hero">
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
@@ -199,18 +93,18 @@
     </div>
   </header>
 
-  <main class="container tmb-page">
+  <main class="container rando-page">
     <article class="trip-content">
+      <div class="rando-totals" aria-live="polite">
+        <div class="rando-total"><span>Distance / jour</span><strong id="distance-per-day">—</strong></div>
+        <div class="rando-total"><span>D+ / jour</span><strong id="ascent-per-day">—</strong></div>
+        <div class="rando-total"><span>Temps moyen / jour</span><strong id="average-time-per-day">—</strong></div>
+        <div class="rando-total"><span>Budget total / personne</span><strong id="budget-total-summary">—</strong></div>
+      </div>
+
       <section id="itineraire" class="trip-step">
-        <span class="step-badge">Cinq variantes</span>
-        <div class="tmb-totals" aria-live="polite">
-          <div class="tmb-total"><span>Distance / jour</span><strong id="distance-per-day">—</strong></div>
-          <div class="tmb-total"><span>D+ / jour</span><strong id="ascent-per-day">—</strong></div>
-          <div class="tmb-total"><span>Temps moyen / jour</span><strong id="average-time-per-day">—</strong></div>
-          <div class="tmb-total"><span>Budget total / personne</span><strong id="budget-total-summary">—</strong></div>
-        </div>
-        <h2>Itinéraire et budget dynamique</h2>
-        <div class="tmb-duration">
+        <h2>Itinéraire et budget <span class="subtitle-muted">Cinq variantes</span></h2>
+        <div class="rando-duration">
           <label for="duration-select"><strong>Durée du parcours</strong></label>
           <select id="duration-select">
             <option value="5">5 jours</option>
@@ -220,8 +114,8 @@
             <option value="9">9 jours</option>
           </select>
         </div>
-        <div class="tmb-table-wrap">
-          <table class="tmb-table">
+        <div class="rando-table-wrap">
+          <table class="rando-table">
             <thead>
               <tr>
                 <th scope="col">Etape</th>
@@ -242,11 +136,16 @@
         </div>
       </section>
 
+      <section id="carte" class="trip-step" aria-label="Carte du GR TMB">
+        <h2>Carte du parcours</h2>
+        <iframe id="tmb-map-frame" class="rando-map-frame" src="../../carte/france-grtmb-carte.html" title="Carte et profil du GR TMB" loading="lazy"></iframe>
+        <p class="rando-note"><a id="tmb-map-open-link" href="../../carte/france-grtmb-carte.html" target="_blank" rel="noopener noreferrer">Ouvrir la carte dans une nouvelle fenêtre ↗</a></p>
+      </section>
+
       <section id="budget" class="trip-step">
-        <span class="step-badge">Autres dépenses</span>
         <h2>Autres frais</h2>
-        <p class="tmb-note">Montants à saisir par personne pour l’ensemble du séjour.</p>
-        <div class="tmb-other-costs">
+        <p class="rando-note">Montants à saisir par personne pour l’ensemble du séjour.</p>
+        <div class="rando-other-costs">
           <label for="transport-cost"><strong>Transport A/R (€)</strong><input id="transport-cost" type="number" min="0" step="1" aria-label="Coût du transport aller-retour par personne en euros" placeholder="À renseigner"></label>
           <label for="other-lodging-cost"><strong>Autres logements (€)</strong><input id="other-lodging-cost" type="number" min="0" step="1" aria-label="Coût des autres logements par personne en euros" placeholder="À renseigner"></label>
           <label for="food-cost"><strong>Nourriture (€)</strong><input id="food-cost" type="number" min="0" step="1" aria-label="Coût de la nourriture par personne en euros" placeholder="À renseigner"></label>
@@ -255,22 +154,15 @@
         <p><strong>Total pour le groupe :</strong> <output id="budget-group" aria-live="polite">—</output></p>
       </section>
 
-      <section id="carte" class="trip-step" aria-label="Carte du GR TMB">
-        <span class="step-badge">Parcours</span>
-        <iframe id="tmb-map-frame" class="tmb-map-frame" src="../../carte/france_grtmb_carte.html" title="Carte et profil du GR TMB" loading="lazy"></iframe>
-        <p class="tmb-note"><a id="tmb-map-open-link" href="../../carte/france_grtmb_carte.html" target="_blank" rel="noopener noreferrer">Ouvrir la carte dans une nouvelle fenêtre ↗</a></p>
-      </section>
-
       <section id="sources" class="trip-step">
-        <span class="step-badge">Préparation</span>
         <h2>Liens utiles</h2>
-        <ul class="tmb-sources">
+        <ul class="rando-sources">
           <li><a href="https://gr-go.fr/blog/itineraire-etapes-tour-du-mont-blanc-7-jours/" target="_blank" rel="noopener noreferrer">Construire le GR TMB en 7 jours (GR-Go)</a></li>
           <li><a href="https://hellolaroux.com/tmb-preparation-tour-du-mont-blanc-parcours/" target="_blank" rel="noopener noreferrer">Préparer le Tour du Mont-Blanc (Hello Laroux)</a></li>
           <li><a href="https://toporando.fr/gr-tour-du-mont-blanc-en-8-jours/#etapes-du-tour-du-mont-blanc-en-7-8-9-ou-10-jours-grr-tmb" target="_blank" rel="noopener noreferrer">Variantes 8 et 9 jours sur TopoRando</a></li>
         </ul>
       </section>
-
+
     </article>
   </main>
 
@@ -371,7 +263,7 @@
     function syncMapLodgings(days) {
       const lodgings = days.slice(0, -1).map(day => day.to);
       mapFrame.contentWindow?.postMessage({ type: 'grtmb-map-lodgings', lodgings }, '*');
-      mapOpenLink.href = `../../carte/france_grtmb_carte.html?lodgings=${encodeURIComponent(lodgings.join('|'))}`;
+      mapOpenLink.href = `../../carte/france-grtmb-carte.html?lodgings=${encodeURIComponent(lodgings.join('|'))}`;
     }
     mapFrame.addEventListener('load', () => syncMapLodgings(itineraries[durationSelect.value].days));
     window.addEventListener('message', event => {
@@ -496,33 +388,6 @@
     travellerCount.addEventListener('input', updateBudget);
     renderPage();
   </script>
-  <script>
-    const navRegions = document.querySelectorAll('.nav-region');
-    navRegions.forEach(region => {
-      region.querySelector('summary').addEventListener('click', () => {
-        navRegions.forEach(other => {
-          if (other !== region) other.open = false;
-        });
-      });
-
-      region.addEventListener('toggle', () => {
-        if (!region.open) return;
-
-        const navbar = document.querySelector('.navbar');
-        const summary = region.querySelector('summary');
-        const menu = region.querySelector('.nav-region-menu');
-        const navbarRect = navbar.getBoundingClientRect();
-        const summaryRect = summary.getBoundingClientRect();
-        let left = summaryRect.left;
-        const menuWidth = menu.offsetWidth || 190;
-
-        if (left + menuWidth > window.innerWidth - 12) left = window.innerWidth - menuWidth - 12;
-        if (left < 12) left = 12;
-
-        region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
-        region.style.setProperty('--nav-menu-left', `${left}px`);
-      });
-    });
-  </script>
+  <script src="../../menu.js"></script>
 </body>
 </html>

@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
-    .maritime-hero {
-      background-image: url("../../images/velo-maritime-fecamp.jpg");
+    .voyage-hero {
+      background-image: url("../../images/velo-maritime/fecamp.jpg");
       background-position: center 48%;
     }
-    .maritime-map-frame {
+    .voyage-map-frame {
       display: block;
       width: 100%;
       height: 500px;
@@ -21,39 +21,39 @@
       border-radius: 10px;
       background: var(--bg-card);
     }
-    .maritime-steps-table {
+    .voyage-steps-table {
       width: 100%;
       margin-top: 12px;
       border-collapse: collapse;
       font-size: 0.92rem;
     }
-    .maritime-steps-table th,
-    .maritime-steps-table td {
+    .voyage-steps-table th,
+    .voyage-steps-table td {
       padding: 10px 8px;
       border-bottom: 1px solid var(--border-color);
       text-align: left;
       vertical-align: top;
     }
-    .maritime-steps-table th {
+    .voyage-steps-table th {
       color: var(--text-muted);
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    .maritime-budget {
+    .voyage-budget {
       display: grid;
       gap: 8px;
       margin-top: 12px;
     }
-    .maritime-budget-line,
-    .maritime-budget-total {
+    .voyage-budget-line,
+    .voyage-budget-total {
       display: flex;
       justify-content: space-between;
       gap: 16px;
       padding: 10px 0;
       border-bottom: 1px solid var(--border-color);
     }
-    .maritime-budget-total {
+    .voyage-budget-total {
       margin-top: 8px;
       padding: 14px 16px;
       border: 0;
@@ -61,20 +61,24 @@
       background: var(--bg-accent);
       font-size: 1.05rem;
     }
-    .maritime-day {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border-color);
+    .voyage-day:last-child {
+      border-bottom: 0;
     }
-    .maritime-day:last-child { border-bottom: 0; }
-    .maritime-day h3 { margin-bottom: 8px; }
-    .maritime-day p { margin: 0 0 10px; }
+    .voyage-day h3 {
+      margin-bottom: 8px;
+    }
+    .voyage-day p {
+      margin: 0 0 10px;
+    }
     @media (max-width: 680px) {
-      .maritime-steps-table {
+      .voyage-steps-table {
         display: block;
         overflow-x: auto;
         white-space: nowrap;
       }
-      .maritime-map-frame { height: 420px; }
+      .voyage-map-frame {
+        height: 420px;
+      }
     }
   </style>
 </head>
@@ -87,7 +91,7 @@
         <details class="nav-region is-current">
           <summary>Europe</summary>
           <div class="nav-region-menu">
-            <a href="./norway_bergen.html">Norvège - Bergen</a>
+            <a href="./norvege-bergen.html">Norvège - Bergen</a>
             <a href="./italie-dolomites.html">Italie - Dolomites</a>
             <a href="./italie-verone-venise.html">Italie - Vérone et Venise</a>
             <a href="./france-gr52.html">France - GR 52</a>
@@ -123,7 +127,7 @@
     </div>
   </header>
 
-  <header class="trip-hero maritime-hero">
+  <header class="trip-hero voyage-hero">
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
@@ -145,12 +149,24 @@
           <li><strong>Budget :</strong> 450 €</li>
         </ul>
       </div>
+      <div class="info-box">
+        <h3>Sommaire</h3>
+        <nav class="toc-links">
+          <a href="#detail-etapes">Itinéraire étape par étape</a>
+          <a href="#budget">Budget</a>
+        </nav>
+      </div>
     </aside>
 
     <article class="trip-content">
+      <section id="trajet" class="trip-step voyage-journey">
+        <h2>Carte du voyage</h2>
+        <iframe class="voyage-map-frame" src="../../carte/velo-maritime-carte.html" title="Carte interactive du parcours du Havre à Calais" loading="lazy"></iframe>
+      </section>
+
       <section id="detail-etapes" class="trip-step">
-        <span class="step-badge">Détail des étapes</span>
-        <table class="maritime-steps-table">
+        <h2>Itinéraire étape par étape</h2>
+        <table class="voyage-steps-table">
           <thead>
             <tr>
               <th>Etape</th>
@@ -168,40 +184,35 @@
           </tbody>
         </table>
 
-        <div class="maritime-day">
-          <h3>Jour 1 – Du Havre à Saint-Valery-en-Caux</h3>
+        <div class="voyage-day">
+          <h3>Jour 1 : Du Havre à Saint-Valery-en-Caux</h3>
           <p>Train depuis Paris jusqu’au Havre, puis première journée à vélo jusqu’à Saint-Valery-en-Caux. On se prend une drache, avec un peu de grêle, mais plus rien ensuite. On traverse la Normandie, avec ses falaises, notamment à Etretat, et plein de petits villages au milieu de la campagne normande.</p>
           <p>Très sympa : c’est le genre d’endroit très romantique, où il faudra sûrement revenir une autre fois.</p>
         </div>
 
-        <div class="maritime-day">
-          <h3>Jour 2 – De Saint-Valery-en-Caux à Ault</h3>
+        <div class="voyage-day">
+          <h3>Jour 2 : De Saint-Valery-en-Caux à Ault</h3>
           <p>Une journée plutôt calme, avec peu de dénivelé. C’est là qu’on rejoint le reste du groupe, juste avant d’arriver à Ault. Sur ces deux premières journées, on a quand même eu un peu de dénivelé.</p>
         </div>
 
-        <div class="maritime-day">
-          <h3>Jour 3 – D’Ault au Touquet-Paris-Plage</h3>
+        <div class="voyage-day">
+          <h3>Jour 3 : D’Ault au Touquet-Paris-Plage</h3>
           <p>C’est là que je me blesse un peu au genou, mais j’arrive quand même à tenir. La journée est relativement plate, mais pas de chance : plusieurs crevaisons dans le groupe.</p>
           <p>Le matin, on va jusqu’à la pointe du Hourdel, puis on déjeune à Saint-Valery-sur-Somme, très sympa. On remonte ensuite la baie de Somme en passant par le parc du Marquenterre, jusqu’au Touquet. Petite bière le soir au Touquet pour décompresser : une très bonne journée, et du plat, ça fait du bien.</p>
         </div>
 
-        <div class="maritime-day">
-          <h3>Jour 4 – Du Touquet-Paris-Plage à Calais</h3>
+        <div class="voyage-day">
+          <h3>Jour 4 : Du Touquet-Paris-Plage à Calais</h3>
           <p>Direction Calais, sauf pour moi : j’abandonne le groupe et je rentre directement à Paris. Le groupe passe par Boulogne-sur-Mer, Wimereux et Wissant, jusqu’à l’arrivée à Calais. Une étape plus accidentée, avec pas mal de dénivelé, mais très sympa elle aussi.</p>
         </div>
       </section>
 
-      <section id="trajet" class="trip-step maritime-journey">
-        <span class="step-badge">Parcours GPS</span>
-        <iframe class="maritime-map-frame" src="../../carte/velo_maritime_carte.html" title="Carte interactive du parcours du Havre à Calais" loading="lazy"></iframe>
-      </section>
-
       <section id="budget" class="trip-step">
-        <span class="step-badge">Budget</span>
-        <div class="maritime-budget">
-          <div class="maritime-budget-line"><span>Logement</span><strong>390 €</strong></div>
-          <div class="maritime-budget-line"><span>Train aller-retour</span><strong>60 €</strong></div>
-          <div class="maritime-budget-total"><strong>Total des dépenses renseignées</strong><strong>450 €</strong></div>
+        <h2>Budget</h2>
+        <div class="voyage-budget">
+          <div class="voyage-budget-line"><span>Logement</span><strong>390 €</strong></div>
+          <div class="voyage-budget-line"><span>Train aller-retour</span><strong>60 €</strong></div>
+          <div class="voyage-budget-total"><strong>Total des dépenses renseignées</strong><strong>450 €</strong></div>
         </div>
       </section>
 
@@ -223,32 +234,6 @@
       </nav>
     </div>
   </footer>
-  <script>
-    document.querySelectorAll('.nav-region').forEach(region => {
-      region.addEventListener('toggle', () => {
-        document.querySelectorAll('.nav-region').forEach(other => {
-          if (other !== region) other.open = false;
-        });
-
-        if (!region.open) return;
-
-        const navbar = document.querySelector('.navbar');
-        const summary = region.querySelector('summary');
-        const menu = region.querySelector('.nav-region-menu');
-        const navbarRect = navbar.getBoundingClientRect();
-        const summaryRect = summary.getBoundingClientRect();
-        let left = summaryRect.left;
-        const menuWidth = menu.offsetWidth || 190;
-
-        if (left + menuWidth > window.innerWidth - 12) {
-          left = window.innerWidth - menuWidth - 12;
-        }
-        if (left < 12) left = 12;
-
-        region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
-        region.style.setProperty('--nav-menu-left', `${left}px`);
-      });
-    });
-  </script>
+  <script src="../../menu.js"></script>
 </body>
 </html>

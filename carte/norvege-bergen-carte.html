@@ -1,29 +1,28 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carte des étapes — Norvège (7 logements)</title>
 <style>
-:root{--bg:#fff;--fg:#1f2430;--mut:#667085;--sea:#cfe4f5;--land:#f3efe4;--bd:#d7dbe2;--card:#f5f6f8;--van:#0f766e;--ab:#c2410c;--tr:#7c3aed;--ai:#2563eb;--car:#334155}
-@media(prefers-color-scheme:dark){:root{--bg:#161a22;--fg:#e8eaf0;--mut:#9aa3b2;--sea:#142638;--land:#26302f;--bd:#333b49;--card:#1f2530;--van:#2dd4bf;--ab:#fb923c;--tr:#a78bfa;--ai:#60a5fa;--car:#cbd5e1}}
-*{box-sizing:border-box}body{margin:0;padding:12px;background:var(--bg);color:var(--fg);font:14px/1.45 Inter,system-ui,sans-serif}
+:root{--bg:#faf8f5;--fg:#1f2421;--mut:#5c635e;--sea:#eef1f0;--land:#fff;--bd:#cfd8cf;--line:#e5dfd5;--card:#fff;--route:#b85d3b;--halo:#fffffff2;--tr:#5c635e;--ai:#5c635e;--car:#b85d3b;--ab:#1f2421}
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+*{box-sizing:border-box}body{margin:0;padding:0;background:var(--bg);color:var(--fg);font:14px/1.45 Inter,system-ui,sans-serif}
 h1{font-size:18px;margin:0 0 2px}.sub{color:var(--mut);font-size:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-button{font:inherit;padding:6px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
+button{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
 button.on{background:var(--fg);color:var(--bg)}
 .strip{display:flex;flex-wrap:wrap;gap:4px 2px;align-items:center;font-size:12px}
-.chip{padding:3px 9px;border-radius:999px;background:var(--card);border:1px solid var(--bd);font-weight:bold}
+.chip{padding:3px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600}
 .arr{font-size:13px;padding:0 2px}
-.map{border:1px solid var(--bd);border-radius:12px;overflow:hidden}.map svg{display:block;width:100%;height:auto}
-.leg{fill:none;stroke-width:4;stroke-linecap:round}.t{stroke:var(--tr);stroke-dasharray:9 7}.a{stroke:var(--ai);stroke-dasharray:1 8;stroke-width:4.5}.c{stroke:var(--car)}
+.map{border-radius:10px;overflow:hidden}.map svg{display:block;width:100%;height:auto}
+.leg{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.t{stroke:var(--tr);stroke-dasharray:9 7}.a{stroke:var(--ai);stroke-dasharray:1 8;stroke-width:4.5}.c{stroke:var(--car)}
 .sel .leg:not(.on),.sel .pin:not(.on){opacity:.18}
-.pin rect,.pin circle{stroke:#fff;stroke-width:2}.pin text{fill:#fff;font-weight:bold;text-anchor:middle;font-size:11px}
+.pin{cursor:pointer}.pin rect,.pin circle{stroke:var(--halo);stroke-width:2.5;transition:fill .15s}.pin.on rect,.pin.on circle{fill:var(--route)}.pin text{fill:#fff;font-weight:700;text-anchor:middle;font-size:12px}
 .pin rect,.pin circle{fill:var(--ab)}
-.lb{font-size:13px;font-weight:bold;fill:var(--fg);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
-.zb{fill:none;stroke:var(--fg);stroke-width:1.5;stroke-dasharray:4 4;cursor:pointer}
+.lb{font-size:14px;font-weight:600;fill:var(--fg);paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round}
+.zb{fill:none;stroke:var(--fg);stroke-width:1.2;stroke-dasharray:3 2;cursor:pointer}
 .key{font-size:12px;color:var(--mut);margin:8px 0}.key b{display:inline-block;width:22px;height:0;border-top:4px solid;vertical-align:middle;margin:0 4px 0 10px}
-ol{padding:0;margin:10px 0 0;list-style:none}li{padding:8px 10px;border:1px solid var(--bd);border-radius:10px;margin-bottom:6px;cursor:pointer;display:flex;gap:10px}
-li.on{border-color:var(--fg);background:var(--card)}li .num{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:bold;font-size:12px;display:flex;align-items:center;justify-content:center}
+ol{padding:0;margin:10px 0 0;list-style:none}li{padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer;display:flex;gap:10px}
+li.on{border-color:var(--route);background:color-mix(in srgb,var(--route) 10%,var(--card))}li .num{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:bold;font-size:12px;display:flex;align-items:center;justify-content:center}
 li .num{background:var(--ab)}li small{color:var(--mut)}li div div{margin-top:2px}
 </style></head><body>
-<h1>Carte des étapes — Norvège (7 logements)</h1><div class="sub">Sam 14 → Dim 29 · 4 voyageurs · étapes du Google Sheet</div>
 <div class="row strip" id="strip"></div>
 <div class="row"><button id="v0" class="on">🌍 Vue d'ensemble</button><button id="v1">🔍 Zoom Norvège</button></div>
 <div class="map" id="map"></div>
@@ -44,15 +43,15 @@ const norw=ST.filter(s=>!s.o).map(s=>xy(s.k)),zp=ST.map(s=>xy(s.k)).filter(p=>p[
 function legs(){const L=[];let prev='Paris';ST.forEach((s,i)=>{L.push({i,m:s.m,a:xy(prev),b:xy(s.k),via:s.via||[]});prev=s.k});L.push({i:ST.length,m:'a',a:xy(prev),b:xy('Paris'),via:[],ret:1});return L}
 function path(l,F){const P=[l.a,...l.via,l.b].map(p=>[F.X(p[1]),F.Y(p[0])]);if(l.m=='a'){const[a,b]=[P[0],P[P.length-1]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],k=l.ret?-.18:.18;return`M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${(mx-dy*k).toFixed(1)} ${(my+dx*k).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`}return P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}
 function draw(){const z=view==1,F=z?fit(zp,.49,.3,.45):fit(allp,.55,.9,2.2),g=z?G.zm:G.ov;
-let s=`<svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="var(--sea)"/><path d="${g.map(r=>ring(r,F)).join('')}" fill="var(--land)" stroke="var(--bd)" stroke-width="1"/>`;
-legs().forEach(l=>{if(z&&(l.ret||ST[l.i]&&l.m=='a'))return;s+=`<path id="l${l.i}" class="leg ${l.m}" d="${path(l,F)}"/>`});
+let s=`<svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="var(--sea)"/><path d="${g.map(r=>ring(r,F)).join('')}" fill="var(--land)" stroke="var(--bd)" stroke-width="1" stroke-linejoin="round"/>`;
+legs().forEach(l=>{if(z&&(l.ret||ST[l.i]&&l.m=='a'))return;s+=(l.m=='c'?`<path class="leg" d="${path(l,F)}" stroke="var(--halo)" stroke-width="7"/>`:'')+`<path id="l${l.i}" class="leg ${l.m}" d="${path(l,F)}"/>`});
 if(!z){const xs=norw.map(p=>F.X(p[1])),ys=norw.map(p=>F.Y(p[0])),x0=Math.min(...xs)-18,x1=Math.max(...xs)+18,y0=Math.min(...ys)-18,y1=Math.max(...ys)+18;s+=`<rect class="zb" x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="10" id="zb"/><text class="lb" x="${x1+6}" y="${y0+12}" style="font-size:11px">🔍 Norvège : zoom</text>`}
 const grp={};ST.forEach((st,i)=>{(grp[st.k]=grp[st.k]||[]).push(i)});
 Object.entries(grp).forEach(([k,ix])=>{const[la,lo]=xy(k),x=F.X(lo),y=F.Y(la),small=!z&&ST[ix[0]].o==0,t=ix.map(i=>i+1).join('·'),w=Math.max(24,t.length*9+10);
 const left=x>W*.72||k=='Olden/Loen'||k=='Solvorn';
 s+=`<g class="pin" id="p${k.replace(/\W/g,'')}" data-i="${ix.join(',')}">`+(small?`<circle cx="${x}" cy="${y}" r="5"/>`:`<rect x="${x-w/2}" y="${y-12}" width="${w}" height="24" rx="12"/><text x="${x}" y="${y+4}">${t}</text>`)+`</g>`;
 if(!small)s+=`<text class="lb" x="${left?x-w/2-6:x+w/2+6}" y="${y+5}" text-anchor="${left?'end':'start'}">${k}</text>`});
-const pp=xy('Paris');if(!z)s+=`<circle cx="${F.X(pp[1])}" cy="${F.Y(pp[0])}" r="8" fill="var(--fg)" stroke="#fff" stroke-width="2"/><text class="lb" x="${F.X(pp[1])+14}" y="${F.Y(pp[0])+5}">Paris</text>`;
+const pp=xy('Paris');if(!z)s+=`<rect x="${F.X(pp[1])-6}" y="${F.Y(pp[0])-6}" width="12" height="12" rx="2" fill="var(--mut)" stroke="var(--halo)" stroke-width="2"/><text class="lb" x="${F.X(pp[1])+14}" y="${F.Y(pp[0])+5}">Paris</text>`;
 $('#map').innerHTML=s+'</svg>';const zb=$('#zb');if(zb)zb.onclick=()=>setView(1);sel(cur,1)}
 function strip(){let h='<span class="chip">Paris</span>';ST.forEach(s=>{h+=`<span class="arr">${IC[s.m]}</span><span class="chip">${s.k}</span>`});h+=`<span class="arr">✈️</span><span class="chip">Paris</span>`;$('#strip').innerHTML=h}
 function list(){$('#days').innerHTML=ST.map((s,i)=>`<li data-i="${i}"><span class="num" id="n${i}">${i+1}</span><div><b>${IC[s.m]} ${s.k}</b> <small>${s.days.length>1?s.days.length+' nuits':'1 nuit'}</small>${s.days.map(d=>`<div><b>${d[0]}</b> ${d[1]}</div>`).join('')}</div></li>`).join('')+`<li data-i="${ST.length}"><span class="num">✈</span><div><b>Retour</b>${O.end.map(d=>`<div><b>${d[0]}</b> ${d[1]}</div>`).join('')}</div></li>`;document.querySelectorAll('li').forEach(li=>li.onclick=()=>sel(+li.dataset.i))}
@@ -60,4 +59,4 @@ function sel(i,keep){if(!keep)cur=cur==i?-1:i;$('#map').firstChild.classList.tog
 function setView(v){view=v;$('#v0').classList.toggle('on',!v);$('#v1').classList.toggle('on',!!v);draw()}
 $('#v0').onclick=()=>setView(0);$('#v1').onclick=()=>setView(1);
 strip();list();draw();
-</script><footer style="margin-top:16px;padding:12px 0;border-top:1px solid var(--bd);font:13px/1.5 Inter,system-ui,sans-serif;color:var(--mut)"><strong style="display:block;margin-bottom:6px;color:var(--fg)">Outils</strong><nav aria-label="Outils" style="display:flex;flex-wrap:wrap;gap:6px 16px"><a href="../outil/calculateur-poids-sac.html" target="_blank" rel="noopener" style="color:var(--fg)">Calculateur poids du sac</a></nav></footer></body></html>
+</script></body></html>

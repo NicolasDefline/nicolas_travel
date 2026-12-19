@@ -4,30 +4,24 @@
 <meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
 <title>Simulateur de budget — Kirghizstan</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../style.css">
 <style>
-:root{--bg:#faf8f4;--fg:#1f2a2e;--mut:#5d6b70;--card:#fff;--bd:#e0dcd2;--ac:#c2410c;--ac2:#0f766e;--lake:#9fd3e6;--land:#efe9da;--ne:#f6f3ec}
-@media(prefers-color-scheme:dark){:root{--bg:#14191b;--fg:#e8ecec;--mut:#9aa8ac;--card:#1d2427;--bd:#303b3f;--ac:#fb923c;--ac2:#5eead4;--lake:#1e4a5a;--land:#2b332f;--ne:#1a2022}}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif;padding:12px}
-h2{font-size:1.2rem;margin:1.2em 0 .5em;border-bottom:2px solid var(--ac);padding-bottom:.2em}
-.mut{color:var(--mut);font-size:.88rem}.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
-.ov{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:left}td.r,th.r{text-align:right;white-space:nowrap}
-.sim{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}.sim>div{flex:1 1 150px}
-label{display:block;font:.82rem Inter,system-ui,sans-serif;color:var(--mut)}input,select,button{font:1rem Inter,system-ui,sans-serif;padding:5px 6px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg);box-sizing:border-box}
-.sim input,.sim select{width:100%}td input{width:72px;text-align:right}button{cursor:pointer}
-.tot{font:700 1.2rem Inter,system-ui,sans-serif;color:var(--ac)}
-svg{width:100%;height:auto;display:block;background:var(--ne);border:1px solid var(--bd);border-radius:10px}
-.mk{cursor:pointer}.mk circle{fill:var(--ac);stroke:#fff;stroke-width:1.5}.mk text{fill:#fff;font:700 10px Inter,system-ui,sans-serif;text-anchor:middle;pointer-events:none}
-.lb{fill:var(--fg);font:600 12px Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--land);stroke-width:3px}.nb{fill:var(--mut);font:600 11px Inter,system-ui,sans-serif;letter-spacing:2px;opacity:.6}.ct{fill:var(--mut);font:10px Inter,system-ui,sans-serif}
+body{background:var(--bg-page);padding:12px;font-size:15px}
+.mut{color:var(--text-muted);font-size:.88rem}
+.ov{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--border-color);padding:4px 6px;text-align:left}td.r,th.r{text-align:right;white-space:nowrap}
+.sim{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}.sim>div{flex:1 1 150px}.sim>.sim-action{flex:0 0 auto}
+label{display:block;font-size:.82rem;color:var(--text-muted)}input,select,button{font:inherit;padding:5px 6px;border:1px solid var(--border-color);border-radius:6px;background:var(--bg-card);color:var(--text-main)}
+.sim input,.sim select{width:100%}td input{width:72px;text-align:right}td input.qty{width:56px}button{cursor:pointer}
+.tot{font-weight:700;font-size:1.2rem;color:var(--primary)}
 </style>
 </head>
 <body>
-<h2>Simulateur de budget</h2>
 <p class="mut">Tous les prix et quantités sont modifiables : change une valeur, le total se met à jour.</p>
 <div class="sim">
 <div><label for="p">Voyageurs</label><input id="p" type="number" min="1" max="12" value="2"></div>
 <div><label for="pre">Préréglage hébergement et repas</label><select id="pre"><option value="0">Budget (guesthouses)</option><option value="1" selected>Confort moyen</option><option value="2">Confort +</option></select></div>
 <div><label for="im">Imprévus (%)</label><input id="im" type="number" min="0" max="50" value="10"></div>
-<div style="flex:0 0 auto"><button id="rz" type="button">Réinitialiser</button></div>
+<div class="sim-action"><button id="rz" type="button">Réinitialiser</button></div>
 </div>
 <div class="ov"><table id="cost"></table></div>
 <p class="tot" id="total"></p>
@@ -35,7 +29,7 @@ svg{width:100%;height:auto;display:block;background:var(--ne);border:1px solid v
 <script>var DEF={hb:[15,30,60],rp:[12,20,35]};
 var ROWS=[["vol","Vol A/R Paris – Bishkek",700,1,"par pers.","p"],["hb","Hébergement",30,9,"€/nuit/pers. × nuits hors treks","p"],["rp","Repas",20,7,"€/jour/pers. × jours hors treks","p"],["ak","Trek Ala-Kul (3 j, agence)",180,1,"par pers.","p"],["ks","Trek Kol-Suu (3 j, permis inclus)",300,1,"par pers.","p"],["sk","Song-Kul à cheval (3 j, yourtes)",270,1,"par pers.","p"],["tx","Taxis et marshrutkas",320,1,"par véhicule (4 pers.)","v"],["lv","Location 4×4 + carburant",90,0,"€/jour par véhicule","v"],["ac","Entrées, activités, aigle, sources chaudes",80,1,"par pers.","p"],["as","Assurance voyage",70,1,"par pers.","p"],["es","eSIM, pourboires, divers",40,1,"par pers.","p"]];
 var T=document.getElementById("cost"),H='<tr><th>Poste</th><th class="r">Prix (€)</th><th class="r">Qté</th><th>Base</th><th class="r">Groupe</th><th class="r">Par pers.</th></tr>';
-ROWS.forEach(function(r,i){H+='<tr><td>'+r[1]+'</td><td class="r"><input type="number" min="0" step="10" id="pu'+i+'" value="'+r[2]+'"></td><td class="r"><input type="number" min="0" step="1" id="q'+i+'" value="'+r[3]+'" style="width:56px"></td><td class="mut">'+r[4]+'</td><td class="r" id="g'+i+'"></td><td class="r" id="h'+i+'"></td></tr>'});
+ROWS.forEach(function(r,i){H+='<tr><td>'+r[1]+'</td><td class="r"><input type="number" min="0" step="10" id="pu'+i+'" value="'+r[2]+'"></td><td class="r"><input type="number" min="0" step="1" id="q'+i+'" value="'+r[3]+'" class="qty"></td><td class="mut">'+r[4]+'</td><td class="r" id="g'+i+'"></td><td class="r" id="h'+i+'"></td></tr>'});
 H+='<tr><td>Imprévus</td><td></td><td></td><td class="mut" id="imt"></td><td class="r" id="gim"></td><td class="r" id="him"></td></tr>';T.innerHTML=H;
 function $(i){return document.getElementById(i)}
 function f(x){return Math.round(x).toLocaleString("fr-FR")+" €"}
@@ -47,4 +41,4 @@ function pre(){var k=+$("pre").value;$("pu1").value=DEF.hb[k];$("pu2").value=DEF
 $("pre").addEventListener("change",pre);
 $("rz").onclick=function(){ROWS.forEach(function(r,i){$("pu"+i).value=r[2];$("q"+i).value=r[3]});$("p").value=2;$("im").value=10;$("pre").value=1;calc()};
 T.addEventListener("input",calc);$("p").addEventListener("input",calc);$("im").addEventListener("input",calc);calc();
-</script><footer style="margin-top:18px;padding-top:12px;border-top:1px solid var(--bd);color:var(--mut);font:13px/1.5 Inter,system-ui,sans-serif"><strong style="display:block;margin-bottom:6px;color:var(--fg)">Outils</strong><nav aria-label="Outils" style="display:flex;flex-wrap:wrap;gap:6px 16px"><a href="../outil/calculateur-poids-sac.html" target="_blank" rel="noopener" style="color:var(--fg)">Calculateur poids du sac</a></nav></footer></body></html>
+</script></body></html>
