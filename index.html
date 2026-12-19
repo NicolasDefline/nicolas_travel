@@ -349,6 +349,16 @@
       });
     });
 
+    // Un seul filtre ouvert à la fois : ouvrir un filtre ferme les autres.
+    document.querySelectorAll('.filter-dropdown').forEach(dropdown => {
+      dropdown.addEventListener('toggle', () => {
+        if (!dropdown.open) return;
+        document.querySelectorAll('.filter-dropdown').forEach(other => {
+          if (other !== dropdown) other.open = false;
+        });
+      });
+    });
+
     document.querySelector('.filter-reset').addEventListener('click', () => {
       Object.keys(filters).forEach(group => {
         filters[group] = 'all';
