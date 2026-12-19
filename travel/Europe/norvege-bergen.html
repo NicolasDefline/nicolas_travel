@@ -111,15 +111,10 @@
     .flight-table th {
       color: var(--text-muted);
     }
-    .day-toc {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 12px;
-    }
     .route-map-frame {
       display: block;
       width: 100%;
-      height: 1600px;
+      height: 900px;
       border: 1px solid var(--border-color);
       border-radius: 10px;
       background: var(--bg-card);
@@ -132,7 +127,7 @@
         top: 130px;
       }
       .route-map-frame {
-        height: 1800px;
+        height: 520px;
       }
     }
   </style>
@@ -188,7 +183,7 @@
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
       <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Norvège</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Roadtrip</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>À venir</li></ul>
       <h1 class="hero-title">Norvège : Bergen et les fjords</h1>
-      <p class="hero-description">Un itinéraire de 15 jours entre fjords, glaciers, routes panoramiques et randonnées.</p>
+      <p class="hero-description">Un itinéraire de 16 jours entre fjords, glaciers, routes panoramiques et randonnées.</p>
     </div>
   </header>
 
@@ -197,12 +192,12 @@
       <div class="info-box">
         <h3>Repères du voyage</h3>
         <ul class="info-list">
-          <li><strong>Dates :</strong> samedi 14 au dimanche 29 août</li>
-          <li><strong>Durée :</strong> 15 jours</li>
+          <li><strong>Dates :</strong> samedi 14 au lundi 30 août</li>
+          <li><strong>Durée :</strong> 16 jours</li>
           <li><strong>Voyageurs :</strong> 4</li>
           <li><strong>Transport :</strong> avion et voiture de location</li>
-          <li><strong>Logements :</strong> 7 étapes, full Airbnb</li>
-          <li><strong>Conduite estimée :</strong> environ 38 h 30</li>
+          <li><strong>Logements :</strong> 8 étapes, full Airbnb</li>
+          <li><strong>Conduite estimée :</strong> environ 38 h 30 sans le passage par Ålesund (à recalculer)</li>
         </ul>
       </div>
       <div class="info-box">
@@ -214,41 +209,20 @@
           <a href="#budget">Budget</a>
         </nav>
       </div>
-      <div class="info-box">
-        <h3>Accès rapide par jour</h3>
-        <nav class="day-toc">
-          <a href="#jour-1">Sam 14</a>
-          <a href="#jour-2">Dim 15</a>
-          <a href="#jour-3">Lun 16</a>
-          <a href="#jour-4">Mar 17</a>
-          <a href="#jour-5">Mer 18</a>
-          <a href="#jour-6">Jeu 19</a>
-          <a href="#jour-7">Ven 20</a>
-          <a href="#jour-8">Sam 21</a>
-          <a href="#jour-9">Dim 22</a>
-          <a href="#jour-10">Lun 23</a>
-          <a href="#jour-11">Mar 24</a>
-          <a href="#jour-12">Mer 25</a>
-          <a href="#jour-13">Jeu 26</a>
-          <a href="#jour-14">Ven 27</a>
-          <a href="#jour-15">Sam 28</a>
-          <a href="#jour-16">Dim 29</a>
-        </nav>
-      </div>
     </aside>
 
     <article class="trip-content">
-      <p class="lead-paragraph">Hypothèses de travail : départ en août, quatre voyageurs, voiture prise et rendue à Bergen. Le scénario retenu compte sept logements, sans Ålesund, et prévoit deux nuits à Bergen en fin de séjour.</p>
+      <p class="lead-paragraph">Hypothèses de travail : départ en août, quatre voyageurs, voiture prise et rendue à Bergen. Le scénario retenu compte huit logements, avec une nuit à Ålesund, et prévoit deux nuits à Bergen en fin de séjour.</p>
 
       <section id="carte" class="trip-step">
         <h2>Carte du voyage</h2>
-        <p>Sélectionnez une étape pour la repérer sur la carte, ou passez en vue zoomée sur la Norvège.</p>
+        <p>Cliquez sur une étape de la carte pour afficher son programme.</p>
         <iframe class="route-map-frame" src="../../carte/norvege-bergen-carte.html" title="Carte interactive de l’itinéraire en Norvège" loading="lazy"></iframe>
         <p><a href="../../carte/norvege-bergen-carte.html" target="_blank" rel="noopener" class="card-link">Ouvrir la carte dans une nouvelle fenêtre &rarr;</a></p>
       </section>
 
       <section id="itineraire" class="trip-step">
-        <h2>Itinéraire jour par jour <span class="subtitle-muted">Scénario à 7 logements, sans Ålesund</span></h2>
+        <h2>Itinéraire jour par jour <span class="subtitle-muted">Scénario à 8 logements, avec Ålesund</span></h2>
         <p>La voiture est prise et rendue à Bergen. Les durées sont estimées, sans arrêts ni attente aux ferries et sans les croisières ; prévoir une marge et vérifier les trajets avant le départ.</p>
 
         <div class="voyage-day" id="jour-1">
@@ -258,7 +232,6 @@
             <li>Aéroport → logement dans le centre : <strong>0h30</strong>.</li>
             <li>Découverte de Bryggen, le quartier hanséatique.</li>
           </ul>
-          <p><strong>Total du jour : 0h30.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-2">
@@ -267,10 +240,9 @@
             <li>Bergen → Steinsdal Bru : <strong>1h20</strong>.</li>
             <li>Steinsdal Bru → Hardangerbrua : <strong>1h20</strong>.</li>
             <li>Hardangerbrua → Vøringfossen : <strong>0h25</strong>.</li>
-            <li>Vøringfossen → Odda : <strong>1h25</strong>. Husedalen, près de Kinsarvik, peut être ajouté si le temps le permet.</li>
+            <li>Vøringfossen → Odda : <strong>1h25</strong>. Husedalen, près de Kinsarvik (<a href="https://www.alltrails.com/fr/randonnee/norway/vestland/fire-fantastiske-fossar-husedalen" target="_blank" rel="noopener noreferrer">lien AllTrails</a>, 11,1 km et 620 m D+), peut être ajouté si le temps le permet.</li>
             <li>À voir : Vøringfossen ; croisière sur le Hardangerfjord entre Eidfjord et Odda (hors voiture).</li>
           </ul>
-          <p><strong>Total du jour : 4h30.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-3">
@@ -278,20 +250,19 @@
           <ul>
             <li>Odda → départ de Trolltunga (Skjeggedal) : <strong>0h35</strong>.</li>
             <li>Randonnée de Trolltunga : 10–12 h, 27,5 km et 1 200 m de dénivelé positif ; départ très tôt.</li>
+            <li>Départ possible plus haut, depuis le parking P3 Mågelitopp (<a href="https://www.alltrails.com/fr/randonnee/norway/vestland/trolltunga-fra-p3" target="_blank" rel="noopener noreferrer">lien AllTrails</a>, 20,4 km et 830 m D+).</li>
             <li>Skjeggedal → Odda : <strong>0h35</strong>.</li>
           </ul>
-          <p><strong>Total du jour : 1h10.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-4">
           <h3>Jour 4 : mardi 17 · nuit à Flåm/Aurland · voiture <span class="drive-time">4h25</span> · option randonnée : Buarbreen ou Jordalsnuten</h3>
           <ul>
-            <li>Odda → Buarbreen (aller-retour) : <strong>0h40</strong>.</li>
+            <li>Odda → Buarbreen (aller-retour) : <strong>0h40</strong>. Randonnée jusqu’au Buarbreen inférieur (<a href="https://www.alltrails.com/fr/randonnee/norway/vestland/nedre-buarbreen" target="_blank" rel="noopener noreferrer">lien AllTrails</a>, 5,5 km et 400 m D+).</li>
             <li>Odda → Skjervsfossen : <strong>2h00</strong>, puis Skjervsfossen → Tvindefossen (via Voss) : <strong>0h45</strong>.</li>
             <li>Tvindefossen → Stalheim : <strong>0h15</strong>, puis Stalheim → Flåm/Aurland : <strong>0h45</strong>.</li>
-            <li>À voir : Skjervsfossen, Tvindefossen, Jordalsnuten (alternative à Buarbreen). Bordalsgjelet est une option à garder pour une journée plus légère.</li>
+            <li>À voir : Skjervsfossen, Tvindefossen, Jordalsnuten à Gudvangen (<a href="https://www.alltrails.com/fr/randonnee/norway/vestland/jordalsnuten" target="_blank" rel="noopener noreferrer">lien AllTrails</a>, 5,6 km et 510 m D+), alternative à Buarbreen. Bordalsgjelet est une option à garder pour une journée plus légère.</li>
           </ul>
-          <p><strong>Total du jour : 4h25.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-5">
@@ -300,9 +271,8 @@
             <li>Croisière sur le Nærøyfjord au départ de Flåm (hors voiture).</li>
             <li>Flåm/Aurland → Undredal : <strong>0h25</strong>. À voir : Undredal et Otternes Bygdetun.</li>
             <li>Undredal → Flåm/Aurland : <strong>0h20</strong>.</li>
-            <li>Bakkanosi offre une vue sur le Nærøyfjord : environ 8 h aller-retour, sentier non balisé, en saison de juillet à septembre. Difficile à combiner avec la croisière ; le jeudi 19 est une autre possibilité.</li>
+            <li>Bakkanosi (<a href="https://www.alltrails.com/fr/randonnee/norway/vestland/jordalen-bakkanosi-1398-moh" target="_blank" rel="noopener noreferrer">lien AllTrails</a>, 17,4 km et 940 m D+) offre une vue sur le Nærøyfjord : environ 8 h aller-retour, sentier non balisé, en saison de juillet à septembre. Difficile à combiner avec la croisière ; le jeudi 19 est une autre possibilité.</li>
           </ul>
-          <p><strong>Total du jour : 0h45.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-6">
@@ -313,7 +283,6 @@
             <li>Aurlandsvangen → Flåm : <strong>0h25</strong>, par la ligne de Flåm et avec un arrêt possible à Kjelfossen.</li>
             <li>Flåm → Brekkefossen (aller-retour) : <strong>0h10</strong>, puis retour au logement : <strong>0h20</strong>.</li>
           </ul>
-          <p><strong>Total du jour : 1h30.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-7">
@@ -324,40 +293,36 @@
             <li>Lærdal → Kaupanger, ferry Fodnes–Mannheller inclus : <strong>0h55</strong>. Arrêts possibles à Lærdalsøyri et à l’église en bois de Kaupanger.</li>
             <li>Kaupanger → Solvorn : <strong>0h45</strong>. Possibilité de visiter l’église d’Urnes via le ferry Solvorn–Urnes.</li>
           </ul>
-          <p><strong>Total du jour : 3h45.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-8">
           <h3>Jour 8 : samedi 21 · nuit à Solvorn · voiture <span class="drive-time">2h10</span> · randonnée : Molden</h3>
           <ul>
-            <li>Solvorn → Molden : <strong>0h35</strong> ; randonnée panoramique.</li>
+            <li>Solvorn → Molden : <strong>0h35</strong> ; randonnée panoramique (<a href="https://www.alltrails.com/fr/randonnee/norway/vestland/krossen-molden--2" target="_blank" rel="noopener noreferrer">lien AllTrails</a>, 8,5 km et 620 m D+).</li>
             <li>Molden → Feigumfossen : <strong>0h20</strong>.</li>
             <li>Feigumfossen → ponton d’Eidsvatnet : <strong>0h30</strong>.</li>
             <li>Eidsvatnet → Solvorn : <strong>0h45</strong>.</li>
           </ul>
-          <p><strong>Total du jour : 2h10.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-9">
           <h3>Jour 9 : dimanche 22 · nuit à Olden/Loen · voiture <span class="drive-time">5h15</span> · randonnée : Nigardsbreen</h3>
           <ul>
-            <li>Solvorn → Nigardsbreen : <strong>1h10</strong>, pour une marche sur le glacier.</li>
+            <li>Solvorn → Nigardsbreen : <strong>1h10</strong>, pour une marche sur le glacier (<a href="https://www.alltrails.com/fr/randonnee/norway/vestland/nigardsbreen" target="_blank" rel="noopener noreferrer">lien AllTrails</a>, 7,2 km et 320 m D+).</li>
             <li>Nigardsbreen → Fjærland : <strong>2h05</strong>.</li>
             <li>Fjærland → Olden/Loen : <strong>2h00</strong>.</li>
             <li>Sognefjellet est une variante possible, mais oblige à revoir Fjærland et le trajet vers Olden/Loen.</li>
           </ul>
-          <p><strong>Total du jour : 5h15.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-10">
           <h3>Jour 10 : lundi 23 · nuit à Olden/Loen · voiture <span class="drive-time">2h15</span> · randonnée : Briksdalsbreen</h3>
           <ul>
-            <li>Logement → Briksdalsbreen : <strong>0h30</strong>.</li>
+            <li>Logement → Briksdalsbreen : <strong>0h30</strong>. Randonnée jusqu’au glacier (<a href="https://www.alltrails.com/fr/randonnee/norway/sogn-og-fjordane/briksdalsbreen" target="_blank" rel="noopener noreferrer">lien AllTrails</a>, 5,3 km et 185 m D+).</li>
             <li>Briksdalsbreen → Kjenndalstova et lac Lovatnet : <strong>0h50</strong>.</li>
             <li>Lovatnet → Loen : <strong>0h35</strong> ; Loen Skylift si le temps est clair.</li>
             <li>Loen → logement : <strong>0h20</strong>.</li>
           </ul>
-          <p><strong>Total du jour : 2h15.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-11">
@@ -366,7 +331,6 @@
             <li>Journée libre à Loen ; logement ↔ Loen Skylift : <strong>0h30</strong>.</li>
             <li>En option, la route R15 vers Hjelle représente environ 1h40 aller-retour (non compris dans le total).</li>
           </ul>
-          <p><strong>Total du jour : 0h30.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-12">
@@ -377,7 +341,6 @@
             <li>Grotli → Dalsnibba : <strong>0h30</strong>, puis Flydalsjuvet : <strong>0h25</strong>.</li>
             <li>Flydalsjuvet → Geiranger : <strong>0h10</strong>. Geiranger → Ørnesvingen (aller-retour) : <strong>0h25</strong>.</li>
           </ul>
-          <p><strong>Total du jour : 3h55.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-13">
@@ -386,34 +349,40 @@
             <li>Croisière sur le Geirangerfjord (Sju Søstre, Brudesløret ; hors voiture).</li>
             <li>Logement ↔ Storsæterfossen (aller-retour) : <strong>0h20</strong>.</li>
             <li>Logement ↔ départ de Skageflå (aller-retour) : <strong>0h10</strong>.</li>
+            <li>Randonnées : Skageflå depuis Homlong (<a href="https://www.alltrails.com/fr/randonnee/norway/more-og-romsdal/homlong-skagefla-fjellgard" target="_blank" rel="noopener noreferrer">lien AllTrails</a>, 8,7 km et 810 m D+) ; Storsæterfossen depuis la ferme Vesterås (<a href="https://www.alltrails.com/fr/randonnee/norway/more-og-romsdal/vesteras-gard-storseterfossen" target="_blank" rel="noopener noreferrer">lien AllTrails</a>, 3,2 km et 290 m D+) ou depuis le village de Geiranger (<a href="https://www.alltrails.com/fr/randonnee/norway/more-og-romsdal/geiranger-storaeterfossen" target="_blank" rel="noopener noreferrer">lien AllTrails</a>, 5,8 km et 500 m D+).</li>
           </ul>
-          <p><strong>Total du jour : 0h30.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-14">
-          <h3>Jour 14 : vendredi 27 · nuit à Bergen · voiture <span class="drive-time">6h50</span></h3>
+          <h3>Jour 14 : vendredi 27 · nuit à Ålesund · voiture <span class="drive-time">à vérifier</span></h3>
           <ul>
-            <li>Geiranger → Bergen par la route directe : <strong>6h50</strong> (un ferry est possible).</li>
-            <li>Restitution de la voiture à l’aéroport en fin de journée.</li>
+            <li>Geiranger → Ålesund : durée à vérifier.</li>
+            <li>Soirée et nuit à Ålesund.</li>
           </ul>
-          <p><strong>Total du jour : 6h50.</strong></p>
         </div>
 
         <div class="voyage-day" id="jour-15">
-          <h3>Jour 15 : samedi 28 · nuit à Bergen</h3>
-          <ul><li>Journée libre à Bergen : Bryggen, Fløibanen et marché aux poissons.</li></ul>
-          <p><strong>Total voiture indiqué : 0h30.</strong></p>
+          <h3>Jour 15 : samedi 28 · nuit à Bergen · voiture <span class="drive-time">à vérifier</span></h3>
+          <ul>
+            <li>Ålesund → Bergen : durée à vérifier.</li>
+            <li>Restitution de la voiture à l’aéroport en fin de journée.</li>
+          </ul>
         </div>
 
         <div class="voyage-day" id="jour-16">
-          <h3>Jour 16 : dimanche 29 · retour</h3>
+          <h3>Jour 16 : dimanche 29 · nuit à Bergen</h3>
+          <ul><li>Journée libre à Bergen : Bryggen, Fløibanen et marché aux poissons.</li></ul>
+        </div>
+
+        <div class="voyage-day" id="jour-17">
+          <h3>Jour 17 : lundi 30 · retour</h3>
           <ul><li>Vol Bergen → Paris, sans voiture.</li></ul>
         </div>
 
         <div class="callout-box">
-          <strong>Bilan :</strong> 15 jours de voiture, environ 38h30 de conduite. Temps estimés avec une marge de ±15 %, sans arrêts, attente aux ferries ni croisières. À vérifier sur Google Maps avant de réserver.
+          <strong>Bilan :</strong> 16 jours de voiture, environ 38h30 de conduite sans le passage par Ålesund (trajets Geiranger → Ålesund → Bergen à vérifier). Temps estimés avec une marge de ±15 %, sans arrêts, attente aux ferries ni croisières. À vérifier sur Google Maps avant de réserver.
           <p><strong>Randonnées :</strong> Trolltunga (16), Buarbreen ou Jordalsnuten (17), Molden (21), Nigardsbreen (22), Briksdalsbreen (23), Skageflå et Storsæterfossen (26). En option : Husedalen (15) et Bakkanosi (18).</p>
-          <p><strong>Temps forts :</strong> Trolltunga, Nærøyfjord, Stegastein et Molden.</p>
+          <p><strong>Temps forts :</strong> Trolltunga, Nærøyfjord, Stegastein, Molden et Ålesund.</p>
         </div>
       </section>
 
@@ -439,7 +408,6 @@
 
       <section id="budget" class="trip-step">
         <h2>Budget <span class="subtitle-muted">Avion A/R Bergen et full Airbnb · estimation modifiable</span></h2>
-        <p>Les montants initiaux reprennent le scénario retenu. Modifiez les champs pour actualiser les estimations par personne et pour le groupe. Les repas et activités sont facultatifs et commencent à zéro.</p>
         <div class="sim-panel">
           <div class="sim-total" aria-live="polite">
             <strong><span id="budget-per-person">—</span> par personne</strong>
@@ -475,9 +443,10 @@
                 <tr><td>Solvorn</td><td>20 → 22 août</td><td>2</td><td><input aria-label="Budget logement Solvorn" data-housing="3" type="number" min="0" step="10" value="500"></td></tr>
                 <tr><td>Olden/Loen</td><td>22 → 25 août</td><td>3</td><td><input aria-label="Budget logement Olden et Loen" data-housing="4" type="number" min="0" step="10" value="675"></td></tr>
                 <tr><td>Geiranger</td><td>25 → 27 août</td><td>2</td><td><input aria-label="Budget logement Geiranger" data-housing="5" type="number" min="0" step="10" value="450"></td></tr>
-                <tr><td>Bergen</td><td>27 → 29 août</td><td>2</td><td><input aria-label="Budget logement Bergen du 27 au 29 août" data-housing="6" type="number" min="0" step="10" value="520"></td></tr>
+                <tr><td>Ålesund</td><td>27 → 28 août</td><td>1</td><td><input aria-label="Budget logement Ålesund" data-housing="6" type="number" min="0" step="10" placeholder="À renseigner"></td></tr>
+                <tr><td>Bergen</td><td>28 → 30 août</td><td>2</td><td><input aria-label="Budget logement Bergen du 28 au 30 août" data-housing="7" type="number" min="0" step="10" value="520"></td></tr>
               </tbody>
-              <tfoot><tr><th colspan="2">Total logement</th><th>15 nuits</th><th id="housing-total">—</th></tr></tfoot>
+              <tfoot><tr><th colspan="2">Total logement</th><th>16 nuits</th><th id="housing-total">—</th></tr></tfoot>
             </table>
           </div>
           <p class="sim-note" id="housing-per-person"></p>
@@ -520,11 +489,23 @@
       document.getElementById('budget-group').textContent = money(perPerson * travellers);
       document.getElementById('housing-total').textContent = money(housingTotal);
       document.getElementById('housing-per-person').textContent =
-        `${money(housingTotal / travellers)} par personne · 15 nuits`;
+        `${money(housingTotal / travellers)} par personne · 16 nuits`;
     }
 
     document.querySelectorAll('#budget input').forEach(input => input.addEventListener('input', updateBudget));
     updateBudget();
+  </script>
+  <script>
+    // La carte prend la hauteur de son contenu (carte + liste des étapes)
+    const routeMapFrame = document.querySelector('.route-map-frame');
+    function fitRouteMap() {
+      try {
+        const body = routeMapFrame.contentDocument && routeMapFrame.contentDocument.body;
+        if (body && body.scrollHeight) routeMapFrame.style.height = body.scrollHeight + 'px';
+      } catch (error) { /* hauteur fixe du CSS en secours */ }
+    }
+    routeMapFrame.addEventListener('load', fitRouteMap);
+    window.addEventListener('resize', fitRouteMap);
   </script>
   <script src="../../menu.js"></script>
 </body>
