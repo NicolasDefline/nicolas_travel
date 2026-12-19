@@ -76,7 +76,7 @@
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
       <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>France</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Randonnée itinérante</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>À venir</li></ul>
       <h1 class="hero-title">France : GR 52 — Traversée du Mercantour</h1>
-      <p class="hero-description">Une traversée du Mercantour de Saint-Dalmas-le-Selvage jusqu’à Menton, à choisir en 4, 5 ou 6 jours.</p>
+      <p class="hero-description">Une traversée du Mercantour de Saint-Dalmas-de-Valdeblore jusqu’à Menton, à choisir en 4, 5 ou 6 jours.</p>
     </div>
   </header>
 
@@ -112,12 +112,17 @@
                 <th scope="col">D−</th>
                 <th scope="col">Durée</th>
                 <th scope="col">Prix / nuit / personne (€)</th>
-                <th scope="col">Lien hébergement</th>
               </tr>
             </thead>
             <tbody id="itinerary-rows"></tbody>
           </table>
         </div>
+      </section>
+
+      <section id="carte" class="trip-step" aria-label="Carte du GR 52">
+        <h2>Carte du parcours</h2>
+        <p class="rando-note">La carte suit la durée choisie ci-dessus. Cliquez sur un repère ou une étape pour la situer.</p>
+        <iframe id="trip-map-frame" class="trip-embed" src="../../carte/france-gr52-carte.html" title="Carte des étapes du GR 52" loading="lazy"></iframe>
       </section>
 
       <section id="budget" class="trip-step">
@@ -163,7 +168,7 @@
     const itineraries = {
       4: {
         days: [
-          { from: 'Saint-Dalmas-le-Selvage', to: 'Le Boréon', distance: 21, cumulative: 21, ascent: 1369, descent: 1134 },
+          { from: 'Saint-Dalmas-de-Valdeblore', to: 'Le Boréon', distance: 21, cumulative: 21, ascent: 1369, descent: 1134 },
           { from: 'Le Boréon', to: 'Refuge de Nice', distance: 17, cumulative: 38, ascent: 1820, descent: 1121 },
           { from: 'Refuge de Nice', to: 'Baisse de Camp', distance: 44, cumulative: 83, ascent: 1710, descent: 3579 },
           { from: 'Baisse de Camp', to: 'Menton', distance: 22, cumulative: 105, ascent: 509, descent: 1917 }
@@ -171,7 +176,7 @@
       },
       5: {
         days: [
-          { from: 'Saint-Dalmas-le-Selvage', to: 'Le Boréon', distance: 21, cumulative: 21, ascent: 1369, descent: 1134 },
+          { from: 'Saint-Dalmas-de-Valdeblore', to: 'Le Boréon', distance: 21, cumulative: 21, ascent: 1369, descent: 1134 },
           { from: 'Le Boréon', to: 'Refuge de Nice', distance: 17, cumulative: 38, ascent: 1820, descent: 1121 },
           { from: 'Refuge de Nice', to: 'Baisse de Camp', distance: 23, cumulative: 61, ascent: 1201, descent: 1662 },
           { from: 'Baisse de Camp', to: 'Sospel', distance: 22, cumulative: 83, ascent: 509, descent: 1917 },
@@ -180,7 +185,7 @@
       },
       6: {
         days: [
-          { from: 'Saint-Dalmas-le-Selvage', to: 'Le Boréon', distance: 21, cumulative: 21, ascent: 1369, descent: 1134 },
+          { from: 'Saint-Dalmas-de-Valdeblore', to: 'Le Boréon', distance: 21, cumulative: 21, ascent: 1369, descent: 1134 },
           { from: 'Le Boréon', to: 'Refuge de Nice', distance: 17, cumulative: 38, ascent: 1820, descent: 1121 },
           { from: 'Refuge de Nice', to: 'Refuge des Merveilles', distance: 9, cumulative: 47, ascent: 608, descent: 702 },
           { from: 'Refuge des Merveilles', to: 'Baisse de Camp', distance: 13, cumulative: 61, ascent: 593, descent: 960 },
@@ -191,9 +196,9 @@
     };
 
     const budgetValues = {
-      4: { prices: {}, links: {} },
-      5: { prices: {}, links: {} },
-      6: { prices: {}, links: {} }
+      4: { prices: {} },
+      5: { prices: {} },
+      6: { prices: {} }
     };
     const durationValues = { 4: {}, 5: {}, 6: {} };
     const durationSelect = document.getElementById('duration-select');
@@ -242,18 +247,6 @@
       });
     }
 
-    function updateAccommodationLinks() {
-      itineraryRows.querySelectorAll('[data-link-index]').forEach(input => {
-        const link = input.parentElement.querySelector('a');
-        const value = input.value.trim();
-        const validHttpUrl = /^https?:\/\/\S+$/i.test(value);
-        link.hidden = !validHttpUrl;
-        if (validHttpUrl) link.href = value;
-        else link.removeAttribute('href');
-        budgetValues[durationSelect.value].links[input.dataset.linkIndex] = value;
-      });
-    }
-
     function renderPage() {
       const duration = durationSelect.value;
       const days = itineraries[duration].days;
@@ -261,14 +254,8 @@
       itineraryRows.innerHTML = days.map((day, index) => {
         const hasLodging = index < days.length - 1;
         const lodgingCells = hasLodging
-          ? `<td><input type="number" data-price-index="${index}" aria-label="Prix de la nuit ${index + 1} à ${day.to}, par personne" min="0" step="0.01" placeholder="À renseigner"></td>
-            <td>
-              <div class="accommodation-link-cell">
-                <input type="url" data-link-index="${index}" aria-label="Lien hébergement nuit ${index + 1} à ${day.to}" placeholder="Coller une URL">
-                <a href="#" target="_blank" rel="noopener noreferrer" hidden>Ouvrir</a>
-              </div>
-            </td>`
-          : '<td>—</td><td>—</td>';
+          ? `<td><input type="number" data-price-index="${index}" aria-label="Prix de la nuit ${index + 1} à ${day.to}, par personne" min="0" step="0.01" placeholder="À renseigner"></td>`
+          : '<td>—</td>';
         return `
           <tr>
             <th scope="row">${index + 1}</th>
@@ -292,11 +279,6 @@
           updateAverageWalkingTime();
         });
       });
-      itineraryRows.querySelectorAll('[data-link-index]').forEach(input => {
-        const index = input.dataset.linkIndex;
-        input.value = budgetValues[duration].links[index] ?? days[index].link ?? '';
-        input.addEventListener('input', updateAccommodationLinks);
-      });
       itineraryRows.querySelectorAll('[data-price-index]').forEach(input => {
         const index = input.dataset.priceIndex;
         input.value = budgetValues[duration].prices[index] ?? days[index].price ?? '';
@@ -308,10 +290,30 @@
       document.getElementById('ascent-per-day').textContent = formatMeters(Math.round(totalAscent / days.length));
       updateAverageWalkingTime();
       updateBudget();
-      updateAccommodationLinks();
     }
 
     durationSelect.addEventListener('change', renderPage);
+    const tripMapFrame = document.getElementById('trip-map-frame');
+    window.addEventListener('message', event => {
+      const frame = [...document.querySelectorAll('.trip-embed')].find(item => item.contentWindow === event.source);
+      if (!frame || event.data?.type !== 'trip-embed-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 300 && height <= 4000) {
+        frame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
+    document.querySelectorAll('.trip-embed').forEach(frame => {
+      const askHeight = () => frame.contentWindow?.postMessage({ type: 'trip-embed-ping' }, '*');
+      frame.addEventListener('load', askHeight);
+      askHeight();
+    });
+    function syncTripMap() {
+      const stages = itineraries[durationSelect.value].days.map(day => ({ distance: day.distance, ascent: day.ascent }));
+      tripMapFrame.contentWindow?.postMessage({ type: 'trip-map-variant', value: durationSelect.value, stages }, '*');
+    }
+    tripMapFrame.addEventListener('load', syncTripMap);
+    durationSelect.addEventListener('change', syncTripMap);
+    syncTripMap();
     transportCost.addEventListener('input', updateBudget);
     otherLodgingCost.addEventListener('input', updateBudget);
     foodCost.addEventListener('input', updateBudget);

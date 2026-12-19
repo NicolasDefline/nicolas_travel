@@ -98,6 +98,7 @@
         <nav class="toc-links">
           <a href="#saison">Saison idéale et durée conseillée</a>
           <a href="#incontournables">À découvrir</a>
+          <a href="#carte">Carte du voyage</a>
           <a href="#itineraire">Itinéraire jour par jour</a>
           <a href="#randonnees">Randonnées</a>
           <a href="#budget">Budget</a>
@@ -132,6 +133,13 @@
           <li>Des fonds marins parmi les plus riches du monde, notamment à Raja Ampat et Komodo.</li>
           <li>Culture hindoue à Bali, musulmane à Java, et des paysages très variés d’une île à l’autre.</li>
         </ul>
+      </section>
+
+      <section id="carte" class="trip-step">
+        <h2>Carte du voyage</h2>
+        <p>La carte présente les étapes du trajet. Cliquez sur un numéro ou sur un jour pour afficher l’étape.</p>
+        <iframe id="trip-map-frame" class="trip-embed" src="../../carte/indonesie-carte.html" title="Carte interactive des étapes en Indonésie" loading="lazy"></iframe>
+        <p><a href="../../carte/indonesie-carte.html" target="_blank" rel="noopener" class="card-link">Ouvrir la carte dans une nouvelle fenêtre &rarr;</a></p>
       </section>
 
       <section id="itineraire" class="trip-step">
@@ -319,6 +327,20 @@
       });
     });
     updateBudget();
+
+    window.addEventListener('message', event => {
+      const frame = [...document.querySelectorAll('.trip-embed')].find(item => item.contentWindow === event.source);
+      if (!frame || event.data?.type !== 'trip-embed-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 300 && height <= 4000) {
+        frame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
+    document.querySelectorAll('.trip-embed').forEach(frame => {
+      const askHeight = () => frame.contentWindow?.postMessage({ type: 'trip-embed-ping' }, '*');
+      frame.addEventListener('load', askHeight);
+      askHeight();
+    });
   </script>
   <script src="../../menu.js"></script>
 </body>
