@@ -6,7 +6,7 @@ Nicolas's travel website: a static site (plain HTML, one shared `style.css`, inl
 
 - **`index.html`** is the home page: one card per destination, filterable by region, status and type.
 - **`travel/<Region>/<page>.html`** holds one page per destination (`travel/Europe/`, `travel/Asie/`).
-- **`carte/<page>_carte.html`** holds standalone interactive maps, embedded in destination pages through an `<iframe>`.
+- **`carte/<page>-carte.html`** holds standalone interactive maps, embedded in destination pages through an `<iframe>`.
 - **`budget/`** holds standalone budget pages; **`outil/`** holds the tools and lists linked from the footer.
 - **`images/<page>/`** holds each page's photos.
 
@@ -24,7 +24,7 @@ The site owner is not an engineer. Handle the Git and tooling conventions below 
 
 - `npx htmlhint <files>` must pass: a husky pre-commit hook runs it through lint-staged on every staged HTML file.
 - Pages with maps, iframes or `fetch` do not work from `file://`. Serve the repository folder on `127.0.0.1` and check the page in the browser before calling it done.
-- Node is available; Python and the `gh` CLI are not installed.
+- Node and the `gh` CLI (signed in to GitHub) are available; Python is not installed.
 
 ## Conventions
 

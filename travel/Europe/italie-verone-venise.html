@@ -3,49 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Italie - Vérone et Venise — Itinéraires de voyages</title>
+  <title>Italie : Vérone et Venise — Itinéraires de voyages</title>
   <link rel="stylesheet" href="../../style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
-    .trip-step p { margin: 0 0 10px; }
-    .vv-with-photo {
+    .trip-step p {
+      margin: 0 0 10px;
+    }
+    .voyage-with-photo {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(200px, 34%);
       column-gap: 24px;
       align-items: start;
     }
-    .vv-photos {
+    .voyage-photos {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
       margin-top: 16px;
     }
-    .vv-with-photo figure,
-    .vv-photos figure { margin: 0; }
-    .vv-with-photo img,
-    .vv-photos img {
+    .voyage-with-photo figure,
+    .voyage-photos figure {
+      margin: 0;
+    }
+    .voyage-with-photo img,
+    .voyage-photos img {
       display: block;
       width: 100%;
       aspect-ratio: 3 / 4;
       object-fit: cover;
       border-radius: 8px;
     }
-    .vv-with-photo figcaption,
-    .vv-photos figcaption {
+    .voyage-with-photo figcaption,
+    .voyage-photos figcaption {
       margin-top: 6px;
       color: var(--text-muted);
       font-size: 0.85rem;
     }
-    .vv-with-photo img {
+    .voyage-with-photo img {
       aspect-ratio: 5 / 6;
       object-position: center 91%;
     }
     @media (max-width: 720px) {
-      .vv-with-photo { grid-template-columns: minmax(0, 1fr); }
-      .vv-with-photo figure { margin-top: 12px; }
-      .vv-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .voyage-with-photo {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .voyage-with-photo figure {
+        margin-top: 12px;
+      }
+      .voyage-photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
@@ -58,7 +68,7 @@
         <details class="nav-region is-current">
           <summary>Europe</summary>
           <div class="nav-region-menu">
-            <a href="./norway_bergen.html">Norvège - Bergen</a>
+            <a href="./norvege-bergen.html">Norvège - Bergen</a>
             <a href="./italie-dolomites.html">Italie - Dolomites</a>
             <a href="./italie-verone-venise.html" aria-current="page">Italie - Vérone et Venise</a>
             <a href="./france-gr52.html">France - GR 52</a>
@@ -99,7 +109,7 @@
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
       <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Italie</li><li class="trip-tag"><span class="visually-hidden">Type : </span>City Trip</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>Passé</li></ul>
-      <h1 class="hero-title">Italie - Vérone et Venise</h1>
+      <h1 class="hero-title">Italie : Vérone et Venise</h1>
       <p class="hero-description">Un après-midi et une soirée à Vérone, puis une journée entière à Venise, en marge du road trip dans les Dolomites.</p>
     </div>
   </header>
@@ -114,12 +124,19 @@
           <li><strong>Voyage lié :</strong> <a href="./italie-dolomites.html">road trip dans les Dolomites</a></li>
         </ul>
       </div>
+      <div class="info-box">
+        <h3>Sommaire</h3>
+        <nav class="toc-links">
+          <a href="#verone">Vérone</a>
+          <a href="#venise">Venise</a>
+        </nav>
+      </div>
     </aside>
 
     <article class="trip-content">
       <section id="verone" class="trip-step">
-        <span class="step-badge">Vérone</span>
-        <div class="vv-with-photo">
+        <h2>Vérone</h2>
+        <div class="voyage-with-photo">
           <div>
             <p>Vérone est le point de départ et d’arrivée du <a href="./italie-dolomites.html">road trip dans les Dolomites</a> : on y récupère la voiture de location en arrivant de Milan en train, et on la rend vers 15 h le dernier jour.</p>
             <p>On y passe un après-midi et une soirée, en logeant juste à côté des arènes. Première visite : le palazzo Giusti et son jardin, le Giardino Giusti. On se balade ensuite dans les rues de la ville, en passant par la casa di Giulietta, la torre dei Lamberti et la cathédrale de Vérone.</p>
@@ -133,11 +150,11 @@
       </section>
 
       <section id="venise" class="trip-step">
-        <span class="step-badge">Venise</span>
+        <h2>Venise</h2>
         <p>On consacre ensuite une journée entière à Venise. On traverse la ville pour rejoindre la piazza San Marco et sa basilique, la basilica di San Marco. Le palazzo Ducale est juste à côté. On passe par le ponte dei Sospiri, le pont des Soupirs, avant d’aller visiter l’opéra : le teatro La Fenice.</p>
         <p>Le midi, on mange au <a href="https://maps.app.goo.gl/qfQckozvHGFDJqaw7" target="_blank" rel="noopener noreferrer">Casin dei Nobili</a>.</p>
         <p>L’après-midi, direction Murano en bateau-bus. L’île est célèbre pour son verre. Après une balade dans Murano, retour à Vérone.</p>
-        <div class="vv-photos">
+        <div class="voyage-photos">
           <figure>
             <img src="../../images/italie-verone-venise/venise-salute.jpg" alt="Gondoles amarrées devant l’église de la Salute" loading="lazy" decoding="async">
             <figcaption>La Salute, de l’autre côté du Grand Canal</figcaption>
@@ -171,29 +188,6 @@
     </div>
   </footer>
 
-  <script>
-    document.querySelectorAll('.nav-region').forEach(region => {
-      region.addEventListener('toggle', () => {
-        document.querySelectorAll('.nav-region').forEach(other => {
-          if (other !== region) other.open = false;
-        });
-        if (!region.open) return;
-
-        const navbar = document.querySelector('.navbar');
-        const summary = region.querySelector('summary');
-        const menu = region.querySelector('.nav-region-menu');
-        const navbarRect = navbar.getBoundingClientRect();
-        const summaryRect = summary.getBoundingClientRect();
-        let left = summaryRect.left;
-        const menuWidth = menu.offsetWidth || 190;
-
-        if (left + menuWidth > window.innerWidth - 12) left = window.innerWidth - menuWidth - 12;
-        if (left < 12) left = 12;
-
-        region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
-        region.style.setProperty('--nav-menu-left', `${left}px`);
-      });
-    });
-  </script>
+  <script src="../../menu.js"></script>
 </body>
 </html>
