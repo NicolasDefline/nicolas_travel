@@ -133,11 +133,6 @@
       padding: 18px 8px;
       color: var(--text-muted);
     }
-    .gr-list-footer {
-      display: flex;
-      justify-content: flex-end;
-      padding-top: 18px;
-    }
     @media (max-width: 720px) {
       .gr-list-summary { grid-template-columns: 1fr; }
       .gr-list-section { padding: 14px; }
@@ -149,8 +144,43 @@
   <header class="navbar">
     <div class="container nav-content">
       <a href="../index.html" class="logo">Itinéraires <span>de voyages</span></a>
-      <nav class="nav-links" aria-label="Navigation principale">
+      <nav class="nav-links" aria-label="Régions">
         <a href="../index.html#voyages">Destinations</a>
+        <details class="nav-region">
+          <summary>Europe</summary>
+          <div class="nav-region-menu">
+            <a href="../travel/Europe/norvege-bergen.html">Norvège - Bergen</a>
+            <a href="../travel/Europe/italie-dolomites.html">Italie - Dolomites</a>
+            <a href="../travel/Europe/italie-verone-venise.html">Italie - Vérone et Venise</a>
+            <a href="../travel/Europe/france-gr52.html">France - GR 52</a>
+            <a href="../travel/Europe/france-gr54.html">France - GR 54</a>
+            <a href="../travel/Europe/france-gr58.html">France - GR 58</a>
+            <a href="../travel/Europe/france-grtmb.html">France - GR TMB</a>
+            <a href="../travel/Europe/irlande.html">Irlande</a>
+            <a href="../travel/Europe/ecosse.html">Ecosse</a>
+            <a href="../travel/Europe/velo-maritime.html">Vélo Maritime</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Asie</summary>
+          <div class="nav-region-menu">
+            <a href="../travel/Asie/kirghizistan.html">Kirghizstan</a>
+            <a href="../travel/Asie/vietnam.html">Vietnam</a>
+            <a href="../travel/Asie/indonesie.html">Indonésie</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Amérique</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Afrique &amp; Moyen-Orient</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
       </nav>
     </div>
   </header>
@@ -201,9 +231,6 @@
       </div>
     </section>
 
-    <div class="gr-list-footer">
-      <a href="../index.html#voyages">← Retour aux destinations</a>
-    </div>
   </main>
 
   <footer class="footer">
@@ -301,5 +328,6 @@
     });
     render();
   </script>
+  <script src="../menu.js"></script>
 </body>
 </html>

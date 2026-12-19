@@ -16,7 +16,7 @@
       background-size: cover;
     }
     .maritime-card-art {
-      background-image: url("./images/velo-maritime-fecamp.jpg");
+      background-image: url("./images/velo-maritime/fecamp.jpg");
       background-position: center 48%;
       background-repeat: no-repeat;
       background-size: cover;
@@ -34,7 +34,7 @@
         <details class="nav-region">
           <summary>Europe</summary>
           <div class="nav-region-menu">
-            <a href="./travel/Europe/norway_bergen.html">Norvège - Bergen</a>
+            <a href="./travel/Europe/norvege-bergen.html">Norvège - Bergen</a>
             <a href="./travel/Europe/italie-dolomites.html">Italie - Dolomites</a>
             <a href="./travel/Europe/italie-verone-venise.html">Italie - Vérone et Venise</a>
             <a href="./travel/Europe/france-gr52.html">France - GR 52</a>
@@ -123,14 +123,14 @@
     <div class="articles-grid">
       <!-- 1. Norvège -->
       <article class="card" data-region="europe" data-status="upcoming" data-types="roadtrip">
-        <a href="./travel/Europe/norway_bergen.html" class="card-image-link">
+        <a href="./travel/Europe/norvege-bergen.html" class="card-image-link">
           <div class="card-image">
             <img src="https://www.hostelworld.com/blog/wp-content/uploads/mike-benna-zxVAtwtxv1Q-unsplash-1-scaled.jpg" alt="Paysage de fjord en Norvège">
           </div>
         </a>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Europe/norway_bergen.html">Norvège : Bergen et les Fjords</a></h3>
-          <a href="./travel/Europe/norway_bergen.html" class="card-link">Voir l'itinéraire &rarr;</a>
+          <h3 class="card-title"><a href="./travel/Europe/norvege-bergen.html">Norvège : Bergen et les fjords</a></h3>
+          <a href="./travel/Europe/norvege-bergen.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
 
@@ -142,7 +142,7 @@
           </div>
         </a>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Europe/italie-dolomites.html">Italie - Dolomites</a></h3>
+          <h3 class="card-title"><a href="./travel/Europe/italie-dolomites.html">Italie : Dolomites</a></h3>
           <a href="./travel/Europe/italie-dolomites.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
@@ -154,7 +154,7 @@
           </div>
         </a>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Europe/italie-verone-venise.html">Italie - Vérone et Venise</a></h3>
+          <h3 class="card-title"><a href="./travel/Europe/italie-verone-venise.html">Italie : Vérone et Venise</a></h3>
           <a href="./travel/Europe/italie-verone-venise.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
@@ -219,7 +219,7 @@
           </div>
         </a>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Europe/irlande.html">Irlande : road trip</a></h3>
+          <h3 class="card-title"><a href="./travel/Europe/irlande.html">Irlande</a></h3>
           <a href="./travel/Europe/irlande.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
@@ -230,7 +230,7 @@
           <div class="card-image scotland-card-art" role="img" aria-label="Le Old Man of Storr sur l’île de Skye"></div>
         </a>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Europe/ecosse.html">Ecosse : road trip</a></h3>
+          <h3 class="card-title"><a href="./travel/Europe/ecosse.html">Ecosse</a></h3>
           <a href="./travel/Europe/ecosse.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
@@ -254,7 +254,7 @@
           </div>
         </a>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Asie/kirghizistan.html">Kirghizstan : Steppes & Hauts Plateaux</a></h3>
+          <h3 class="card-title"><a href="./travel/Asie/kirghizistan.html">Kirghizstan</a></h3>
           <a href="./travel/Asie/kirghizistan.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
@@ -267,7 +267,7 @@
           </div>
         </a>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Asie/vietnam.html">Vietnam : Du Nord karstique au Centre</a></h3>
+          <h3 class="card-title"><a href="./travel/Asie/vietnam.html">Vietnam</a></h3>
           <a href="./travel/Asie/vietnam.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
@@ -280,7 +280,7 @@
           </div>
         </a>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Asie/indonesie.html">Indonésie : Java, Bali et Komodo</a></h3>
+          <h3 class="card-title"><a href="./travel/Asie/indonesie.html">Indonésie : Bali, Java et Komodo</a></h3>
           <a href="./travel/Asie/indonesie.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
@@ -349,6 +349,16 @@
       });
     });
 
+    // Un seul filtre ouvert à la fois : ouvrir un filtre ferme les autres.
+    document.querySelectorAll('.filter-dropdown').forEach(dropdown => {
+      dropdown.addEventListener('toggle', () => {
+        if (!dropdown.open) return;
+        document.querySelectorAll('.filter-dropdown').forEach(other => {
+          if (other !== dropdown) other.open = false;
+        });
+      });
+    });
+
     document.querySelector('.filter-reset').addEventListener('click', () => {
       Object.keys(filters).forEach(group => {
         filters[group] = 'all';
@@ -370,32 +380,6 @@
 
     updateCards();
   </script>
-  <script>
-    document.querySelectorAll('.nav-region').forEach(region => {
-      region.addEventListener('toggle', () => {
-        document.querySelectorAll('.nav-region').forEach(other => {
-          if (other !== region) other.open = false;
-        });
-
-        if (!region.open) return;
-
-        const navbar = document.querySelector('.navbar');
-        const summary = region.querySelector('summary');
-        const menu = region.querySelector('.nav-region-menu');
-        const navbarRect = navbar.getBoundingClientRect();
-        const summaryRect = summary.getBoundingClientRect();
-        let left = summaryRect.left;
-        const menuWidth = menu.offsetWidth || 190;
-
-        if (left + menuWidth > window.innerWidth - 12) {
-          left = window.innerWidth - menuWidth - 12;
-        }
-        if (left < 12) left = 12;
-
-        region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
-        region.style.setProperty('--nav-menu-left', `${left}px`);
-      });
-    });
-  </script>
+  <script src="./menu.js"></script>
 </body>
 </html>

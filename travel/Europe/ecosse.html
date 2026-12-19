@@ -9,61 +9,61 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
-    .scotland-hero {
+    .voyage-hero {
       background-image: url("../../images/ecosse/skye-header.jpg");
       background-position: center 58%;
     }
-    .scotland-day {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .scotland-day h3 {
+    .voyage-day h3 {
       margin-bottom: 8px;
       font-family: var(--font-serif);
     }
-    .scotland-day p { margin: 0 0 10px; }
-    .scotland-day ul {
+    .voyage-day p {
+      margin: 0 0 10px;
+    }
+    .voyage-day ul {
       padding-left: 20px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .scotland-day-photos {
+    .voyage-day-photos {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
       margin-top: 18px;
     }
-    .scotland-day-photos-three {
+    .voyage-day-photos-three {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .scotland-day-photos figure { margin: 0; }
-    .scotland-day-photos img {
+    .voyage-day-photos figure {
+      margin: 0;
+    }
+    .voyage-day-photos img {
       display: block;
       width: 100%;
       height: 230px;
       border-radius: 8px;
       object-fit: cover;
     }
-    .scotland-photo-crop {
+    .voyage-photo-crop {
       overflow: hidden;
       border-radius: 8px;
     }
-    .scotland-day-photos .scotland-photo-portree {
+    .voyage-day-photos .voyage-photo-portree {
       transform: scale(1.5);
       transform-origin: 46% 60%;
     }
-    .scotland-day-photos figcaption {
+    .voyage-day-photos figcaption {
       margin-top: 8px;
       color: var(--text-muted);
       font-size: 0.85rem;
     }
-    .scotland-photo-credit {
+    .voyage-photo-credit {
       margin: 8px 0 0;
       color: var(--text-muted);
       font-size: 0.75rem;
     }
-    .scotland-map-frame {
+    .voyage-map-frame {
       display: block;
       width: 100%;
       height: auto;
@@ -72,68 +72,14 @@
       border-radius: 10px;
       background: var(--bg-card);
     }
-    .scotland-map-step { margin-bottom: 0; }
-    .scotland-map-step > p { margin-bottom: 0; }
-    .scotland-map-step + .trip-step { margin-top: 24px; }
-    .scotland-map-step + .trip-step > .step-badge { display: block; }
+    .voyage-map-step > p {
+      margin-bottom: 0;
+    }
     .nav-region:last-child .nav-region-menu {
       right: auto;
       left: var(--nav-menu-left, 0);
     }
-    .scotland-budget-toggle {
-      margin-top: 16px;
-      border-top: 1px solid var(--border-color);
-    }
-    .scotland-budget-toggle summary {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 0;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .scotland-budget-toggle-summary { min-width: 0; }
-    .scotland-budget-toggle-hint {
-      display: block;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 400;
-    }
-    .scotland-budget-toggle-total {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-    .scotland-budget-toggle-total output { font-weight: 700; }
-    .scotland-budget-toggle-content,
-    .scotland-budget-other {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 18px;
-      padding: 8px 0 4px;
-    }
-    .scotland-budget-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .scotland-budget input {
-      width: 120px;
-      max-width: 100%;
-      padding: 7px 8px;
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      background: var(--bg-page);
-      color: var(--text-main);
-      font: inherit;
-      text-align: right;
-    }
-    .scotland-budget-total {
+    .voyage-budget-total {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -144,11 +90,10 @@
       border-radius: 8px;
       background: var(--bg-accent);
     }
-    .scotland-budget-total output { font-size: 1.2rem; font-weight: 700; }
     @media (max-width: 680px) {
-      .scotland-budget-toggle-content,
-      .scotland-budget-other { grid-template-columns: 1fr; }
-      .scotland-day-photos { grid-template-columns: 1fr; }
+      .voyage-day-photos {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -161,7 +106,7 @@
         <details class="nav-region is-current">
           <summary>Europe</summary>
           <div class="nav-region-menu">
-            <a href="./norway_bergen.html">Norvège - Bergen</a>
+            <a href="./norvege-bergen.html">Norvège - Bergen</a>
             <a href="./italie-dolomites.html">Italie - Dolomites</a>
             <a href="./italie-verone-venise.html">Italie - Vérone et Venise</a>
             <a href="./france-gr52.html">France - GR 52</a>
@@ -197,7 +142,7 @@
     </div>
   </header>
 
-  <header class="trip-hero scotland-hero">
+  <header class="trip-hero voyage-hero">
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
@@ -218,27 +163,33 @@
           <li><strong>Budget :</strong> <output id="sidebar-total">—</output></li>
         </ul>
       </div>
+      <div class="info-box">
+        <h3>Sommaire</h3>
+        <nav class="toc-links">
+          <a href="#itineraire">Itinéraire jour par jour</a>
+          <a href="#budget">Budget</a>
+        </nav>
+      </div>
     </aside>
 
     <article class="trip-content">
-      <section id="carte" class="trip-step scotland-map-step">
-        <span class="step-badge">Carte interactive</span>
-        <iframe class="scotland-map-frame" src="../../carte/ecosse_carte.html" title="Carte interactive du road trip en Ecosse" loading="lazy"></iframe>
+      <section id="carte" class="trip-step voyage-map-step">
+        <h2>Carte du voyage</h2>
+        <iframe class="voyage-map-frame" src="../../carte/ecosse-carte.html" title="Carte interactive du road trip en Ecosse" loading="lazy"></iframe>
       </section>
 
       <section id="itineraire" class="trip-step">
-        <span class="step-badge">9 jours, de J0 à J8</span>
-
-        <div class="scotland-day">
+        <h2>Itinéraire jour par jour <span class="subtitle-muted">9 jours, de J0 à J8</span></h2>
+        <div class="voyage-day">
           <h3>Jour 0 : Départ</h3>
           <p>Je décide de partir en train depuis Paris : d’abord Paris-Londres, avec une étape à Londres et une nuit en hostel, ce qui permet de profiter un peu de la ville.</p>
         </div>
 
-        <div class="scotland-day">
+        <div class="voyage-day">
           <h3>Jour 1 : Arrivée à Edimbourg</h3>
           <p>Le lendemain, un train relie Londres à Edimbourg. Très pratique, et surtout, sur la fin du trajet, le train longe la côte : un vrai train panoramique.</p>
           <p>On en profite pour visiter Edimbourg : la ville, le château et la cathédrale. On découvre aussi Stockbridge et Dean Village, un petit quartier bucolique vraiment très sympa, en contrebas du château. Bon fish and chips le midi, et un pub le soir.</p>
-          <div class="scotland-day-photos">
+          <div class="voyage-day-photos">
             <figure>
               <img src="../../images/ecosse/edinburgh-faubourgs.jpg" style="object-position: center 60%;" alt="Rangée de maisons en pierre et jardin fermé par une grille, dans un faubourg d’Edimbourg">
               <figcaption>Les faubourgs d’Edimbourg</figcaption>
@@ -250,12 +201,12 @@
           </div>
         </div>
 
-        <div class="scotland-day">
+        <div class="voyage-day">
           <h3>Jour 2 : Parc national des Cairngorms</h3>
           <p>On récupère la voiture et on se dirige vers les Cairngorms. Un paysage vraiment particulier et magnifique : un vert très foncé, du violet, peu d’arbres, plutôt des arbustes et des prairies. On s’arrête plusieurs fois pour profiter de la vue et prendre des photos.</p>
           <p>Premier arrêt au château de Braemar. Malheureusement il pleut, et on doit manger dans la voiture. On enchaîne avec une deuxième balade un peu plus loin, près de Balmoral : le tour du Loch Muick, sur le domaine de Balmoral, dans l’Aberdeenshire (<a href="https://www.alltrails.com/fr/explore/trail/scotland/aberdeenshire/loch-muick-circular" target="_blank" rel="noopener noreferrer">lien AllTrails</a>). Très, très sympa, et cette fois on a vraiment de la chance avec la météo.</p>
           <p>Le soir, avant d’arriver, on passe par le château de Corgarff, toujours dans des domaines superbes. L’hôtel du soir, le Nethybridge Hotel, est magnifique : une sorte de domaine écossais.</p>
-          <div class="scotland-day-photos">
+          <div class="voyage-day-photos">
             <figure>
               <img src="../../images/ecosse/cairngorms-valley.jpeg" alt="Vallée verdoyante dans les Cairngorms sous un ciel nuageux">
               <figcaption>Vallée des Cairngorms</figcaption>
@@ -267,11 +218,11 @@
           </div>
         </div>
 
-        <div class="scotland-day">
+        <div class="voyage-day">
           <h3>Jour 3 : Loch Ness vers l’île de Skye</h3>
           <p>On reprend la route vers le nord, jusqu’à Inverness, puis on descend le long du Loch Ness jusqu’au château d’Urquhart. On continue ensuite vers le château d’Eilean Donan, avant de prendre la direction de l’île de Skye. A chaque arrêt, c’est séance photos.</p>
           <p>On arrive sur l’île vers 16 h, ce qui laisse le temps de passer aux Fairy Pools : une série de bassins et de petites cascades d’eau très claire, dans la vallée de Glen Brittle, au pied des montagnes des Cuillin, à une vingtaine de minutes de marche du parking. Sur Skye, la météo est un peu moins bonne, avec beaucoup de brume et de brouillard : ça donne une ambiance un peu féerique.</p>
-          <div class="scotland-day-photos scotland-day-photos-three">
+          <div class="voyage-day-photos voyage-day-photos-three">
             <figure>
               <img src="../../images/ecosse/urquhart-castle.jpg" alt="Ruines du château d’Urquhart au bord du Loch Ness">
               <figcaption>Le château d’Urquhart sur les rives du Loch Ness</figcaption>
@@ -287,11 +238,11 @@
           </div>
         </div>
 
-        <div class="scotland-day">
+        <div class="voyage-day">
           <h3>Jour 4 : Île de Skye</h3>
           <p>On a décidé de passer deux jours sur l’île de Skye. Pour ce deuxième jour, on se lève tôt pour admirer le lever du soleil au Old Man of Storr, un piton rocheux au nord de l’île (<a href="https://www.alltrails.com/fr/explore/trail/scotland/highlands/needle-rock-the-storr-and-the-old-man-of-storr-circular" target="_blank" rel="noopener noreferrer">lien AllTrails</a>). Magnifique et très impressionnant, même s’il y a pas mal de touristes.</p>
           <p>On retrouve des paysages assez proches de ceux des jours précédents : beaucoup de verdure, peu d’arbres, vraiment magnifiques. On fait une randonnée au Quiraing (<a href="https://www.alltrails.com/fr/randonnee/scotland/highlands/the-quiraing-circuit" target="_blank" rel="noopener noreferrer">lien AllTrails</a>), puis on remonte jusqu’à la cascade de Kilt Rock, avant de passer par Portree et ses maisons colorées.</p>
-          <div class="scotland-day-photos">
+          <div class="voyage-day-photos">
             <figure>
               <img src="../../images/ecosse/old-man-of-storr.jpg" alt="Aiguilles rocheuses du Old Man of Storr sur l’île de Skye">
               <figcaption>Le Old Man of Storr</figcaption>
@@ -305,18 +256,18 @@
               <figcaption>La cascade de Kilt Rock</figcaption>
             </figure>
             <figure>
-              <div class="scotland-photo-crop"><img class="scotland-photo-portree" src="../../images/ecosse/portree.jpg" alt="Maisons colorées du front de mer de Portree"></div>
+              <div class="voyage-photo-crop"><img class="voyage-photo-portree" src="../../images/ecosse/portree.jpg" alt="Maisons colorées du front de mer de Portree"></div>
               <figcaption>Portree</figcaption>
             </figure>
           </div>
         </div>
 
-        <div class="scotland-day">
+        <div class="voyage-day">
           <h3>Jour 5 : Glenfinnan et Glencoe</h3>
           <p>On descend en direction de Glencoe en passant par Glenfinnan et son fameux viaduc d’Harry Potter, très impressionnant. Pas de chance : on ne voit pas de train, il n’en passe qu’un toutes les trois heures.</p>
           <p>On arrive ensuite à Glencoe, un peu le « Chamonix local », non loin du Ben Nevis, le toit de l’Ecosse. Le but, c’est de faire des randos autour, et notamment de monter au Pap of Glencoe (742 m) (<a href="https://www.alltrails.com/trail/scotland/highlands/pap-of-glencoe-sgorr-na-ciche" target="_blank" rel="noopener noreferrer">lien AllTrails</a>), la montagne qui surplombe le village.</p>
           <p>Malheureusement, la météo est catastrophique, avec énormément de pluie. Je monte quand même jusqu’au sommet, mais presque sans aucune vue. Surtout, des personnes sont restées blessées au col, et on doit appeler les secours pour les aider. Le soir, petit Airbnb très sympa dans le village.</p>
-          <div class="scotland-day-photos">
+          <div class="voyage-day-photos">
             <figure>
               <img src="../../images/ecosse/glencoe-hills.jpg" alt="Vue sur les montagnes de Glencoe">
               <figcaption>Les montagnes de Glencoe</figcaption>
@@ -328,12 +279,12 @@
           </div>
         </div>
 
-        <div class="scotland-day">
+        <div class="voyage-day">
           <h3>Jour 6 : Direction Loch Lomond</h3>
           <p>Le lendemain, on descend vers le Loch Lomond. Sur la route, petite rando très rapide pour aller voir les Three Sisters de Glencoe (<a href="https://www.alltrails.com/trail/scotland/highlands/meeting-of-three-waters" target="_blank" rel="noopener noreferrer">lien AllTrails</a>), de quoi se dégourdir les jambes.</p>
           <p>On continue ensuite vers le sud, avec une randonnée au Ben A’an (<a href="https://www.alltrails.com/explore/trail/scotland/stirling/ben-a-an-circular" target="_blank" rel="noopener noreferrer">lien AllTrails</a>), dans le parc national du Loch Lomond et des Trossachs, avant d’arriver au Loch Lomond.</p>
           <p>A partir du Ben A’an, on commence à être vraiment seuls : on sort des foules de touristes qu’on avait un peu à Glencoe et sur l’île de Skye. Les paysages sont toujours aussi somptueux, et cette solitude est vraiment agréable.</p>
-          <div class="scotland-day-photos">
+          <div class="voyage-day-photos">
             <figure>
               <img src="../../images/ecosse/glencoe-valley.jpeg" alt="Vallée encadrée de montagnes à Glencoe">
               <figcaption>Une vallée de Glencoe</figcaption>
@@ -345,11 +296,11 @@
           </div>
         </div>
 
-        <div class="scotland-day">
+        <div class="voyage-day">
           <h3>Jour 7 : Loch Lomond et retour à Edimbourg</h3>
           <p>Le lendemain, on monte à Conic Hill (<a href="https://www.alltrails.com/trail/scotland/west-dunbartonshire/conic-hill-from-balmaha-circular" target="_blank" rel="noopener noreferrer">lien AllTrails</a>). Ce qui est assez marrant, et on le voit bien sur la photo, c’est que les îles qui sortent du Loch Lomond sont alignées : elles suivent la faille des Highlands (Highland Boundary Fault), une grande faille géologique qui traverse l’Ecosse et sépare les Highlands des Lowlands.</p>
           <p>On rentre ensuite à Edimbourg en passant par Stirling, ancienne capitale du royaume d’Ecosse, et son château perché sur une falaise, très, très beau. Le soir, on en profite pour se balader un peu dans Edimbourg.</p>
-          <div class="scotland-day-photos">
+          <div class="voyage-day-photos">
             <figure>
               <img src="../../images/ecosse/ben-coric.jpg" alt="Les îles alignées du Loch Lomond vues depuis Conic Hill">
               <figcaption>Les îles du Loch Lomond, alignées sur la faille, depuis Conic Hill</figcaption>
@@ -361,10 +312,10 @@
           </div>
         </div>
 
-        <div class="scotland-day">
+        <div class="voyage-day">
           <h3>Jour 8 : Edimbourg</h3>
           <p>Il nous reste une dernière journée pour profiter d’Edimbourg, avant le retour à Paris.</p>
-          <div class="scotland-day-photos">
+          <div class="voyage-day-photos">
             <figure>
               <img src="../../images/ecosse/edinburgh-view.jpeg" alt="Vue panoramique sur le centre d’Edimbourg">
               <figcaption>Vue sur Edimbourg</figcaption>
@@ -378,46 +329,46 @@
       </section>
 
       <section id="budget" class="trip-step">
-        <span class="step-badge">Budget</span>
-        <div class="scotland-budget">
-          <details class="scotland-budget-toggle">
+        <h2>Budget</h2>
+        <div class="voyage-budget">
+          <details class="voyage-budget-toggle">
             <summary>
-              <span class="scotland-budget-toggle-summary">
+              <span class="voyage-budget-toggle-summary">
                 <span>Logements</span>
-                <span class="scotland-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
               </span>
-              <span class="scotland-budget-toggle-total">Total : <output id="lodgings-total">—</output></span>
+              <span class="voyage-budget-toggle-total">Total : <output id="lodgings-total">—</output></span>
             </summary>
-            <div class="scotland-budget-toggle-content">
-              <label class="scotland-budget-line">J0 Londres<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J0 Londres, en euros"></label>
-              <label class="scotland-budget-line">J1, Edimbourg<input type="number" min="0" step="10" value="60" data-budget-group="lodgings" aria-label="Logement J1, Edimbourg, en euros"></label>
-              <label class="scotland-budget-line">J2, Cairngorms<input type="number" min="0" step="10" value="50" data-budget-group="lodgings" aria-label="Logement J2, Cairngorms, en euros"></label>
-              <label class="scotland-budget-line">J3 et J4, Skye<input type="number" min="0" step="10" value="170" data-budget-group="lodgings" aria-label="Logement J3 et J4, Skye, en euros"></label>
-              <label class="scotland-budget-line">J5, Glencoe<input type="number" min="0" step="10" value="80" data-budget-group="lodgings" aria-label="Logement J5, Glencoe, en euros"></label>
-              <label class="scotland-budget-line">J6, Loch Lomond<input type="number" min="0" step="10" value="60" data-budget-group="lodgings" aria-label="Logement J6, Loch Lomond, en euros"></label>
-              <label class="scotland-budget-line">J7, Edimbourg<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J7, Edimbourg, en euros"></label>
-              <label class="scotland-budget-line">J8, Edimbourg<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J8, Edimbourg, en euros"></label>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">J0 Londres<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J0 Londres, en euros"></label>
+              <label class="voyage-budget-line">J1, Edimbourg<input type="number" min="0" step="10" value="60" data-budget-group="lodgings" aria-label="Logement J1, Edimbourg, en euros"></label>
+              <label class="voyage-budget-line">J2, Cairngorms<input type="number" min="0" step="10" value="50" data-budget-group="lodgings" aria-label="Logement J2, Cairngorms, en euros"></label>
+              <label class="voyage-budget-line">J3 et J4, Skye<input type="number" min="0" step="10" value="170" data-budget-group="lodgings" aria-label="Logement J3 et J4, Skye, en euros"></label>
+              <label class="voyage-budget-line">J5, Glencoe<input type="number" min="0" step="10" value="80" data-budget-group="lodgings" aria-label="Logement J5, Glencoe, en euros"></label>
+              <label class="voyage-budget-line">J6, Loch Lomond<input type="number" min="0" step="10" value="60" data-budget-group="lodgings" aria-label="Logement J6, Loch Lomond, en euros"></label>
+              <label class="voyage-budget-line">J7, Edimbourg<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J7, Edimbourg, en euros"></label>
+              <label class="voyage-budget-line">J8, Edimbourg<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J8, Edimbourg, en euros"></label>
             </div>
           </details>
-          <details class="scotland-budget-toggle">
+          <details class="voyage-budget-toggle">
             <summary>
-              <span class="scotland-budget-toggle-summary">
+              <span class="voyage-budget-toggle-summary">
                 <span>Transports</span>
-                <span class="scotland-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
               </span>
-              <span class="scotland-budget-toggle-total">Total : <output id="transport-total">—</output></span>
+              <span class="voyage-budget-toggle-total">Total : <output id="transport-total">—</output></span>
             </summary>
-            <div class="scotland-budget-toggle-content">
-              <label class="scotland-budget-line">Trains (de Paris à Londres et de Londres à Edimbourg)<input type="number" min="0" step="10" value="180" data-budget-group="transport" aria-label="Trains, en euros"></label>
-              <label class="scotland-budget-line">Voiture (location 6 jours et essence)<input type="number" min="0" step="10" value="170" data-budget-group="transport" aria-label="Voiture et essence, en euros"></label>
-              <label class="scotland-budget-line">Autres transports<input type="number" min="0" step="10" value="20" data-budget-group="transport" aria-label="Autres transports, en euros"></label>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Trains (de Paris à Londres et de Londres à Edimbourg)<input type="number" min="0" step="10" value="180" data-budget-group="transport" aria-label="Trains, en euros"></label>
+              <label class="voyage-budget-line">Voiture (location 6 jours et essence)<input type="number" min="0" step="10" value="170" data-budget-group="transport" aria-label="Voiture et essence, en euros"></label>
+              <label class="voyage-budget-line">Autres transports<input type="number" min="0" step="10" value="20" data-budget-group="transport" aria-label="Autres transports, en euros"></label>
             </div>
           </details>
-          <div class="scotland-budget-other">
-            <label class="scotland-budget-line">Activités (dont château d’Edimbourg)<input type="number" min="0" step="10" value="40" aria-label="Activités et château d’Edimbourg, en euros"></label>
-            <label class="scotland-budget-line">Nourriture<input type="number" min="0" step="10" value="230" aria-label="Nourriture, en euros"></label>
+          <div class="voyage-budget-other">
+            <label class="voyage-budget-line">Activités (dont château d’Edimbourg)<input type="number" min="0" step="10" value="40" aria-label="Activités et château d’Edimbourg, en euros"></label>
+            <label class="voyage-budget-line">Nourriture<input type="number" min="0" step="10" value="230" aria-label="Nourriture, en euros"></label>
           </div>
-          <div class="scotland-budget-total" aria-live="polite">
+          <div class="voyage-budget-total" aria-live="polite">
             <strong>Total global</strong>
             <output id="global-total">—</output>
           </div>
@@ -443,7 +394,7 @@
     </div>
   </footer>
   <script>
-    const budgetInputs = document.querySelectorAll('.scotland-budget input');
+    const budgetInputs = document.querySelectorAll('.voyage-budget input');
     const groupedBudgetOutputs = {
       lodgings: document.getElementById('lodgings-total'),
       transport: document.getElementById('transport-total')
@@ -455,7 +406,7 @@
       maximumFractionDigits: 2
     });
 
-    const scotlandMapFrame = document.querySelector('.scotland-map-frame');
+    const scotlandMapFrame = document.querySelector('.voyage-map-frame');
     function resizeScotlandMapFrame() {
       const mapContent = scotlandMapFrame.contentDocument?.querySelector('main');
       if (!mapContent) return;
@@ -484,39 +435,7 @@
 
     budgetInputs.forEach(input => input.addEventListener('input', updateBudgetTotals));
     updateBudgetTotals();
-
-    document.querySelectorAll('.nav-region').forEach(region => {
-      region.addEventListener('toggle', () => {
-        document.querySelectorAll('.nav-region').forEach(other => {
-          if (other !== region) other.open = false;
-        });
-        positionNavMenu(region);
-      });
-    });
-
-    function positionNavMenu(region) {
-      if (!region.open) return;
-
-      const navbarRect = document.querySelector('.navbar').getBoundingClientRect();
-      const summaryRect = region.querySelector('summary').getBoundingClientRect();
-      const menu = region.querySelector('.nav-region-menu');
-      const menuWidth = menu.offsetWidth || 190;
-      const rightmostLeft = Math.max(12, window.innerWidth - menuWidth - 12);
-      const left = Math.min(
-        Math.max(summaryRect.left, 12),
-        rightmostLeft
-      );
-
-      region.style.setProperty('--nav-menu-top', `${navbarRect.bottom + 8}px`);
-      region.style.setProperty('--nav-menu-left', `${left}px`);
-    }
-
-    function positionOpenNavMenus() {
-      document.querySelectorAll('.nav-region[open]').forEach(positionNavMenu);
-    }
-
-    window.addEventListener('resize', positionOpenNavMenus);
-    positionOpenNavMenus();
   </script>
+  <script src="../../menu.js"></script>
 </body>
 </html>
