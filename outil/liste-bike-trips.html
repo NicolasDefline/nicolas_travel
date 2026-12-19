@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liste Bike Trips — Itinéraires de voyages</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .bike-list-page {
+      max-width: 1240px;
+      padding-top: 48px;
+      padding-bottom: 80px;
+    }
+    .bike-list-intro { margin-bottom: 24px; }
+    .bike-list-intro h1 {
+      margin: 4px 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+    }
+    .bike-list-kicker {
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .bike-list-note {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .bike-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .bike-list-section {
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .bike-list-section h2 {
+      margin: 0 0 4px;
+      font-size: 1.3rem;
+    }
+    .bike-list-source {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .bike-list-routes {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .bike-list-routes li {
+      padding: 10px 0;
+      border-top: 1px solid var(--border-color);
+    }
+    .bike-list-routes strong { display: block; }
+    .bike-list-routes span {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    @media (max-width: 720px) {
+      .bike-list-section { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <nav class="nav-links" aria-label="Régions">
+        <a href="../index.html#voyages">Destinations</a>
+        <details class="nav-region">
+          <summary>Europe</summary>
+          <div class="nav-region-menu">
+            <a href="../travel/Europe/norvege-bergen.html">Norvège - Bergen</a>
+            <a href="../travel/Europe/italie-dolomites.html">Italie - Dolomites</a>
+            <a href="../travel/Europe/italie-verone-venise.html">Italie - Vérone et Venise</a>
+            <a href="../travel/Europe/france-gr52.html">France - GR 52</a>
+            <a href="../travel/Europe/france-gr54.html">France - GR 54</a>
+            <a href="../travel/Europe/france-gr58.html">France - GR 58</a>
+            <a href="../travel/Europe/france-grtmb.html">France - GR TMB</a>
+            <a href="../travel/Europe/irlande.html">Irlande</a>
+            <a href="../travel/Europe/ecosse.html">Ecosse</a>
+            <a href="../travel/Europe/velo-maritime.html">Vélo Maritime</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Asie</summary>
+          <div class="nav-region-menu">
+            <a href="../travel/Asie/kirghizistan.html">Kirghizstan</a>
+            <a href="../travel/Asie/vietnam.html">Vietnam</a>
+            <a href="../travel/Asie/indonesie.html">Indonésie</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Amérique</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Afrique &amp; Moyen-Orient</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container bike-list-page">
+    <header class="bike-list-intro">
+      <span class="bike-list-kicker">Vélo</span>
+      <h1>Liste Bike Trips</h1>
+      <p class="bike-list-note">Des idées de voyages à vélo en France et en Europe, avec les publications Instagram qui les présentent.</p>
+    </header>
+
+    <div class="bike-list-grid">
+      <section class="bike-list-section" aria-labelledby="bike-france">
+        <h2 id="bike-france">France</h2>
+        <a class="bike-list-source" href="https://www.instagram.com/reel/DKFYzB_OR9U/" target="_blank" rel="noopener noreferrer">Voir la publication Instagram</a>
+        <ul class="bike-list-routes">
+          <li><strong>La Vélomaritime</strong> <span>1 500 km de Roscoff à Dunkerque · <a href="https://www.instagram.com/lavelomaritime/" target="_blank" rel="noopener noreferrer">@lavelomaritime</a></span></li>
+          <li><strong>Voie 5 Bretagne</strong> <span>500 km de Roscoff à Pénestin</span></li>
+          <li><strong>Vélocéan</strong> <span>150 km de Pénestin à Saint-Nazaire</span></li>
+          <li><strong>La Vélodyssée</strong> <span>1 250 km de Roscoff à Hendaye · <a href="https://www.instagram.com/lavelodyssee/" target="_blank" rel="noopener noreferrer">@lavelodyssee</a></span></li>
+          <li><strong>La Méditerranée à vélo</strong> <span>850 km du Perthus à Menton · <a href="https://www.instagram.com/lamediterraneeavelo/" target="_blank" rel="noopener noreferrer">@lamediterraneeavelo</a></span></li>
+          <li><strong>Véloroute littorale</strong> <span>260 km de Sanary-sur-Mer à Nice</span></li>
+          <li><strong>Voie Bleue</strong> <span>du Luxembourg à Lyon · <a href="https://www.instagram.com/reel/C-qRNoAtCs-/" target="_blank" rel="noopener noreferrer">publication Instagram</a></span></li>
+        </ul>
+      </section>
+
+      <section class="bike-list-section" aria-labelledby="bike-lyon">
+        <h2 id="bike-lyon">Depuis Lyon</h2>
+        <a class="bike-list-source" href="https://www.instagram.com/p/DHjRc-csYUK/" target="_blank" rel="noopener noreferrer">Voir la publication Instagram</a>
+      </section>
+
+      <section class="bike-list-section" aria-labelledby="bike-europe">
+        <h2 id="bike-europe">Europe</h2>
+        <a class="bike-list-source" href="https://www.instagram.com/p/DJmRbz1Iult/" target="_blank" rel="noopener noreferrer">Voir la publication Instagram</a>
+        <ul class="bike-list-routes">
+          <li><strong>Véloroute des Pèlerins (EuroVelo 3)</strong> <span>de l’Espagne à la Norvège</span></li>
+          <li><strong>Via Romea (EuroVelo 5)</strong> <span>de Canterbury à Rome</span></li>
+          <li><strong>Atlantique – Mer Noire (EuroVelo 6)</strong> <span>de Nantes à Constanța</span></li>
+          <li><strong>Véloroute du Soleil (EuroVelo 7)</strong> <span>de la Norvège à Malte</span></li>
+          <li><strong>Véloroute de la Méditerranée (EuroVelo 8)</strong> <span>de Cadix à Chypre</span></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <nav class="footer-tools" aria-label="Outils">
+        <strong>Outils</strong>
+        <a href="./calculateur-poids-sac.html">Calculateur poids du sac</a>
+        <a href="./calculateur-budget.html">Calculateur de budget</a>
+      </nav>
+      <nav class="footer-tools" aria-label="Listes de voyages">
+        <strong>Listes de voyages</strong>
+        <a href="./liste-gr.html">Tous les GRs</a>
+        <a href="./liste-bike-trips.html" aria-current="page">Tous les bike trips</a>
+        <a href="../index.html">Toutes les destinations</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../menu.js"></script>
+</body>
+</html>
