@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<title>Carte des étapes — Indonésie</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#faf8f5;--fg:#1f2421;--mut:#5c635e;--card:#fff;--bd:#e5dfd5;--sea:#e4edf0;--land:#fff;--ne:#f1efe9;--coast:#cfd8cf;--halo:#fffffff2;--route:#b85d3b}
+*{box-sizing:border-box}
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.bar:empty{display:none}
+.bar button{font:inherit;font-size:.88rem;padding:5px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}}
+svg{display:block;width:100%;height:auto;max-height:720px;overflow:hidden;background:var(--sea);border-radius:10px}
+.main{fill:var(--land);stroke:var(--coast);stroke-width:1;stroke-linejoin:round}
+.ne{fill:var(--ne);stroke:var(--coast);stroke-width:1;stroke-linejoin:round}
+.sg{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sg.route,.sg.trek{stroke:var(--route);stroke-width:3}
+.sg.bateau{stroke:var(--mut);stroke-width:2.5;stroke-dasharray:7 5}
+.sg.avion{stroke:var(--mut);stroke-width:2.5;stroke-dasharray:1 6}
+.mk{cursor:pointer;outline:none}.mk circle{fill:var(--fg);stroke:var(--halo);stroke-width:2.5;transition:fill .15s}
+.mk:hover circle,.mk:focus-visible circle,.mk.on circle{fill:var(--route)}
+.mk text{fill:#fff;font:700 11px Inter,system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+.mk.cl circle{fill:var(--card);stroke:var(--fg);stroke-width:2}.mk.cl text{fill:var(--fg)}.mk.cl:hover circle,.mk.cl:focus-visible circle{fill:var(--route);stroke:var(--route)}.mk.cl:hover text,.mk.cl:focus-visible text{fill:#fff}
+.lb{fill:var(--fg);font:600 13px Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.ctx{fill:var(--mut);font:600 11px Inter,system-ui,sans-serif;letter-spacing:2px;opacity:.7;text-anchor:middle;pointer-events:none}
+.ctx.it{font-style:italic;letter-spacing:.5px;font-weight:500}
+.town{fill:var(--mut)}.tl{fill:var(--mut);font:11px Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--halo);stroke-width:3px}
+.pk path{fill:var(--fg)}.pk text{font:700 11px Inter,system-ui,sans-serif;fill:var(--fg);text-anchor:middle;paint-order:stroke;stroke:var(--halo);stroke-width:3px}.pk text.alt{font-weight:500;font-size:10.5px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 2px 0;color:var(--mut);font-size:.75rem}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px;width:22px;border-top:3px solid var(--route)}
+.legend i.bateau{border-top:2.5px dashed var(--mut)}.legend i.avion{border-top:3px dotted var(--mut)}
+.legend i.pt{width:12px;height:12px;border:0;border-radius:50%;background:var(--fg)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:.9rem}
+.card b{display:block}
+ol{list-style:none;margin:10px 0 0;padding:0;max-height:560px;overflow:auto}
+li{display:flex;gap:10px;padding:7px 9px;border:1px solid var(--bd);border-radius:10px;margin-bottom:6px;background:var(--card);cursor:pointer;font-size:.86rem}
+li:focus-visible{outline:2px solid var(--route);outline-offset:1px}
+li.on{border-color:var(--route);background:color-mix(in srgb,var(--route) 8%,var(--card))}
+li .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--fg);color:#fff;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center}
+li.on .n{background:var(--route)}
+li small{display:block;color:var(--mut)}
+.src{color:var(--mut);font-size:.75rem;margin:10px 2px 0}
+.sg.hl{stroke:var(--fg);stroke-width:5.5}
+.hov{fill:var(--card);stroke:var(--fg);stroke-width:2.5;pointer-events:none}
+#prof{margin-top:10px;background:var(--card);border:1px solid var(--bd);max-height:none;touch-action:none}
+#prof[hidden]{display:none}
+.pa{fill:color-mix(in srgb,var(--route) 16%,transparent);stroke:none}.pl{fill:none;stroke:var(--route);stroke-width:2;stroke-linejoin:round}
+.pg{stroke:var(--bd);stroke-width:1}.pt{fill:var(--mut);font:10.5px Inter,system-ui,sans-serif}
+.pn{stroke:var(--mut);stroke-width:1;stroke-dasharray:3 3}.pb circle{fill:var(--fg)}.pb text{fill:#fff;font:700 9.5px Inter,system-ui,sans-serif;text-anchor:middle}
+.ph{fill:color-mix(in srgb,var(--route) 14%,transparent)}.pc{stroke:var(--fg);stroke-width:1}.pd{fill:var(--card);stroke:var(--fg);stroke-width:2}
+.pv{fill:var(--fg);font:600 11px Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="wrap">
+  <div>
+    <svg id="map" role="img" aria-label="Carte de l’itinéraire en Indonésie : Bali, Java et Komodo"></svg>
+    <div class="legend" id="legend"></div>
+    <svg id="prof" viewBox="0 0 900 190" role="img" aria-label="Profil d’altitude" hidden></svg>
+  </div>
+  <div>
+    <div id="info" class="card" aria-live="polite"></div>
+    <ol id="days"></ol>
+  </div>
+</div>
+<p class="src">Contours : Natural Earth. Positions : komoot. Les étapes sont reliées en ligne droite, à quelques km près.</p>
+<script>
+const C={"q":1000,"main":["Indonesia"],"hint":"Cliquez sur un numéro ou sur un jour pour voir l’étape. Le repère « + » ouvre le zoom sur Bali.","views":[{"name":"Vue d’ensemble","bbox":[109.7,-9.9,120.7,-6.3],"cluster":{"group":"bali","lon":115.25,"lat":-8.55,"label":"Bali","side":"l","toView":1}},{"name":"Zoom sur Bali","bbox":[114.95,-8.92,115.72,-8.18]}],"stops":{"ubud":[115.2551,-8.517,"Ubud","l","bali"],"pen":[115.5347,-8.7456,"Nusa Penida","b","bali"],"san":[115.2606,-8.6946,"Sanur","l","bali"],"yog":[110.3647,-7.8013,"Yogyakarta","b"],"bro":[112.9652,-7.9219,"Bromo (Cemoro Lawang)","b"],"sur":[112.7378,-7.2463,"Surabaya","t"],"lbj":[119.8936,-8.496,"Labuan Bajo","t"],"kom":[119.5554,-8.6773,"Padar et Komodo","b"]},"days":[[["ubud"],"Denpasar → Ubud","Arrivée, installation et balade à Ubud."],[["ubud"],"Ubud","Rizières de Tegallalang et temple Tirta Empul."],[["ubud"],"Ubud","Lever de soleil au mont Batur en option, ou journée cascades et repos."],[["san","pen"],"Nusa Penida","Bateau depuis Sanur et falaises de Kelingking."],[["pen","yog"],"Nusa Penida → Yogyakarta","Raies manta en option, retour à Sanur puis vol vers Yogyakarta."],[["yog"],"Yogyakarta","Borobudur au lever du soleil et Prambanan."],[["yog","bro"],"Yogyakarta → Bromo","Train ou vol, puis route vers Cemoro Lawang."],[["bro","sur"],"Bromo → Surabaya","Lever du soleil sur le cratère du Bromo, puis route vers Surabaya."],[["sur","lbj"],"Surabaya → Labuan Bajo","Vol direct ou via Bali, embarquement et première nuit à bord."],[["kom"],"Croisière Komodo","Montée à Padar, dragons de Komodo et Pink Beach."],[["lbj"],"Labuan Bajo","Snorkeling et retour à terre vers midi."],[["lbj","san"],"Labuan Bajo → Bali","Vol vers Bali et installation à Sanur ou Seminyak."],[["san"],"Bali","Plage, spa et repos."],[["san"],"Départ","Vol retour."]],"segs":[["ubud","san","route"],["san","pen","bateau"],["san","yog","avion"],["yog","bro","route"],["bro","sur","route"],["sur","lbj","avion"],["lbj","kom","bateau"],["lbj","san","avion"]],"context":[["JAVA",111.5,-7.4],["LOMBOK",116.3,-8.62],["SUMBAWA",117.9,-8.75],["Mer de Java",115.6,-7.25,1],["Océan Indien",112.6,-8.95,1]],"peaks":[["Mont Batur",115.375,-8.242,"",[1]]],"legend":[["","Route ou train"],["bateau","Bateau"],["avion","Avion"],["pt","Etape (cliquer pour voir les jours)"]]};
+const SH={"Indonesia":"113395,-8447 11,-6 6,-14 -3,-20 -37,-8 -79,0 -11,7 -4,15 4,16 14,10 -7,14 51,-11|117664,-8148 28,-17 3,-11 -2,-7 -53,-41 -19,-30 -54,-110 -13,-15 -20,-6 -41,24 -8,11 26,55 0,14 -28,30 -1,56 12,19 70,31|120961,-7282 59,2 30,-6 17,-16 -10,-19 -31,-11 -33,-2 -29,20 -64,10 -19,9 -41,-9 -24,2 -17,7 -5,7 0,17 6,7 16,7 55,-16|120758,-7076 15,17 8,3 2,-33 -11,-41 -30,-5 -36,2 -23,9 -1,-15 -12,-12 -36,20 -14,22 4,15 -26,-4 -17,6 -18,-2 -7,21 10,6 25,-13 23,10 6,26 -4,21 5,25 15,-9 18,-3 24,-34 67,-30|109906,-7838 -23,-7 -71,22 -59,11 -96,30 -171,20 -60,-12 -11,16 -18,11 7,21 -35,13 -271,26 -51,-15 -26,-30 -7,-1 -40,31 -56,6 -16,6 -12,11 -8,47 -9,21 -45,-20 -21,-27 -46,-35 -47,27 -22,-6 -19,-19 7,-19 -2,-9 -5,-2 -21,5 -5,23 -8,5 -80,1 -19,-5 -32,-27 -4,-45 -9,-29 -41,-25 -127,1 -189,30 -138,35 0,1466 94,-41 48,4 45,29 17,18 1,26 -18,19 12,3 17,-10 33,-9 62,-2 21,-13 7,11 21,5 12,-94 83,-102 85,-45 35,-183 31,-92 57,-5 42,-29 44,-16 43,1 43,23 8,-10 47,-11 33,-36 46,-3 14,6 18,53 20,0 33,-12 38,-30 24,-8 27,-17 34,0 175,-20 86,16 55,59 39,-34 194,-28 170,-55 45,-5 43,0 155,26 39,41 10,-4 10,-31 15,-9 80,-31 63,-42 25,-3 34,19 41,6 30,13 41,43 45,59 73,148 12,44 8,79 17,43 -11,22 21,4 10,7 29,32 111,39 61,7 22,7 48,-28 30,1 8,10 41,-36 7,-13 6,-39 17,-35 37,-106 18,-35 7,-7 222,-20 63,13 15,10 49,66 27,-17 57,-11 33,-14 85,-90 45,-27 67,-17 75,-10 55,24 22,6 17,-6 34,-34 58,-75 16,-12 23,-5 44,1 42,5 44,14 62,4 41,14 24,3 51,-12 20,12 20,-5 46,-36 22,-7 20,0 14,10 6,41 20,-3 13,-15 8,-20 -1,-21 -16,-40 -4,-24 35,-51 11,-4 28,7 9,-17 -48,-16 -7,-8 3,-12 19,-33 25,-14 17,-16 9,-21 -5,-18 -15,-6 -60,6 16,-22 81,-40 44,50 23,6 16,-6 14,-14 25,-44 3,-30 -10,-54 0,-40 -8,-20 -38,-26 -8,-16 0,-82 83,-62 127,-55 65,-7 19,-8 77,-65 67,-19 41,6 20,-9 24,-32 14,-6 24,2 91,50 59,14 32,18 24,4 130,-20 41,13 23,-1 63,-18 18,4 33,36 18,9 54,-9 36,8 71,60 30,6 31,-19 40,-50 23,-20 32,-12 24,-1 63,14 15,-5 51,-45 56,-4 65,-41 14,-15 7,-21 -7,-64 -20,-37 7,-35 0,-47 -42,-144 -39,-199 -8,-62 14,-34 5,-66 12,-9 12,11 5,70 17,-18 4,-32 -1,-65 19,-41 16,-15 50,-10 25,-17 53,-19 37,-52 -1,-25 -28,-35 -42,-2 -87,30 -23,4 -56,-4 -22,7 3,15 22,26 -7,35 -35,33 -47,20 -41,1 -41,-25 -24,-10 -22,26 -27,-2 -44,-16 -45,7 -8,4 -9,19 -10,4 -52,-16 -12,16 6,36 -10,6 -41,-15 -43,11 -26,11 -17,13 -13,-14 -10,48 -8,7 -32,-7 -14,-8 -9,-12 -27,0 -4,3 1,24 -14,9 -18,-5 -16,2 -14,10 -18,26 -44,12 -24,21 -46,-3 -36,21 -24,31 -21,1 -32,-14 -19,9 -49,57 -23,15 -82,28 -43,4 -128,-15 -43,-11 -40,-20 -50,-58 -34,-23 -32,12 -14,-1 -23,17 -16,-21 -10,-2 -24,12 -36,-26 -46,-9 -29,-25 -61,31 -39,6 -52,18 -79,0 -43,20 -22,1 7,13 -18,16 -24,9 -47,3 -37,-13 -14,1 -35,18 -184,19 -22,7 -32,20 -10,0 -34,-24 -8,-1 -20,7 -24,22 -15,5 -38,0 -30,13 -11,-5 -10,-20 -1,-36 -19,-6 -16,29 -9,5 -9,-4 -22,-53 14,-8 2,-7 -3,-7 -12,-3 -23,3 -19,10 -15,15 -8,20 -7,0 -11,-14 -17,3 -34,17 -14,1 -15,-11 -15,-3 -69,17 -7,16 0,21 -17,7 -35,-6 -27,14 -62,-2 -25,15 -105,-35 -9,1 -7,21 -7,8 -33,11 -5,27 -7,8 -7,-1 -29,-44 -50,-3 -86,35 -83,19 -133,8 -9,3 -15,14 -52,13 -36,18 0,-6 -54,23 -72,16 -66,36 -31,3 -52,52 -41,6 -253,130 -102,30|120425,-5500 8,-28 3,-37 23,-37 5,-18 -6,-6 -27,12 -15,-3 -36,41 -32,62 -25,5 -71,-32 -53,-10 -23,-18 -76,-27 -12,7 -78,11 -23,14 -26,1 -46,-6 -58,-51 -13,-41 -38,-31 -34,-9 -48,-3 -47,7 -29,18 -6,42 -8,20 -24,8 -20,-11 -20,-36 -18,13 -5,11 -1,36 -25,24 -3,14 -15,2 -29,-5 -19,-13 15,-22 -22,1 -15,7 -8,15 -3,22 16,29 -14,22|120793,-9961 39,-53 8,-37 -13,-40 -42,-34 -43,-46 -17,-26 -14,-10 -60,-17 -20,-12 -65,8 -19,-5 -46,-24 -9,-9 -9,-35 -12,-9 -21,0 -18,10 -23,30 -17,7 -150,21 -12,-3 -74,24 -21,34 -48,24 -28,44 -25,7 -7,44 -12,25 -48,59 -10,7 -36,8 -12,22 -13,-8 -15,22 -21,11 -49,5 -17,6 -36,26 -61,32 -8,12 -4,28 -11,13 -39,10 0,21 -22,-6 -73,9 -41,14 -39,2 -37,-12 -17,-28 -20,7 -39,28 -28,-7 -34,21 -65,-5 -43,5 -40,17 -40,7 -60,41 -39,59 -42,32 -14,15 -7,17 7,27 16,26 67,62 26,14 73,15 45,24 71,7 28,14 37,0 80,-14 23,12 49,8 72,-17 42,21 58,12 33,-6 7,-13 11,-10 120,-13 21,5 125,91 13,-2 5,-23 7,-10 41,-35 59,-83 23,-20 35,-17 19,-2 35,13 24,-9 22,-16 15,-17 0,-41 7,-25 2,-39 6,-17 12,-11 59,-27 17,-1 18,25 25,7 46,7 23,-1 19,-9 14,-17 6,-25 11,-14 71,-38 27,-34 39,-83 24,-33 28,-19 66,-35|115550,-8666 23,-6 16,-24 9,-23 18,-21 8,-29 -35,-38 -28,8 -56,38 -16,20 -21,9 39,53 11,9 17,-4|119723,-8621 45,4 24,-7 -3,-17 -42,-31 4,-14 -42,-7 -6,-13 2,-18 18,-18 0,-20 -25,-39 -19,8 -23,26 -31,-13 -19,11 15,39 14,3 -8,13 30,19 3,10 -19,6 6,22 -20,39 8,21 26,-21 14,-41 21,-8 15,7 9,18|119559,-8518 3,-14 25,-30 -14,-4 -3,-24 -32,-4 -13,4 -9,17 -9,7 -13,-7 -14,-19 -9,-5 -14,0 14,-18 7,1 6,10 7,-7 -18,-36 -18,3 -7,-10 -5,-25 6,-30 8,-19 13,-13 -23,-5 -48,20 -18,-15 -7,7 7,0 -4,12 4,13 21,41 -4,34 -17,6 -3,54 10,18 27,0 7,21 -3,40 8,7 -12,45 42,17 12,-53 11,-8 49,8 17,-2 14,-7 15,-19 -12,-8|116633,-8275 35,-14 38,-28 29,-36 8,-39 -58,-89 -4,-75 -53,-59 -73,-130 -55,-58 8,-30 1,-25 11,-1 9,17 12,6 6,-9 42,-18 -24,-33 -41,-6 -15,5 -33,-23 -29,0 -14,9 20,24 19,48 -16,5 -33,-2 -25,-19 5,-99 -14,5 0,26 -9,11 -10,1 -9,-13 -10,-2 -14,23 -9,4 -73,-21 -19,14 -31,-14 -38,42 -61,3 -5,-14 -10,-7 -14,1 -13,11 19,11 1,8 -15,9 -29,-9 -4,-5 4,-32 -21,-6 -17,9 -13,32 -20,18 -25,-9 -16,3 -61,34 -28,4 -10,25 5,43 15,24 20,-6 10,6 13,-30 62,1 29,17 40,-11 18,14 10,0 15,-26 11,17 11,6 4,10 -32,13 11,76 2,60 -10,57 -24,21 -11,55 22,30 19,9 37,1 17,31 58,37 89,89 16,12 90,34 18,1 31,-17 72,-19 42,-7 52,-26|119086,-8132 27,-15 19,-19 6,-25 -11,-29 -10,-16 -17,-16 -21,-10 -27,1 -29,27 -3,44 22,42|119204,-8611 -15,-7 5,-8 -19,-19 2,-29 12,-26 -11,-7 4,-14 -30,-21 -14,-4 -18,12 -3,-14 -7,-6 -32,15 -86,-16 -20,4 -26,20 -22,33 -26,10 -17,-26 -24,-8 -44,12 -22,-11 -26,10 -19,-7 -44,-30 34,-27 90,-1 101,-21 23,-37 -5,-7 -12,-5 -25,-4 -62,13 -4,-7 -13,-6 -52,38 -20,10 -43,2 -45,-7 -204,-58 -51,11 -27,58 4,26 31,39 17,41 -4,45 -20,45 0,17 -15,-13 -3,-22 4,-44 -7,-13 -55,-17 -27,-35 -17,-38 -20,-7 -117,-96 -18,-4 -61,28 -42,-14 -2,5 -11,3 -26,-31 -107,-56 -11,9 -23,-5 -18,27 -13,1 -21,-21 -17,-7 -31,7 -19,16 -13,-2 -57,-25 -110,-65 -40,-16 -129,-36 -55,-5 -108,35 -34,0 -21,-8 -17,-29 -27,-30 -117,-16 -19,22 -42,25 -43,-3 -100,27 -32,23 -11,-3 -18,33 -16,20 2,17 17,23 -13,50 42,47 40,8 8,19 -4,12 -16,15 -14,27 -20,-3 -7,10 8,33 0,25 -23,14 41,82 42,9 7,20 -1,47 19,-16 23,-4 105,32 141,91 -8,22 23,11 54,14 21,-27 58,-10 79,-52 81,-34 -6,16 13,36 2,18 4,2 22,-10 51,0 24,5 14,9 10,-17 9,-65 15,-28 6,21 2,48 13,13 10,-5 17,-103 9,-11 50,-25 32,12 13,-4 -8,-14 28,-12 8,-9 -7,-17 21,-7 6,-10 -20,-1 -15,-6 21,-51 10,-14 17,-10 19,1 70,19 6,-7 5,-20 29,-3 19,-6 16,-12 61,60 18,9 20,23 55,10 35,1 34,-14 54,2 20,5 16,11 9,16 0,19 -8,18 -13,14 -16,5 -21,21 -24,-29 -16,28 -44,37 -15,25 -7,0 -10,-9 -14,8 -27,31 -18,6 -55,-23 -33,13 -15,10 -15,18 -58,34 -59,45 -51,65 -28,20 -22,24 -10,4 -6,11 5,26 19,45 11,11 23,3 31,20 123,39 41,3 19,-26 27,9 67,-5 43,-9 35,-20 18,-39 9,-60 46,-56 31,-51 6,-3 11,6 41,-34 16,3 37,23 27,27 9,19 29,17 14,24 19,9 40,1 27,-18 52,-3 25,-13 41,-7 16,-17 32,-65 -11,-42 -3,-44 -25,-69 -3,-16 13,-5 30,32 30,63 -11,33 1,39 15,31 22,23 24,17 35,13 46,7 49,0 65,-13 15,-7 10,-12 24,-98 29,-51 -5,-39 -15,-39 7,-35 4,-47 10,-16 24,-6 54,19 11,8 -7,26 21,5 5,6 1,22 6,6 28,-34|122000,-8803 -124,-35 -96,-50 -46,8 -44,30 -16,-13 -15,-35 -13,-8 -15,53 -9,16 -41,19 -81,2 -104,22 -18,-5 -11,-21 9,-44 -1,-20 -34,-34 -42,0 -88,26 -46,-3 -36,-14 -62,-31 -19,-4 -53,4 -36,14 -36,0 -60,57 -15,39 -15,13 -20,2 -20,-8 -29,-42 -16,-6 -22,4 -43,23 -41,0 -48,48 -16,6 -22,1 -85,-13 -45,6 -32,-5 -12,5 -59,-35 -44,2 -35,6 -20,12 -41,35 -18,7 -20,0 -86,-31 -83,-14 -40,-23 7,-21 -23,-13 -13,-1 -15,65 -32,5 -20,9 -16,13 -11,17 -7,22 -2,144 4,27 13,23 50,53 3,22 -6,24 -1,35 52,-48 52,23 13,-1 7,-8 12,8 22,54 9,2 22,-9 21,7 17,-14 15,7 12,41 21,-20 7,0 12,21 52,57 64,24 101,-6 14,7 19,33 11,8 15,-5 20,-43 26,-4 39,24 46,-25 15,-5 11,3 7,12 0,13 -7,24 42,-17 19,-12 18,-30 72,-38 68,9 33,-13 63,-9 67,6 19,-10 36,-46 22,-12 53,-19 41,-2 28,-14 36,0 19,-18 49,-9 37,-48 21,-10 44,-47 28,-11 42,16 20,-2 25,-13 6,-20 21,5 52,31 0,28 33,-4 -5,46 7,20 16,9 13,-6 41,-38 16,0 77,24 34,-8 28,21 37,-18 21,-1 39,19 16,21 37,6 15,13|115619,-8289 34,-29 38,-26 23,-31 -13,-44 -61,-47 -35,-35 -71,-5 -11,-5 -7,-23 -17,-14 -135,-49 -41,-27 -32,-35 -22,-40 -15,-16 -42,-13 -9,-19 2,-22 16,-20 7,7 -14,20 18,8 6,-18 -2,-48 -7,-10 -34,-17 -38,-5 -43,7 -19,11 -1,16 21,15 44,21 23,36 4,24 -30,60 -24,10 -29,22 -13,15 -13,30 -54,36 -70,64 -26,18 -130,62 -41,7 -117,-1 -34,13 -31,24 -25,28 -81,116 -20,96 4,27 30,6 23,-1 13,-10 22,-28 15,-6 16,5 26,18 16,-11 78,-13 167,-58 35,13 91,0 39,7 40,30 73,70 37,18 20,0 43,-13 33,-21 69,-15 165,-69 62,-49|109019,-7758 5,-4 19,1 4,-7 -4,-11 -7,-1 -91,26 -59,10 -29,12 -42,-6 -15,4 -6,15 3,17 10,16 15,7 52,-24 51,-7 33,-10 53,-30|115571,-6905 1,-26 -15,-9 -54,3 -36,13 -23,14 -25,-15 -37,14 -37,-17 3,-13 31,-11 22,-21 -23,-14 -23,5 -38,30 -16,-20 10,-29 -11,-6 -13,4 -21,20 10,44 -55,-1 -7,12 5,24 36,41 -11,17 11,8 124,3 82,-7 93,-47|112701,-5726 26,-21 9,-16 4,-24 -8,-41 -13,-14 -18,-7 -37,1 -9,11 -24,-12 -27,2 -8,11 -3,19 -10,23 62,62 12,-5 28,9|121940,-10430 20,-10 36,-1 4,-12 0,-47 -186,0 12,6 35,53 41,20 21,1|114046,-6915 48,-18 16,-14 15,-35 -28,-1 -46,-28 -70,-10 -25,-24 -20,-5 -26,2 -18,-11 -21,-36 15,-4 9,-10 0,-11 -22,-9 -40,-3 -168,22 -20,-21 -35,2 -17,-10 -10,-14 -34,-81 -36,-14 -18,17 -22,9 -50,-5 -154,10 -35,9 -47,-15 -21,3 -7,35 -13,13 0,6 13,8 0,7 -37,12 -8,-2 -4,-10 0,-20 -7,-8 46,-36 -4,-12 -17,-4 -310,70 -92,2 -6,11 -3,30 2,15 8,14 -7,6 -10,-14 -9,5 -8,34 2,19 6,6 33,5 30,17 80,86 -2,16 31,11 194,17 79,-13 127,1 173,11 80,-14 146,17 121,-3 131,17 44,-5 60,-29|120546,-5938 9,-41 4,-87 -6,-44 -23,-63 -4,-22 6,-53 -2,-39 -7,-49 -20,-37 2,-59 -14,-39 -10,-6 -17,93 7,109 -3,11 -20,8 -4,30 -14,40 20,45 2,60 -11,103 7,134 9,43 14,34 18,0 8,-16 -1,-23 17,-31 9,-38|121710,-8289 24,-4 11,-19 -1,-22 -12,-17 -23,-4 -15,11 -18,35 23,17|121780,-7343 38,9 19,-22 -2,-32 -25,-16 -34,-13 -17,1 -7,22 2,15 15,28|114594,-7130 21,-2 7,-5 1,-26 -4,-4 -119,9 -5,3 4,17 42,19 9,2 31,-11|114369,-7090 28,-41 -5,-48 -14,1 -46,19 -7,11 -18,-1 -14,6 -20,42 -3,20 25,26 27,5 21,-6 15,-13|115891,-7107 5,-18 -2,-39 -18,-22 -38,-11 -42,7 -39,20 -14,20 10,10 17,-2 8,27 8,-1 9,-22 13,-12 15,1 20,-9 37,0 4,5 -9,-1 -8,17 11,14 6,-1 2,-6 3,16|110431,-5837 28,5 7,-7 -2,-18 -14,-17 -12,-7 -8,7 -9,30"};
+const NS="http://www.w3.org/2000/svg",W=900,HMAX=720;
+const el=(p,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e};
+const rings=Object.entries(SH).map(([c,s])=>({c,r:s.split("|").map(r=>{let x=0,y=0;return r.split(" ").map((t,i)=>{const[a,b]=t.split(",").map(Number);x=i?x+a:a;y=i?y+b:b;return[x/C.q,y/C.q]})})}));
+// Trace GPX (randonnées) : lon, lat, altitude, km depuis le départ
+const T=C.track?(()=>{let x=0,y=0,e=0,k=0;return C.track.split(" ").map((s,i)=>{const[a,b,c,d]=s.split(",").map(Number);x=i?x+a:a;y=i?y+b:b;e=i?e+c:c;k=i?k+d:d;return[x/1e5,y/1e5,e,k/100]})})():null;
+const TOT=T?T[T.length-1][3]:0;
+const kmAt=(seq,i)=>i===0?0:i===seq.length-1?TOT:C.stopKm[seq[i]];
+const nearKm=km=>T.reduce((b,p)=>Math.abs(p[3]-km)<Math.abs(b[3]-km)?p:b,T[0]);
+const between=(a,b)=>T.filter(p=>p[3]>=a&&p[3]<=b);
+let P=null,hlPath=null,hovDot=null,stage=0;
+const map=document.getElementById("map"),info=document.getElementById("info"),list=document.getElementById("days"),bar=document.getElementById("bar");
+const embedded=window.parent!==window;
+const params=new URLSearchParams(location.search);
+let view=0,variant=C.variants?(C.variants[params.get("variante")]?params.get("variante"):C.defaultVariant):null,sel=null;
+// Distance et D+ de chaque étape, envoyés par la page (tableau de l’itinéraire)
+let stageInfo=null;
+const km=n=>n.toLocaleString("fr-FR",{maximumFractionDigits:1})+" km",meters=n=>n.toLocaleString("fr-FR")+" m";
+
+// Jours (road trip) ou étapes (randonnée) de la variante affichée
+function getDays(){
+  if(!C.variants)return C.days.map((d,i)=>({n:i+1,stops:d[0],title:d[1],text:d[2],label:"Jour "+(i+1)}));
+  const seq=C.variants[variant].stops;
+  return seq.slice(1).map((k,i)=>{const s=stageInfo&&stageInfo[i];
+    return {n:i+1,stops:[seq[i],k],title:C.stops[seq[i]][2]+" → "+C.stops[k][2],text:s?km(s.distance)+" · D+ "+meters(s.ascent):"",label:"Etape "+(i+1)}});
+}
+function getStops(){
+  if(!C.variants)return Object.keys(C.stops);
+  return [...new Set(C.variants[variant].stops)];
+}
+function getSegs(){
+  if(!C.variants)return C.segs;
+  const seq=C.variants[variant].stops;
+  return seq.slice(1).map((k,i)=>[seq[i],k,"trek"]);
+}
+// Numéro affiché sur chaque repère
+function badge(k,days){
+  if(C.variants){
+    const seq=C.variants[variant].stops,i=seq.indexOf(k);
+    if(i===0)return "D";
+    if(i===seq.length-1)return "A";
+    return String(i);
+  }
+  const d=days.find(d=>d.stops.includes(k)&&(d.stops[d.stops.length-1]===k||d.stops.length===1));
+  return String((d||days.find(d=>d.stops.includes(k))).n);
+}
+// Elément HTML (el() crée des éléments SVG)
+const hEl=(p,n,txt)=>{const e=document.createElement(n);e.textContent=txt;p.appendChild(e);return e};
+const stopDays=(k,days)=>days.filter(d=>d.stops.includes(k));
+function describe(k,days){
+  const s=C.stops[k];
+  info.replaceChildren();
+  hEl(info,"b",s[2]);
+  if(C.variants){
+    const seq=C.variants[variant].stops,i=seq.indexOf(k),last=seq.length-1;
+    const lines=[];
+    if(i===0&&seq[last]===k)lines.push("Départ de l’étape 1 et arrivée de l’étape "+last+".");
+    else if(i===0)lines.push("Départ de l’étape 1.");
+    else if(i===last)lines.push("Arrivée de l’étape "+last+".");
+    else lines.push("Nuit "+i+" : arrivée de l’étape "+i+", départ de l’étape "+(i+1)+".");
+    if(T)lines.push("Altitude : environ "+meters(Math.round(nearKm(C.stopKm[k])[2]/10)*10)+".");
+    lines.forEach(t=>hEl(info,"div",t));
+  }else{
+    stopDays(k,days).forEach(d=>{const p=document.createElement("div");p.textContent=d.label+" · "+d.title+(d.text?" — "+d.text:"");info.appendChild(p)});
+  }
+}
+
+function render(){
+  const v=C.views[view],[x0,y0,x1,y1]=v.bbox,K=Math.cos((y0+y1)/2*Math.PI/180),S=Math.min(W/((x1-x0)*K),HMAX/(y1-y0)),VW=Math.round((x1-x0)*K*S),H=Math.round((y1-y0)*S);
+  P=(lo,la)=>[(lo-x0)*K*S,(y1-la)*S];
+  map.setAttribute("viewBox","0 0 "+VW+" "+H);map.replaceChildren();
+  const days=getDays(),stops=getStops(),segs=getSegs();
+  // contours
+  rings.forEach(({c,r})=>{let d="";r.forEach(ring=>{ring.forEach((p,i)=>{const q=P(p[0],p[1]);d+=(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)});d+="Z"});el(map,"path",{d,class:C.main.includes(c)?"main":"ne","fill-rule":"evenodd"})});
+  (C.context||[]).forEach(t=>{const q=P(t[1],t[2]);const tx=el(map,"text",{x:q[0],y:q[1],class:"ctx"+(t[3]?" it":"")});t[0].split("\n").forEach((line,i)=>el(tx,"tspan",{x:q[0],dy:i?14:0},line))});
+  (C.towns||[]).forEach(t=>{const q=P(t[1],t[2]);el(map,"circle",{cx:q[0],cy:q[1],r:2.5,class:"town"});el(map,"text",{x:q[0]+(t[3]==="l"?-6:6),y:q[1]+4,class:"tl","text-anchor":t[3]==="l"?"end":"start"},t[0])});
+  (C.peaks||[]).forEach(t=>{if(t[4]&&!t[4].includes(view))return;const q=P(t[1],t[2]),g=el(map,"g",{class:"pk"});el(g,"path",{d:"M"+q[0].toFixed(1)+" "+(q[1]-5).toFixed(1)+"l6 10h-12z"});el(g,"text",{x:q[0],y:q[1]+18},t[0]);if(t[3])el(g,"text",{x:q[0],y:q[1]+30,class:"alt"},t[3])});
+  // repères regroupés dans cette vue
+  const cl=v.cluster,inCl=k=>cl&&C.stops[k][4]===cl.group;
+  const pos=k=>inCl(k)?P(cl.lon,cl.lat):T?P(...nearKm(C.stopKm[k])):P(C.stops[k][0],C.stops[k][1]);
+  if(T){el(map,"path",{d:line(T),class:"sg trek"});hlPath=el(map,"path",{d:"",class:"sg hl"})}
+  else segs.forEach(([a,b,type])=>{
+    if(inCl(a)&&inCl(b))return;
+    const p=pos(a),q=pos(b);let d="M"+p[0].toFixed(1)+" "+p[1].toFixed(1);
+    if(type==="avion"){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];d+="Q"+(mx-dy*.18).toFixed(1)+" "+(my+dx*.18).toFixed(1)+" "+q[0].toFixed(1)+" "+q[1].toFixed(1)}
+    else d+="L"+q[0].toFixed(1)+" "+q[1].toFixed(1);
+    el(map,"path",{d,class:"sg "+type});
+  });
+  if(cl){const q=P(cl.lon,cl.lat),g=el(map,"g",{class:"mk cl",tabindex:0,role:"button","aria-label":cl.label+" : afficher le zoom"});
+    el(g,"circle",{cx:q[0],cy:q[1],r:13});el(g,"text",{x:q[0],y:q[1]+4},"+");
+    el(map,"text",{x:q[0]+(cl.side==="l"?-18:18),y:q[1]+4,class:"lb","text-anchor":cl.side==="l"?"end":"start"},cl.label);
+    const go=()=>{view=cl.toView;render()};g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})}
+  stops.forEach(k=>{
+    if(inCl(k))return;
+    const s=C.stops[k],q=pos(k),side=s[3]||"r";
+    if(!days.some(d=>d.stops.includes(k))){// simple point de passage, sans numéro
+      el(map,"circle",{cx:q[0],cy:q[1],r:4,class:"town"});
+      el(map,"text",{x:q[0]+(side==="l"?-8:8),y:q[1]+4,class:"tl","text-anchor":side==="l"?"end":"start"},s[2]);return}
+    const n=badge(k,days);
+    const dx=side==="l"?-14:side==="r"?14:0,dy=side==="t"?-15:side==="b"?24:4,anchor=side==="l"?"end":side==="r"?"start":"middle";
+    el(map,"text",{x:q[0]+dx,y:q[1]+dy,class:"lb","text-anchor":anchor},s[2]);
+    const g=el(map,"g",{class:"mk"+(sel===k?" on":""),tabindex:0,role:"button","aria-label":s[2]+" (repère "+n+")","data-k":k});
+    el(g,"circle",{cx:q[0],cy:q[1],r:10});el(g,"text",{x:q[0],y:q[1]+3.8},n);
+    g.addEventListener("click",()=>select(k));
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(k)}});
+  });
+  if(T){hovDot=el(map,"circle",{r:6,class:"hov",visibility:"hidden"});drawProfile()}
+  // liste des jours ou étapes
+  list.replaceChildren();
+  days.forEach(d=>{const li=document.createElement("li");li.tabIndex=0;li.dataset.stops=d.stops.join(" ");
+    const n=document.createElement("span");n.className="n";n.textContent=d.n;
+    const body=document.createElement("div"),t=document.createElement("strong");t.textContent=d.title;body.append(t);
+    const sm=document.createElement("small");sm.textContent=d.label+(d.text?" · "+d.text:"");body.append(sm);
+    li.append(n,body);
+    const pick=()=>{const k=d.stops[d.stops.length-1];if(inCl(k)&&C.views[cl.toView]){view=cl.toView;render()}select(k,d.n)};
+    li.addEventListener("click",pick);li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+    list.appendChild(li)});
+  if(sel&&stops.includes(sel))select(sel);else{sel=null;stage=0;info.textContent=C.hint;if(T)drawProfile()}
+  // boutons
+  bar.replaceChildren();
+  const button=(label,on,action)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(on));b.onclick=action;bar.appendChild(b)};
+  if(C.views.length>1)C.views.forEach((vw,i)=>button(vw.name,i===view,()=>{view=i;render()}));
+  if(C.variants&&!embedded)Object.keys(C.variants).forEach(k=>button(C.variants[k].name,k===variant,()=>{variant=k;sel=null;render()}));
+  reportHeight();
+}
+function select(k,dayN){
+  sel=k;const days=getDays();
+  if(T){const seq=C.variants[variant].stops,i=seq.indexOf(k);stage=dayN||(i>0?i:1);
+    hlPath.setAttribute("d",line(between(kmAt(seq,stage-1),kmAt(seq,stage))));drawProfile()}
+  map.querySelectorAll(".mk").forEach(m=>m.classList.toggle("on",m.dataset.k===k));
+  list.querySelectorAll("li").forEach((li,i)=>li.classList.toggle("on",dayN?days[i].n===dayN:li.dataset.stops.split(" ").includes(k)));
+  describe(k,days);
+}
+function line(pts){return pts.map((p,i)=>{const q=P(p[0],p[1]);return(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)}).join("")}
+// Profil d'altitude : nuits en pointillés, étape choisie en surbrillance, survol relié à la carte
+const prof=document.getElementById("prof"),PW=900,PH=190,PL=44,PR=12,PT=24,PB=22;
+let pScale=null;
+function drawProfile(){
+  prof.removeAttribute("hidden");prof.replaceChildren();
+  const eles=T.map(p=>p[2]),lo=Math.floor(Math.min(...eles)/500)*500,hi=Math.ceil(Math.max(...eles)/500)*500;
+  const gx=km=>PL+km/TOT*(PW-PL-PR),gy=e=>PT+(hi-e)/(hi-lo)*(PH-PT-PB);pScale={gx,gy};
+  for(let e=lo;e<=hi;e+=500){el(prof,"line",{x1:PL,x2:PW-PR,y1:gy(e),y2:gy(e),class:"pg"});el(prof,"text",{x:PL-6,y:gy(e)+3.5,class:"pt","text-anchor":"end"},e)}
+  const step=TOT>150?25:20;for(let k=0;k<=TOT;k+=step)el(prof,"text",{x:gx(k),y:PH-6,class:"pt","text-anchor":"middle"},k+" km");
+  const seq=C.variants[variant].stops;
+  if(stage)el(prof,"rect",{x:gx(kmAt(seq,stage-1)),y:PT,width:gx(kmAt(seq,stage))-gx(kmAt(seq,stage-1)),height:PH-PT-PB,class:"ph"});
+  const pl=T.map((p,i)=>(i?"L":"M")+gx(p[3]).toFixed(1)+" "+gy(p[2]).toFixed(1)).join("");
+  el(prof,"path",{d:pl+"L"+gx(TOT)+" "+gy(lo)+"L"+gx(0)+" "+gy(lo)+"Z",class:"pa"});el(prof,"path",{d:pl,class:"pl"});
+  for(let i=1;i<seq.length-1;i++){const x=gx(kmAt(seq,i));el(prof,"line",{x1:x,x2:x,y1:PT,y2:PH-PB,class:"pn"});const g=el(prof,"g",{class:"pb"});el(g,"circle",{cx:x,cy:12,r:8});el(g,"text",{x,y:15.3},i)}
+  prof.hoverG=el(prof,"g",{visibility:"hidden"});
+}
+function hoverKm(at){
+  if(at==null){hovDot.setAttribute("visibility","hidden");prof.hoverG.setAttribute("visibility","hidden");return}
+  const p=nearKm(Math.max(0,Math.min(TOT,at))),q=P(p[0],p[1]),{gx,gy}=pScale,x=gx(p[3]);
+  hovDot.setAttribute("cx",q[0]);hovDot.setAttribute("cy",q[1]);hovDot.setAttribute("visibility","visible");
+  const g=prof.hoverG;g.replaceChildren();g.setAttribute("visibility","visible");
+  el(g,"line",{x1:x,x2:x,y1:PT,y2:PH-PB,class:"pc"});el(g,"circle",{cx:x,cy:gy(p[2]),r:4.5,class:"pd"});
+  const right=x>PW-200;el(g,"text",{x:right?x-8:x+8,y:PT+12,class:"pv","text-anchor":right?"end":"start"},km(p[3])+" · "+meters(Math.round(p[2])));
+}
+if(T){
+  const toKm=e=>{const r=prof.getBoundingClientRect();return((e.clientX-r.left)/r.width*PW-PL)/(PW-PL-PR)*TOT};
+  prof.addEventListener("pointermove",e=>hoverKm(toKm(e)));prof.addEventListener("pointerleave",()=>hoverKm(null));
+}
+function contentHeight(){const b=document.body,bottom=Math.max(0,...[...b.children].map(e=>e.getBoundingClientRect().bottom+parseFloat(getComputedStyle(e).marginBottom||0)));return Math.ceil(bottom+scrollY+parseFloat(getComputedStyle(b).marginBottom||0)+parseFloat(getComputedStyle(b).paddingBottom||0))}
+function reportHeight(){if(embedded)window.parent.postMessage({type:"trip-embed-height",height:contentHeight()},"*")}
+new ResizeObserver(reportHeight).observe(document.documentElement);
+addEventListener("message",e=>{if(e.source===window.parent&&e.data?.type==="trip-embed-ping")reportHeight()});
+window.addEventListener("message",e=>{if(e.source!==window.parent||e.data?.type!=="trip-map-variant"||!C.variants||!C.variants[e.data.value])return;
+  const st=e.data.stages,n=C.variants[e.data.value].stops.length-1;
+  stageInfo=Array.isArray(st)&&st.length===n&&st.every(s=>Number.isFinite(s?.distance)&&Number.isFinite(s?.ascent))?st.map(s=>({distance:s.distance,ascent:s.ascent})):null;
+  variant=e.data.value;sel=null;render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sel){sel=null;render()}});
+const legend=document.getElementById("legend");
+C.legend.forEach(([cls,label])=>{const s=document.createElement("span"),i=document.createElement("i");if(cls)i.className=cls;s.append(i,label);legend.appendChild(s)});
+render();
+</script>
+</body>
+</html>

@@ -119,6 +119,12 @@
         </div>
       </section>
 
+      <section id="carte" class="trip-step" aria-label="Carte du GR 54">
+        <h2>Carte du parcours</h2>
+        <p class="rando-note">La carte suit la durée choisie ci-dessus. Cliquez sur un repère ou une étape pour la situer.</p>
+        <iframe id="trip-map-frame" class="trip-embed" src="../../carte/france-gr54-carte.html" title="Carte des étapes du GR 54" loading="lazy"></iframe>
+      </section>
+
       <section id="budget" class="trip-step">
         <h2>Autres frais</h2>
         <p class="rando-note">Montants à saisir par personne pour l’ensemble du séjour.</p>
@@ -313,6 +319,27 @@
     }
 
     durationSelect.addEventListener('change', renderPage);
+    const tripMapFrame = document.getElementById('trip-map-frame');
+    window.addEventListener('message', event => {
+      const frame = [...document.querySelectorAll('.trip-embed')].find(item => item.contentWindow === event.source);
+      if (!frame || event.data?.type !== 'trip-embed-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 300 && height <= 4000) {
+        frame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
+    document.querySelectorAll('.trip-embed').forEach(frame => {
+      const askHeight = () => frame.contentWindow?.postMessage({ type: 'trip-embed-ping' }, '*');
+      frame.addEventListener('load', askHeight);
+      askHeight();
+    });
+    function syncTripMap() {
+      const stages = itineraries[durationSelect.value].days.map(day => ({ distance: day.distance, ascent: day.ascent }));
+      tripMapFrame.contentWindow?.postMessage({ type: 'trip-map-variant', value: durationSelect.value, stages }, '*');
+    }
+    tripMapFrame.addEventListener('load', syncTripMap);
+    durationSelect.addEventListener('change', syncTripMap);
+    syncTripMap();
     transportCost.addEventListener('input', updateBudget);
     otherLodgingCost.addEventListener('input', updateBudget);
     foodCost.addEventListener('input', updateBudget);
