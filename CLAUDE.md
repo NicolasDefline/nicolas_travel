@@ -22,7 +22,8 @@ The site owner is not an engineer. Handle the Git and tooling conventions below 
 
 ## Checking changes
 
-- `npx htmlhint <files>` must pass: a husky pre-commit hook runs it through lint-staged on every staged HTML file.
+- `npm run check` must pass. It runs htmlhint on every page, then `scripts/check-links.js` (internal links, images, iframes, anchors), `scripts/check-files.js` (no personal documents, photos under 4 MB) and `scripts/check-consistency.js` (identical menu and footer, home cards matching their pages). The husky pre-commit hook runs the same checks, and GitHub runs them on every pull request and before each deployment.
+- `scripts/check-external-links.js` checks links to other sites; GitHub runs it every Monday and opens a « Liens externes cassés » issue when one is dead.
 - Pages with maps, iframes or `fetch` do not work from `file://`. Serve the repository folder on `127.0.0.1` and check the page in the browser before calling it done.
 - Node and the `gh` CLI (signed in to GitHub) are available; Python is not installed.
 
@@ -31,7 +32,7 @@ The site owner is not an engineer. Handle the Git and tooling conventions below 
 - **One branch per batch of changes.** Start each new batch with the `nouvelle-serie` skill (`.claude/skills/nouvelle-serie/`): it checks out `main`, pulls `origin main` and creates a branch such as `add_…`, `improve_…` or `fix_…`. Never reuse the branch of a merged pull request.
 - **Commit and push only when asked.** Commit messages are in English, with a short imperative subject (`Add GR58 page`, `Footer: rename GR link`).
 - **Tool-generated files come from their tool.** Change `package.json` and `package-lock.json` with `npm install` / `npm uninstall`, never by hand.
-- **Pull requests only**: changes reach `main` through a pull request on GitHub.
+- **Pull requests only**: changes reach `main` through a pull request on GitHub. `main` is protected: the « HTML et liens internes » check must pass and a code owner (`.github/CODEOWNERS`) must approve.
 
 ## Guardrails
 

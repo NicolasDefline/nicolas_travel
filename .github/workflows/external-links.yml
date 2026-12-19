@@ -1,0 +1,45 @@
+name: Vérifier les liens externes
+
+# Chaque lundi matin (et à la demande), vérifie les liens vers les autres sites.
+# Si un lien est cassé, un ticket GitHub « Liens externes cassés » est ouvert (ou mis à jour)
+# avec la liste des pages à corriger. Ce contrôle ne bloque jamais le déploiement.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  external-links:
+    name: Liens externes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer les fichiers du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Vérifier les liens externes
+        id: check
+        continue-on-error: true
+        run: node scripts/check-external-links.js rapport.md
+
+      - name: Ouvrir ou mettre à jour le ticket
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Liens externes cassés
+        run: |
+          gh label create liens-externes --color d93f0b --description "Liens vers d'autres sites" 2>/dev/null || true
+          number=$(gh issue list --state open --label liens-externes --json number -q '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file rapport.md
+          else
+            gh issue create --title "$TITLE" --label liens-externes --body-file rapport.md
+          fi
