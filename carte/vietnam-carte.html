@@ -13,7 +13,8 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui
 .bar button{font:inherit;font-size:.88rem;padding:5px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
 .bar button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
-@media (max-width:760px){.wrap{grid-template-columns:1fr}}
+.rando .wrap{grid-template-columns:minmax(0,1fr) 400px}
+@media (max-width:760px){.wrap,.rando .wrap{grid-template-columns:1fr}}
 svg{display:block;width:100%;height:auto;max-height:720px;overflow:hidden;background:var(--sea);border-radius:10px}
 .main{fill:var(--land);stroke:var(--coast);stroke-width:1;stroke-linejoin:round}
 .ne{fill:var(--ne);stroke:var(--coast);stroke-width:1;stroke-linejoin:round}
@@ -30,6 +31,7 @@ svg{display:block;width:100%;height:auto;max-height:720px;overflow:hidden;backgr
 .ctx.it{font-style:italic;letter-spacing:.5px;font-weight:500}
 .town{fill:var(--mut)}.tl{fill:var(--mut);font:11px Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--halo);stroke-width:3px}
 .pk path{fill:var(--fg)}.pk text{font:700 11px Inter,system-ui,sans-serif;fill:var(--fg);text-anchor:middle;paint-order:stroke;stroke:var(--halo);stroke-width:3px}.pk text.alt{font-weight:500;font-size:10.5px}
+.legend:empty{display:none}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 2px 0;color:var(--mut);font-size:.75rem}
 .legend i{display:inline-block;vertical-align:middle;margin-right:6px;width:22px;border-top:3px solid var(--route)}
 .legend i.bateau{border-top:2.5px dashed var(--mut)}.legend i.avion{border-top:3px dotted var(--mut)}
@@ -45,6 +47,11 @@ li.on .n{background:var(--route)}
 li small{display:block;color:var(--mut)}
 .src{color:var(--mut);font-size:.75rem;margin:10px 2px 0}
 .sg.hl{stroke:var(--fg);stroke-width:5.5}
+/* fond en relief : contours en pointillés, tracé rouge bordé de blanc */
+body.relief{--route:#c8202f}
+.relief .main,.relief .ne{fill:none;stroke:#1f2421;stroke-opacity:.55;stroke-width:1.2;stroke-dasharray:5 4}
+.sg.case{stroke:#fff;stroke-width:8;opacity:.9}
+.relief .ctx{fill:#1f2421;opacity:.75;paint-order:stroke;stroke:#ffffffcc;stroke-width:3px}
 .hov{fill:var(--card);stroke:var(--fg);stroke-width:2.5;pointer-events:none}
 #prof{margin-top:10px;background:var(--card);border:1px solid var(--bd);max-height:none;touch-action:none}
 #prof[hidden]{display:none}
@@ -147,6 +154,7 @@ function render(){
   const v=C.views[view],[x0,y0,x1,y1]=v.bbox,K=Math.cos((y0+y1)/2*Math.PI/180),S=Math.min(W/((x1-x0)*K),HMAX/(y1-y0)),VW=Math.round((x1-x0)*K*S),H=Math.round((y1-y0)*S);
   P=(lo,la)=>[(lo-x0)*K*S,(y1-la)*S];
   map.setAttribute("viewBox","0 0 "+VW+" "+H);map.replaceChildren();
+  if(C.relief)el(map,"image",{href:C.relief,x:0,y:0,width:VW,height:H,preserveAspectRatio:"none","pointer-events":"none"});
   const days=getDays(),stops=getStops(),segs=getSegs();
   // contours
   rings.forEach(({c,r})=>{let d="";r.forEach(ring=>{ring.forEach((p,i)=>{const q=P(p[0],p[1]);d+=(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)});d+="Z"});el(map,"path",{d,class:C.main.includes(c)?"main":"ne","fill-rule":"evenodd"})});
@@ -156,7 +164,7 @@ function render(){
   // repères regroupés dans cette vue
   const cl=v.cluster,inCl=k=>cl&&C.stops[k][4]===cl.group;
   const pos=k=>inCl(k)?P(cl.lon,cl.lat):T?P(...nearKm(C.stopKm[k])):P(C.stops[k][0],C.stops[k][1]);
-  if(T){el(map,"path",{d:line(T),class:"sg trek"});hlPath=el(map,"path",{d:"",class:"sg hl"})}
+  if(T){if(C.relief)el(map,"path",{d:line(T),class:"sg case"});el(map,"path",{d:line(T),class:"sg trek"});hlPath=el(map,"path",{d:"",class:"sg hl"})}
   else segs.forEach(([a,b,type])=>{
     if(inCl(a)&&inCl(b))return;
     const p=pos(a),q=pos(b);let d="M"+p[0].toFixed(1)+" "+p[1].toFixed(1);
@@ -247,6 +255,8 @@ window.addEventListener("message",e=>{if(e.source!==window.parent||e.data?.type!
   stageInfo=Array.isArray(st)&&st.length===n&&st.every(s=>Number.isFinite(s?.distance)&&Number.isFinite(s?.ascent))?st.map(s=>({distance:s.distance,ascent:s.ascent})):null;
   variant=e.data.value;sel=null;render()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sel){sel=null;render()}});
+if(C.relief)document.body.classList.add("relief");
+if(T)document.body.classList.add("rando");
 const legend=document.getElementById("legend");
 C.legend.forEach(([cls,label])=>{const s=document.createElement("span"),i=document.createElement("i");if(cls)i.className=cls;s.append(i,label);legend.appendChild(s)});
 render();

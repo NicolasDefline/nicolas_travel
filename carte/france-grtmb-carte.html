@@ -17,18 +17,11 @@ svg{display:block;width:100%;height:auto;touch-action:none}
 .panel.mp{padding:0;overflow:hidden}
 .bd{fill:none;stroke:#2b2b2b;stroke-width:2.2;stroke-dasharray:7 3 1.5 3}
 .pk path{fill:#222}.pk text{font:700 11.5px Inter,system-ui,sans-serif;fill:#222;text-anchor:middle;stroke:#fff8;stroke-width:3;paint-order:stroke}.pk text.alt{font-weight:500;font-size:10.5px}
-#card{margin:10px 14px 2px}
-#card .ch{display:grid;grid-template-columns:1fr 32px;gap:10px;align-items:center}
-#card .ch b{display:block;font:700 18px/1.2 Inter,system-ui,sans-serif}
-#card .ch span,#card p{color:var(--mute);font-size:14px}
-#card p{margin:6px 0 0 40px}
-#card a{display:inline-block;margin:8px 0 0;font-size:14px}
 #x{border:0;background:none;color:var(--mute);font-size:24px;line-height:1;cursor:pointer;border-radius:6px}
 #x:hover{color:var(--ink)}
 .shelter-marker,.profile-shelter-marker{cursor:pointer}.shelter-marker:focus,.profile-shelter-marker:focus{outline:none}.shelter-marker circle,.profile-shelter-marker circle{filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}.shelter-marker:focus-visible circle,.profile-shelter-marker:focus-visible circle{stroke:var(--ink);stroke-width:3}.shelter-marker.selected circle,.profile-shelter-marker.selected circle{fill:var(--accent-hover)}
-.hint{color:var(--mute);font-size:13px;margin:8px 14px 10px}
 a{color:inherit}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;align-items:start}
 .layout.no-stages{grid-template-columns:1fr}.layout.no-stages .stages{display:none}
 @media (max-width:760px){.layout{grid-template-columns:1fr}}
 .stages{list-style:none;margin:0;padding:0}
@@ -45,9 +38,7 @@ a{color:inherit}
 <div class="layout no-stages" id="layout">
 <div>
 <div class="panel mp">
-  <svg id="map" viewBox="0 0 825 652" role="img" aria-label="Tracé du Tour du Mont-Blanc et hébergements de la variante choisie"><image href="../images/france-grtmb/relief-mont-blanc-couleur.png" x="0" y="0" width="825" height="652" preserveAspectRatio="none" pointer-events="none"/></svg>
-  <div id="card" aria-live="polite" hidden></div>
-  <p class="hint">Les repères indiquent les hébergements des étapes de la variante sélectionnée. Les flèches montrent le sens du parcours; les pointillés, les frontières.</p>
+  <svg id="map" viewBox="0 36 825 574" role="img" aria-label="Tracé du Tour du Mont-Blanc et hébergements de la variante choisie"><image href="../images/france-grtmb/relief-mont-blanc-couleur.png" x="0" y="0" width="825" height="652" preserveAspectRatio="none" pointer-events="none"/></svg>
 </div>
 <div class="panel"><svg id="prof" viewBox="0 0 900 230" role="img" aria-label="Profil d’altitude"></svg></div>
 </div>
@@ -84,7 +75,7 @@ const st=el(map,"g",{transform:`translate(${px(0).toFixed(1)} ${py(0).toFixed(1)
 el(st,"circle",{r:9,fill:"var(--ink)",stroke:"var(--card)","stroke-width":3.5});
 el(st,"text",{x:16,y:5,"text-anchor":"start","font-size":15,"font-weight":700,fill:"var(--ink)",stroke:"var(--card)","stroke-width":4.5,"paint-order":"stroke"}).textContent="Les Houches (départ / arrivée)";
 const dot=el(map,"circle",{r:8,fill:"var(--card)",stroke:"var(--accent)","stroke-width":3.5,visibility:"hidden","pointer-events":"none"});
-const lodgingMarkers=el(map,"g",{id:"lodging-markers"}),card=document.getElementById("card");
+const lodgingMarkers=el(map,"g",{id:"lodging-markers"});
 const lodgingAliases={
  "Refuge du Nant-Borrant":"Refuge de Nant Borrant",
  "Refuge du Nant Borrant":"Refuge de Nant Borrant",
@@ -110,10 +101,27 @@ const locationForName=name=>{
 let selectedMarker=null;
 // Liste des étapes à droite de la carte (envoyée par la page avec les hébergements)
 const layout=document.getElementById("layout"),stageList=document.getElementById("stages"),markerByName=new Map();
-let stages=[];
-function highlightStage(index){stageList.querySelectorAll("li").forEach((li,i)=>li.classList.toggle("on",i===index))}
+let stages=[],stageRanges=[],stageMapPath=null,stageProfileRect=null;
+// km de l'hébergement sur le tracé (départ et arrivée : Les Houches)
+function kmOfLodging(name){const location=locationForName(name);return location?(location.km??nearestTrackPoint(location)[3]):null}
+function highlightStage(index){
+ stageList.querySelectorAll("li").forEach((li,i)=>li.classList.toggle("on",i===index));
+ const range=stageRanges[index];
+ if(!stageMapPath){
+  stageMapPath=el(map,"path",{fill:"none",stroke:"var(--ink)","stroke-width":6.5,"stroke-linecap":"round","stroke-linejoin":"round","pointer-events":"none"});
+  map.insertBefore(stageMapPath,lodgingMarkers);
+  stageProfileRect=el(prof,"rect",{y:T,height:PH-T-B,fill:TC,opacity:.13,"pointer-events":"none"});
+  prof.insertBefore(stageProfileRect,prof.firstChild);
+ }
+ if(!range){stageMapPath.setAttribute("d","");stageProfileRect.setAttribute("visibility","hidden");return}
+ let d="";D.forEach((p,i)=>{if(p[3]>=range[0]&&p[3]<=range[1])d+=(d?"L":"M")+px(i).toFixed(1)+" "+py(i).toFixed(1)});
+ stageMapPath.setAttribute("d",d);
+ stageProfileRect.setAttribute("x",gx(range[0]));stageProfileRect.setAttribute("width",gx(range[1])-gx(range[0]));stageProfileRect.setAttribute("visibility","visible");
+}
 function renderStages(list){
  stages=list||[];stageList.replaceChildren();layout.classList.toggle("no-stages",!stages.length);
+ const ends=stages.map((stage,i)=>i===stages.length-1?tot:kmOfLodging(stage.to));
+ stageRanges=stages.map((stage,i)=>{const a=i?ends[i-1]:0,b=ends[i];return a!=null&&b!=null&&b>a?[a,b]:null});
  stages.forEach((stage,index)=>{
   const li=document.createElement("li");li.tabIndex=0;
   const n=document.createElement("span");n.className="n";n.textContent=index+1;
@@ -123,14 +131,15 @@ function renderStages(list){
   body.append(title,detail);li.append(n,body);
   const pick=()=>{
    const marker=markerByName.get(stage.to),location=locationForName(stage.to);
-   if(marker&&location)openShelterCard(location,marker);else{closeShelterCard();highlightStage(index)}
+   if(marker&&location)openShelterCard(location,marker);else closeShelterCard();
+   highlightStage(index);const range=stageRanges[index];if(range)show(ki(range[1]));
   };
   li.addEventListener("click",pick);
   li.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();pick()}});
   stageList.appendChild(li);
  });
 }
-function closeShelterCard(){card.hidden=true;if(selectedMarker)selectedMarker.classList.remove("selected");selectedMarker=null;highlightStage(-1)}
+function closeShelterCard(){if(selectedMarker)selectedMarker.classList.remove("selected");selectedMarker=null;highlightStage(-1)}
 function nearestTrackPoint(location){
  return D.reduce((best,point)=>((point[0]-location.longitude)**2+(point[1]-location.latitude)**2)<best.distance?{point,distance:(point[0]-location.longitude)**2+(point[1]-location.latitude)**2}:best,{point:D[0],distance:Infinity}).point;
 }
@@ -138,14 +147,7 @@ function openShelterCard(location,marker){
  if(selectedMarker)selectedMarker.classList.remove("selected");
  selectedMarker=marker;marker.classList.add("selected");
  const nearest=nearestTrackPoint(location);
- card.innerHTML='<div class="ch"><div><b></b><span></span></div><button id="x" aria-label="Fermer">×</button></div>';
- card.querySelector("b").textContent=location.name;
- card.querySelector("span").textContent=`${f1(nearest[3])} km depuis Les Houches · ${fmt(nearest[2])} m d’altitude`;
- const link=document.createElement("a");
- link.href=`https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}`;
- link.target="_blank";link.rel="noopener noreferrer";link.textContent="Ouvrir dans Google Maps";
- card.append(link);card.hidden=false;show(ki(nearest[3]));
- document.getElementById("x").onclick=closeShelterCard;
+ show(ki(nearest[3]));
  highlightStage(stages.findIndex(stage=>markerByName.get(stage.to)===marker));
 }
 function renderLodgings(names){
@@ -203,7 +205,7 @@ window.addEventListener("message",event=>{
 const queryLodgings=new URLSearchParams(window.location.search).get("lodgings");
 renderLodgings(queryLodgings?queryLodgings.split("|").filter(Boolean):["Refuge du Nant-Borrant","Les Mottets","Courmayeur","Refuge Elena","Champex","Refuge du Col de la Balme"]);
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&selectedMarker)closeShelterCard()});
-function pt(svg,e){const r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;return[(e.clientX-r.left)/r.width*v.width,(e.clientY-r.top)/r.height*v.height]}
+function pt(svg,e){const r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;return[v.x+(e.clientX-r.left)/r.width*v.width,v.y+(e.clientY-r.top)/r.height*v.height]}
 prof.addEventListener("pointermove",e=>show(ki((pt(prof,e)[0]-L)/(PW-L-R)*tot)));
 map.addEventListener("pointermove",e=>{const[x,y]=pt(map,e);let b=0,m=1e9;D.forEach((p,i)=>{const q=(px(i)-x)**2+(py(i)-y)**2;if(q<m){m=q;b=i}});show(b)});
 const reportHeight=()=>window.parent.postMessage({type:"grtmb-map-height",height:Math.ceil(document.querySelector("main").getBoundingClientRect().height)},"*");
