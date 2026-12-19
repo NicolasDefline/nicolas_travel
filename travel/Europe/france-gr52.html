@@ -124,7 +124,6 @@
         <h2>Carte du parcours</h2>
         <p class="rando-note">La carte suit la durée choisie ci-dessus. Cliquez sur un repère ou une étape pour la situer.</p>
         <iframe id="trip-map-frame" class="trip-embed" src="../../carte/france-gr52-carte.html" title="Carte des étapes du GR 52" loading="lazy"></iframe>
-        <p class="rando-note"><a id="trip-map-open-link" href="../../carte/france-gr52-carte.html" target="_blank" rel="noopener noreferrer">Ouvrir la carte dans une nouvelle fenêtre ↗</a></p>
       </section>
 
       <section id="budget" class="trip-step">
@@ -332,10 +331,9 @@
       frame.addEventListener('load', askHeight);
       askHeight();
     });
-    const tripMapOpenLink = document.getElementById('trip-map-open-link');
     function syncTripMap() {
-      tripMapFrame.contentWindow?.postMessage({ type: 'trip-map-variant', value: durationSelect.value }, '*');
-      tripMapOpenLink.href = `../../carte/france-gr52-carte.html?variante=${durationSelect.value}`;
+      const stages = itineraries[durationSelect.value].days.map(day => ({ distance: day.distance, ascent: day.ascent }));
+      tripMapFrame.contentWindow?.postMessage({ type: 'trip-map-variant', value: durationSelect.value, stages }, '*');
     }
     tripMapFrame.addEventListener('load', syncTripMap);
     durationSelect.addEventListener('change', syncTripMap);

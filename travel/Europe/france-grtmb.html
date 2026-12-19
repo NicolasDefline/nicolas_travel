@@ -139,7 +139,6 @@
       <section id="carte" class="trip-step" aria-label="Carte du GR TMB">
         <h2>Carte du parcours</h2>
         <iframe id="tmb-map-frame" class="rando-map-frame" src="../../carte/france-grtmb-carte.html" title="Carte et profil du GR TMB" loading="lazy"></iframe>
-        <p class="rando-note"><a id="tmb-map-open-link" href="../../carte/france-grtmb-carte.html" target="_blank" rel="noopener noreferrer">Ouvrir la carte dans une nouvelle fenêtre ↗</a></p>
       </section>
 
       <section id="budget" class="trip-step">
@@ -259,11 +258,10 @@
     const formatMeters = value => `${value.toLocaleString('fr-FR')} m`;
     const formatMoney = value => `${value.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} €`;
     const mapFrame = document.getElementById('tmb-map-frame');
-    const mapOpenLink = document.getElementById('tmb-map-open-link');
     function syncMapLodgings(days) {
       const lodgings = days.slice(0, -1).map(day => day.to);
-      mapFrame.contentWindow?.postMessage({ type: 'grtmb-map-lodgings', lodgings }, '*');
-      mapOpenLink.href = `../../carte/france-grtmb-carte.html?lodgings=${encodeURIComponent(lodgings.join('|'))}`;
+      const stages = days.map(({ from, to, distance, ascent }) => ({ from, to, distance, ascent }));
+      mapFrame.contentWindow?.postMessage({ type: 'grtmb-map-lodgings', lodgings, stages }, '*');
     }
     mapFrame.addEventListener('load', () => syncMapLodgings(itineraries[durationSelect.value].days));
     window.addEventListener('message', event => {

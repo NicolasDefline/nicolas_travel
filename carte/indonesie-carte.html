@@ -69,12 +69,16 @@ const map=document.getElementById("map"),info=document.getElementById("info"),li
 const embedded=window.parent!==window;
 const params=new URLSearchParams(location.search);
 let view=0,variant=C.variants?(C.variants[params.get("variante")]?params.get("variante"):C.defaultVariant):null,sel=null;
+// Distance et D+ de chaque étape, envoyés par la page (tableau de l’itinéraire)
+let stageInfo=null;
+const km=n=>n.toLocaleString("fr-FR",{maximumFractionDigits:1})+" km",meters=n=>n.toLocaleString("fr-FR")+" m";
 
 // Jours (road trip) ou étapes (randonnée) de la variante affichée
 function getDays(){
   if(!C.variants)return C.days.map((d,i)=>({n:i+1,stops:d[0],title:d[1],text:d[2],label:"Jour "+(i+1)}));
   const seq=C.variants[variant].stops;
-  return seq.slice(1).map((k,i)=>({n:i+1,stops:[seq[i],k],title:C.stops[seq[i]][2]+" → "+C.stops[k][2],text:"",label:"Etape "+(i+1)}));
+  return seq.slice(1).map((k,i)=>{const s=stageInfo&&stageInfo[i];
+    return {n:i+1,stops:[seq[i],k],title:C.stops[seq[i]][2]+" → "+C.stops[k][2],text:s?km(s.distance)+" · D+ "+meters(s.ascent):"",label:"Etape "+(i+1)}});
 }
 function getStops(){
   if(!C.variants)return Object.keys(C.stops);
@@ -180,7 +184,10 @@ function contentHeight(){const b=document.body,bottom=Math.max(0,...[...b.childr
 function reportHeight(){if(embedded)window.parent.postMessage({type:"trip-embed-height",height:contentHeight()},"*")}
 new ResizeObserver(reportHeight).observe(document.documentElement);
 addEventListener("message",e=>{if(e.source===window.parent&&e.data?.type==="trip-embed-ping")reportHeight()});
-window.addEventListener("message",e=>{if(e.source!==window.parent||e.data?.type!=="trip-map-variant"||!C.variants||!C.variants[e.data.value])return;variant=e.data.value;sel=null;render()});
+window.addEventListener("message",e=>{if(e.source!==window.parent||e.data?.type!=="trip-map-variant"||!C.variants||!C.variants[e.data.value])return;
+  const st=e.data.stages,n=C.variants[e.data.value].stops.length-1;
+  stageInfo=Array.isArray(st)&&st.length===n&&st.every(s=>Number.isFinite(s?.distance)&&Number.isFinite(s?.ascent))?st.map(s=>({distance:s.distance,ascent:s.ascent})):null;
+  variant=e.data.value;sel=null;render()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sel){sel=null;render()}});
 const legend=document.getElementById("legend");
 C.legend.forEach(([cls,label])=>{const s=document.createElement("span"),i=document.createElement("i");if(cls)i.className=cls;s.append(i,label);legend.appendChild(s)});

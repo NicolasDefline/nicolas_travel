@@ -58,7 +58,7 @@ li small{display:block;color:var(--mut)}
     <ol id="days"></ol>
   </div>
 </div>
-<p class="src">Contours : Natural Earth. Positions : komoot. Les étapes sont reliées en ligne droite, à quelques km près.</p>
+
 <script>
 const C={"q":10000,"main":["France"],"hint":"Cliquez sur un repère ou une étape pour la situer.","views":[{"name":"Ecrins","bbox":[5.95,44.7,6.62,45.12]}],"stops":{"bdo":[6.0307,45.0547,"Le Bourg d'Oisans","r"],"bes":[6.1688,45.0718,"Besse","r"],"ars":[6.3631,45.0308,"Arsine","r"],"vil":[6.3358,45.0426,"Villar d'Arêne","t"],"mon":[6.5099,44.9761,"Le Monetier-les-bains","l"],"val":[6.4879,44.8463,"Vallouise","l"],"pch":[6.3276,44.7653,"Refuge du Pré de la Chaumette","b"],"cha":[6.1959,44.8169,"La Chapelle en Valgaudémar","b"],"clo":[6.2755,44.8292,"Refuge du Clot Xavier Blanc","r"],"sou":[6.1465,44.8447,"Refuge des Souffles","b"],"des":[6.0904,44.8688,"Le Désert en Valjouffrey","l"],"muz":[6.0975,44.953,"Refuge de la Muzelle","r"]},"variants":{"7":{"name":"7 jours","stops":["bdo","bes","ars","val","pch","cha","des","bdo"]},"10":{"name":"10 jours","stops":["bdo","bes","vil","mon","val","pch","clo","sou","des","muz","bdo"]}},"defaultVariant":"7","context":[["Parc national des Ecrins",6.28,44.73,1]],"peaks":[["Barre des Ecrins",6.3594,44.9221,"4 102 m"],["La Meije",6.3081,45.005,"3 983 m"]],"legend":[["","Etape (tracé simplifié, en ligne droite)"],["pt","D : départ · A : arrivée · numéro : nuit"]]};
 const SH={"France":"56000,445500 0,7000 13500,0 0,-461 -42,-28 -174,-215 -146,-94 -91,-16 -234,-2 -78,-25 -53,-84 104,-101 -19,-62 -326,-111 -360,90 -366,141 -351,41 -342,-161 -348,-16 -347,-141 -181,-107 -119,-113 176,-191 163,-99 15,-71 -11,-80 27,-90 120,-148 105,-64 350,-23 263,-135 64,-287 -20,-560 175,-209 328,-202 689,-285 189,-34 493,70 174,-10 173,-51 0,-1821 -85,-75 -72,-203 113,-213 -140,-74 -343,-426 -463,-254",
@@ -70,12 +70,16 @@ const map=document.getElementById("map"),info=document.getElementById("info"),li
 const embedded=window.parent!==window;
 const params=new URLSearchParams(location.search);
 let view=0,variant=C.variants?(C.variants[params.get("variante")]?params.get("variante"):C.defaultVariant):null,sel=null;
+// Distance et D+ de chaque étape, envoyés par la page (tableau de l’itinéraire)
+let stageInfo=null;
+const km=n=>n.toLocaleString("fr-FR",{maximumFractionDigits:1})+" km",meters=n=>n.toLocaleString("fr-FR")+" m";
 
 // Jours (road trip) ou étapes (randonnée) de la variante affichée
 function getDays(){
   if(!C.variants)return C.days.map((d,i)=>({n:i+1,stops:d[0],title:d[1],text:d[2],label:"Jour "+(i+1)}));
   const seq=C.variants[variant].stops;
-  return seq.slice(1).map((k,i)=>({n:i+1,stops:[seq[i],k],title:C.stops[seq[i]][2]+" → "+C.stops[k][2],text:"",label:"Etape "+(i+1)}));
+  return seq.slice(1).map((k,i)=>{const s=stageInfo&&stageInfo[i];
+    return {n:i+1,stops:[seq[i],k],title:C.stops[seq[i]][2]+" → "+C.stops[k][2],text:s?km(s.distance)+" · D+ "+meters(s.ascent):"",label:"Etape "+(i+1)}});
 }
 function getStops(){
   if(!C.variants)return Object.keys(C.stops);
@@ -181,7 +185,10 @@ function contentHeight(){const b=document.body,bottom=Math.max(0,...[...b.childr
 function reportHeight(){if(embedded)window.parent.postMessage({type:"trip-embed-height",height:contentHeight()},"*")}
 new ResizeObserver(reportHeight).observe(document.documentElement);
 addEventListener("message",e=>{if(e.source===window.parent&&e.data?.type==="trip-embed-ping")reportHeight()});
-window.addEventListener("message",e=>{if(e.source!==window.parent||e.data?.type!=="trip-map-variant"||!C.variants||!C.variants[e.data.value])return;variant=e.data.value;sel=null;render()});
+window.addEventListener("message",e=>{if(e.source!==window.parent||e.data?.type!=="trip-map-variant"||!C.variants||!C.variants[e.data.value])return;
+  const st=e.data.stages,n=C.variants[e.data.value].stops.length-1;
+  stageInfo=Array.isArray(st)&&st.length===n&&st.every(s=>Number.isFinite(s?.distance)&&Number.isFinite(s?.ascent))?st.map(s=>({distance:s.distance,ascent:s.ascent})):null;
+  variant=e.data.value;sel=null;render()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sel){sel=null;render()}});
 const legend=document.getElementById("legend");
 C.legend.forEach(([cls,label])=>{const s=document.createElement("span"),i=document.createElement("i");if(cls)i.className=cls;s.append(i,label);legend.appendChild(s)});

@@ -58,7 +58,7 @@ li small{display:block;color:var(--mut)}
     <ol id="days"></ol>
   </div>
 </div>
-<p class="src">Contours : Natural Earth. Positions : komoot. Les étapes sont reliées en ligne droite, à quelques km près.</p>
+
 <script>
 const C={"q":10000,"main":["France"],"hint":"Cliquez sur un repère ou une étape pour la situer.","views":[{"name":"Mercantour","bbox":[6.75,43.6,7.65,44.36]}],"stops":{"sdl":[6.8661,44.2846,"Saint-Dalmas-le-Selvage","r"],"bor":[7.3014,44.1142,"Le Boréon","l"],"nic":[7.4004,44.1044,"Refuge de Nice","r"],"mer":[7.4518,44.0574,"Refuge des Merveilles","r"],"bdc":[7.4012,43.989,"Baisse de Camp","l"],"sos":[7.4498,43.8786,"Sospel","r"],"men":[7.5029,43.7753,"Menton","l"]},"variants":{"4":{"name":"4 jours","stops":["sdl","bor","nic","bdc","men"]},"5":{"name":"5 jours","stops":["sdl","bor","nic","bdc","sos","men"]},"6":{"name":"6 jours","stops":["sdl","bor","nic","mer","bdc","sos","men"]}},"defaultVariant":"5","context":[["ITALIE",7.52,44.3],["Mer Méditerranée",7.3,43.63,1],["Parc national\ndu Mercantour",7.05,44.17,1]],"towns":[["Nice",7.262,43.7031,"l"]],"legend":[["","Etape (tracé simplifié, en ligne droite)"],["pt","D : départ · A : arrivée · numéro : nuit"]]};
 const SH={"France":"63000,434500 0,11000 5510,0 -46,-25 -107,-135 31,-311 225,-280 304,-229 261,-157 -336,-133 -70,-86 -109,-372 -2,-51 37,-92 262,-231 78,-98 174,-278 90,-68 198,-103 92,-78 63,-98 79,-181 94,-77 133,-39 239,43 135,8 126,-26 588,-225 401,-106 1063,-472 188,-57 261,-31 131,-37 69,-73 54,-83 94,-66 96,-16 402,-8 1740,362 288,16 411,194 309,-40 -137,-325 122,-186 221,-160 157,-244 -20,-173 -111,-107 -145,-80 -109,-89 -64,-122 -83,-224 -78,-116 -223,-179 -517,-315 -201,-233 -433,-346 -156,-207 48,-253 196,-480 -132,-67 -84,3 -43,-13 -6,-37 15,-127 -9,-35 -80,-29 -57,4 -84,-50 -168,-137 -113,121 -192,80 -195,-56 -148,-121 -54,-117 -15,-114 -235,-149 -42,-95 -76,-119 -115,-11 -181,24 -206,56 -230,-17 -156,-67 -132,-107 33,-107 -180,-148 -100,-43 -71,125 -190,32 -131,-40 -130,-13 -74,-93 -76,-43 -35,-73 -69,-281 64,-322 63,-196 -134,-62 -126,167 -86,38 -159,4 -173,-79 -130,-109 -209,-136 -66,116 -161,-8 -207,18 -182,-20 -135,-68 -169,-128 -43,-148 129,-79 5,-45 -292,-273 -45,-228",
@@ -71,12 +71,16 @@ const map=document.getElementById("map"),info=document.getElementById("info"),li
 const embedded=window.parent!==window;
 const params=new URLSearchParams(location.search);
 let view=0,variant=C.variants?(C.variants[params.get("variante")]?params.get("variante"):C.defaultVariant):null,sel=null;
+// Distance et D+ de chaque étape, envoyés par la page (tableau de l’itinéraire)
+let stageInfo=null;
+const km=n=>n.toLocaleString("fr-FR",{maximumFractionDigits:1})+" km",meters=n=>n.toLocaleString("fr-FR")+" m";
 
 // Jours (road trip) ou étapes (randonnée) de la variante affichée
 function getDays(){
   if(!C.variants)return C.days.map((d,i)=>({n:i+1,stops:d[0],title:d[1],text:d[2],label:"Jour "+(i+1)}));
   const seq=C.variants[variant].stops;
-  return seq.slice(1).map((k,i)=>({n:i+1,stops:[seq[i],k],title:C.stops[seq[i]][2]+" → "+C.stops[k][2],text:"",label:"Etape "+(i+1)}));
+  return seq.slice(1).map((k,i)=>{const s=stageInfo&&stageInfo[i];
+    return {n:i+1,stops:[seq[i],k],title:C.stops[seq[i]][2]+" → "+C.stops[k][2],text:s?km(s.distance)+" · D+ "+meters(s.ascent):"",label:"Etape "+(i+1)}});
 }
 function getStops(){
   if(!C.variants)return Object.keys(C.stops);
@@ -182,7 +186,10 @@ function contentHeight(){const b=document.body,bottom=Math.max(0,...[...b.childr
 function reportHeight(){if(embedded)window.parent.postMessage({type:"trip-embed-height",height:contentHeight()},"*")}
 new ResizeObserver(reportHeight).observe(document.documentElement);
 addEventListener("message",e=>{if(e.source===window.parent&&e.data?.type==="trip-embed-ping")reportHeight()});
-window.addEventListener("message",e=>{if(e.source!==window.parent||e.data?.type!=="trip-map-variant"||!C.variants||!C.variants[e.data.value])return;variant=e.data.value;sel=null;render()});
+window.addEventListener("message",e=>{if(e.source!==window.parent||e.data?.type!=="trip-map-variant"||!C.variants||!C.variants[e.data.value])return;
+  const st=e.data.stages,n=C.variants[e.data.value].stops.length-1;
+  stageInfo=Array.isArray(st)&&st.length===n&&st.every(s=>Number.isFinite(s?.distance)&&Number.isFinite(s?.ascent))?st.map(s=>({distance:s.distance,ascent:s.ascent})):null;
+  variant=e.data.value;sel=null;render()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sel){sel=null;render()}});
 const legend=document.getElementById("legend");
 C.legend.forEach(([cls,label])=>{const s=document.createElement("span"),i=document.createElement("i");if(cls)i.className=cls;s.append(i,label);legend.appendChild(s)});
