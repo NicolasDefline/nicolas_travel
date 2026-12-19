@@ -15,7 +15,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Mêmes vérifications que sur les pull requests : si l'une échoue, rien n'est mis en ligne.
+  check:
+    uses: ./.github/workflows/ci.yml
+
   deploy:
+    needs: check
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -24,11 +29,22 @@ jobs:
       - name: Récupérer les fichiers du dépôt
         uses: actions/checkout@v4
 
+      - name: Ne garder que les fichiers du site
+        # Les outils (node_modules, package.json), les consignes (CLAUDE.md, .claude) et
+        # les scripts de vérification ne sont pas publiés.
+        run: |
+          rsync -a ./ _site/ \
+            --exclude '_site' --exclude '.git' --exclude '.github' --exclude '.claude' --exclude '.husky' \
+            --exclude 'node_modules' --exclude 'scripts' \
+            --exclude 'package.json' --exclude 'package-lock.json' \
+            --exclude '.gitignore' --exclude '*.md'
+          test -f _site/index.html
+          find _site -maxdepth 1 | sort
+
       - name: Préparer l'artefact GitHub Pages
         uses: actions/upload-pages-artifact@v5
         with:
-          # Publie tout le dépôt; index.html reste à la racine.
-          path: "."
+          path: "_site"
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Déployer sur GitHub Pages

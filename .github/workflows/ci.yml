@@ -1,0 +1,31 @@
+name: Vérifier le site
+
+on:
+  push:
+    # Sur main, ces vérifications tournent dans le déploiement, juste avant la mise en ligne.
+    branches-ignore: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: HTML et liens internes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer les fichiers du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les outils de vérification
+        run: npm ci
+
+      - name: Vérifier le HTML (htmlhint) et les liens internes
+        run: npm run check

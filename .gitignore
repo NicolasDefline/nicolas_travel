@@ -205,3 +205,6 @@ CLAUDE.local.md
 *.csv
 *.xls
 *.xlsx
+
+# Node tools: recreated by `npm install`, never committed.
+node_modules/
