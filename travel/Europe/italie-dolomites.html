@@ -14,16 +14,22 @@
       border-bottom: 1px solid var(--border-color);
       scroll-margin-top: 90px;
     }
+    .dolomites-day p { margin: 0 0 10px; }
+    .dolomites-map-frame {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 720 / 324;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .dolomites-map-step { margin-bottom: 0; }
+    .dolomites-map-step + .trip-step { margin-top: 24px; }
     .dolomites-day h3 {
       margin-bottom: 8px;
       font-family: var(--font-serif);
       font-size: 1.2rem;
-    }
-    .route-link {
-      color: var(--primary);
-      font-weight: 600;
-      text-decoration-color: var(--primary);
-      text-underline-offset: 3px;
     }
     .dolomites-gallery {
       display: grid;
@@ -84,7 +90,7 @@
       align-items: start;
     }
     .dolomites-day-with-photo h3 { grid-column: 1 / -1; }
-    .dolomites-day-with-photo > .styled-list { grid-column: 1; }
+    .dolomites-day-with-photo > .dolomites-day-text { grid-column: 1; }
     .dolomites-day-with-photo > .dolomites-gallery {
       grid-column: 2;
       grid-row: 2;
@@ -93,57 +99,51 @@
       justify-self: end;
       margin-top: 0;
     }
-    .trip-data-table-wrap { overflow-x: auto; }
-    .trip-data-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0 20px;
+    .dolomites-budget-toggle {
+      margin-top: 16px;
+      border-top: 1px solid var(--border-color);
     }
-    .trip-data-table th,
-    .trip-data-table td {
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border-color);
-      text-align: left;
-      vertical-align: top;
-    }
-    .trip-data-table th {
-      color: var(--text-muted);
-      font-size: 0.84rem;
-    }
-    .trip-data-table tfoot td { font-weight: 700; }
-    .budget-panel {
-      padding: 20px;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      background: var(--bg-card);
-    }
-    .budget-total {
+    .dolomites-budget-toggle summary {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
-      padding: 14px 16px;
-      border-radius: 8px;
-      background: var(--bg-accent);
+      padding: 8px 0;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .budget-total span {
+    .dolomites-budget-toggle-summary { min-width: 0; }
+    .dolomites-budget-toggle-hint {
       display: block;
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.8rem;
+      font-weight: 400;
     }
-    .budget-total output {
-      font-size: 1.4rem;
-      font-weight: 700;
+    .dolomites-budget-toggle-total {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
     }
-    .budget-total p {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.88rem;
+    .dolomites-budget-toggle-total output { font-weight: 700; }
+    .dolomites-budget-toggle-content,
+    .dolomites-budget-other {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      padding: 8px 0 4px;
     }
-    .budget-amount {
-      width: 100px;
+    .dolomites-budget-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .dolomites-budget input {
+      width: 120px;
+      max-width: 100%;
       padding: 7px 8px;
       border: 1px solid var(--border-color);
       border-radius: 6px;
@@ -152,9 +152,21 @@
       font: inherit;
       text-align: right;
     }
+    .dolomites-budget-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--bg-accent);
+    }
+    .dolomites-budget-total output { font-size: 1.2rem; font-weight: 700; }
     @media (max-width: 720px) {
-      .budget-panel { padding: 12px; }
-      .budget-amount { width: 84px; }
+      .dolomites-budget-toggle-content,
+      .dolomites-budget-other { grid-template-columns: 1fr; }
       .dolomites-gallery-seceda { grid-template-columns: minmax(0, 1fr); }
       .dolomites-gallery-seceda .seceda-ridge-frame {
         align-self: stretch;
@@ -171,7 +183,7 @@
       }
       .dolomites-day-with-photo { grid-template-columns: minmax(0, 1fr); }
       .dolomites-day-with-photo h3 { grid-column: 1; }
-      .dolomites-day-with-photo > .styled-list,
+      .dolomites-day-with-photo > .dolomites-day-text,
       .dolomites-day-with-photo > .dolomites-gallery {
         grid-column: 1;
         grid-row: auto;
@@ -194,6 +206,7 @@
           <div class="nav-region-menu">
             <a href="./norway_bergen.html">Norvège - Bergen</a>
             <a href="./italie-dolomites.html" aria-current="page">Italie - Dolomites</a>
+            <a href="./italie-verone-venise.html">Italie - Vérone et Venise</a>
             <a href="./france-gr52.html">France - GR 52</a>
             <a href="./france-gr54.html">France - GR 54</a>
             <a href="./france-gr58.html">France - GR 58</a>
@@ -246,72 +259,50 @@
           <li><strong>Durée :</strong> 8 jours</li>
           <li><strong>Transport :</strong> voiture de location</li>
           <li><strong>Etapes :</strong> 4 nuits à Auronzo, puis 3 nuits à Siusi</li>
-          <li><strong>Budget total :</strong> 1 600 €</li>
+          <li><strong>Budget :</strong> <output id="sidebar-total">—</output></li>
         </ul>
       </div>
     </aside>
 
     <article class="trip-content">
-      <section id="vue-ensemble" class="trip-step">
-        <h2>Vue d’ensemble</h2>
-        <div class="trip-data-table-wrap">
-          <table class="trip-data-table">
-            <thead>
-              <tr><th>Jour</th><th>Etape</th><th>Activité principale</th><th>Nuit</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><a href="#jour-1">J1</a></td><td>Vérone → Auronzo</td><td>Récupération de la voiture dès 16 h et route</td><td>Auronzo</td></tr>
-              <tr><td><a href="#jour-2">J2</a></td><td>Auronzo</td><td>Randonnée au lac Sorapis</td><td>Auronzo</td></tr>
-              <tr><td><a href="#jour-3">J3</a></td><td>Auronzo</td><td>Tre Cime di Lavaredo et Cadini di Misurina</td><td>Auronzo</td></tr>
-              <tr><td><a href="#jour-4">J4</a></td><td>Auronzo</td><td>Lacs de Misurina (journée écourtée par la pluie)</td><td>Auronzo</td></tr>
-              <tr><td><a href="#jour-5">J5</a></td><td>Auronzo → Val Gardena</td><td>Transfert par les cols sous la pluie</td><td>Siusi</td></tr>
-              <tr><td><a href="#jour-6">J6</a></td><td>Val Gardena</td><td>Téléphérique de Seceda, crête et vallon</td><td>Siusi</td></tr>
-              <tr><td><a href="#jour-7">J7</a></td><td>Val Gardena</td><td>Refuge Friedrich August et tour du Sassolungo</td><td>Siusi</td></tr>
-              <tr><td><a href="#jour-8">J8</a></td><td>Val Gardena → Vérone</td><td>Retour tranquille, voiture rendue vers 15 h</td><td>—</td></tr>
-            </tbody>
-          </table>
+      <section id="carte" class="trip-step dolomites-map-step">
+        <span class="step-badge">Carte interactive</span>
+        <iframe class="dolomites-map-frame" src="../../carte/dolomites_carte.html" title="Carte interactive des lieux visités dans les Dolomites" loading="lazy"></iframe>
+      </section>
+
+      <section id="depart" class="trip-step">
+        <div class="dolomites-day" id="jour-0">
+          <h3>Jour 0 : D’Aussois à Milan</h3>
+          <p>Le voyage commence en train : on part d’Aussois en direction de Milan, où l’on passe la soirée. Petit tour par le Duomo, puis apéritif dans le quartier des Navigli, avant un dîner dans une trattoria typique, <a href="https://maps.app.goo.gl/z3UimK691cxSYoih7" target="_blank" rel="noopener noreferrer">La Magolfa</a>. On peut aussi partir de Paris : un train direct relie Paris à Milan.</p>
         </div>
       </section>
 
       <section id="auronzo" class="trip-step">
         <h2>📍 Région 1 : Auronzo / Cortina d’Ampezzo (4 nuits)</h2>
         <div class="dolomites-day" id="jour-1">
-          <h3>J1 — Vérone → Auronzo</h3>
-          <ul class="styled-list">
-            <li>Récupération de la voiture à Vérone à partir de 16 h.</li>
-            <li>Route vers Auronzo, près de Cortina d’Ampezzo, notre base pour quatre nuits.</li>
-          </ul>
+          <h3>Jour 1 : De Milan à Auronzo, via Vérone</h3>
+          <p>Le lendemain, on reprend le train de Milan jusqu’à <a href="./italie-verone-venise.html">Vérone</a>. On y récupère la voiture de location à partir de 16 h, puis on prend la route vers les montagnes. Direction Auronzo di Cadore, près de Cortina d’Ampezzo : ce sera notre camp de base pour les quatre premières nuits.</p>
         </div>
         <div class="dolomites-day" id="jour-2">
-          <h3>J2 — Lac Sorapis</h3>
-          <ul class="styled-list">
-            <li><strong>Lien de la randonnée :</strong> <a class="route-link" href="https://www.alltrails.com/fr/randonnee/italy/veneto/passo-tre-croci-lago-sorapis" target="_blank" rel="noopener noreferrer">voir l’itinéraire du lac Sorapis sur AllTrails</a>.</li>
-            <li>Randonnée intense : 12 km et un peu moins de 900 m de dénivelé positif.</li>
-            <li>Choix de l’itinéraire plus sportif plutôt que du chemin principal, plus tranquille.</li>
-            <li>Passage assez abrupt : à éviter ou à aborder avec prudence si l’on est sujet au vertige.</li>
-            <li>À l’arrivée, un lac vraiment magnifique.</li>
-          </ul>
+          <h3>Jour 2 : Lac Sorapis</h3>
+          <p>Première vraie journée de randonnée, et pas la plus tranquille : on part pour le lac Sorapis (<a href="https://www.alltrails.com/fr/randonnee/italy/veneto/passo-tre-croci-lago-sorapis" target="_blank" rel="noopener noreferrer">lien AllTrails</a>). Au programme, 12 km et un peu moins de 900 m de dénivelé positif.</p>
+          <p>Plutôt que le chemin principal, plus facile, on choisit l’itinéraire le plus sportif. Il comporte un passage assez abrupt : à éviter, ou à aborder avec prudence, si on est sujet au vertige. Mais à l’arrivée, la récompense est là : un lac turquoise vraiment magnifique.</p>
           <div class="dolomites-gallery dolomites-gallery-cropped">
             <figure>
               <img src="../../images/italie-dolomites/jour-1-lac-alpin.jpg" alt="Lac alpin turquoise au pied d’une montagne rocheuse." loading="lazy" decoding="async">
-              <figcaption>L’eau turquoise du Lago Sorapis.</figcaption>
+              <figcaption>L’eau turquoise du Lago Sorapis</figcaption>
             </figure>
             <figure>
               <img src="../../images/italie-dolomites/jour-1-sommets-dolomites.jpg" alt="Sommets rocheux des Dolomites au-dessus d’une forêt de conifères." loading="lazy" decoding="async">
-              <figcaption>Les sommets des Dolomites au-dessus de la forêt.</figcaption>
+              <figcaption>Les sommets des Dolomites au-dessus de la forêt</figcaption>
             </figure>
           </div>
         </div>
         <div class="dolomites-day" id="jour-3">
-          <h3>J3 — Tre Cime di Lavaredo et Cadini di Misurina</h3>
-          <ul class="styled-list">
-            <li>Se réveiller tôt pour éviter le monde, tant sur le tour que sur les points de vue.</li>
-            <li><strong>À réserver :</strong> le <a href="https://auronzo.info/en/parking-tre-cime-di-lavaredo/" target="_blank" rel="noopener noreferrer">parking des Tre Cime</a> ouvre ses réservations un mois avant et permet de se garer près du refuge.</li>
-            <li><strong>Liens des randonnées :</strong> <a class="route-link" href="https://www.alltrails.com/fr/explore/trail/italy/veneto/tre-cime-di-lavaredo-drei-zinnen" target="_blank" rel="noopener noreferrer">itinéraire des Tre Cime di Lavaredo sur AllTrails</a> · <a class="route-link" href="https://www.alltrails.com/fr/explore/trail/italy/veneto/rifugio-auronzo-cadini-di-misurina" target="_blank" rel="noopener noreferrer">itinéraire de Cadini di Misurina sur AllTrails</a>.</li>
-            <li>Paysage incroyable et tour du massif des Tre Cime, avec de nombreux refuges pour pique-niquer ou faire une pause.</li>
-            <li>Cadini di Misurina : environ 20 minutes de marche jusqu’à un beau point de vue.</li>
-            <li>Option non retenue : via ferrata, potentiellement très spectaculaire.</li>
-          </ul>
+          <h3>Jour 3 : Tre Cime di Lavaredo et Cadini di Misurina</h3>
+          <p>Réveil tôt pour éviter le monde, aussi bien sur le sentier que sur les points de vue. Petit conseil : le <a href="https://auronzo.info/en/parking-tre-cime-di-lavaredo/" target="_blank" rel="noopener noreferrer">parking des Tre Cime</a> ouvre ses réservations un mois avant, et permet de se garer tout près du refuge.</p>
+          <p>Le tour du massif des Tre Cime di Lavaredo (<a href="https://www.alltrails.com/fr/explore/trail/italy/veneto/tre-cime-di-lavaredo-drei-zinnen" target="_blank" rel="noopener noreferrer">lien AllTrails</a>) offre un paysage incroyable, avec de nombreux refuges pour pique-niquer ou faire une pause. On enchaîne avec les Cadini di Misurina (<a href="https://www.alltrails.com/fr/explore/trail/italy/veneto/rifugio-auronzo-cadini-di-misurina" target="_blank" rel="noopener noreferrer">lien AllTrails</a>) : une vingtaine de minutes de marche pour un très beau point de vue.</p>
+          <p>On a laissé de côté la via ferrata, qui doit pourtant être très spectaculaire.</p>
           <div class="dolomites-gallery">
             <figure>
               <img src="../../images/italie-dolomites/jour-2-panorama.jpg" alt="Panorama de sommets rocheux des Dolomites sous un ciel bleu." loading="lazy" decoding="async">
@@ -324,11 +315,8 @@
           </div>
         </div>
         <div class="dolomites-day" id="jour-4">
-          <h3>J4 — Lacs de Misurina</h3>
-          <ul class="styled-list">
-            <li>Petite randonnée autour des deux lacs de Misurina.</li>
-            <li>Journée écourtée à cause de la pluie.</li>
-          </ul>
+          <h3>Jour 4 : Lacs de Misurina</h3>
+          <p>La météo se gâte. On se contente d’une petite randonnée autour des deux lacs de Misurina, et la pluie finit par écourter la journée. On décide alors de manger dans un restaurant typique, la <a href="https://maps.app.goo.gl/Lvb8JnR3Pjc5p62AA" target="_blank" rel="noopener noreferrer">Malga Misurina</a>.</p>
         </div>
       </section>
 
@@ -336,62 +324,49 @@
         <h2>📍 Région 2 : Val Gardena (3 nuits)</h2>
         <p><strong>Logement :</strong> choisi directement à Siusi.</p>
         <div class="dolomites-day" id="jour-5">
-          <h3>J5 — Transfert vers le Val Gardena</h3>
-          <ul class="styled-list">
-            <li>Pluie continue : aucune randonnée possible.</li>
-            <li>Nombreux cols franchis, paysages somptueux et ambiance mystique dans la brume.</li>
-            <li>À refaire probablement à vélo : ce serait très sympa.</li>
-          </ul>
+          <h3>Jour 5 : Transfert vers le Val Gardena</h3>
+          <p>Il pleut sans discontinuer : impossible de randonner. On rejoint donc le Val Gardena par la route, en franchissant plusieurs cols : le passo Tre Croci, le passo di Falzarego, puis le passo Gardena. Les paysages sont somptueux, et la brume leur donne une ambiance presque mystique.</p>
+          <p>Une route à refaire sûrement à vélo : ce serait très sympa. Le soir, on pose nos valises à Siusi pour les trois dernières nuits.</p>
         </div>
         <div class="dolomites-day" id="jour-6">
-          <h3>J6 — Seceda</h3>
-          <ul class="styled-list">
-            <li><strong>Lien de la randonnée :</strong> <a class="route-link" href="https://www.alltrails.com/fr/explore/trail/italy/south-tyrol/seceda-rifugio-firenze-col-raiser-mastle" target="_blank" rel="noopener noreferrer">voir l’itinéraire de Seceda sur AllTrails</a>.</li>
-            <li>Téléphérique jusqu’à la crête de Seceda, sans réservation nécessaire.</li>
-            <li>Crête magnifique ; poursuite dans le vallon pour une randonnée très sympa plutôt que de faire seulement le tour classique.</li>
-            <li>Nombreux refuges pour déjeuner, prendre un café ou un goûter.</li>
-            <li>Le secteur est très touristique, le téléphérique arrivant directement en haut, mais la vue vaut le détour.</li>
-          </ul>
+          <h3>Jour 6 : Seceda</h3>
+          <p>Le beau temps est revenu : c’est sous un très beau soleil qu’on part pour Seceda. Le téléphérique monte directement jusqu’à la crête, sans réservation nécessaire. Le coin est donc très touristique, mais la vue vaut vraiment le détour : la crête est magnifique.</p>
+          <p>Plutôt que de faire seulement le tour classique, on poursuit dans le vallon pour une randonnée très sympa (<a href="https://www.alltrails.com/fr/explore/trail/italy/south-tyrol/seceda-rifugio-firenze-col-raiser-mastle" target="_blank" rel="noopener noreferrer">lien AllTrails</a>). Les refuges ne manquent pas pour déjeuner, prendre un café ou un goûter.</p>
           <div class="dolomites-gallery dolomites-gallery-seceda">
             <figure class="seceda-ridge-frame">
               <div class="seceda-ridge-crop">
                 <img class="seceda-ridge" src="../../images/italie-dolomites/jour-6-seceda-crete.jpg" alt="Crête herbeuse de Seceda devant des sommets rocheux." loading="lazy" decoding="async">
               </div>
-              <figcaption>La crête de Seceda et ses reliefs découpés.</figcaption>
+              <figcaption>La crête de Seceda et ses reliefs découpés</figcaption>
             </figure>
             <div class="seceda-photo-stack">
               <figure>
                 <img src="../../images/italie-dolomites/jour-6-seceda-alpages.jpg" alt="Chalets dans les alpages face aux sommets des Dolomites." loading="lazy" decoding="async">
-                <figcaption>Chalets et alpages au pied des sommets.</figcaption>
+                <figcaption>Chalets et alpages au pied des sommets</figcaption>
               </figure>
               <figure>
                 <img src="../../images/italie-dolomites/jour-6-seceda-vallon.jpg" alt="Vallon verdoyant entouré de hautes parois rocheuses." loading="lazy" decoding="async">
-                <figcaption>Le vallon entouré de parois calcaires.</figcaption>
+                <figcaption>Le vallon entouré de parois calcaires</figcaption>
               </figure>
             </div>
           </div>
         </div>
         <div class="dolomites-day dolomites-day-with-photo" id="jour-7">
-          <h3>J7 — Sassolungo</h3>
-          <ul class="styled-list">
-            <li><strong>Lien de la randonnée :</strong> <a class="route-link" href="https://www.alltrails.com/fr/explore/trail/italy/south-tyrol/giro-del-gruppo-del-sassolungo" target="_blank" rel="noopener noreferrer">voir l’itinéraire du Sassolungo sur AllTrails</a>.</li>
-            <li>Réveil très tôt pour les beignets du refuge Friedrich August.</li>
-            <li>Tour du Sassolungo : longue boucle de 15 km, très sympa et pas compliquée techniquement, même si les randonnées peuvent sembler difficiles sur le papier.</li>
-            <li>Variante : couper par le milieu du Sassolungo, avec beaucoup plus de dénivelé mais des vues encore plus spectaculaires.</li>
-          </ul>
+          <h3>Jour 7 : Sassolungo</h3>
+          <div class="dolomites-day-text">
+            <p>Encore une journée sous un très beau soleil. Réveil très tôt, et pour une bonne raison : les beignets du refuge Friedrich August. Une fois rassasiés, on attaque le tour du Sassolungo (<a href="https://www.alltrails.com/fr/explore/trail/italy/south-tyrol/giro-del-gruppo-del-sassolungo" target="_blank" rel="noopener noreferrer">lien AllTrails</a>), une longue boucle de 15 km.</p>
+            <p>Sur le papier, la randonnée peut sembler difficile. En réalité, elle est très sympa et pas compliquée techniquement. Pour les plus motivés, une variante coupe par le milieu du massif : beaucoup plus de dénivelé, mais des vues encore plus spectaculaires.</p>
+          </div>
           <div class="dolomites-gallery">
             <figure>
               <img src="../../images/italie-dolomites/jour-7-beignets-refuge.jpg" alt="Beignets saupoudrés de sucre glace exposés devant les sommets." loading="lazy" decoding="async">
-              <figcaption>Les beignets du refuge Friedrich August.</figcaption>
+              <figcaption>Les beignets du refuge Friedrich August</figcaption>
             </figure>
           </div>
         </div>
         <div class="dolomites-day" id="jour-8">
-          <h3>J8 — Retour à Vérone</h3>
-          <ul class="styled-list">
-            <li>Retour tranquille jusqu’à Vérone.</li>
-            <li>Voiture rendue vers 15 h.</li>
-          </ul>
+          <h3>Jour 8 : Retour à Vérone</h3>
+          <p>Dernier jour : retour tranquille jusqu’à Vérone, où l’on rend la voiture vers 15 h.</p>
         </div>
       </section>
 
@@ -399,52 +374,51 @@
         <h2>💡 Conseils</h2>
         <ul class="styled-list">
           <li>Venir en train avec une étape à Milan (liaison directe depuis Paris).</li>
-          <li>Profiter de Vérone pour visiter la ville, très sympa.</li>
-          <li>Faire un tour à Venise.</li>
-          <li>Réserver le parking des Tre Cime un mois à l’avance.</li>
-          <li>Prévoir un plan B en cas de pluie : les J4 et J5 ont été fortement affectés par la météo.</li>
+          <li>Profiter d’être dans la région pour visiter Vérone et Venise (<a href="./italie-verone-venise.html">voir l’itinéraire</a>).</li>
         </ul>
       </section>
 
       <section id="budget" class="trip-step">
-        <h2>💶 Budget</h2>
-        <div class="budget-panel">
-          <p><strong>Nombre de personnes :</strong> 5</p>
-          <div class="budget-total" aria-live="polite">
-            <div>
-              <span>Total calculé</span>
-              <output id="budget-total">1 610 €</output>
+        <span class="step-badge">Budget</span>
+        <p><strong>Nombre de personnes :</strong> 5</p>
+        <div class="dolomites-budget">
+          <details class="dolomites-budget-toggle">
+            <summary>
+              <span class="dolomites-budget-toggle-summary">
+                <span>Logements</span>
+                <span class="dolomites-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="dolomites-budget-toggle-total">Total : <output id="lodgings-total">—</output></span>
+            </summary>
+            <div class="dolomites-budget-toggle-content">
+              <label class="dolomites-budget-line">Cortina<input type="number" min="0" step="10" value="290" data-budget-group="lodgings" aria-label="Logement région de Cortina, en euros"></label>
+              <label class="dolomites-budget-line">Val Gardena<input type="number" min="0" step="10" value="240" data-budget-group="lodgings" aria-label="Logement Val Gardena, en euros"></label>
+              <label class="dolomites-budget-line">Vérone<input type="number" min="0" step="10" value="150" data-budget-group="lodgings" aria-label="Logement Vérone, en euros"></label>
+              <label class="dolomites-budget-line">Milan<input type="number" min="0" step="10" value="90" data-budget-group="lodgings" aria-label="Logement Milan, en euros"></label>
             </div>
-            <p>Modifiez les montants pour recalculer le budget en direct. Les postes et leurs détails sont arrondis séparément à la dizaine d’euros.</p>
+          </details>
+          <details class="dolomites-budget-toggle">
+            <summary>
+              <span class="dolomites-budget-toggle-summary">
+                <span>Transports</span>
+                <span class="dolomites-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="dolomites-budget-toggle-total">Total : <output id="transport-total">—</output></span>
+            </summary>
+            <div class="dolomites-budget-toggle-content">
+              <label class="dolomites-budget-line">Aller-retour depuis Paris<input type="number" min="0" step="10" value="160" data-budget-group="transport" aria-label="Aller-retour depuis Paris, en euros"></label>
+              <label class="dolomites-budget-line">Location de voiture<input type="number" min="0" step="10" value="80" data-budget-group="transport" aria-label="Location de voiture, en euros"></label>
+              <label class="dolomites-budget-line">Essence, péages et parkings<input type="number" min="0" step="10" value="50" data-budget-group="transport" aria-label="Essence, péages et parkings, en euros"></label>
+              <label class="dolomites-budget-line">Venise et divers<input type="number" min="0" step="10" value="60" data-budget-group="transport" aria-label="Transports Venise et divers, en euros"></label>
+            </div>
+          </details>
+          <div class="dolomites-budget-other">
+            <label class="dolomites-budget-line">Activités<input type="number" min="0" step="10" value="90" aria-label="Activités, en euros"></label>
+            <label class="dolomites-budget-line">Nourriture (repas et refuges)<input type="number" min="0" step="10" value="400" aria-label="Nourriture, en euros"></label>
           </div>
-          <div class="trip-data-table-wrap">
-            <table class="trip-data-table">
-              <thead>
-                <tr><th>Catégorie</th><th>Montant (€)</th><th>Détail</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">🏨 Hébergement</th>
-                  <td><input class="budget-amount" type="number" min="0" step="10" value="770" aria-label="Montant hébergement en euros" required></td>
-                  <td>Cortina 290 €, Ortisei 240 €, Vérone 150 €, Milan 90 €</td>
-                </tr>
-                <tr>
-                  <th scope="row">🍝 Nourriture</th>
-                  <td><input class="budget-amount" type="number" min="0" step="10" value="400" aria-label="Montant nourriture en euros" required></td>
-                  <td>Repas et refuges</td>
-                </tr>
-                <tr>
-                  <th scope="row">🚗 Transports</th>
-                  <td><input class="budget-amount" type="number" min="0" step="10" value="350" aria-label="Montant transports en euros" required></td>
-                  <td>Aller-retour Paris 160 €, voiture 80 €, essence, péages et parkings 50 €, Venise et divers 60 €</td>
-                </tr>
-                <tr>
-                  <th scope="row">🎟️ Activités</th>
-                  <td><input class="budget-amount" type="number" min="0" step="10" value="90" aria-label="Montant activités en euros" required></td>
-                  <td>Téléphérique Seceda 30 €, opéra à Venise 10 €, divers 40 €</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="dolomites-budget-total" aria-live="polite">
+            <strong>Total global</strong>
+            <output id="global-total">—</output>
           </div>
         </div>
       </section>
@@ -468,28 +442,46 @@
   </footer>
 
   <script>
-    (() => {
-      const amounts = document.querySelectorAll('.budget-amount');
-      const total = document.querySelector('#budget-total');
-      const currency = new Intl.NumberFormat('fr-FR', {
-        style: 'currency',
-        currency: 'EUR',
-        maximumFractionDigits: 0
+    const budgetInputs = document.querySelectorAll('.dolomites-budget input');
+    const groupedBudgetOutputs = {
+      lodgings: document.getElementById('lodgings-total'),
+      transport: document.getElementById('transport-total')
+    };
+    const euroFormatter = new Intl.NumberFormat('fr-FR', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    });
+
+    function updateBudgetTotals() {
+      const groupedTotals = { lodgings: 0, transport: 0 };
+      const total = [...budgetInputs].reduce((sum, input) => {
+        const amount = input.value === '' ? 0 : Number(input.value);
+        if (!Number.isFinite(amount)) return sum;
+        const group = input.dataset.budgetGroup;
+        if (group in groupedTotals) groupedTotals[group] += amount;
+        return sum + amount;
+      }, 0);
+      Object.entries(groupedBudgetOutputs).forEach(([group, output]) => {
+        output.textContent = euroFormatter.format(groupedTotals[group]);
       });
+      document.getElementById('global-total').textContent = euroFormatter.format(total);
+      document.getElementById('sidebar-total').textContent = euroFormatter.format(total);
+    }
 
-      const updateBudgetTotal = () => {
-        if ([...amounts].some(input => !input.value || !input.validity.valid)) {
-          total.textContent = 'Vérifiez les montants';
-          return;
-        }
+    budgetInputs.forEach(input => input.addEventListener('input', updateBudgetTotals));
+    updateBudgetTotals();
 
-        const sum = [...amounts].reduce((value, input) => value + input.valueAsNumber, 0);
-        total.textContent = currency.format(sum);
-      };
-
-      amounts.forEach(input => input.addEventListener('input', updateBudgetTotal));
-      updateBudgetTotal();
-    })();
+    const dolomitesMapFrame = document.querySelector('.dolomites-map-frame');
+    function resizeDolomitesMapFrame() {
+      const mapContent = dolomitesMapFrame.contentDocument?.querySelector('main');
+      if (!mapContent) return;
+      dolomitesMapFrame.style.height = `${mapContent.scrollHeight + 2}px`;
+    }
+    dolomitesMapFrame.addEventListener('load', resizeDolomitesMapFrame);
+    window.addEventListener('resize', resizeDolomitesMapFrame);
+    resizeDolomitesMapFrame();
   </script>
   <script>
     document.querySelectorAll('.nav-region').forEach(region => {
