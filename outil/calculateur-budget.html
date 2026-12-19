@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculateur de budget — Itinéraires de voyages</title>
+  <title>Planificateur &amp; Calculateur de budget — Itinéraires de voyages</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,18 +21,12 @@
       font-size: clamp(2rem, 4vw, 2.8rem);
       line-height: 1.15;
     }
-    .budget-kicker {
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
     .budget-note {
       color: var(--text-muted);
       font-size: 0.92rem;
     }
     .budget-page input,
+    .budget-page select,
     .budget-page button {
       min-width: 0;
       padding: 8px 10px;
@@ -47,13 +41,18 @@
       font-weight: 600;
     }
     .budget-page button:hover { border-color: var(--primary); }
+    .budget-page button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .budget-page button:disabled:hover { border-color: var(--border-color); }
     .budget-page input[type="number"] {
       width: 120px;
       text-align: right;
     }
     .budget-settings {
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
       gap: 12px 18px;
       margin: 0 0 18px;
       padding: 16px;
@@ -61,14 +60,113 @@
       border-radius: 10px;
       background: var(--bg-card);
     }
-    .budget-settings label {
+    .budget-page .budget-settings input[type="number"] { width: 100%; text-align: left; }
+    .scenario-group {
+      margin: 0 0 18px;
+      padding-left: 14px;
+      border-left: 3px solid var(--primary);
+    }
+    .budget-shared-note {
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+    .budget-shared-note[hidden] { display: none; }
+    .budget-settings label,
+    .scenario-fields label {
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 6px;
       font-weight: 600;
     }
-    .budget-settings input { width: 100%; }
-    .budget-settings input[type="number"] { width: 100%; text-align: left; }
+    .budget-settings input,
+    .scenario-fields input { width: 100%; }
+    .budget-scenarios {
+      display: grid;
+      gap: 12px;
+      margin: 0 0 14px;
+      padding: 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .budget-scenarios .budget-note { margin: 0; }
+    .scenario-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .scenario-head h2,
+    .budget-compare h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .budget-page .scenario-tab[aria-pressed="true"],
+    .budget-compare .is-active button {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--bg-card);
+    }
+    .scenario-fields {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px 18px;
+    }
+    .budget-page .scenario-delete {
+      justify-self: start;
+      padding: 5px 8px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .budget-compare {
+      display: grid;
+      gap: 12px;
+      margin: 0 0 14px;
+      padding: 16px 20px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .budget-compare[hidden] { display: none; }
+    .budget-compare .budget-note { margin: 0; }
+    .budget-compare-scroll { overflow-x: auto; }
+    .budget-compare table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .budget-compare th,
+    .budget-compare td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .budget-compare th[scope="row"] { text-align: left; font-weight: 500; }
+    .budget-compare thead th:first-child { text-align: left; }
+    .budget-compare .compare-group th {
+      padding-top: 18px;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+    }
+    .budget-compare td.compare-text {
+      min-width: 160px;
+      text-align: left;
+      white-space: normal;
+    }
+    .budget-compare thead button { padding: 4px 10px; }
+    .budget-compare .compare-total th,
+    .budget-compare .compare-total td { font-weight: 700; }
+    .budget-compare .is-cheapest { background: var(--bg-accent); }
+    .budget-compare .compare-gap td { color: var(--text-muted); font-size: 0.88rem; }
     .budget-layout {
       display: grid;
       grid-template-columns: 280px minmax(0, 1fr);
@@ -96,6 +194,7 @@
       margin-top: 4px;
       font-family: var(--font-serif);
       font-size: 1.8rem;
+      font-weight: 700;
     }
     .budget-section {
       margin: 0 0 14px;
@@ -153,10 +252,32 @@
     }
     .budget-row-link a { white-space: nowrap; font-size: 0.85rem; }
     .budget-row-link a[hidden] { display: none; }
+    .budget-row.has-nights { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto auto; }
+    .row-nights-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .budget-page input.row-nights { width: 64px; }
+    .budget-total-scenario {
+      display: grid;
+      gap: 6px;
+      margin-top: 14px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .budget-total-scenario[hidden] { display: none; }
+    .budget-total-scenario select {
+      width: 100%;
+      cursor: pointer;
+    }
     .budget-other {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 18px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
       margin: 0 0 14px;
       padding: 12px 20px;
       border: 1px solid var(--border-color);
@@ -170,6 +291,10 @@
       gap: 10px;
       padding: 8px 0;
       font-weight: 600;
+    }
+    .budget-food .budget-note {
+      margin: 0 0 8px;
+      text-align: right;
     }
     .budget-share {
       display: grid;
@@ -185,11 +310,12 @@
       .budget-sidebar { position: static; }
     }
     @media (max-width: 720px) {
-      .budget-settings,
-      .budget-other { grid-template-columns: 1fr; }
+      .budget-settings { grid-template-columns: 1fr; }
+      .scenario-group { padding-left: 10px; }
       .budget-section { padding: 4px 14px; }
       .budget-row,
       .budget-row.has-link { grid-template-columns: minmax(0, 1fr) auto; }
+      .budget-row.has-nights { grid-template-columns: minmax(0, 1fr) auto auto; }
       .budget-row-link { grid-column: 1 / -1; grid-row: 2; }
       .budget-row .remove-row { grid-column: 1 / -1; justify-self: start; }
     }
@@ -242,17 +368,17 @@
 
   <main class="container budget-page">
     <header class="budget-intro">
-      <span class="budget-kicker">Outil voyage</span>
-      <h1>Calculateur de budget</h1>
-      <p class="budget-note">Planifie le budget d’un voyage : ajoute tes transports, logements et activités, puis partage le lien pour retrouver exactement les mêmes valeurs.</p>
+      <h1>Planificateur &amp; Calculateur de budget</h1>
+      <p class="budget-note">Planifie le budget d’un voyage : ajoute tes transports, logements et activités, crée plusieurs scénarios pour les comparer, puis partage le lien pour retrouver exactement les mêmes valeurs.</p>
     </header>
 
     <div class="budget-layout">
       <aside class="budget-sidebar" aria-label="Totaux et partage">
-        <section class="budget-total-card" aria-live="polite"><span>Total global</span><output id="global-total">—</output></section>
-        <section class="budget-total-card" aria-live="polite"><span>Total / personne</span><output id="person-total">—</output></section>
+        <section class="budget-total-card">
+          <span>Total / personne</span><output id="person-total" aria-live="polite">—</output>
+          <label class="budget-total-scenario" for="sidebar-scenario" hidden>Scénario affiché<select id="sidebar-scenario"></select></label>
+        </section>
         <section class="budget-share" aria-label="Partage">
-          <p class="budget-note">Le lien de la page enregistre toutes les valeurs saisies : envoie-le pour que quelqu’un retrouve exactement le même budget.</p>
           <button id="copy-link" type="button">Copier le lien de partage</button>
           <button id="reset-budget" type="button">Tout effacer</button>
           <span id="copy-status" class="budget-note" aria-live="polite"></span>
@@ -263,6 +389,21 @@
         <section class="budget-settings" aria-label="Voyage">
           <label for="trip-name">Nom du voyage<input id="trip-name" type="text" placeholder="Ex. Road trip en Irlande"></label>
           <label for="traveller-count">Nombre de personnes<input id="traveller-count" type="number" min="1" step="1" value="1"></label>
+          <label for="day-count">Nombre de jours<input id="day-count" type="number" min="1" step="1" placeholder="Ex. 7"></label>
+        </section>
+
+        <div class="scenario-group">
+        <section class="budget-scenarios" aria-label="Scénarios">
+          <div class="scenario-head">
+            <h2>Scénarios</h2>
+            <button id="add-scenario" type="button">+ Nouveau scénario</button>
+          </div>
+          <p class="budget-note">Les transports et les logements changent d’un scénario à l’autre. Un nouveau scénario part d’une copie de celui affiché : modifie ce qui diffère, puis compare les totaux en bas de page.</p>
+          <div id="scenario-tabs" class="scenario-tabs" aria-label="Choisir un scénario"></div>
+          <div class="scenario-fields">
+            <label for="scenario-name">Nom du scénario<input id="scenario-name" type="text" placeholder="Ex. Camping"></label>
+          </div>
+          <button id="delete-scenario" type="button" class="scenario-delete">Supprimer ce scénario</button>
         </section>
 
         <details class="budget-section" data-group="transport">
@@ -273,10 +414,13 @@
 
         <details class="budget-section" data-group="lodgings">
           <summary><h2>Logements</h2><span class="budget-section-total">Total : <output>—</output></span></summary>
-          <p class="budget-note budget-section-note">Indique le total par nuit (pour tout le groupe), avec une ligne par nuit.</p>
+          <p class="budget-note budget-section-note">Une ligne par logement : le prix total du séjour (pour tout le groupe) et, pour info, le nombre de nuits.</p>
           <div class="budget-rows"></div>
           <div class="budget-section-actions"><button type="button" class="add-row">Ajouter une ligne</button></div>
         </details>
+        </div>
+
+        <p id="shared-note" class="budget-note budget-shared-note" hidden>Commun à tous les scénarios</p>
 
         <details class="budget-section" data-group="activities">
           <summary><h2>Activités</h2><span class="budget-section-total">Total : <output>—</output></span></summary>
@@ -285,8 +429,17 @@
         </details>
 
         <section class="budget-other" aria-label="Autres dépenses">
-          <label class="budget-line" for="food-cost">Nourriture<input id="food-cost" type="number" min="0" step="1" placeholder="0"></label>
+          <div class="budget-food">
+            <label class="budget-line" for="food-cost">Nourriture (€ par jour et par personne)<input id="food-cost" type="number" min="0" step="1" placeholder="0"></label>
+            <p id="food-total" class="budget-note" aria-live="polite"></p>
+          </div>
           <label class="budget-line" for="other-cost">Autre<input id="other-cost" type="number" min="0" step="1" placeholder="0"></label>
+        </section>
+
+        <section id="scenario-compare" class="budget-compare" aria-label="Comparaison des scénarios" hidden>
+          <h2>Comparer les scénarios</h2>
+          <p class="budget-note">Les étapes (logements) de chaque scénario, puis le coût par personne. Clique sur le nom d’un scénario pour l’afficher et le modifier.</p>
+          <div class="budget-compare-scroll"><table id="compare-table"></table></div>
         </section>
 
       </div>
@@ -300,7 +453,7 @@
       <nav class="footer-tools" aria-label="Outils">
         <strong>Outils</strong>
         <a href="./calculateur-poids-sac.html">Calculateur poids du sac</a>
-        <a href="./calculateur-budget.html" aria-current="page">Calculateur de budget</a>
+        <a href="./calculateur-budget.html" aria-current="page">Planificateur &amp; Calculateur de budget</a>
       </nav>
       <nav class="footer-tools" aria-label="Listes de voyages">
         <strong>Listes de voyages</strong>
@@ -315,23 +468,44 @@
     const groups = ['transport', 'lodgings', 'activities'];
     const placeholders = {
       transport: 'Ex. Train Paris-Cherbourg',
-      lodgings: 'Ex. Dublin (1er soir)',
+      lodgings: 'Ex. Auberge à Dublin',
       activities: 'Ex. Visite guidée'
     };
     const linkGroups = ['transport', 'lodgings'];
-    const tripName = document.getElementById('trip-name');
-    const travellerCount = document.getElementById('traveller-count');
-    const foodCost = document.getElementById('food-cost');
-    const otherCost = document.getElementById('other-cost');
-    const copyStatus = document.getElementById('copy-status');
-    const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    // Seuls les transports et les logements changent d'un scénario à l'autre.
+    const scenarioGroups = ['transport', 'lodgings'];
+    const maxScenarios = 6;
+    const byId = id => document.getElementById(id);
+    const tripName = byId('trip-name');
+    const scenarioName = byId('scenario-name');
+    const travellerCount = byId('traveller-count');
+    const dayCount = byId('day-count');
+    const foodCost = byId('food-cost');
+    const foodTotal = byId('food-total');
+    const otherCost = byId('other-cost');
+    const copyStatus = byId('copy-status');
+    const scenarioTabs = byId('scenario-tabs');
+    const sidebarScenario = byId('sidebar-scenario');
+    const addScenarioButton = byId('add-scenario');
+    const deleteScenarioButton = byId('delete-scenario');
+    const compareSection = byId('scenario-compare');
+    const compareTable = byId('compare-table');
+    const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0 });
     const sectionFor = group => document.querySelector(`.budget-section[data-group="${group}"]`);
-    const amountOf = input => {
-      const value = input.value === '' ? 0 : Number(input.value);
-      return Number.isFinite(value) ? value : 0;
+    const num = value => {
+      const number = value === '' || value == null ? 0 : Number(value);
+      return Number.isFinite(number) ? number : 0;
     };
+    // Le budget se compte en euros entiers.
+    const euros = value => Math.round(num(value));
+    const scenarioLabel = (scenario, index) => scenario.t.trim() || `Scénario ${index + 1}`;
 
-    function addRow(group, label = '', amount = '', link = '') {
+    let scenarios = [];
+    let active = 0;
+
+    function addRow(group, values = []) {
+      const [label = '', amount = '', link = '', nights = ''] = values;
+      const isLodging = group === 'lodgings';
       const row = document.createElement('div');
       row.className = 'budget-row';
       const labelInput = document.createElement('input');
@@ -343,11 +517,11 @@
       const amountInput = document.createElement('input');
       amountInput.type = 'number';
       amountInput.min = '0';
-      amountInput.step = '0.01';
-      amountInput.placeholder = '0 €';
+      amountInput.step = '1';
+      amountInput.placeholder = isLodging ? 'Prix total' : '0 €';
       amountInput.className = 'row-amount';
       amountInput.value = amount;
-      amountInput.setAttribute('aria-label', 'Montant en euros');
+      amountInput.setAttribute('aria-label', isLodging ? 'Prix total du logement en euros, pour tout le groupe' : 'Montant en euros');
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'remove-row';
@@ -356,6 +530,7 @@
         row.remove();
         update();
       });
+      const cells = [labelInput];
       if (linkGroups.includes(group)) {
         row.classList.add('has-link');
         const linkCell = document.createElement('div');
@@ -380,26 +555,182 @@
         linkInput.addEventListener('input', syncLink);
         syncLink();
         linkCell.append(linkInput, open);
-        row.append(labelInput, linkCell, amountInput, remove);
-      } else {
-        row.append(labelInput, amountInput, remove);
+        cells.push(linkCell);
       }
+      cells.push(amountInput);
+      if (isLodging) {
+        row.classList.add('has-nights');
+        const nightsWrap = document.createElement('label');
+        nightsWrap.className = 'row-nights-wrap';
+        const nightsInput = document.createElement('input');
+        nightsInput.type = 'number';
+        nightsInput.min = '0';
+        nightsInput.step = '1';
+        nightsInput.placeholder = '1';
+        nightsInput.className = 'row-nights';
+        nightsInput.value = nights === '' ? '1' : nights;
+        nightsInput.setAttribute('aria-label', 'Nombre de nuits');
+        nightsWrap.append(nightsInput, 'nuits');
+        cells.push(nightsWrap);
+      }
+      cells.push(remove);
+      row.append(...cells);
       sectionFor(group).querySelector('.budget-rows').append(row);
       return labelInput;
     }
 
-    function readState() {
-      const state = { n: tripName.value, p: travellerCount.value, f: foodCost.value, o: otherCost.value };
-      groups.forEach(group => {
-        state[group] = [...sectionFor(group).querySelectorAll('.budget-row')]
-          .map(row => {
-            const values = [row.querySelector('.row-label').value, row.querySelector('.row-amount').value];
-            const link = row.querySelector('.row-link')?.value ?? '';
-            return link ? [...values, link] : values;
-          })
-          .filter(values => values.some(value => value !== ''));
+    function readRows(group) {
+      return [...sectionFor(group).querySelectorAll('.budget-row')]
+        .map(row => {
+          const values = [row.querySelector('.row-label').value, row.querySelector('.row-amount').value];
+          const link = row.querySelector('.row-link')?.value ?? '';
+          const nights = row.querySelector('.row-nights');
+          if (nights) return [...values, link, nights.value];
+          return link ? [...values, link] : values;
+        })
+        .filter(values => values.slice(0, 3).some(value => value !== ''));
+    }
+
+    function renderRows(group, rows) {
+      sectionFor(group).querySelector('.budget-rows').replaceChildren();
+      if (rows.length) rows.forEach(values => addRow(group, values));
+      else addRow(group);
+    }
+
+    // Valeurs communes à tous les scénarios.
+    function readShared() {
+      return { p: travellerCount.value, d: dayCount.value, fd: foodCost.value, o: otherCost.value, activities: readRows('activities') };
+    }
+
+    // Lit le scénario affiché à l'écran (nom, transports, logements).
+    function readScenario() {
+      const scenario = { t: scenarioName.value };
+      scenarioGroups.forEach(group => { scenario[group] = readRows(group); });
+      return scenario;
+    }
+
+    function renderScenario(scenario) {
+      scenarioName.value = scenario.t;
+      scenarioGroups.forEach(group => renderRows(group, scenario[group]));
+    }
+
+    function totalsOf(scenario, shared) {
+      const sum = (rows, amountOfRow) => rows.reduce((acc, row) => acc + amountOfRow(row), 0);
+      const transport = sum(scenario.transport, row => euros(row[1]));
+      // Le montant d'un logement est son coût total : les nuits sont indicatives.
+      const lodgings = sum(scenario.lodgings, row => euros(row[1]));
+      const activities = sum(shared.activities, row => euros(row[1]));
+      const travellers = Math.max(1, Math.floor(num(shared.p)) || 1);
+      const days = Math.max(0, Math.floor(num(shared.d)));
+      const perDay = euros(shared.fd);
+      const food = perDay * days * travellers;
+      const other = euros(shared.o);
+      const total = transport + lodgings + activities + food + other;
+      return { transport, lodgings, activities, food, other, total, perPerson: total / travellers, travellers, days, perDay };
+    }
+
+    function renderTabs() {
+      scenarioTabs.replaceChildren(...scenarios.map((scenario, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'scenario-tab';
+        button.textContent = scenarioLabel(scenario, index);
+        button.setAttribute('aria-pressed', String(index === active));
+        button.addEventListener('click', () => switchTo(index));
+        return button;
+      }));
+      // Choix du scénario dans la colonne de gauche.
+      sidebarScenario.replaceChildren(...scenarios.map((scenario, index) => new Option(scenarioLabel(scenario, index), String(index), false, index === active)));
+      sidebarScenario.closest('label').hidden = scenarios.length < 2;
+      addScenarioButton.disabled = scenarios.length >= maxScenarios;
+      addScenarioButton.title = addScenarioButton.disabled ? `${maxScenarios} scénarios au maximum` : '';
+      deleteScenarioButton.hidden = scenarios.length < 2;
+    }
+
+    function cell(tag, text, className) {
+      const element = document.createElement(tag);
+      if (text !== undefined) element.textContent = text;
+      if (className) element.className = className;
+      return element;
+    }
+
+    function renderComparison() {
+      compareSection.hidden = scenarios.length < 2;
+      if (compareSection.hidden) {
+        compareTable.replaceChildren();
+        return;
+      }
+      const shared = readShared();
+      const totals = scenarios.map(scenario => totalsOf(scenario, shared));
+      const cheapest = Math.min(...totals.map(t => t.perPerson));
+      const highlight = totals.some(t => t.perPerson !== cheapest);
+      const columnClass = (index, extra = '') => [
+        extra,
+        index === active ? 'is-active' : '',
+        highlight && totals[index].perPerson === cheapest ? 'is-cheapest' : ''
+      ].filter(Boolean).join(' ');
+
+      const head = document.createElement('thead');
+      const headRow = head.insertRow();
+      headRow.append(cell('th', ''));
+      scenarios.forEach((scenario, index) => {
+        const th = cell('th', undefined, columnClass(index));
+        th.scope = 'col';
+        const button = cell('button', scenarioLabel(scenario, index));
+        button.type = 'button';
+        button.addEventListener('click', () => switchTo(index));
+        th.append(button);
+        headRow.append(th);
       });
-      return state;
+
+      const groupRow = (body, label) => {
+        const th = cell('th', label);
+        th.scope = 'colgroup';
+        th.colSpan = scenarios.length + 1;
+        body.insertRow().append(th);
+        body.rows[body.rows.length - 1].className = 'compare-group';
+      };
+      const line = (body, label, values, rowClass, cellClass) => {
+        const row = body.insertRow();
+        if (rowClass) row.className = rowClass;
+        const th = cell('th', label);
+        th.scope = 'row';
+        row.append(th, ...values.map((value, index) => cell('td', value, columnClass(index, cellClass))));
+      };
+
+      // 1. Les étapes : les logements de chaque scénario, dans l'ordre.
+      const stages = document.createElement('tbody');
+      groupRow(stages, 'Étapes');
+      const nightsLabel = nights => `${nights} nuit${nights > 1 ? 's' : ''}`;
+      const stageCount = Math.max(...scenarios.map(scenario => scenario.lodgings.length));
+      for (let i = 0; i < stageCount; i += 1) {
+        line(stages, `Étape ${i + 1}`, scenarios.map(scenario => {
+          const lodging = scenario.lodgings[i];
+          if (!lodging) return '—';
+          const name = lodging[0].trim() || 'Logement sans nom';
+          const nights = Math.floor(num(lodging[3]));
+          return nights > 0 ? `${name} · ${nightsLabel(nights)}` : name;
+        }), '', 'compare-text');
+      }
+      if (!stageCount) line(stages, 'Étapes', scenarios.map(() => '—'), '', 'compare-text');
+      line(stages, 'Nuits au total', scenarios.map(scenario => {
+        const nights = scenario.lodgings.reduce((acc, lodging) => acc + Math.max(0, Math.floor(num(lodging[3]))), 0);
+        return nights ? nightsLabel(nights) : '—';
+      }));
+
+      // 2. Le coût par personne.
+      const costs = document.createElement('tbody');
+      groupRow(costs, 'Coût par personne');
+      line(costs, 'Transport / personne', totals.map(t => euro.format(t.transport / t.travellers)));
+      line(costs, 'Logement / personne', totals.map(t => euro.format(t.lodgings / t.travellers)));
+      line(costs, 'Total / personne', totals.map(t => euro.format(t.perPerson)), 'compare-total');
+      if (highlight) {
+        line(costs, 'Écart', totals.map(t => {
+          const gap = t.perPerson - cheapest;
+          return gap === 0 ? 'Le moins cher' : `+ ${euro.format(gap)}`;
+        }), 'compare-gap');
+      }
+      compareTable.replaceChildren(head, stages, costs);
     }
 
     const toBase64Url = text => {
@@ -414,23 +745,59 @@
     };
 
     function writeUrl() {
-      const encoded = toBase64Url(JSON.stringify(readState()));
-      history.replaceState(null, '', `${location.pathname}${location.search}#b=${encoded}`);
+      const state = { n: tripName.value, ...readShared(), a: active, s: scenarios };
+      history.replaceState(null, '', `${location.pathname}${location.search}#b=${toBase64Url(JSON.stringify(state))}`);
     }
 
     function update() {
-      let total = 0;
+      scenarios[active] = readScenario();
+      const t = totalsOf(scenarios[active], readShared());
       groups.forEach(group => {
-        const section = sectionFor(group);
-        const sum = [...section.querySelectorAll('.row-amount')].reduce((acc, input) => acc + amountOf(input), 0);
-        section.querySelector('.budget-section-total output').textContent = euro.format(sum);
-        total += sum;
+        sectionFor(group).querySelector('.budget-section-total output').textContent = euro.format(t[group]);
       });
-      total += amountOf(foodCost) + amountOf(otherCost);
-      const travellers = Math.max(1, Math.floor(amountOf(travellerCount)) || 1);
-      document.getElementById('global-total').textContent = euro.format(total);
-      document.getElementById('person-total').textContent = euro.format(total / travellers);
+      if (t.perDay && !t.days) {
+        foodTotal.textContent = 'Indique le nombre de jours pour compter la nourriture.';
+      } else if (t.perDay) {
+        foodTotal.textContent = `${euro.format(t.perDay)} × ${t.days} jour${t.days > 1 ? 's' : ''} × ${t.travellers} pers. = ${euro.format(t.food)}`;
+      } else {
+        foodTotal.textContent = '';
+      }
+      byId('person-total').textContent = euro.format(t.perPerson);
+      byId('shared-note').hidden = scenarios.length < 2;
+      renderTabs();
+      renderComparison();
       writeUrl();
+    }
+
+    function switchTo(index) {
+      scenarios[active] = readScenario();
+      active = index;
+      renderScenario(scenarios[active]);
+      update();
+    }
+
+    function nextScenarioName() {
+      let number = scenarios.length + 1;
+      while (scenarios.some(scenario => scenario.t === `Scénario ${number}`)) number += 1;
+      return `Scénario ${number}`;
+    }
+
+    const text = value => (typeof value === 'string' ? value.slice(0, 500) : '');
+
+    function normalizeRows(group, raw) {
+      const rows = Array.isArray(raw) ? raw.slice(0, 100) : [];
+      return rows.filter(Array.isArray).map(row => {
+        const values = [text(row[0]), text(row[1])];
+        // Anciens liens : une ligne par nuit, donc une nuit par ligne.
+        if (group === 'lodgings') return [...values, text(row[2]), text(row[3]) || '1'];
+        return text(row[2]) ? [...values, text(row[2])] : values;
+      });
+    }
+
+    function normalizeScenario(raw, index) {
+      const scenario = { t: text(raw?.t) || `Scénario ${index + 1}` };
+      scenarioGroups.forEach(group => { scenario[group] = normalizeRows(group, raw?.[group]); });
+      return scenario;
     }
 
     function loadState() {
@@ -443,17 +810,24 @@
           state = null;
         }
       }
-      const text = value => (typeof value === 'string' ? value.slice(0, 500) : '');
       tripName.value = text(state?.n);
       travellerCount.value = text(state?.p) || '1';
-      foodCost.value = text(state?.f);
+      dayCount.value = text(state?.d);
+      foodCost.value = text(state?.fd);
       otherCost.value = text(state?.o);
-      groups.forEach(group => {
-        sectionFor(group).querySelector('.budget-rows').replaceChildren();
-        const rows = Array.isArray(state?.[group]) ? state[group].slice(0, 100) : [];
-        if (rows.length) rows.forEach(row => Array.isArray(row) && addRow(group, text(row[0]), text(row[1]), text(row[2])));
-        else addRow(group);
-      });
+      // Anciens liens : « f » était le total de la nourriture pour tout le voyage.
+      if (state && state.fd === undefined && Number(state.f) > 0) {
+        const people = Math.max(1, Math.floor(Number(travellerCount.value)) || 1);
+        dayCount.value = '1';
+        foodCost.value = String(Math.round(Number(state.f) / people));
+      }
+      renderRows('activities', normalizeRows('activities', state?.activities));
+      // Anciens liens : un seul budget, sans liste de scénarios.
+      const list = Array.isArray(state?.s) ? state.s.slice(0, maxScenarios) : [state];
+      scenarios = list.map(normalizeScenario);
+      if (!scenarios.length) scenarios = [normalizeScenario(null, 0)];
+      active = Math.min(Math.max(0, Math.floor(Number(state?.a)) || 0), scenarios.length - 1);
+      renderScenario(scenarios[active]);
       update();
     }
 
@@ -463,8 +837,44 @@
         update();
       });
     });
-    document.querySelector('.budget-page').addEventListener('input', update);
-    document.getElementById('copy-link').addEventListener('click', async () => {
+    addScenarioButton.addEventListener('click', () => {
+      if (scenarios.length >= maxScenarios) return;
+      scenarios[active] = readScenario();
+      const copy = JSON.parse(JSON.stringify(scenarios[active]));
+      copy.t = nextScenarioName();
+      scenarios.push(copy);
+      active = scenarios.length - 1;
+      renderScenario(copy);
+      update();
+      scenarioName.focus();
+      scenarioName.select();
+    });
+    deleteScenarioButton.addEventListener('click', () => {
+      if (scenarios.length < 2) return;
+      if (!confirm(`Supprimer le scénario « ${scenarioLabel(scenarios[active], active)} » ?`)) return;
+      scenarios.splice(active, 1);
+      active = Math.min(active, scenarios.length - 1);
+      renderScenario(scenarios[active]);
+      update();
+    });
+    document.querySelector('.budget-page').addEventListener('input', event => {
+      if (event.target !== sidebarScenario) update();
+    });
+    sidebarScenario.addEventListener('change', () => switchTo(Number(sidebarScenario.value)));
+    // Montants en euros entiers : pas de virgule, de point ni d'exposant.
+    document.querySelector('.budget-page').addEventListener('keydown', event => {
+      if (event.target.matches('input[type="number"]') && [',', '.', 'e', 'E', '-', '+'].includes(event.key)) event.preventDefault();
+    });
+    document.querySelector('.budget-page').addEventListener('change', event => {
+      const input = event.target;
+      if (!input.matches('input[type="number"]') || input.value === '') return;
+      const rounded = String(Math.max(0, Math.round(Number(input.value))));
+      if (input.value !== rounded) {
+        input.value = rounded;
+        update();
+      }
+    });
+    byId('copy-link').addEventListener('click', async () => {
       writeUrl();
       try {
         await navigator.clipboard.writeText(location.href);
@@ -473,7 +883,8 @@
         copyStatus.textContent = 'Copie impossible : copie l’adresse de la page.';
       }
     });
-    document.getElementById('reset-budget').addEventListener('click', () => {
+    byId('reset-budget').addEventListener('click', () => {
+      if (scenarios.length > 1 && !confirm('Effacer tous les scénarios ?')) return;
       history.replaceState(null, '', `${location.pathname}${location.search}`);
       copyStatus.textContent = '';
       loadState();
