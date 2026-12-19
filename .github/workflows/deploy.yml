@@ -21,6 +21,8 @@ jobs:
 
   deploy:
     needs: check
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -52,3 +54,30 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # Une fois en ligne : l'accueil et quelques pages doivent répondre,
+  # et les fichiers internes ne doivent pas être publiés.
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier le site en ligne
+        env:
+          SITE: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          SITE="${SITE%/}/"
+          expect() {
+            for attempt in 1 2 3 4 5 6 7 8 9 10; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$2" || true)
+              if [ "$code" = "$1" ]; then echo "OK  $code  $SITE$2"; return 0; fi
+              sleep 15
+            done
+            echo "::error::$SITE$2 répond $code au lieu de $1"
+            return 1
+          }
+          expect 200 ""
+          expect 200 "style.css"
+          expect 200 "travel/Europe/ecosse.html"
+          expect 200 "outil/liste-gr.html"
+          expect 404 "CLAUDE.md"
+          expect 404 "package.json"

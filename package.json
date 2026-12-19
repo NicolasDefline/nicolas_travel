@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "prepare": "husky",
-    "check": "htmlhint \"**/*.html\" && node scripts/check-links.js"
+    "check": "htmlhint \"**/*.html\" && node scripts/check-links.js && node scripts/check-files.js"
   },
   "repository": {
     "type": "git",
