@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<title>Carte des étapes — GR 54</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#faf8f5;--fg:#1f2421;--mut:#5c635e;--card:#fff;--bd:#e5dfd5;--sea:#e4edf0;--land:#fff;--ne:#f1efe9;--coast:#cfd8cf;--halo:#fffffff2;--route:#b85d3b}
+*{box-sizing:border-box}
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.bar:empty{display:none}
+.bar button{font:inherit;font-size:.88rem;padding:5px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}}
+svg{display:block;width:100%;height:auto;max-height:720px;overflow:hidden;background:var(--sea);border-radius:10px}
+.main{fill:var(--land);stroke:var(--coast);stroke-width:1;stroke-linejoin:round}
+.ne{fill:var(--ne);stroke:var(--coast);stroke-width:1;stroke-linejoin:round}
+.sg{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sg.route,.sg.trek{stroke:var(--route);stroke-width:3}
+.sg.bateau{stroke:var(--mut);stroke-width:2.5;stroke-dasharray:7 5}
+.sg.avion{stroke:var(--mut);stroke-width:2.5;stroke-dasharray:1 6}
+.mk{cursor:pointer;outline:none}.mk circle{fill:var(--fg);stroke:var(--halo);stroke-width:2.5;transition:fill .15s}
+.mk:hover circle,.mk:focus-visible circle,.mk.on circle{fill:var(--route)}
+.mk text{fill:#fff;font:700 11px Inter,system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+.mk.cl circle{fill:var(--card);stroke:var(--fg);stroke-width:2}.mk.cl text{fill:var(--fg)}.mk.cl:hover circle,.mk.cl:focus-visible circle{fill:var(--route);stroke:var(--route)}.mk.cl:hover text,.mk.cl:focus-visible text{fill:#fff}
+.lb{fill:var(--fg);font:600 13px Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.ctx{fill:var(--mut);font:600 11px Inter,system-ui,sans-serif;letter-spacing:2px;opacity:.7;text-anchor:middle;pointer-events:none}
+.ctx.it{font-style:italic;letter-spacing:.5px;font-weight:500}
+.town{fill:var(--mut)}.tl{fill:var(--mut);font:11px Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--halo);stroke-width:3px}
+.pk path{fill:var(--fg)}.pk text{font:700 11px Inter,system-ui,sans-serif;fill:var(--fg);text-anchor:middle;paint-order:stroke;stroke:var(--halo);stroke-width:3px}.pk text.alt{font-weight:500;font-size:10.5px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 2px 0;color:var(--mut);font-size:.75rem}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px;width:22px;border-top:3px solid var(--route)}
+.legend i.bateau{border-top:2.5px dashed var(--mut)}.legend i.avion{border-top:3px dotted var(--mut)}
+.legend i.pt{width:12px;height:12px;border:0;border-radius:50%;background:var(--fg)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:.9rem}
+.card b{display:block}
+ol{list-style:none;margin:10px 0 0;padding:0;max-height:560px;overflow:auto}
+li{display:flex;gap:10px;padding:7px 9px;border:1px solid var(--bd);border-radius:10px;margin-bottom:6px;background:var(--card);cursor:pointer;font-size:.86rem}
+li:focus-visible{outline:2px solid var(--route);outline-offset:1px}
+li.on{border-color:var(--route);background:color-mix(in srgb,var(--route) 8%,var(--card))}
+li .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--fg);color:#fff;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center}
+li.on .n{background:var(--route)}
+li small{display:block;color:var(--mut)}
+.src{color:var(--mut);font-size:.75rem;margin:10px 2px 0}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="wrap">
+  <div>
+    <svg id="map" role="img" aria-label="Carte des étapes du GR 54 autour du massif des Ecrins"></svg>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div>
+    <div id="info" class="card" aria-live="polite"></div>
+    <ol id="days"></ol>
+  </div>
+</div>
+<p class="src">Contours : Natural Earth. Positions : komoot. Les étapes sont reliées en ligne droite, à quelques km près.</p>
+<script>
+const C={"q":10000,"main":["France"],"hint":"Cliquez sur un repère ou une étape pour la situer.","views":[{"name":"Ecrins","bbox":[5.95,44.7,6.62,45.12]}],"stops":{"bdo":[6.0307,45.0547,"Le Bourg d'Oisans","r"],"bes":[6.1688,45.0718,"Besse","r"],"ars":[6.3631,45.0308,"Arsine","r"],"vil":[6.3358,45.0426,"Villar d'Arêne","t"],"mon":[6.5099,44.9761,"Le Monetier-les-bains","l"],"val":[6.4879,44.8463,"Vallouise","l"],"pch":[6.3276,44.7653,"Refuge du Pré de la Chaumette","b"],"cha":[6.1959,44.8169,"La Chapelle en Valgaudémar","b"],"clo":[6.2755,44.8292,"Refuge du Clot Xavier Blanc","r"],"sou":[6.1465,44.8447,"Refuge des Souffles","b"],"des":[6.0904,44.8688,"Le Désert en Valjouffrey","l"],"muz":[6.0975,44.953,"Refuge de la Muzelle","r"]},"variants":{"7":{"name":"7 jours","stops":["bdo","bes","ars","val","pch","cha","des","bdo"]},"10":{"name":"10 jours","stops":["bdo","bes","vil","mon","val","pch","clo","sou","des","muz","bdo"]}},"defaultVariant":"7","context":[["Parc national des Ecrins",6.28,44.73,1]],"peaks":[["Barre des Ecrins",6.3594,44.9221,"4 102 m"],["La Meije",6.3081,45.005,"3 983 m"]],"legend":[["","Etape (tracé simplifié, en ligne droite)"],["pt","D : départ · A : arrivée · numéro : nuit"]]};
+const SH={"France":"56000,445500 0,7000 13500,0 0,-461 -42,-28 -174,-215 -146,-94 -91,-16 -234,-2 -78,-25 -53,-84 104,-101 -19,-62 -326,-111 -360,90 -366,141 -351,41 -342,-161 -348,-16 -347,-141 -181,-107 -119,-113 176,-191 163,-99 15,-71 -11,-80 27,-90 120,-148 105,-64 350,-23 263,-135 64,-287 -20,-560 175,-209 328,-202 689,-285 189,-34 493,70 174,-10 173,-51 0,-1821 -85,-75 -72,-203 113,-213 -140,-74 -343,-426 -463,-254",
+"Italy":"69500,452500 0,-7000 -990,0 463,254 343,426 140,74 -113,213 72,203 85,75 0,1821 -173,51 -174,10 -493,-70 -189,34 -689,285 -328,202 -175,209 20,560 -64,287 -263,135 -350,23 -105,64 -120,148 -27,90 11,80 -15,71 -163,99 -176,191 119,113 181,107 347,141 348,16 342,161 351,-41 366,-141 360,-90 326,111 19,62 -104,101 53,84 78,25 234,2 91,16 146,94 174,215 42,28 0,461"};
+const NS="http://www.w3.org/2000/svg",W=900,HMAX=720;
+const el=(p,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e};
+const rings=Object.entries(SH).map(([c,s])=>({c,r:s.split("|").map(r=>{let x=0,y=0;return r.split(" ").map((t,i)=>{const[a,b]=t.split(",").map(Number);x=i?x+a:a;y=i?y+b:b;return[x/C.q,y/C.q]})})}));
+const map=document.getElementById("map"),info=document.getElementById("info"),list=document.getElementById("days"),bar=document.getElementById("bar");
+const embedded=window.parent!==window;
+const params=new URLSearchParams(location.search);
+let view=0,variant=C.variants?(C.variants[params.get("variante")]?params.get("variante"):C.defaultVariant):null,sel=null;
+
+// Jours (road trip) ou étapes (randonnée) de la variante affichée
+function getDays(){
+  if(!C.variants)return C.days.map((d,i)=>({n:i+1,stops:d[0],title:d[1],text:d[2],label:"Jour "+(i+1)}));
+  const seq=C.variants[variant].stops;
+  return seq.slice(1).map((k,i)=>({n:i+1,stops:[seq[i],k],title:C.stops[seq[i]][2]+" → "+C.stops[k][2],text:"",label:"Etape "+(i+1)}));
+}
+function getStops(){
+  if(!C.variants)return Object.keys(C.stops);
+  return [...new Set(C.variants[variant].stops)];
+}
+function getSegs(){
+  if(!C.variants)return C.segs;
+  const seq=C.variants[variant].stops;
+  return seq.slice(1).map((k,i)=>[seq[i],k,"trek"]);
+}
+// Numéro affiché sur chaque repère
+function badge(k,days){
+  if(C.variants){
+    const seq=C.variants[variant].stops,i=seq.indexOf(k);
+    if(i===0)return "D";
+    if(i===seq.length-1)return "A";
+    return String(i);
+  }
+  const d=days.find(d=>d.stops.includes(k)&&(d.stops[d.stops.length-1]===k||d.stops.length===1));
+  return String((d||days.find(d=>d.stops.includes(k))).n);
+}
+const stopDays=(k,days)=>days.filter(d=>d.stops.includes(k));
+function describe(k,days){
+  const s=C.stops[k];
+  info.replaceChildren();
+  el(info,"b",{},s[2]);
+  if(C.variants){
+    const seq=C.variants[variant].stops,i=seq.indexOf(k),last=seq.length-1;
+    const lines=[];
+    if(i===0&&seq[last]===k)lines.push("Départ de l’étape 1 et arrivée de l’étape "+last+".");
+    else if(i===0)lines.push("Départ de l’étape 1.");
+    else if(i===last)lines.push("Arrivée de l’étape "+last+".");
+    else lines.push("Nuit "+i+" : arrivée de l’étape "+i+", départ de l’étape "+(i+1)+".");
+    lines.forEach(t=>el(info,"span",{},t));
+  }else{
+    stopDays(k,days).forEach(d=>{const p=document.createElement("div");p.textContent=d.label+" · "+d.title+(d.text?" — "+d.text:"");info.appendChild(p)});
+  }
+}
+
+function render(){
+  const v=C.views[view],[x0,y0,x1,y1]=v.bbox,K=Math.cos((y0+y1)/2*Math.PI/180),S=Math.min(W/((x1-x0)*K),HMAX/(y1-y0)),VW=Math.round((x1-x0)*K*S),H=Math.round((y1-y0)*S);
+  const P=(lo,la)=>[(lo-x0)*K*S,(y1-la)*S];
+  map.setAttribute("viewBox","0 0 "+VW+" "+H);map.replaceChildren();
+  const days=getDays(),stops=getStops(),segs=getSegs();
+  // contours
+  rings.forEach(({c,r})=>{let d="";r.forEach(ring=>{ring.forEach((p,i)=>{const q=P(p[0],p[1]);d+=(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)});d+="Z"});el(map,"path",{d,class:C.main.includes(c)?"main":"ne","fill-rule":"evenodd"})});
+  (C.context||[]).forEach(t=>{const q=P(t[1],t[2]);const tx=el(map,"text",{x:q[0],y:q[1],class:"ctx"+(t[3]?" it":"")});t[0].split("\n").forEach((line,i)=>el(tx,"tspan",{x:q[0],dy:i?14:0},line))});
+  (C.towns||[]).forEach(t=>{const q=P(t[1],t[2]);el(map,"circle",{cx:q[0],cy:q[1],r:2.5,class:"town"});el(map,"text",{x:q[0]+(t[3]==="l"?-6:6),y:q[1]+4,class:"tl","text-anchor":t[3]==="l"?"end":"start"},t[0])});
+  (C.peaks||[]).forEach(t=>{if(t[4]&&!t[4].includes(view))return;const q=P(t[1],t[2]),g=el(map,"g",{class:"pk"});el(g,"path",{d:"M"+q[0].toFixed(1)+" "+(q[1]-5).toFixed(1)+"l6 10h-12z"});el(g,"text",{x:q[0],y:q[1]+18},t[0]);if(t[3])el(g,"text",{x:q[0],y:q[1]+30,class:"alt"},t[3])});
+  // repères regroupés dans cette vue
+  const cl=v.cluster,inCl=k=>cl&&C.stops[k][4]===cl.group;
+  const pos=k=>inCl(k)?P(cl.lon,cl.lat):P(C.stops[k][0],C.stops[k][1]);
+  segs.forEach(([a,b,type])=>{
+    if(inCl(a)&&inCl(b))return;
+    const p=pos(a),q=pos(b);let d="M"+p[0].toFixed(1)+" "+p[1].toFixed(1);
+    if(type==="avion"){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];d+="Q"+(mx-dy*.18).toFixed(1)+" "+(my+dx*.18).toFixed(1)+" "+q[0].toFixed(1)+" "+q[1].toFixed(1)}
+    else d+="L"+q[0].toFixed(1)+" "+q[1].toFixed(1);
+    el(map,"path",{d,class:"sg "+type});
+  });
+  if(cl){const q=P(cl.lon,cl.lat),g=el(map,"g",{class:"mk cl",tabindex:0,role:"button","aria-label":cl.label+" : afficher le zoom"});
+    el(g,"circle",{cx:q[0],cy:q[1],r:13});el(g,"text",{x:q[0],y:q[1]+4},"+");
+    el(map,"text",{x:q[0]+(cl.side==="l"?-18:18),y:q[1]+4,class:"lb","text-anchor":cl.side==="l"?"end":"start"},cl.label);
+    const go=()=>{view=cl.toView;render()};g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})}
+  stops.forEach(k=>{
+    if(inCl(k))return;
+    const s=C.stops[k],q=P(s[0],s[1]),side=s[3]||"r";
+    if(!days.some(d=>d.stops.includes(k))){// simple point de passage, sans numéro
+      el(map,"circle",{cx:q[0],cy:q[1],r:4,class:"town"});
+      el(map,"text",{x:q[0]+(side==="l"?-8:8),y:q[1]+4,class:"tl","text-anchor":side==="l"?"end":"start"},s[2]);return}
+    const n=badge(k,days);
+    const dx=side==="l"?-14:side==="r"?14:0,dy=side==="t"?-15:side==="b"?24:4,anchor=side==="l"?"end":side==="r"?"start":"middle";
+    el(map,"text",{x:q[0]+dx,y:q[1]+dy,class:"lb","text-anchor":anchor},s[2]);
+    const g=el(map,"g",{class:"mk"+(sel===k?" on":""),tabindex:0,role:"button","aria-label":s[2]+" (repère "+n+")","data-k":k});
+    el(g,"circle",{cx:q[0],cy:q[1],r:10});el(g,"text",{x:q[0],y:q[1]+3.8},n);
+    g.addEventListener("click",()=>select(k));
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(k)}});
+  });
+  // liste des jours ou étapes
+  list.replaceChildren();
+  days.forEach(d=>{const li=document.createElement("li");li.tabIndex=0;li.dataset.stops=d.stops.join(" ");
+    const n=document.createElement("span");n.className="n";n.textContent=d.n;
+    const body=document.createElement("div"),t=document.createElement("strong");t.textContent=d.title;body.append(t);
+    const sm=document.createElement("small");sm.textContent=d.label+(d.text?" · "+d.text:"");body.append(sm);
+    li.append(n,body);
+    const pick=()=>{const k=d.stops[d.stops.length-1];if(inCl(k)&&C.views[cl.toView]){view=cl.toView;render()}select(k,d.n)};
+    li.addEventListener("click",pick);li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+    list.appendChild(li)});
+  if(sel&&stops.includes(sel))select(sel);else{sel=null;info.textContent=C.hint}
+  // boutons
+  bar.replaceChildren();
+  const button=(label,on,action)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(on));b.onclick=action;bar.appendChild(b)};
+  if(C.views.length>1)C.views.forEach((vw,i)=>button(vw.name,i===view,()=>{view=i;render()}));
+  if(C.variants&&!embedded)Object.keys(C.variants).forEach(k=>button(C.variants[k].name,k===variant,()=>{variant=k;sel=null;render()}));
+  reportHeight();
+}
+function select(k,dayN){
+  sel=k;const days=getDays();
+  map.querySelectorAll(".mk").forEach(m=>m.classList.toggle("on",m.dataset.k===k));
+  list.querySelectorAll("li").forEach((li,i)=>li.classList.toggle("on",dayN?days[i].n===dayN:li.dataset.stops.split(" ").includes(k)));
+  describe(k,days);
+}
+function contentHeight(){const b=document.body,bottom=Math.max(0,...[...b.children].map(e=>e.getBoundingClientRect().bottom+parseFloat(getComputedStyle(e).marginBottom||0)));return Math.ceil(bottom+scrollY+parseFloat(getComputedStyle(b).marginBottom||0)+parseFloat(getComputedStyle(b).paddingBottom||0))}
+function reportHeight(){if(embedded)window.parent.postMessage({type:"trip-embed-height",height:contentHeight()},"*")}
+new ResizeObserver(reportHeight).observe(document.documentElement);
+addEventListener("message",e=>{if(e.source===window.parent&&e.data?.type==="trip-embed-ping")reportHeight()});
+window.addEventListener("message",e=>{if(e.source!==window.parent||e.data?.type!=="trip-map-variant"||!C.variants||!C.variants[e.data.value])return;variant=e.data.value;sel=null;render()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sel){sel=null;render()}});
+const legend=document.getElementById("legend");
+C.legend.forEach(([cls,label])=>{const s=document.createElement("span"),i=document.createElement("i");if(cls)i.className=cls;s.append(i,label);legend.appendChild(s)});
+render();
+</script>
+</body>
+</html>

@@ -41,4 +41,9 @@ function pre(){var k=+$("pre").value;$("pu1").value=DEF.hb[k];$("pu2").value=DEF
 $("pre").addEventListener("change",pre);
 $("rz").onclick=function(){ROWS.forEach(function(r,i){$("pu"+i).value=r[2];$("q"+i).value=r[3]});$("p").value=2;$("im").value=10;$("pre").value=1;calc()};
 T.addEventListener("input",calc);$("p").addEventListener("input",calc);$("im").addEventListener("input",calc);calc();
+// Hauteur du contenu envoyée à la page qui l’intègre
+function contentHeight(){const b=document.body,bottom=Math.max(0,...[...b.children].map(e=>e.getBoundingClientRect().bottom+parseFloat(getComputedStyle(e).marginBottom||0)));return Math.ceil(bottom+scrollY+parseFloat(getComputedStyle(b).marginBottom||0)+parseFloat(getComputedStyle(b).paddingBottom||0))}
+function reportHeight(){if(window.parent!==window)window.parent.postMessage({type:"trip-embed-height",height:contentHeight()},"*")}
+new ResizeObserver(reportHeight).observe(document.documentElement);
+addEventListener("message",e=>{if(e.source===window.parent&&e.data?.type==="trip-embed-ping")reportHeight()});
 </script></body></html>
