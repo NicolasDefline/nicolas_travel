@@ -37,7 +37,7 @@ s.appendChild(ce({n:"path",d:C,fill:"var(--land)","fill-rule":"evenodd",stroke:"
 s.appendChild(ce({n:"path",d:IK,fill:"var(--lake)",stroke:"var(--mut)","stroke-width":.5}));
 s.appendChild(ce({n:"path",d:TK,fill:"var(--lake)",stroke:"var(--mut)","stroke-width":.5}));
 [[75.18,41.81,.17,.07],[75.23,40.61,.2,.04]].forEach(function(l){var c=P(l[0],l[1]);s.appendChild(ce({n:"ellipse",cx:c[0],cy:c[1],rx:l[2]*K*S,ry:l[3]*S,fill:"var(--lake)",stroke:"var(--mut)","stroke-width":.5}))});
-[["KAZAKHSTAN",73.6,43.3],["CHINE",78.6,40.3],["TADJIKISTAN",71.4,39.4],["OUZBÉKISTAN",70.1,40.55]].forEach(function(n){var c=P(n[1],n[2]);s.appendChild(ce({n:"text",x:c[0],y:c[1],class:"nb"},n[0]))});
+[["KAZAKHSTAN",73.6,43.3],["CHINE",78.6,40.3],["TADJIKISTAN",71.4,39.4],["OUZBEKISTAN",70.1,40.55]].forEach(function(n){var c=P(n[1],n[2]);s.appendChild(ce({n:"text",x:c[0],y:c[1],class:"nb"},n[0]))});
 [["Osh",72.79,40.54],["Jalal-Abad",73,40.94],["Talas",72.24,42.52]].forEach(function(n){var c=P(n[1],n[2]);s.appendChild(ce({n:"circle",cx:c[0],cy:c[1],r:2.5,fill:"var(--mut)"}));s.appendChild(ce({n:"text",x:c[0]+6,y:c[1]+3,class:"ct"},n[0]))});
 var seg=[["bsk","cho",0],["cho","kar",0],["kar","alk",1],["kar","bok",0],["bok","koc",0],["koc","nar",0],["nar","tas",0],["tas","kol",1],["kol","nar",0],["nar","son",1],["son","koc",1],["koc","bsk",0]];
 seg.forEach(function(g){var a=P(ST[g[0]][0],ST[g[0]][1]),b=P(ST[g[1]][0],ST[g[1]][1]);s.appendChild(ce(g[2]?{n:"line",x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"var(--ac)","stroke-width":2.5,"stroke-dasharray":"5 4"}:{n:"line",x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:"var(--ac2)","stroke-width":2.5}))});

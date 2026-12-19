@@ -135,6 +135,23 @@
       gap: 10px 20px;
       padding-left: 20px;
     }
+    .gr58-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .gr58-columns .trip-step { margin-top: 0; }
+    .gr58-col-side .gr58-other-costs { grid-template-columns: 1fr; }
+    .gr58-col-side .gr58-sources {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+    .gr58-col-main .gr58-map-frame { min-height: 0; }
+    @media (max-width: 960px) {
+      .gr58-columns { grid-template-columns: minmax(0, 1fr); }
+    }
     @media (max-width: 720px) {
       .gr58-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .gr58-other-costs { grid-template-columns: 1fr; }
@@ -155,12 +172,13 @@
           <div class="nav-region-menu">
             <a href="./norway_bergen.html">Norvège - Bergen</a>
             <a href="./italie-dolomites.html">Italie - Dolomites</a>
+            <a href="./italie-verone-venise.html">Italie - Vérone et Venise</a>
             <a href="./france-gr52.html">France - GR 52</a>
             <a href="./france-gr54.html">France - GR 54</a>
             <a href="./france-gr58.html" aria-current="page">France - GR 58</a>
             <a href="./france-grtmb.html">France - GR TMB</a>
             <a href="./irlande.html">Irlande</a>
-            <a href="./ecosse.html">Écosse</a>
+            <a href="./ecosse.html">Ecosse</a>
             <a href="./velo-maritime.html">Vélo Maritime</a>
           </div>
         </details>
@@ -192,6 +210,7 @@
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
+      <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>France</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Randonnée itinérante</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>Passé</li></ul>
       <h1 class="hero-title">France : GR 58 — Tour du Queyras</h1>
       <p class="hero-description">Une boucle de 4 jours autour du Queyras au départ de Ceillac, réalisée en juin 2026.</p>
     </div>
@@ -203,7 +222,7 @@
         <div class="gr58-total"><span>Distance / jour</span><strong id="distance-per-day">—</strong></div>
         <div class="gr58-total"><span>D+ / jour</span><strong id="ascent-per-day">—</strong></div>
         <div class="gr58-total"><span>Temps moyen / jour</span><strong id="average-time-per-day">—</strong></div>
-        <div class="gr58-total"><span>Budget total / personne</span><strong id="budget-total-summary">—</strong></div>
+        <div class="gr58-total"><span>Budget / personne</span><strong id="budget-total-summary">—</strong></div>
       </div>
 
       <section id="acces" class="trip-step">
@@ -231,7 +250,7 @@
             </figure>
         </div>
         <h3>Jour 2 — Refuge Agnel jusqu’à Abriès</h3>
-        <p>Départ le lendemain matin par le <strong>col Vieux</strong> (2 806 m), puis une série de lacs de montagne, comme le lac Égorgeou : un cadre vraiment magnifique. En chemin, je croise pas mal de chamois et de traileurs. Le sentier redescend ensuite longuement vers Abriès, où l’on dort au gîte Ancolie Bleue.</p>
+        <p>Départ le lendemain matin par le <strong>col Vieux</strong> (2 806 m), puis une série de lacs de montagne, comme le lac Egorgeou : un cadre vraiment magnifique. En chemin, je croise pas mal de chamois et de traileurs. Le sentier redescend ensuite longuement vers Abriès, où l’on dort au gîte Ancolie Bleue.</p>
         <h3>Jour 3 — Abriès jusqu’à Brunissard</h3>
         <p>La grosse journée du tour : 35 km et plus de 2 300 m de D+. On quitte Abriès pour monter au <strong>col du Malrif</strong> (2 830 m), au-dessus du lac du Grand Laus, puis on bascule par le <strong>col de Péas</strong> (2 629 m) vers les Fonds de Cervières, où je croise beaucoup de traileurs qui arrivent des Fonds, une ambiance très sympa. On remonte ensuite des Fonds jusqu’au plateau, avant de redescendre sur Brunissard, au pied du col d’Izoard.</p>
         <div class="gr58-day-photos">
@@ -246,7 +265,7 @@
         </div>
         <h3>Jour 4 — Brunissard jusqu’à Ceillac</h3>
         <p>Dernière étape de 27 km pour boucler le tour et retrouver Ceillac.</p>
-        <p class="gr58-note">Étape non réalisée : une douleur au genou m’a obligé à m’arrêter à Brunissard. Elle s’avérera être un syndrome rotulien.</p>
+        <p class="gr58-note">Etape non réalisée : une douleur au genou m’a obligé à m’arrêter à Brunissard. Elle s’avérera être un syndrome rotulien.</p>
       </section>
 
       <section id="itineraire" class="trip-step">
@@ -256,7 +275,7 @@
           <table class="gr58-table">
             <thead>
               <tr>
-                <th scope="col">Étape</th>
+                <th scope="col">Etape</th>
                 <th scope="col">Départ</th>
                 <th scope="col">Arrivée</th>
                 <th scope="col">Km (étape)</th>
@@ -273,45 +292,42 @@
         </div>
       </section>
 
-      <section id="budget" class="trip-step">
-        <span class="step-badge">Autres dépenses</span>
-        <h2>Autres frais</h2>
-        <p class="gr58-note">Montants à saisir par personne pour l’ensemble du séjour.</p>
-        <div class="gr58-other-costs">
-          <label for="transport-cost"><strong>Transport A/R (€)</strong><input id="transport-cost" type="number" min="0" step="1" value="95" aria-label="Coût du transport aller-retour par personne en euros" placeholder="À renseigner"></label>
-          <label for="food-cost"><strong>Nourriture — gels, barres… (€)</strong><input id="food-cost" type="number" min="0" step="1" value="55" aria-label="Coût de la nourriture par personne en euros" placeholder="À renseigner"></label>
+
+
+
+
+      <div class="gr58-columns">
+        <div class="gr58-col-main">
+          <section id="carte" class="trip-step" aria-label="Carte du GR 58">
+            <span class="step-badge">Parcours</span>
+            <iframe id="gr58-map-frame" class="gr58-map-frame" src="../../carte/france_gr58_carte.html" title="Carte et profil du GR 58" loading="lazy"></iframe>
+          </section>
         </div>
-        <p><strong>Total / personne :</strong> <output id="budget-group" aria-live="polite">—</output></p>
-      </section>
+        <div class="gr58-col-side">
+          <section id="budget" class="trip-step">
+            <span class="step-badge">Autres dépenses</span>
+            <h2>Autres frais</h2>
+            <div class="gr58-other-costs">
+              <label for="transport-cost"><strong>Transport A/R (€)</strong><input id="transport-cost" type="number" min="0" step="1" value="95" aria-label="Coût du transport aller-retour par personne en euros" placeholder="À renseigner"></label>
+              <label for="food-cost"><strong>Nourriture — gels, barres… (€)</strong><input id="food-cost" type="number" min="0" step="1" value="55" aria-label="Coût de la nourriture par personne en euros" placeholder="À renseigner"></label>
+            </div>
+            <p><strong>Total / personne :</strong> <output id="budget-group" aria-live="polite">—</output></p>
+          </section>
 
-      <section id="carte" class="trip-step" aria-label="Carte du GR 58">
-        <span class="step-badge">Parcours</span>
-        <iframe id="gr58-map-frame" class="gr58-map-frame" src="../../carte/france_gr58_carte.html" title="Carte et profil du GR 58" loading="lazy"></iframe>
-        <p class="gr58-note"><a href="../../carte/france_gr58_carte.html" target="_blank" rel="noopener noreferrer">Ouvrir la carte dans une nouvelle fenêtre ↗</a></p>
-      </section>
+          <section id="sources" class="trip-step">
+            <span class="step-badge">Préparation</span>
+            <h2>Liens utiles</h2>
+            <ul class="gr58-sources">
+              <li><a href="https://gr-go.fr/blog/gr58-tour-du-queyras-en-5-jours/" target="_blank" rel="noopener noreferrer">Le Tour du Queyras en 5 jours (GR-Go)</a></li>
+              <li><a href="https://gr-go.fr/abonnements-gr58-tour-du-queyras/" target="_blank" rel="noopener noreferrer">Détail des étapes du GR 58 (GR-Go)</a></li>
+              <li><a href="https://lequeyras.com/navettes-queyras-guillestrois/" target="_blank" rel="noopener noreferrer">Navettes du Queyras et du Guillestrois</a></li>
+              <li><a href="https://www.gr-infos.com/divers/ign/gr58.jpg" target="_blank" rel="noopener noreferrer">Carte topographique IGN du GR 58 (GR-Infos)</a></li>
+              <li><a href="https://lacompagniedescartes.fr/cdn/shop/files/topoguide-de-randonnee-tour-du-queyras-gr58-ffr-guide-de-randonnee-ffr-federation-francaise-de-randonnee-870896.jpg?v=1717780057&amp;width=900" target="_blank" rel="noopener noreferrer">Carte du topoguide FFRandonnée GR 58</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
 
-      <section id="sources" class="trip-step">
-        <span class="step-badge">Préparation</span>
-        <h2>Liens utiles</h2>
-        <ul class="gr58-sources">
-          <li><a href="https://gr-go.fr/blog/gr58-tour-du-queyras-en-5-jours/" target="_blank" rel="noopener noreferrer">Le Tour du Queyras en 5 jours (GR-Go)</a></li>
-          <li><a href="https://gr-go.fr/abonnements-gr58-tour-du-queyras/" target="_blank" rel="noopener noreferrer">Détail des étapes du GR 58 (GR-Go)</a></li>
-          <li><a href="https://lequeyras.com/navettes-queyras-guillestrois/" target="_blank" rel="noopener noreferrer">Navettes du Queyras et du Guillestrois</a></li>
-          <li><a href="https://www.gr-infos.com/divers/ign/gr58.jpg" target="_blank" rel="noopener noreferrer">Carte topographique IGN du GR 58 (GR-Infos)</a></li>
-          <li><a href="https://lacompagniedescartes.fr/cdn/shop/files/topoguide-de-randonnee-tour-du-queyras-gr58-ffr-guide-de-randonnee-ffr-federation-francaise-de-randonnee-870896.jpg?v=1717780057&amp;width=900" target="_blank" rel="noopener noreferrer">Carte du topoguide FFRandonnée GR 58</a></li>
-        </ul>
-      </section>
-
-      <nav class="trip-pagination">
-        <a href="../../index.html#voyages" class="page-nav-card">
-          <span>&larr; Retour</span>
-          <strong>Toutes les destinations</strong>
-        </a>
-        <a href="./france-grtmb.html" class="page-nav-card text-right">
-          <span>Autre itinéraire en France &rarr;</span>
-          <strong>GR TMB — Tour du Mont-Blanc</strong>
-        </a>
-      </nav>
     </article>
   </main>
 
@@ -333,10 +349,10 @@
 
   <script>
     const days = [
-      { from: 'Ceillac', to: 'Refuge Agnel', distance: 24, cumulative: 24, ascent: 1980, descent: 1060, duration: '8h00', price: 60, lodging: 'Refuge Agnel', link: 'https://www.montourduqueyras.fr/fr/il4-refuge_i38275-refuge-agnel.aspx' },
-      { from: 'Refuge Agnel', to: 'Abriès', distance: 26, cumulative: 50, ascent: 1170, descent: 2170, duration: '7h30', price: 62, lodging: 'Gîte Ancolie Bleue', link: 'https://www.montourduqueyras.fr/fr/il4-refuge_i38244-ancolie-bleue.aspx' },
-      { from: 'Abriès', to: 'Brunissard', distance: 35, cumulative: 84, ascent: 2330, descent: 2230, duration: '11h30', price: 50, lodging: 'Brunissard' },
-      { from: 'Brunissard', to: 'Ceillac', distance: 27, cumulative: 111, ascent: 2030, descent: 2060, duration: '8h35' }
+      { from: 'Ceillac', to: 'Refuge Agnel', distance: 24, cumulative: 24, ascent: 1980, descent: 1060, duration: '5h07', price: 60, lodging: 'Refuge Agnel', link: 'https://www.montourduqueyras.fr/fr/il4-refuge_i38275-refuge-agnel.aspx' },
+      { from: 'Refuge Agnel', to: 'Abriès', distance: 26, cumulative: 50, ascent: 1170, descent: 2170, duration: '5h11', price: 62, lodging: 'Gîte Ancolie Bleue', link: 'https://www.montourduqueyras.fr/fr/il4-refuge_i38244-ancolie-bleue.aspx' },
+      { from: 'Abriès', to: 'Brunissard', distance: 35, cumulative: 84, ascent: 2330, descent: 2230, duration: '7h14', price: 50, lodging: 'Brunissard' },
+      { from: 'Brunissard', to: 'Ceillac', distance: 27, cumulative: 111, ascent: 2030, descent: 2060, duration: '5h40' }
     ];
 
     const durationValues = {};
@@ -421,7 +437,7 @@
       if (event.source !== mapFrame.contentWindow || event.data?.type !== 'gr58-map-height') return;
       const height = Number(event.data.height);
       if (Number.isFinite(height) && height >= 560 && height <= 10000) {
-        mapFrame.style.height = `${Math.ceil(height)}px`;
+        mapFrame.style.height = `${Math.ceil(height) + 2}px`;
       }
     });
   </script>
