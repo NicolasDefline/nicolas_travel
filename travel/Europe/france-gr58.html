@@ -135,6 +135,23 @@
       gap: 10px 20px;
       padding-left: 20px;
     }
+    .gr58-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .gr58-columns .trip-step { margin-top: 0; }
+    .gr58-col-side .gr58-other-costs { grid-template-columns: 1fr; }
+    .gr58-col-side .gr58-sources {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+    .gr58-col-main .gr58-map-frame { min-height: 0; }
+    @media (max-width: 960px) {
+      .gr58-columns { grid-template-columns: minmax(0, 1fr); }
+    }
     @media (max-width: 720px) {
       .gr58-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .gr58-other-costs { grid-template-columns: 1fr; }
@@ -205,7 +222,7 @@
         <div class="gr58-total"><span>Distance / jour</span><strong id="distance-per-day">—</strong></div>
         <div class="gr58-total"><span>D+ / jour</span><strong id="ascent-per-day">—</strong></div>
         <div class="gr58-total"><span>Temps moyen / jour</span><strong id="average-time-per-day">—</strong></div>
-        <div class="gr58-total"><span>Budget total / personne</span><strong id="budget-total-summary">—</strong></div>
+        <div class="gr58-total"><span>Budget / personne</span><strong id="budget-total-summary">—</strong></div>
       </div>
 
       <section id="acces" class="trip-step">
@@ -275,34 +292,42 @@
         </div>
       </section>
 
-      <section id="budget" class="trip-step">
-        <span class="step-badge">Autres dépenses</span>
-        <h2>Autres frais</h2>
-        <p class="gr58-note">Montants à saisir par personne pour l’ensemble du séjour.</p>
-        <div class="gr58-other-costs">
-          <label for="transport-cost"><strong>Transport A/R (€)</strong><input id="transport-cost" type="number" min="0" step="1" value="95" aria-label="Coût du transport aller-retour par personne en euros" placeholder="À renseigner"></label>
-          <label for="food-cost"><strong>Nourriture — gels, barres… (€)</strong><input id="food-cost" type="number" min="0" step="1" value="55" aria-label="Coût de la nourriture par personne en euros" placeholder="À renseigner"></label>
+
+
+
+
+      <div class="gr58-columns">
+        <div class="gr58-col-main">
+          <section id="carte" class="trip-step" aria-label="Carte du GR 58">
+            <span class="step-badge">Parcours</span>
+            <iframe id="gr58-map-frame" class="gr58-map-frame" src="../../carte/france_gr58_carte.html" title="Carte et profil du GR 58" loading="lazy"></iframe>
+          </section>
         </div>
-        <p><strong>Total / personne :</strong> <output id="budget-group" aria-live="polite">—</output></p>
-      </section>
+        <div class="gr58-col-side">
+          <section id="budget" class="trip-step">
+            <span class="step-badge">Autres dépenses</span>
+            <h2>Autres frais</h2>
+            <div class="gr58-other-costs">
+              <label for="transport-cost"><strong>Transport A/R (€)</strong><input id="transport-cost" type="number" min="0" step="1" value="95" aria-label="Coût du transport aller-retour par personne en euros" placeholder="À renseigner"></label>
+              <label for="food-cost"><strong>Nourriture — gels, barres… (€)</strong><input id="food-cost" type="number" min="0" step="1" value="55" aria-label="Coût de la nourriture par personne en euros" placeholder="À renseigner"></label>
+            </div>
+            <p><strong>Total / personne :</strong> <output id="budget-group" aria-live="polite">—</output></p>
+          </section>
 
-      <section id="carte" class="trip-step" aria-label="Carte du GR 58">
-        <span class="step-badge">Parcours</span>
-        <iframe id="gr58-map-frame" class="gr58-map-frame" src="../../carte/france_gr58_carte.html" title="Carte et profil du GR 58" loading="lazy"></iframe>
-      </section>
+          <section id="sources" class="trip-step">
+            <span class="step-badge">Préparation</span>
+            <h2>Liens utiles</h2>
+            <ul class="gr58-sources">
+              <li><a href="https://gr-go.fr/blog/gr58-tour-du-queyras-en-5-jours/" target="_blank" rel="noopener noreferrer">Le Tour du Queyras en 5 jours (GR-Go)</a></li>
+              <li><a href="https://gr-go.fr/abonnements-gr58-tour-du-queyras/" target="_blank" rel="noopener noreferrer">Détail des étapes du GR 58 (GR-Go)</a></li>
+              <li><a href="https://lequeyras.com/navettes-queyras-guillestrois/" target="_blank" rel="noopener noreferrer">Navettes du Queyras et du Guillestrois</a></li>
+              <li><a href="https://www.gr-infos.com/divers/ign/gr58.jpg" target="_blank" rel="noopener noreferrer">Carte topographique IGN du GR 58 (GR-Infos)</a></li>
+              <li><a href="https://lacompagniedescartes.fr/cdn/shop/files/topoguide-de-randonnee-tour-du-queyras-gr58-ffr-guide-de-randonnee-ffr-federation-francaise-de-randonnee-870896.jpg?v=1717780057&amp;width=900" target="_blank" rel="noopener noreferrer">Carte du topoguide FFRandonnée GR 58</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
 
-      <section id="sources" class="trip-step">
-        <span class="step-badge">Préparation</span>
-        <h2>Liens utiles</h2>
-        <ul class="gr58-sources">
-          <li><a href="https://gr-go.fr/blog/gr58-tour-du-queyras-en-5-jours/" target="_blank" rel="noopener noreferrer">Le Tour du Queyras en 5 jours (GR-Go)</a></li>
-          <li><a href="https://gr-go.fr/abonnements-gr58-tour-du-queyras/" target="_blank" rel="noopener noreferrer">Détail des étapes du GR 58 (GR-Go)</a></li>
-          <li><a href="https://lequeyras.com/navettes-queyras-guillestrois/" target="_blank" rel="noopener noreferrer">Navettes du Queyras et du Guillestrois</a></li>
-          <li><a href="https://www.gr-infos.com/divers/ign/gr58.jpg" target="_blank" rel="noopener noreferrer">Carte topographique IGN du GR 58 (GR-Infos)</a></li>
-          <li><a href="https://lacompagniedescartes.fr/cdn/shop/files/topoguide-de-randonnee-tour-du-queyras-gr58-ffr-guide-de-randonnee-ffr-federation-francaise-de-randonnee-870896.jpg?v=1717780057&amp;width=900" target="_blank" rel="noopener noreferrer">Carte du topoguide FFRandonnée GR 58</a></li>
-        </ul>
-      </section>
-
     </article>
   </main>
 
@@ -324,10 +349,10 @@
 
   <script>
     const days = [
-      { from: 'Ceillac', to: 'Refuge Agnel', distance: 24, cumulative: 24, ascent: 1980, descent: 1060, duration: '8h00', price: 60, lodging: 'Refuge Agnel', link: 'https://www.montourduqueyras.fr/fr/il4-refuge_i38275-refuge-agnel.aspx' },
-      { from: 'Refuge Agnel', to: 'Abriès', distance: 26, cumulative: 50, ascent: 1170, descent: 2170, duration: '7h30', price: 62, lodging: 'Gîte Ancolie Bleue', link: 'https://www.montourduqueyras.fr/fr/il4-refuge_i38244-ancolie-bleue.aspx' },
-      { from: 'Abriès', to: 'Brunissard', distance: 35, cumulative: 84, ascent: 2330, descent: 2230, duration: '11h30', price: 50, lodging: 'Brunissard' },
-      { from: 'Brunissard', to: 'Ceillac', distance: 27, cumulative: 111, ascent: 2030, descent: 2060, duration: '8h35' }
+      { from: 'Ceillac', to: 'Refuge Agnel', distance: 24, cumulative: 24, ascent: 1980, descent: 1060, duration: '5h07', price: 60, lodging: 'Refuge Agnel', link: 'https://www.montourduqueyras.fr/fr/il4-refuge_i38275-refuge-agnel.aspx' },
+      { from: 'Refuge Agnel', to: 'Abriès', distance: 26, cumulative: 50, ascent: 1170, descent: 2170, duration: '5h11', price: 62, lodging: 'Gîte Ancolie Bleue', link: 'https://www.montourduqueyras.fr/fr/il4-refuge_i38244-ancolie-bleue.aspx' },
+      { from: 'Abriès', to: 'Brunissard', distance: 35, cumulative: 84, ascent: 2330, descent: 2230, duration: '7h14', price: 50, lodging: 'Brunissard' },
+      { from: 'Brunissard', to: 'Ceillac', distance: 27, cumulative: 111, ascent: 2030, descent: 2060, duration: '5h40' }
     ];
 
     const durationValues = {};
@@ -412,7 +437,7 @@
       if (event.source !== mapFrame.contentWindow || event.data?.type !== 'gr58-map-height') return;
       const height = Number(event.data.height);
       if (Number.isFinite(height) && height >= 560 && height <= 10000) {
-        mapFrame.style.height = `${Math.ceil(height)}px`;
+        mapFrame.style.height = `${Math.ceil(height) + 2}px`;
       }
     });
   </script>
