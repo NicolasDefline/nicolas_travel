@@ -26,6 +26,21 @@
     });
   });
 
+  // Sous-menus par pays : celui de la page courante est ouvert et mis en avant,
+  // et un seul pays est ouvert à la fois dans une même région.
+  document.querySelectorAll('.nav-country').forEach(country => {
+    if (country.querySelector('a[aria-current="page"]')) {
+      country.open = true;
+      country.classList.add('is-current');
+    }
+    country.addEventListener('toggle', () => {
+      if (!country.open) return;
+      country.parentElement.querySelectorAll(':scope > .nav-country[open]').forEach(other => {
+        if (other !== country) other.open = false;
+      });
+    });
+  });
+
   window.addEventListener('resize', () => {
     document.querySelectorAll('.nav-region[open]').forEach(positionNavMenu);
   });
