@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portugal : Madère — Itinéraires de voyages</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .voyage-hero {
+      background-image: url("../../images/portugal-madere/couverture-fanal.jpg");
+      background-position: center 60%;
+    }
+    .voyage-map-frame {
+      display: block;
+      width: 100%;
+      height: 460px;
+      border: 0;
+    }
+    .voyage-budget-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--bg-accent);
+    }
+    .voyage-day p {
+      margin: 0 0 10px;
+    }
+    .voyage-day h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-serif);
+    }
+    .voyage-day ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .voyage-gallery {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .voyage-gallery-1 {
+      --cols: 1;
+      max-width: 420px;
+    }
+    .voyage-gallery-2 {
+      --cols: 2;
+    }
+    .voyage-gallery-3 {
+      --cols: 3;
+    }
+    .callout-box ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+    }
+    .voyage-gallery + p {
+      margin-top: 16px;
+    }
+    .voyage-figure-pair {
+      grid-column: span 2;
+    }
+    .voyage-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .voyage-gallery img {
+      display: block;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .voyage-gallery figcaption {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    @media (max-width: 680px) {
+      .voyage-gallery-2,
+      .voyage-gallery-3 {
+        --cols: 1;
+      }
+      .voyage-figure-pair {
+        grid-column: auto;
+      }
+      .voyage-gallery img {
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <nav class="nav-links" aria-label="Régions">
+        <a href="../../index.html#voyages">Destinations</a>
+        <details class="nav-region is-current">
+          <summary>Europe</summary>
+          <div class="nav-region-menu">
+            <a href="./norvege-bergen.html">Norvège - Bergen</a>
+            <a href="./norvege-nord.html">Norvège - Nord et Lofoten</a>
+            <a href="./italie-dolomites.html">Italie - Dolomites</a>
+            <a href="./italie-verone-venise.html">Italie - Vérone et Venise</a>
+            <a href="./portugal-madere.html" aria-current="page">Portugal - Madère</a>
+            <a href="./portugal-continent.html">Portugal - Continent</a>
+            <a href="./france-gr52.html">France - GR 52</a>
+            <a href="./france-gr54.html">France - GR 54</a>
+            <a href="./france-gr58.html">France - GR 58</a>
+            <a href="./france-grtmb.html">France - GR TMB</a>
+            <a href="./irlande.html">Irlande</a>
+            <a href="./ecosse.html">Ecosse</a>
+            <a href="./velo-maritime.html">Vélo Maritime</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Asie</summary>
+          <div class="nav-region-menu">
+            <a href="../Asie/kirghizistan.html">Kirghizstan</a>
+            <a href="../Asie/vietnam.html">Vietnam</a>
+            <a href="../Asie/indonesie.html">Indonésie</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Amérique</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Afrique &amp; Moyen-Orient</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <header class="trip-hero voyage-hero">
+    <div class="hero-overlay"></div>
+    <div class="container trip-hero-content">
+      <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
+      <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Portugal</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Roadtrip</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>Passé</li></ul>
+      <h1 class="hero-title">Portugal : Madère</h1>
+      <p class="hero-description">Dix jours de road trip et de randonnées sur l’île : Funchal, le Pico do Arieiro, les levadas autour de Santana, la Ponta de São Lourenço et la côte nord-ouest.</p>
+    </div>
+  </header>
+
+  <main class="container trip-layout">
+    <aside class="trip-sidebar">
+      <div class="info-box">
+        <h3>Repères du voyage</h3>
+        <ul class="info-list">
+          <li><strong>Dates :</strong> du 2 au 11 novembre 2024</li>
+          <li><strong>Durée :</strong> 10 jours, puis environ 10 jours sur le continent</li>
+          <li><strong>Etapes :</strong> Funchal, Santana et São Vicente</li>
+          <li><strong>Budget Madère :</strong> <output id="sidebar-total">—</output></li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>Sommaire</h3>
+        <nav class="toc-links">
+          <a href="#recit">Itinéraire jour par jour</a>
+          <a href="#budget">Budget</a>
+        </nav>
+      </div>
+    </aside>
+
+    <article class="trip-content">
+      <section id="intro" class="trip-step">
+        <div class="callout-box">
+          <p>C’était mon premier long voyage en solo… et j’ai adoré. Mes plus gros coups de cœur :</p>
+          <ul>
+            <li>le <strong>Fanal</strong>, où l’on a l’impression d’être dans un autre monde, très mystique ;</li>
+            <li>les randonnées de la <strong>Ponta de São Lourenço</strong> et du <strong>Pico do Arieiro</strong>, malgré le monde ;</li>
+            <li>les <strong>levadas</strong>, tout aussi impressionnantes, dans une ambiance parfois mystique.</li>
+          </ul>
+          <p>Madère n’était que la première partie : le voyage s’est enchaîné avec le Portugal continental (<a href="./portugal-continent.html">Lisbonne, Nazaré, Coimbra, Porto</a>), pour environ trois semaines au total. Le budget a donc été séparé en deux : celui de cette page ne concerne que Madère, vol vers Lisbonne compris.</p>
+        </div>
+      </section>
+
+      <section id="carte" class="trip-step">
+        <h2>Carte du voyage</h2>
+        <iframe id="madere-map-frame" class="voyage-map-frame" src="../../carte/portugal-madere-carte.html" title="Carte interactive du road trip à Madère" loading="lazy"></iframe>
+      </section>
+
+      <section id="recit" class="trip-step">
+        <h2>Itinéraire jour par jour <span class="subtitle-muted">10 jours</span></h2>
+        <div class="voyage-day">
+          <h3>Jour 0 : Arrivée à Funchal</h3>
+          <p>Arrivée le soir à Funchal. Après avoir déposé mes affaires à l’auberge de jeunesse, je file dîner dans un premier resto, l’occasion de goûter les spécialités locales, notamment le poulpe.</p>
+          <p>J’enchaîne avec une petite balade de nuit sur le front de mer, à dix minutes à peine de l’auberge. Très agréable pour une première soirée.</p>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 1 : Funchal et Monte</h3>
+          <p>Journée pour découvrir Funchal : le centre-ville, et surtout la vieille ville (Zona Velha), avec toutes les portes peintes de couleurs de la Rua de Santa Maria.</p>
+          <p>Je prends ensuite le téléphérique jusqu’à Monte, sur les hauteurs, pour visiter le jardin tropical du Monte Palace, très sympa.</p>
+          <p>Monte est aussi le point de départ d’une attraction typique de Madère : les traîneaux en osier, qui descendent les rues pentues jusqu’à Livramento. Malheureusement, c’est un jour férié et je ne peux pas les faire. Je redescends donc vers Funchal.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure class="voyage-figure-pair">
+              <div class="voyage-pair">
+                <img src="../../images/portugal-madere/porte-peinte-cafe.jpg" alt="Porte peinte d’une scène de café, dans la rue Santa Maria" loading="lazy">
+                <img src="../../images/portugal-madere/porte-peinte-santa-maria.jpg" alt="Porte aux motifs abstraits colorés, dans la rue Santa Maria" loading="lazy">
+              </div>
+              <figcaption>Portes peintes dans la rue Santa Maria, au sein de la Zona Velha</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/monte-palace.jpg" alt="Passerelle rouge de style asiatique dans le jardin tropical du Monte Palace" loading="lazy">
+              <figcaption>Le jardin tropical du Monte Palace</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 2 : Côte sud et centre, puis Santana</h3>
+          <p>Je récupère la voiture de location, et je me rends vite compte à quel point les routes de Madère sont pentues. Je l’avais déjà un peu vu la veille en redescendant de Monte, mais en voiture c’est encore plus impressionnant.</p>
+          <div class="callout-box"><strong>Conseil :</strong> louez une voiture avec de la reprise. Les pentes sont raides un peu partout, et surtout dans le nord-ouest de l’île.</div>
+          <p>Premier arrêt à Câmara de Lobos, un petit village de pêcheurs juste à l’ouest de Funchal.</p>
+          <p>J’enchaîne avec le Cabo Girão et son skywalk : une vue plongeante dans le vide, impressionnante. Je passe aussi par le Miradouro de l’Eira do Serrado, avec la vue sur Curral das Freiras, au fond de sa vallée.</p>
+          <p>Je traverse ensuite l’île vers l’est pour arriver en fin d’après-midi à la Ponta do Rosto, près de Caniçal, avant de rejoindre Santana pour la première nuit.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-madere/camara-de-lobos.jpg" alt="Le village de Câmara de Lobos et ses bateaux de pêche sur la plage" loading="lazy">
+              <figcaption>Câmara de Lobos</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/cabo-girao.jpg" alt="Vue plongeante sur la falaise et l’océan depuis le Cabo Girão" loading="lazy">
+              <figcaption>La vue depuis le Cabo Girão</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/curral-das-freiras.jpg" alt="Vallée encaissée de Curral das Freiras vue depuis l’Eira do Serrado" loading="lazy">
+              <figcaption>Curral das Freiras, depuis l’Eira do Serrado</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/ponta-do-rosto.jpg" alt="Falaises et îlots de la Ponta de São Lourenço vus depuis la Ponta do Rosto" loading="lazy">
+              <figcaption>La vue depuis la Ponta do Rosto</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 3 : Pico do Arieiro et levadas</h3>
+          <p>Lever tôt pour le Pico do Arieiro. L’objectif était la traversée jusqu’au Pico Ruivo (<a href="https://www.alltrails.com/fr/randonnee/portugal/madeira--2/pr1-pico-do-arieiro-pico-ruivo" target="_blank" rel="noopener noreferrer">PR 1 - Vereda do Areeiro</a>, 7,6 km, 772 m D+), mais le sentier était fermé après le Ninho da Manta à cause des incendies de l’été. Je fais donc un aller-retour court jusqu’au Miradouro Ninho da Manta (<a href="https://www.alltrails.com/fr/randonnee/portugal/madeira--2/pico-do-arieiro-ninho-da-manta-pedra-rija" target="_blank" rel="noopener noreferrer">lien AllTrails</a>, 2,6 km, 257 m D+).</p>
+          <p>Les paysages sont à couper le souffle et l’endroit reste impressionnant.</p>
+          <div class="callout-box"><strong>Petite déception :</strong> la randonnée est courte et il y a beaucoup de monde, dont pas mal de touristes qui viennent juste pour la photo.</div>
+          <p>Place ensuite aux levadas. Ce sont des canaux d’irrigation creusés à flanc de montagne depuis le XV<sup>e</sup> siècle pour amener l’eau des sommets et du nord, très arrosé, vers les cultures du sud. Le réseau dépasse aujourd’hui 2 000 km, et les petits chemins d’entretien qui les longent sont devenus les sentiers de randonnée emblématiques de l’île.</p>
+          <p>À Ribeiro Frio, je longe la Levada dos Balcões (<a href="https://www.alltrails.com/fr/randonnee/portugal/madeira--2/pr11-vereda-dos-balcoes" target="_blank" rel="noopener noreferrer">PR11 - Vereda dos Balcões</a>, 3,9 km, 205 m D+), puis, depuis Queimadas, la Levada do Caldeirão Verde jusqu’à la cascade (<a href="https://www.alltrails.com/fr/randonnee/portugal/madeira--2/caldeirao-verde-levada-trail" target="_blank" rel="noopener noreferrer">PR 9 - Levada do Caldeirão Verde</a>, 14,8 km, 946 m D+). On marche au bord de l’eau, en passant parfois dans des tunnels : assez magique. Peu de visibilité et pas mal de brouillard, ce qui donne une ambiance un peu mystique, très sympa.</p>
+          <p>Retour à Santana pour la deuxième nuit.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-madere/pico-do-arieiro.jpg" alt="Crêtes volcaniques autour du Pico do Arieiro sous un ciel bleu" loading="lazy">
+              <figcaption>Les crêtes autour du Pico do Arieiro</figcaption>
+            </figure>
+            <figure>
+              <img src="https://visitmadeira.com/media/jaglj0hi/passeiosape_veredadopicodoareeiro44.jpg" alt="Sentier de la Vereda do Areeiro taillé dans la crête, près du Pico do Arieiro" loading="lazy">
+              <figcaption>Le sentier vers le Ninho da Manta</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/levada-brouillard.jpg" alt="Chemin le long d’une levada dans une forêt plongée dans le brouillard" loading="lazy">
+              <figcaption>Le long de la levada, dans le brouillard</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/cascade-caldeirao-verde.jpg" alt="Haute cascade dans un cirque de verdure noyé dans la brume" loading="lazy">
+              <figcaption>La cascade du Caldeirão Verde</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 4 : Ponta de São Lourenço, puis Santana</h3>
+          <p>Le matin, direction la pointe nord-est de l’île pour la randonnée de la Ponta de São Lourenço, jusqu’à la Casa do Sardinha (<a href="https://www.alltrails.com/fr/randonnee/portugal/madeira--2/rota-da-ponta-de-sao-lourenco" target="_blank" rel="noopener noreferrer">PR8 - Ponta de São Lourenço</a>, 9,5 km, 382 m D+). Vraiment magnifique : sur cette longue presqu’île, on a l’impression d’être quasiment au milieu de l’océan.</p>
+          <p>Sur le retour, arrêt à Faial, puis sur la plage de galets de São Jorge.</p>
+          <p>J’arrive à Santana en fin de journée et j’en profite pour me balader dans le village, connu pour ses maisons traditionnelles : de petites maisons triangulaires au toit de chaume descendant jusqu’au sol, aux façades blanches et aux portes et fenêtres colorées. Troisième et dernière nuit à Santana.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/portugal-madere/ponta-sao-lourenco.jpg" alt="Presqu’île de la Ponta de São Lourenço entourée d’océan bleu" loading="lazy">
+              <figcaption>La Ponta de São Lourenço</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/cote-nord.jpg" alt="Falaises de la côte nord de Madère plongeant dans l’océan, sous les nuages" loading="lazy">
+              <figcaption>Vue sur la côte nord de l’île</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/maison-santana.jpg" alt="Maison traditionnelle triangulaire au toit de chaume à Santana" loading="lazy">
+              <figcaption>Une maison traditionnelle de Santana</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 5 : De Santana à São Vicente, par le Rabaçal et Fanal</h3>
+          <p>Je traverse l’île jusqu’au plateau du Paul da Serra. Dans le secteur du Rabaçal, je fais la randonnée de la Levada do Alecrim et de la Lagoa do Vento (<a href="https://www.alltrails.com/fr/randonnee/portugal/madeira--2/pr-6-2-levada-do-alecrim-vereda-da-lagoa-do-vento" target="_blank" rel="noopener noreferrer">PR 6.2 - Vereda da Lagoa do Vento - Levada do Alecrim</a>, 7,4 km, 376 m D+). On longe la levada sous une voûte d’arbres couverts de mousse, jusqu’à la Lagoa do Vento, un petit lac alimenté par une grande cascade, au fond d’un cirque de verdure.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-madere/levada-alecrim.jpg" alt="Chemin pavé le long de la Levada do Alecrim, sous des arbres couverts de mousse" loading="lazy">
+              <figcaption>La Levada do Alecrim</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/cascade-rabacal.jpg" alt="Cascade tombant dans le petit lac de la Lagoa do Vento, au fond d’un cirque verdoyant" loading="lazy">
+              <figcaption>La cascade de la Lagoa do Vento</figcaption>
+            </figure>
+          </div>
+          <p>Je rejoins ensuite la forêt de Fanal, la Lagoa do Fanal et ses lauriers centenaires (<a href="https://www.alltrails.com/fr/randonnee/portugal/madeira--2/pequena-rota-do-fanal" target="_blank" rel="noopener noreferrer">Fanal Short Loop</a>, 2,4 km).</p>
+          <p>À mon arrivée, énormément de brume et de brouillard : une ambiance extrêmement mystique, on a l’impression d’être dans un autre monde. Magnifique et magique.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/portugal-madere/fanal-lauriers.jpg" alt="Lauriers centenaires tordus sur une prairie à Fanal, dans la brume" loading="lazy">
+              <figcaption>Les lauriers centenaires de Fanal</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/fanal-laurier-mare.jpg" alt="Grand laurier se reflétant dans une mare à Fanal" loading="lazy">
+              <figcaption>Un laurier au bord d’une mare</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/fanal-lauriers-tordus.jpg" alt="Lauriers aux branches tordues sur l’herbe verte de Fanal" loading="lazy">
+              <figcaption>Des branches tordues par le vent</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/fanal-laurier-seul.jpg" alt="Laurier isolé sur une prairie, perdu dans la brume" loading="lazy">
+              <figcaption>Un laurier isolé dans la brume</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/fanal-brume.jpg" alt="Un laurier isolé dans la brume épaisse de Fanal" loading="lazy">
+              <figcaption>Fanal dans la brume</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/fanal-lauriers-brume.jpg" alt="Silhouettes de lauriers qui disparaissent dans le brouillard de Fanal" loading="lazy">
+              <figcaption>Les lauriers disparaissent dans le brouillard</figcaption>
+            </figure>
+          </div>
+          <p>Arrivée le soir à São Vicente.</p>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 6 : Repos à São Vicente</h3>
+          <p>Malheureusement, je tombe malade : je reste couché toute la journée pour récupérer.</p>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 7 : Côte nord-ouest</h3>
+          <p>Un peu remis, j’en profite pour explorer la côte nord-ouest, là où les routes sont les plus raides de l’île. Descente en téléphérique aux Achadas da Cruz, puis Porto Moniz, ses piscines naturelles et un déjeuner sur place. Retour à São Vicente par Seixal et le Miradouro do Véu da Noiva.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-madere/achadas-da-cruz.jpg" alt="Vue plongeante sur la fajã des Achadas da Cruz au bord de l’océan" loading="lazy">
+              <figcaption>La fajã des Achadas da Cruz, depuis le téléphérique</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/porto-moniz.jpg" alt="Le village de Porto Moniz vu depuis les hauteurs" loading="lazy">
+              <figcaption>Porto Moniz vu d’en haut</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/porto-moniz-piscines.jpg" alt="Piscines naturelles creusées dans la roche volcanique à Porto Moniz" loading="lazy">
+              <figcaption>Les piscines naturelles de Porto Moniz</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/veu-da-noiva.jpg" alt="Cascade du Véu da Noiva tombant de la falaise dans l’océan" loading="lazy">
+              <figcaption>Le Véu da Noiva</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 8 : Dernière journée à Funchal</h3>
+          <p>Dernier jour complet, à Funchal : je profite un peu de la plage, à la Praia Formosa.</p>
+          <p>Le soir, je dors à Santa Cruz : pas une vraie étape, mais c’est tout près de l’aéroport, pratique pour le vol tôt le lendemain matin. Dîner sur place.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-madere/praia-formosa.jpg" alt="Plage de galets de la Praia Formosa, à Funchal" loading="lazy">
+              <figcaption>La Praia Formosa</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-madere/santa-cruz-coucher-soleil.jpg" alt="Coucher de soleil sur l’océan et la côte à Santa Cruz" loading="lazy">
+              <figcaption>Dernier coucher de soleil, à Santa Cruz</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 9 : Départ</h3>
+          <p>Petit déjeuner à l’aéroport et vol pour Lisbonne le matin, pour la suite du voyage entre <a href="./portugal-continent.html">Lisbonne et Porto</a>.</p>
+        </div>
+      </section>
+
+      <section id="budget" class="trip-step">
+        <h2>Budget <span class="subtitle-muted">Madère uniquement</span></h2>
+        <div class="voyage-budget">
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Transports</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total : <output id="transport-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Vol aller<input type="number" min="0" step="1" value="140" data-budget-group="transport" aria-label="Vol aller, en euros"></label>
+              <label class="voyage-budget-line">Vol Madère-Lisbonne<input type="number" min="0" step="1" value="70" data-budget-group="transport" aria-label="Vol Madère-Lisbonne, en euros"></label>
+              <label class="voyage-budget-line">Voiture de location<input type="number" min="0" step="1" value="110" data-budget-group="transport" aria-label="Voiture de location, en euros"></label>
+              <label class="voyage-budget-line">Essence<input type="number" min="0" step="1" value="50" data-budget-group="transport" aria-label="Essence, en euros"></label>
+              <label class="voyage-budget-line">Parking<input type="number" min="0" step="1" value="10" data-budget-group="transport" aria-label="Parking, en euros"></label>
+              <label class="voyage-budget-line">Bus, taxi et autres transports<input type="number" min="0" step="1" value="20" data-budget-group="transport" aria-label="Bus, taxi et autres transports, en euros"></label>
+            </div>
+          </details>
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Logements</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total : <output id="lodgings-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Funchal (2 nuits)<input type="number" min="0" step="1" value="120" data-budget-group="lodgings" aria-label="Funchal, en euros"></label>
+              <label class="voyage-budget-line">Santana (3 nuits)<input type="number" min="0" step="1" value="210" data-budget-group="lodgings" aria-label="Santana, en euros"></label>
+              <label class="voyage-budget-line">São Vicente (3 nuits)<input type="number" min="0" step="1" value="160" data-budget-group="lodgings" aria-label="São Vicente, en euros"></label>
+              <label class="voyage-budget-line">Santa Cruz (1 nuit)<input type="number" min="0" step="1" value="40" data-budget-group="lodgings" aria-label="Santa Cruz, en euros"></label>
+            </div>
+          </details>
+          <div class="voyage-budget-other">
+            <label class="voyage-budget-line">Food (courses, restaurants)<input type="number" min="0" step="1" value="160" aria-label="Nourriture, en euros"></label>
+            <label class="voyage-budget-line">Activités (jardin, téléphérique, randonnées)<input type="number" min="0" step="1" value="40" aria-label="Activités, en euros"></label>
+          </div>
+          <div class="voyage-budget-total" aria-live="polite">
+            <strong>Total</strong>
+            <output id="global-total">—</output>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <nav class="footer-tools" aria-label="Outils">
+        <strong>Outils</strong>
+        <a href="../../outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
+        <a href="../../outil/calculateur-budget.html">Planificateur &amp; Calculateur de budget</a>
+      </nav>
+      <nav class="footer-tools" aria-label="Listes de voyages">
+        <strong>Listes de voyages</strong>
+        <a href="../../outil/liste-gr.html">Tous les GRs</a>
+        <a href="../../outil/liste-bike-trips.html">Tous les bike trips</a>
+        <a href="../../index.html">Toutes les destinations</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const budgetInputs = document.querySelectorAll('.voyage-budget input');
+    const groupedBudgetOutputs = {
+      transport: document.getElementById('transport-total'),
+      lodgings: document.getElementById('lodgings-total')
+    };
+    const euroFormatter = new Intl.NumberFormat('fr-FR', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    });
+
+    function updateBudgetTotals() {
+      const groupedTotals = { transport: 0, lodgings: 0 };
+      const total = [...budgetInputs].reduce((sum, input) => {
+        const amount = input.value === '' ? 0 : Number(input.value);
+        if (!Number.isFinite(amount)) return sum;
+        const group = input.dataset.budgetGroup;
+        if (group in groupedTotals) groupedTotals[group] += amount;
+        return sum + amount;
+      }, 0);
+      Object.entries(groupedBudgetOutputs).forEach(([group, output]) => {
+        output.textContent = euroFormatter.format(groupedTotals[group]);
+      });
+      document.getElementById('global-total').textContent = euroFormatter.format(total);
+      document.getElementById('sidebar-total').textContent = euroFormatter.format(total);
+    }
+
+    budgetInputs.forEach(input => input.addEventListener('input', updateBudgetTotals));
+    updateBudgetTotals();
+
+    const mapFrame = document.getElementById('madere-map-frame');
+    window.addEventListener('message', event => {
+      if (event.source !== mapFrame.contentWindow || event.data?.type !== 'madere-map-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 200 && height <= 10000) {
+        mapFrame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
+  </script>
+  <script src="../../menu.js"></script>
+</body>
+</html>
