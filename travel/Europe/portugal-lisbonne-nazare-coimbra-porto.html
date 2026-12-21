@@ -4,13 +4,93 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portugal : Lisbonne, Nazaré, Coimbra et Porto — Itinéraires de voyages</title>
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../style.css?v=20261220">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     .voyage-hero {
-      background-image: linear-gradient(135deg, var(--primary-hover), var(--primary) 55%, var(--text-muted));
+      background-image: url("../../images/portugal-lisbonne-nazare-coimbra-porto/porto-douro-ribeira.jpg");
+      background-position: center 90%;
+    }
+    .voyage-budget-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--bg-accent);
+    }
+    .voyage-day p {
+      margin: 0 0 10px;
+    }
+    .voyage-day h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-serif);
+    }
+    .voyage-day ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .voyage-gallery {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .voyage-gallery-1 {
+      --cols: 1;
+      max-width: 420px;
+    }
+    .voyage-gallery-2 {
+      --cols: 2;
+    }
+    .voyage-gallery-3 {
+      --cols: 3;
+    }
+    .callout-box ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+    }
+    .voyage-gallery + p {
+      margin-top: 16px;
+    }
+    .voyage-figure-pair {
+      grid-column: span 2;
+    }
+    .voyage-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .voyage-gallery img {
+      display: block;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .voyage-gallery figcaption {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    @media (max-width: 680px) {
+      .voyage-gallery-2,
+      .voyage-gallery-3 {
+        --cols: 1;
+      }
+      .voyage-figure-pair {
+        grid-column: auto;
+      }
+      .voyage-gallery img {
+        height: 240px;
+      }
     }
   </style>
 </head>
@@ -86,9 +166,9 @@
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
-      <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Portugal</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Roadtrip</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>Passé</li></ul>
+      <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Portugal</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Roadtrip</li><li class="trip-tag"><span class="visually-hidden">Type : </span>City Trip</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>Passé</li></ul>
       <h1 class="hero-title">Portugal : Lisbonne, Nazaré, Coimbra et Porto</h1>
-      <p class="hero-description">La suite du voyage après Madère : Lisbonne, Nazaré, Coimbra et Porto.</p>
+      <p class="hero-description">La suite du voyage après Madère : cinq jours à Lisbonne et Sintra, un road trip par Óbidos, Nazaré, Batalha, Tomar et Coimbra, puis Porto, avant un dernier soir à Lisbonne pour un match du Benfica.</p>
     </div>
   </header>
 
@@ -97,20 +177,383 @@
       <div class="info-box">
         <h3>Repères du voyage</h3>
         <ul class="info-list">
-          <li><strong>Dates :</strong> novembre 2024, après Madère</li>
-          <li><strong>Durée :</strong> environ 10 jours</li>
+          <li><strong>Dates :</strong> du 11 au 24 novembre 2024</li>
+          <li><strong>Durée :</strong> 14 jours, après 10 jours à Madère</li>
           <li><strong>Etapes :</strong> Lisbonne, Nazaré, Coimbra et Porto</li>
+          <li><strong>Voiture :</strong> du 16 au 20 novembre, de Lisbonne à Porto</li>
+          <li><strong>Budget continent :</strong> <output id="sidebar-total">—</output></li>
         </ul>
+      </div>
+      <div class="info-box">
+        <h3>Sommaire</h3>
+        <nav class="toc-links">
+          <a href="#lisbonne">Lisbonne et Sintra</a>
+          <a href="#road-trip">De Lisbonne à Coimbra</a>
+          <a href="#porto">Porto</a>
+          <a href="#retour">Retour à Lisbonne</a>
+          <a href="#budget">Budget</a>
+        </nav>
       </div>
     </aside>
 
     <article class="trip-content">
       <section id="intro" class="trip-step">
         <div class="callout-box">
-          <p><strong>Page en cours de rédaction.</strong> L’itinéraire détaillé et le budget de cette partie arrivent bientôt.</p>
-          <p>Ce séjour fait suite aux dix jours passés à <a href="./portugal-madere.html">Madère</a>, pour environ trois semaines de voyage au total.</p>
+          <p>Cette page fait suite aux dix jours passés à <a href="./portugal-madere.html">Madère</a>, pour environ trois semaines de voyage au total. Au programme :</p>
+          <ul>
+            <li><strong>Lisbonne</strong> (5 jours), avec une journée à <strong>Sintra</strong> ;</li>
+            <li>un <strong>road trip</strong> de Lisbonne à Porto (4 jours) : Óbidos, Alcobaça, Nazaré, Batalha, Fátima, Tomar et Coimbra ;</li>
+            <li><strong>Porto</strong> (3 jours), puis le train pour un dernier soir à Lisbonne.</li>
+          </ul>
+          <p>Le budget de cette page ne concerne que le continent, vol retour compris.</p>
         </div>
       </section>
+
+      <section id="lisbonne" class="trip-step">
+        <h2>Lisbonne et Sintra <span class="subtitle-muted">J1 à J5</span></h2>
+        <div class="voyage-day">
+          <h3>J1 : De Madère à Lisbonne</h3>
+          <p>Arrivée de Madère le matin. Je pose mes affaires à l’auberge et je pars enfin manger, dans le quartier du Chiado.</p>
+          <p>Une fois rassasié, je descends me balader vers la Praça do Comércio, la grande place ouverte sur le Tage, puis je remonte vers le Chiado et le Largo de Camões. L’occasion de marcher un peu dans les rues et de croiser les classiques tramways jaunes qui se faufilent dans les ruelles : vraiment sympa. Premier pastel de nata au passage.</p>
+          <p>Je termine la journée par un coucher de soleil au Miradouro de Santa Catarina, face au Tage.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/lisbonne-arc-rua-augusta.jpg" alt="L’arc de la Rua Augusta, sur la Praça do Comércio, sous un ciel bleu" loading="lazy">
+              <figcaption>L’arc de la Rua Augusta, sur la Praça do Comércio</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/lisbonne-tram-ruelle.jpg" alt="Tramway jaune dans une ruelle en pente de Lisbonne" loading="lazy">
+              <figcaption>Un tramway jaune dans les ruelles en pente</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/miradouro-santa-catarina.jpg" alt="Coucher de soleil sur les toits de Lisbonne et le pont du 25-Avril" loading="lazy">
+              <figcaption>Coucher de soleil au Miradouro de Santa Catarina</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>J2 : Belém, la Sé et le Castelo, soirée fado</h3>
+          <p>Direction Belém, juste à côté de Lisbonne, très simple à rejoindre en tramway. Au programme : la Torre de Belém, le Padrão dos Descobrimentos, puis le Mosteiro dos Jerónimos et son cloître. Malheureusement, l’église Santa Maria de Belém, attenante au monastère, est fermée pour rénovation.</p>
+          <p>Passage forcément obligé pour goûter les fameux pastéis de Belém, après les pastéis de nata de la veille.</p>
+          <p>Je reviens ensuite vers le centre de Lisbonne et me balade plutôt dans l’Alfama, jusqu’à la Sé de Lisboa. Je monte au Miradouro de Santa Luzia, puis au Castelo de São Jorge, avant de finir l’après-midi dans le quartier de la Baixa.</p>
+          <p>Le soir, dîner fado dans le Bairro Alto. Le fado, c’est le chant traditionnel de Lisbonne : des chansons mélancoliques, sur la nostalgie, l’amour ou la mer, portées par une voix seule et accompagnées de la guitare portugaise et d’une guitare classique. Il est inscrit au patrimoine culturel immatériel de l’UNESCO, et on l’écoute dans de petites maisons de fado, souvent pendant le dîner.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/torre-de-belem.jpg" alt="La Torre de Belém au bord du Tage, avec sa passerelle d’accès" loading="lazy">
+              <figcaption>La Torre de Belém</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/padrao-dos-descobrimentos.jpg" alt="Statues des navigateurs sculptées sur le Padrão dos Descobrimentos" loading="lazy">
+              <figcaption>Le Padrão dos Descobrimentos</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/jeronimos-cloitre.jpg" alt="Le cloître sculpté du Mosteiro dos Jerónimos et sa pelouse" loading="lazy">
+              <figcaption>Le cloître du Mosteiro dos Jerónimos</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/castelo-sao-jorge-vue.jpg" alt="Vue sur Lisbonne encadrée par une fenêtre en ogive du Castelo de São Jorge" loading="lazy">
+              <figcaption>Lisbonne depuis le Castelo de São Jorge</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>J3 : Chiado, Time Out Market, Alfama et Graça</h3>
+          <p>Le but de cette journée : continuer de profiter de la ville, découvrir de nouveaux quartiers et me reposer un peu de tous ces déplacements.</p>
+          <p>Départ de Martim Moniz et montée vers la Graça. Pause au café A Brasileira, dans le Chiado, puis déjeuner au Time Out Market, le grand marché couvert de Cais do Sodré.</p>
+          <p>L’après-midi, balade au bord du Tage jusqu’à la Praça do Comércio, puis dans les ruelles de l’Alfama jusqu’à São Vicente de Fora. Coucher de soleil au Miradouro da Graça, sur toute la ville.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/tram-graca.jpg" alt="Vue depuis la cabine du conducteur d’un tramway, face à un autre tramway jaune" loading="lazy">
+              <figcaption>En tramway dans les rues de Lisbonne</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/miradouro-graca.jpg" alt="Lisbonne illuminée au crépuscule, vue depuis les hauteurs de la Graça" loading="lazy">
+              <figcaption>Le crépuscule depuis le Miradouro da Graça</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>J4 : Sintra</h3>
+          <p>Train pour Sintra, à une quarantaine de minutes de Lisbonne. Nichée dans des collines boisées souvent prises dans la brume, la ville a longtemps été le lieu de villégiature des rois du Portugal, et ses palais et jardins sont classés au patrimoine mondial de l’UNESCO.</p>
+          <p>Deux gros temps forts au programme. D’abord le Palácio da Pena, palais romantique du XIX<sup>e</sup> siècle aux façades jaunes et rouges, perché tout en haut d’une colline, et son immense parc. Pas énormément de chance avec la météo : il ne fait pas ultra beau.</p>
+          <p>L’après-midi, la Quinta da Regaleira, un domaine du début du XX<sup>e</sup> siècle avec son palais néo-gothique et ses jardins pleins de grottes et de passages secrets.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/palacio-da-pena.jpg" alt="Façades jaunes et tours du Palácio da Pena au-dessus de la végétation" loading="lazy">
+              <figcaption>Le Palácio da Pena</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/pena-colline.jpg" alt="Le Palácio da Pena perché au sommet d’une colline boisée" loading="lazy">
+              <figcaption>Le palais, perché sur sa colline</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/regaleira-puits.jpg" alt="Escalier en spirale du puits initiatique vu du fond, vers la lumière" loading="lazy">
+              <figcaption>Le puits initiatique de la Quinta da Regaleira</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/regaleira-palais.jpg" alt="Le palais néo-gothique de la Quinta da Regaleira dans les arbres" loading="lazy">
+              <figcaption>Le palais de la Quinta da Regaleira</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>J5 : Journée tranquille à Lisbonne</h3>
+          <p>Journée tranquille à Lisbonne : je continue de me balader, notamment vers Cais do Sodré et le Chiado, et de manger des pastéis de nata un peu partout en ville, pour profiter de la météo.</p>
+          <div class="voyage-gallery voyage-gallery-1">
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/cais-do-sodre-parapluies.jpg" alt="Rue piétonne couverte de parapluies colorés suspendus, bordée de terrasses" loading="lazy">
+              <figcaption>Le quartier de Cais do Sodré</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="road-trip" class="trip-step">
+        <h2>De Lisbonne à Coimbra <span class="subtitle-muted">J6 à J9</span></h2>
+        <div class="voyage-day">
+          <h3>J6 : Óbidos, Alcobaça, puis Nazaré</h3>
+          <p>Je récupère la voiture à Lisbonne, et premier arrêt à Óbidos : un village médiéval entièrement entouré de remparts, sur lesquels on peut marcher, aux ruelles pavées et aux maisons blanches bordées de jaune et de bleu.</p>
+          <p>Le but est d’arriver à Nazaré en fin de journée. Sur le chemin, je m’arrête au Mosteiro de Alcobaça, un énorme monastère cistercien, très sympa, classé lui aussi au patrimoine mondial de l’UNESCO.</p>
+          <p>En fin de journée, j’arrive à Nazaré et je me pose au Sítio, sur la falaise : c’est l’endroit qui surplombe vraiment la baie de Nazaré, et surtout celui d’où l’on voit les surfeurs affronter les vagues géantes de la Praia do Norte.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/obidos-toits.jpg" alt="Toits de tuiles et maisons blanches d’Óbidos, avec les remparts au fond" loading="lazy">
+              <figcaption>Óbidos depuis les remparts</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/obidos-ruelle.jpg" alt="Ruelle pavée d’Óbidos, maisons blanches et jaunes et bougainvillier" loading="lazy">
+              <figcaption>Une ruelle d’Óbidos</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/alcobaca-facade.jpg" alt="Façade baroque du Mosteiro de Alcobaça et son grand escalier" loading="lazy">
+              <figcaption>Le Mosteiro de Alcobaça</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/alcobaca-nef.jpg" alt="Longue nef gothique blanche de l’église d’Alcobaça" loading="lazy">
+              <figcaption>La nef de l’église d’Alcobaça</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>J7 : Nazaré</h3>
+          <p>Une journée entière à Nazaré. Le matin, mon tout premier cours de surf, très sympa. Je précise : on surfe dans la baie, là où les vagues n’ont rien à voir avec celles qu’on voit à la télé. Mais l’endroit reste très puissant : des vagues d’à peine un mètre arrivaient à vraiment m’emporter loin.</p>
+          <p>Honnêtement, ça s’est vraiment très bien passé, si bien que j’ai décidé d’en refaire un le lendemain matin.</p>
+          <p>En fin de journée, je retourne au Sítio, comme la veille, pour regarder le coucher de soleil sur l’océan.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/nazare-plage.jpg" alt="Plage de sable et vagues sous un ciel nuageux à Nazaré" loading="lazy">
+              <figcaption>Matinée sur la plage</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/praia-do-norte.jpg" alt="Vagues déferlant sur la Praia do Norte, vue depuis la falaise" loading="lazy">
+              <figcaption>La Praia do Norte</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>J8 : Batalha, Fátima et Tomar, jusqu’à Coimbra</h3>
+          <p>Deuxième cours de surf le matin, avant de partir pour le Mosteiro da Batalha, vraiment magnifique. Construit à partir de la fin du XIV<sup>e</sup> siècle pour célébrer la victoire d’Aljubarrota contre la Castille, c’est l’un des chefs-d’œuvre du gothique portugais, classé au patrimoine mondial de l’UNESCO. Ses Chapelles imparfaites, restées sans toit, sont impressionnantes. Déjeuner sur place.</p>
+          <p>Avant d’arriver à Coimbra, je passe par le sanctuaire de Fátima, un peu l’équivalent de notre Lourdes en France. Enfin, je m’arrête au Convento de Cristo, à Tomar : un ancien siège des Templiers, un château qui abrite encore des chapelles et des cloîtres, dont la Charola, vraiment magnifique.</p>
+          <p>J’arrive aux alentours de Coimbra le soir.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/batalha.jpg" alt="Les chapelles gothiques ciselées du Mosteiro da Batalha" loading="lazy">
+              <figcaption>Le Mosteiro da Batalha</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/batalha-cloitre.jpg" alt="Colonnes sculptées du cloître royal de Batalha, ouvert sur un jardin" loading="lazy">
+              <figcaption>Le cloître de Batalha</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/fatima.jpg" alt="Clocher blanc de la basilique de Fátima sous un ciel bleu" loading="lazy">
+              <figcaption>Le sanctuaire de Fátima</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/tomar-charola.jpg" alt="Intérieur doré et peint de la Charola du Convento de Cristo" loading="lazy">
+              <figcaption>La Charola du Convento de Cristo, à Tomar</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>J9 : Coimbra</h3>
+          <p>Une journée complète à Coimbra, l’une des plus anciennes villes universitaires d’Europe. Je visite l’université, et notamment sa Biblioteca Joanina : une bibliothèque baroque du XVIII<sup>e</sup> siècle aux boiseries dorées, où les rayonnages montent jusqu’au plafond. Une colonie de chauves-souris y vit encore et protège les livres en mangeant les insectes la nuit.</p>
+          <p>Je fais ensuite la Sé Velha et la ville haute, puis, l’après-midi, les dernières grandes églises de la ville et le Mosteiro de Santa Cruz.</p>
+          <p>Moins de chance avec la météo : elle n’est pas top et il commence à faire un peu froid. Ça change vraiment de Lisbonne et de Nazaré.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/coimbra-universite.jpg" alt="Cour du Paço das Escolas de l’université de Coimbra et son escalier" loading="lazy">
+              <figcaption>L’Universidade de Coimbra</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/coimbra-se-velha.jpg" alt="Cloître de la Sé Velha de Coimbra, dominé par la tour de la cathédrale" loading="lazy">
+              <figcaption>Le cloître de la Sé Velha</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/coimbra-santa-cruz.jpg" alt="Façade manuéline du Mosteiro de Santa Cruz à Coimbra" loading="lazy">
+              <figcaption>Le Mosteiro de Santa Cruz</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="porto" class="trip-step">
+        <h2>Porto <span class="subtitle-muted">J10 à J12</span></h2>
+        <div class="voyage-day">
+          <h3>J10 : De Coimbra à Porto</h3>
+          <p>J’arrive à Porto, où je rends la voiture. J’en profite pour visiter d’abord la cathédrale de la ville, la Sé do Porto, et notamment son cloître couvert d’azulejos.</p>
+          <p>J’enchaîne avec le Palácio da Bolsa, l’ancienne Bourse, construite au XIX<sup>e</sup> siècle par l’association des commerçants de la ville. Elle se visite avec un guide, et le clou de la visite est le salon arabe, entièrement couvert d’arabesques dorées inspirées de l’Alhambra de Grenade.</p>
+          <p>Je termine la journée sur le Cais da Ribeira, au bord du Douro.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/porto-se-cloitre.jpg" alt="Galerie du cloître de la cathédrale de Porto, murs couverts d’azulejos bleus" loading="lazy">
+              <figcaption>Le cloître de la Sé do Porto</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/cais-da-ribeira.jpg" alt="Façades étroites et colorées du Cais da Ribeira" loading="lazy">
+              <figcaption>Le Cais da Ribeira</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>J11 : Porto et Vila Nova de Gaia</h3>
+          <p>Je me balade un peu plus dans le nord de Porto, jusqu’à la Capela das Almas et sa façade entièrement couverte d’azulejos.</p>
+          <p>L’après-midi, je traverse le Douro pour rejoindre Vila Nova de Gaia : c’est là qu’arrivait le porto, descendu des vignobles de la vallée du Douro, pour vieillir dans les caves. Visite des Caves Burmester, l’une des plus anciennes maisons de porto, fondée au XVIII<sup>e</sup> siècle, avec dégustation à la clé.</p>
+          <p>Je remonte ensuite vers le Mosteiro da Serra do Pilar pour voir le coucher de soleil sur Porto. Magnifique.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/capela-das-almas.jpg" alt="Façade de la Capela das Almas couverte d’azulejos bleus et blancs" loading="lazy">
+              <figcaption>La Capela das Almas</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/caves-gaia.jpg" alt="Grands tonneaux de porto en bois alignés dans une cave" loading="lazy">
+              <figcaption>Les tonneaux des Caves Burmester</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/serra-do-pilar.jpg" alt="Église ronde du Mosteiro da Serra do Pilar éclairée par le soleil couchant" loading="lazy">
+              <figcaption>Le Mosteiro da Serra do Pilar</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/jardim-do-morro-coucher-soleil.jpg" alt="Porto et le Douro au coucher du soleil, vus depuis Vila Nova de Gaia" loading="lazy">
+              <figcaption>Coucher de soleil depuis le Jardim do Morro</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>J12 : Porto</h3>
+          <p>Dernier jour à Porto. Le matin, balade dans les jardins du Palácio de Cristal, avec une vue magnifique sur le Douro, un peu plus en aval.</p>
+          <p>Je visite aussi la Livraria Lello, souvent citée parmi les plus belles librairies du monde : une façade néo-gothique et, à l’intérieur, des boiseries sculptées et un grand escalier rouge tout en courbes. Elle est aussi célèbre pour son lien supposé avec Harry Potter, même si J. K. Rowling, qui a vécu à Porto, a démenti s’en être inspirée. Le succès est tel que l’entrée est payante.</p>
+          <p>Je termine par la Torre dos Clérigos, le grand clocher baroque qui domine la ville.</p>
+          <div class="voyage-gallery voyage-gallery-1">
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/palacio-de-cristal-vue.jpg" alt="Vue sur le Douro et la ville depuis les jardins du Palácio de Cristal" loading="lazy">
+              <figcaption>Le Douro depuis les jardins du Palácio de Cristal</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="retour" class="trip-step">
+        <h2>Retour à Lisbonne <span class="subtitle-muted">J13 et J14</span></h2>
+        <div class="voyage-day">
+          <h3>J13 : Train pour Lisbonne et match du Benfica</h3>
+          <p>Le matin, je pars de la gare de São Bento, célèbre pour son hall couvert d’azulejos, et je prends le train pour Lisbonne, avec déjeuner à bord.</p>
+          <p>Le soir, match du Benfica à l’Estádio da Luz.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/sao-bento-azulejos.jpg" alt="Fresque d’azulejos bleus représentant des bateaux, dans le hall de la gare de São Bento" loading="lazy">
+              <figcaption>Les azulejos de la gare de São Bento</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/estadio-da-luz.jpg" alt="Tribunes rouges et pelouse illuminée de l’Estádio da Luz avant le match" loading="lazy">
+              <figcaption>L’Estádio da Luz avant le match</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>J14 : Départ</h3>
+          <p>Derniers moments à Lisbonne, entre déjeuner et souvenirs, avant le vol retour.</p>
+        </div>
+      </section>
+
+      <section id="budget" class="trip-step">
+        <h2>Budget <span class="subtitle-muted">Portugal continental uniquement</span></h2>
+        <div class="voyage-budget">
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Transports</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total : <output id="transport-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Vol retour<input type="number" min="0" step="1" value="80" data-budget-group="transport" aria-label="Vol retour, en euros"></label>
+              <label class="voyage-budget-line">Voiture de location<input type="number" min="0" step="1" value="40" data-budget-group="transport" aria-label="Voiture de location, en euros"></label>
+              <label class="voyage-budget-line">Frais Europcar<input type="number" min="0" step="1" value="80" data-budget-group="transport" aria-label="Frais Europcar, en euros"></label>
+              <label class="voyage-budget-line">Essence<input type="number" min="0" step="1" value="50" data-budget-group="transport" aria-label="Essence, en euros"></label>
+              <label class="voyage-budget-line">Péages<input type="number" min="0" step="1" value="20" data-budget-group="transport" aria-label="Péages, en euros"></label>
+              <label class="voyage-budget-line">Train Porto-Lisbonne<input type="number" min="0" step="1" value="30" data-budget-group="transport" aria-label="Train Porto-Lisbonne, en euros"></label>
+              <label class="voyage-budget-line">Métro, train pour Sintra et parking<input type="number" min="0" step="1" value="20" data-budget-group="transport" aria-label="Métro, train pour Sintra et parking, en euros"></label>
+            </div>
+          </details>
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Logements</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total : <output id="lodgings-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Lisbonne (5 nuits)<input type="number" min="0" step="1" value="160" data-budget-group="lodgings" aria-label="Lisbonne, en euros"></label>
+              <label class="voyage-budget-line">Nazaré (2 nuits)<input type="number" min="0" step="1" value="60" data-budget-group="lodgings" aria-label="Nazaré, en euros"></label>
+              <label class="voyage-budget-line">Coimbra (2 nuits)<input type="number" min="0" step="1" value="100" data-budget-group="lodgings" aria-label="Coimbra, en euros"></label>
+              <label class="voyage-budget-line">Porto (3 nuits)<input type="number" min="0" step="1" value="70" data-budget-group="lodgings" aria-label="Porto, en euros"></label>
+              <label class="voyage-budget-line">Lisbonne, dernière nuit<input type="number" min="0" step="1" value="60" data-budget-group="lodgings" aria-label="Lisbonne dernière nuit, en euros"></label>
+            </div>
+          </details>
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Activités</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total : <output id="activities-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Pass Lisbonne et Sé de Lisboa<input type="number" min="0" step="1" value="50" data-budget-group="activities" aria-label="Pass Lisbonne et Sé de Lisboa, en euros"></label>
+              <label class="voyage-budget-line">Palácio da Pena<input type="number" min="0" step="1" value="20" data-budget-group="activities" aria-label="Palácio da Pena, en euros"></label>
+              <label class="voyage-budget-line">Quinta da Regaleira<input type="number" min="0" step="1" value="10" data-budget-group="activities" aria-label="Quinta da Regaleira, en euros"></label>
+              <label class="voyage-budget-line">Monastères d’Alcobaça et de Batalha, Convento de Cristo<input type="number" min="0" step="1" value="20" data-budget-group="activities" aria-label="Monastères d’Alcobaça et de Batalha, Convento de Cristo, en euros"></label>
+              <label class="voyage-budget-line">Cours de surf (2)<input type="number" min="0" step="1" value="60" data-budget-group="activities" aria-label="Cours de surf, en euros"></label>
+              <label class="voyage-budget-line">Université, églises et monastère de Coimbra<input type="number" min="0" step="1" value="20" data-budget-group="activities" aria-label="Université, églises et monastère de Coimbra, en euros"></label>
+              <label class="voyage-budget-line">Cathédrale de Porto et Palais de la Bourse<input type="number" min="0" step="1" value="20" data-budget-group="activities" aria-label="Cathédrale de Porto et Palais de la Bourse, en euros"></label>
+              <label class="voyage-budget-line">Dégustation de porto<input type="number" min="0" step="1" value="20" data-budget-group="activities" aria-label="Dégustation de porto, en euros"></label>
+              <label class="voyage-budget-line">Livraria Lello<input type="number" min="0" step="1" value="10" data-budget-group="activities" aria-label="Livraria Lello, en euros"></label>
+              <label class="voyage-budget-line">Match du Benfica<input type="number" min="0" step="1" value="40" data-budget-group="activities" aria-label="Match du Benfica, en euros"></label>
+            </div>
+          </details>
+          <div class="voyage-budget-other">
+            <label class="voyage-budget-line">Food (courses, restaurants, dîner fado, pastéis de nata)<input type="number" min="0" step="1" value="350" aria-label="Nourriture, en euros"></label>
+            <label class="voyage-budget-line">Autres (matériel, souvenirs)<input type="number" min="0" step="1" value="30" aria-label="Autres dépenses, en euros"></label>
+          </div>
+          <div class="voyage-budget-total" aria-live="polite">
+            <strong>Total</strong>
+            <output id="global-total">—</output>
+          </div>
+        </div>
+      </section>
+
     </article>
   </main>
 
@@ -130,6 +573,39 @@
       </nav>
     </div>
   </footer>
-  <script src="../../menu.js"></script>
+  <script>
+    const budgetInputs = document.querySelectorAll('.voyage-budget input');
+    const groupedBudgetOutputs = {
+      transport: document.getElementById('transport-total'),
+      lodgings: document.getElementById('lodgings-total'),
+      activities: document.getElementById('activities-total')
+    };
+    const euroFormatter = new Intl.NumberFormat('fr-FR', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    });
+
+    function updateBudgetTotals() {
+      const groupedTotals = { transport: 0, lodgings: 0, activities: 0 };
+      const total = [...budgetInputs].reduce((sum, input) => {
+        const amount = input.value === '' ? 0 : Number(input.value);
+        if (!Number.isFinite(amount)) return sum;
+        const group = input.dataset.budgetGroup;
+        if (group in groupedTotals) groupedTotals[group] += amount;
+        return sum + amount;
+      }, 0);
+      Object.entries(groupedBudgetOutputs).forEach(([group, output]) => {
+        output.textContent = euroFormatter.format(groupedTotals[group]);
+      });
+      document.getElementById('global-total').textContent = euroFormatter.format(total);
+      document.getElementById('sidebar-total').textContent = euroFormatter.format(total);
+    }
+
+    budgetInputs.forEach(input => input.addEventListener('input', updateBudgetTotals));
+    updateBudgetTotals();
+  </script>
+  <script src="../../menu.js?v=20261220"></script>
 </body>
 </html>
