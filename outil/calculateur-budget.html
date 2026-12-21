@@ -401,7 +401,7 @@
   <main class="container budget-page">
     <header class="budget-intro">
       <h1>Planificateur &amp; Calculateur de budget</h1>
-      <p class="budget-note">Planifie le budget d’un voyage : ajoute tes transports, logements et activités, crée plusieurs scénarios pour les comparer, puis partage le lien pour retrouver exactement les mêmes valeurs.</p>
+      <p class="budget-note">Planifie le budget d’un voyage&nbsp;: ajoute tes transports, logements et activités, crée plusieurs scénarios pour les comparer, puis partage le lien pour retrouver exactement les mêmes valeurs.</p>
     </header>
 
     <div class="budget-layout">
@@ -430,7 +430,7 @@
             <h2>Scénarios</h2>
             <button id="add-scenario" type="button">+ Nouveau scénario</button>
           </div>
-          <p class="budget-note">Les transports et les logements changent d’un scénario à l’autre. Un nouveau scénario part d’une copie de celui affiché : modifie ce qui diffère, puis compare les totaux en bas de page.</p>
+          <p class="budget-note">Les transports et les logements changent d’un scénario à l’autre. Un nouveau scénario part d’une copie de celui affiché&nbsp;: modifie ce qui diffère, puis compare les totaux en bas de page.</p>
           <div id="scenario-tabs" class="scenario-tabs" aria-label="Choisir un scénario"></div>
           <div class="scenario-fields">
             <label for="scenario-name">Nom du scénario<input id="scenario-name" type="text" placeholder="Ex. Camping"></label>
@@ -439,14 +439,14 @@
         </section>
 
         <details class="budget-section" data-group="transport">
-          <summary><h2>Transports</h2><span class="budget-section-total">Total : <output>—</output></span></summary>
+          <summary><h2>Transports</h2><span class="budget-section-total">Total&nbsp;: <output>—</output></span></summary>
           <div class="budget-rows"></div>
           <div class="budget-section-actions"><button type="button" class="add-row">Ajouter une ligne</button></div>
         </details>
 
         <details class="budget-section" data-group="lodgings">
-          <summary><h2>Logements</h2><span class="budget-section-total">Total : <output>—</output></span></summary>
-          <p class="budget-note budget-section-note">Une ligne par logement : le prix total du séjour (pour tout le groupe) et, pour info, le nombre de nuits.</p>
+          <summary><h2>Logements</h2><span class="budget-section-total">Total&nbsp;: <output>—</output></span></summary>
+          <p class="budget-note budget-section-note">Une ligne par logement&nbsp;: le prix total du séjour (pour tout le groupe) et, pour info, le nombre de nuits.</p>
           <div class="budget-rows"></div>
           <div class="budget-section-actions"><button type="button" class="add-row">Ajouter une ligne</button></div>
         </details>
@@ -455,7 +455,7 @@
         <p id="shared-note" class="budget-note budget-shared-note" hidden>Commun à tous les scénarios</p>
 
         <details class="budget-section" data-group="activities">
-          <summary><h2>Activités</h2><span class="budget-section-total">Total : <output>—</output></span></summary>
+          <summary><h2>Activités</h2><span class="budget-section-total">Total&nbsp;: <output>—</output></span></summary>
           <div class="budget-rows"></div>
           <div class="budget-section-actions"><button type="button" class="add-row">Ajouter une ligne</button></div>
         </details>
@@ -912,7 +912,7 @@
         await navigator.clipboard.writeText(location.href);
         copyStatus.textContent = 'Lien copié !';
       } catch {
-        copyStatus.textContent = 'Copie impossible : copie l’adresse de la page.';
+        copyStatus.textContent = 'Copie impossible : copie l’adresse de la page.';
       }
     });
     byId('reset-budget').addEventListener('click', () => {

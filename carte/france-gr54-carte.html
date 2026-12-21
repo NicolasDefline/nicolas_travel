@@ -138,8 +138,8 @@ function describe(k,days){
     if(i===0&&seq[last]===k)lines.push("Départ de l’étape 1 et arrivée de l’étape "+last+".");
     else if(i===0)lines.push("Départ de l’étape 1.");
     else if(i===last)lines.push("Arrivée de l’étape "+last+".");
-    else lines.push("Nuit "+i+" : arrivée de l’étape "+i+", départ de l’étape "+(i+1)+".");
-    if(T)lines.push("Altitude : environ "+meters(Math.round(nearKm(C.stopKm[k])[2]/10)*10)+".");
+    else lines.push("Nuit "+i+" : arrivée de l’étape "+i+", départ de l’étape "+(i+1)+".");
+    if(T)lines.push("Altitude : environ "+meters(Math.round(nearKm(C.stopKm[k])[2]/10)*10)+".");
     lines.forEach(t=>hEl(info,"div",t));
   }else{
     stopDays(k,days).forEach(d=>{const p=document.createElement("div");p.textContent=d.label+" · "+d.title+(d.text?" — "+d.text:"");info.appendChild(p)});
@@ -168,7 +168,7 @@ function render(){
     else d+="L"+q[0].toFixed(1)+" "+q[1].toFixed(1);
     el(map,"path",{d,class:"sg "+type});
   });
-  if(cl){const q=P(cl.lon,cl.lat),g=el(map,"g",{class:"mk cl",tabindex:0,role:"button","aria-label":cl.label+" : afficher le zoom"});
+  if(cl){const q=P(cl.lon,cl.lat),g=el(map,"g",{class:"mk cl",tabindex:0,role:"button","aria-label":cl.label+" : afficher le zoom"});
     el(g,"circle",{cx:q[0],cy:q[1],r:13});el(g,"text",{x:q[0],y:q[1]+4},"+");
     el(map,"text",{x:q[0]+(cl.side==="l"?-18:18),y:q[1]+4,class:"lb","text-anchor":cl.side==="l"?"end":"start"},cl.label);
     const go=()=>{view=cl.toView;render()};g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})}
