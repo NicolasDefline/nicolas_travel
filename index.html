@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Itinéraires de voyages</title>
-  <link rel="stylesheet" href="./style.css?v=20261220">
+  <link rel="stylesheet" href="./style.css?v=20261221">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -42,7 +42,6 @@
     <div class="container nav-content">
       <a href="./index.html" class="logo">Itinéraires <span>de voyages</span></a>
       <nav class="nav-links" aria-label="Régions">
-        <a href="./index.html#voyages" class="active">Destinations</a>
         <details class="nav-region">
           <summary>Europe</summary>
           <div class="nav-region-menu">
@@ -58,6 +57,7 @@
               <div class="nav-country-menu">
                 <a href="./travel/Europe/italie-dolomites.html">Dolomites</a>
                 <a href="./travel/Europe/italie-verone-venise.html">Vérone et Venise</a>
+                <a href="./travel/Europe/italie-toscane.html">Toscane</a>
               </div>
             </details>
             <details class="nav-country">
@@ -74,11 +74,20 @@
                 <a href="./travel/Europe/france-gr54.html">GR 54</a>
                 <a href="./travel/Europe/france-gr58.html">GR 58</a>
                 <a href="./travel/Europe/france-grtmb.html">GR TMB</a>
+                <a href="./travel/Europe/france-loire-a-velo.html">Loire à Vélo</a>
+                <a href="./travel/Europe/velo-maritime.html">Vélo Maritime</a>
+              </div>
+            </details>
+            <details class="nav-country">
+              <summary>Finlande</summary>
+              <div class="nav-country-menu">
+                <a href="./travel/Europe/finlande-laponie.html">Laponie</a>
               </div>
             </details>
             <a href="./travel/Europe/irlande.html">Irlande</a>
             <a href="./travel/Europe/ecosse.html">Ecosse</a>
-            <a href="./travel/Europe/velo-maritime.html">Vélo Maritime</a>
+            <a href="./travel/Europe/slovenie.html">Slovénie</a>
+            <a href="./travel/Europe/interrail.html">Interrail</a>
           </div>
         </details>
         <details class="nav-region">
@@ -120,6 +129,20 @@
             <button class="filter-option" type="button" data-filter-group="region" data-filter-value="asie" data-filter-label="Asie" aria-pressed="false">Asie</button>
           </div>
         </details>
+        <details class="filter-dropdown" data-filter-dropdown="country">
+          <summary class="filter-pill">
+            <span>Pays</span>
+            <span class="filter-selected" hidden></span>
+          </summary>
+          <div class="filter-menu" role="group" aria-label="Pays" data-filter-menu="country"></div>
+        </details>
+        <details class="filter-dropdown" data-filter-dropdown="city">
+          <summary class="filter-pill">
+            <span>Ville</span>
+            <span class="filter-selected" hidden></span>
+          </summary>
+          <div class="filter-menu" role="group" aria-label="Ville" data-filter-menu="city"></div>
+        </details>
         <details class="filter-dropdown" data-filter-dropdown="status">
           <summary class="filter-pill">
             <span>Statut</span>
@@ -157,7 +180,7 @@
 
     <div class="articles-grid">
       <!-- 1. Norvège -->
-      <article class="card" data-region="europe" data-status="upcoming" data-types="roadtrip">
+      <article class="card" data-region="europe" data-status="upcoming" data-types="roadtrip" data-countries="Norvège" data-cities="">
         <a href="./travel/Europe/norvege-bergen.html" class="card-image-link">
           <div class="card-image">
             <img src="https://www.hostelworld.com/blog/wp-content/uploads/mike-benna-zxVAtwtxv1Q-unsplash-1-scaled.jpg" alt="Paysage de fjord en Norvège">
@@ -170,10 +193,10 @@
       </article>
 
       <!-- Norvège du Nord -->
-      <article class="card" data-region="europe" data-status="upcoming" data-types="roadtrip">
+      <article class="card" data-region="europe" data-status="upcoming" data-types="roadtrip" data-countries="Norvège" data-cities="">
         <a href="./travel/Europe/norvege-nord.html" class="card-image-link">
           <div class="card-image">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/Lofoten_Hamnoy.jpg" alt="Village de pêcheurs de Hamnøy aux Lofoten, au pied des montagnes">
+            <img src="./images/norvege-nord/miniature-lofoten.jpg" alt="Paysage des îles Lofoten" loading="lazy">
           </div>
         </a>
         <div class="card-body">
@@ -183,7 +206,7 @@
       </article>
 
       <!-- 2. Italie - Dolomites -->
-      <article class="card" data-region="europe" data-status="past" data-types="roadtrip">
+      <article class="card" data-region="europe" data-status="past" data-types="roadtrip" data-countries="Italie" data-cities="">
         <a href="./travel/Europe/italie-dolomites.html" class="card-image-link">
           <div class="card-image">
             <img src="./images/italie-dolomites/couverture-dolomites.jpg" alt="Crête de montagne des Dolomites au-dessus des nuages" style="object-position: center 70%;">
@@ -195,7 +218,7 @@
         </div>
       </article>
       <!-- Italie - Vérone et Venise -->
-      <article class="card" data-region="europe" data-status="past" data-types="citytrip">
+      <article class="card" data-region="europe" data-status="past" data-types="citytrip" data-countries="Italie" data-cities="Vérone|Venise">
         <a href="./travel/Europe/italie-verone-venise.html" class="card-image-link">
           <div class="card-image">
             <img src="./images/italie-verone-venise/couverture-venise.jpg" alt="Le Grand Canal de Venise sous le ciel bleu, avec la basilique de la Salute" loading="lazy">
@@ -206,8 +229,18 @@
           <a href="./travel/Europe/italie-verone-venise.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
+      <!-- Italie - Toscane -->
+      <article class="card" data-region="europe" data-status="past" data-types="roadtrip" data-countries="Italie" data-cities="">
+        <a href="./travel/Europe/italie-toscane.html" class="card-image-link">
+          <div class="card-image card-image-placeholder" role="img" aria-label="Photo à venir : Toscane"><span>Photos à venir</span></div>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a href="./travel/Europe/italie-toscane.html">Italie : Toscane</a></h3>
+          <a href="./travel/Europe/italie-toscane.html" class="card-link">Voir l'itinéraire &rarr;</a>
+        </div>
+      </article>
       <!-- Portugal - Madère -->
-      <article class="card" data-region="europe" data-status="past" data-types="roadtrip">
+      <article class="card" data-region="europe" data-status="past" data-types="roadtrip" data-countries="Portugal" data-cities="">
         <a href="./travel/Europe/portugal-madere.html" class="card-image-link">
           <div class="card-image madere-card-art" role="img" aria-label="La presqu’île de la Ponta de São Lourenço, à Madère"></div>
         </a>
@@ -217,7 +250,7 @@
         </div>
       </article>
       <!-- Portugal - Lisbonne, Nazaré, Coimbra et Porto -->
-      <article class="card" data-region="europe" data-status="past" data-types="roadtrip citytrip">
+      <article class="card" data-region="europe" data-status="past" data-types="roadtrip citytrip" data-countries="Portugal" data-cities="Lisbonne|Nazaré|Coimbra|Porto">
         <a href="./travel/Europe/portugal-lisbonne-nazare-coimbra-porto.html" class="card-image-link">
           <div class="card-image portugal-card-art" role="img" aria-label="La Torre de Belém, à Lisbonne"></div>
         </a>
@@ -228,7 +261,7 @@
       </article>
 
       <!-- France - GR 52 -->
-      <article class="card" data-region="europe" data-status="upcoming" data-types="randonnee">
+      <article class="card" data-region="europe" data-status="upcoming" data-types="randonnee" data-countries="France" data-cities="">
         <a href="./travel/Europe/france-gr52.html" class="card-image-link">
           <div class="card-image">
             <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Lac_long_%28Parc_du_Mercantour%29.jpg/960px-Lac_long_%28Parc_du_Mercantour%29.jpg" alt="Lac d’altitude dans le parc du Mercantour" loading="lazy">
@@ -241,7 +274,7 @@
       </article>
 
       <!-- 3. France - GR 54 -->
-      <article class="card" data-region="europe" data-status="upcoming" data-types="randonnee">
+      <article class="card" data-region="europe" data-status="upcoming" data-types="randonnee" data-countries="France" data-cities="">
         <a href="./travel/Europe/france-gr54.html" class="card-image-link">
           <div class="card-image">
             <img src="https://www.itinera-magica.com/wp-content/uploads/gr54-ecrins-7292-1024x682.jpg" alt="Sentier de randonnée dans le massif des Ecrins">
@@ -254,7 +287,7 @@
       </article>
 
       <!-- France - GR 58 -->
-      <article class="card" data-region="europe" data-status="past" data-types="randonnee">
+      <article class="card" data-region="europe" data-status="past" data-types="randonnee" data-countries="France" data-cities="">
         <a href="./travel/Europe/france-gr58.html" class="card-image-link">
           <div class="card-image">
             <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Col_Agnel_depuis_le_flanc_du-pic-de-Caramantran-Queyras-DSC_0787.jpg/960px-Col_Agnel_depuis_le_flanc_du-pic-de-Caramantran-Queyras-DSC_0787.jpg" alt="Col Agnel dans le Queyras" loading="lazy">
@@ -267,7 +300,7 @@
       </article>
 
       <!-- 4. France - GR TMB -->
-      <article class="card" data-region="europe" data-status="upcoming" data-types="randonnee">
+      <article class="card" data-region="europe" data-status="upcoming" data-types="randonnee" data-countries="France" data-cities="">
         <a href="./travel/Europe/france-grtmb.html" class="card-image-link">
           <div class="card-image">
             <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="Massif montagneux enneigé">
@@ -280,7 +313,7 @@
       </article>
 
       <!-- 5. Irlande -->
-      <article class="card" data-region="europe" data-status="past" data-types="roadtrip">
+      <article class="card" data-region="europe" data-status="past" data-types="roadtrip" data-countries="Irlande" data-cities="">
         <a href="./travel/Europe/irlande.html" class="card-image-link">
           <div class="card-image">
             <img src="https://images.elasticrates.com/c0/74/d3/21/c074d321-1887-490b-8f0f-770ce5e7cf8d/trekking-connemara.jpg" alt="Paysage du Connemara en Irlande" loading="lazy">
@@ -293,7 +326,7 @@
       </article>
 
       <!-- 6. Ecosse -->
-      <article class="card" data-region="europe" data-status="past" data-types="roadtrip">
+      <article class="card" data-region="europe" data-status="past" data-types="roadtrip" data-countries="Ecosse" data-cities="">
         <a href="./travel/Europe/ecosse.html" class="card-image-link">
           <div class="card-image scotland-card-art" role="img" aria-label="Le Old Man of Storr sur l’île de Skye"></div>
         </a>
@@ -303,8 +336,19 @@
         </div>
       </article>
 
+      <!-- France - Loire à Vélo -->
+      <article class="card" data-region="europe" data-status="past" data-types="velo" data-countries="France" data-cities="">
+        <a href="./travel/Europe/france-loire-a-velo.html" class="card-image-link">
+          <div class="card-image card-image-placeholder" role="img" aria-label="Photo à venir : Loire à Vélo"><span>Photos à venir</span></div>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a href="./travel/Europe/france-loire-a-velo.html">France : Loire à Vélo</a></h3>
+          <a href="./travel/Europe/france-loire-a-velo.html" class="card-link">Voir l'itinéraire &rarr;</a>
+        </div>
+      </article>
+
       <!-- Vélo Maritime -->
-      <article class="card" data-region="europe" data-status="past" data-types="velo">
+      <article class="card" data-region="europe" data-status="past" data-types="velo" data-countries="France" data-cities="">
         <a href="./travel/Europe/velo-maritime.html" class="card-image-link">
           <div class="card-image maritime-card-art" role="img" aria-label="Route côtière du Vélo Maritime"></div>
         </a>
@@ -314,8 +358,41 @@
         </div>
       </article>
 
+      <!-- Slovénie -->
+      <article class="card" data-region="europe" data-status="past" data-types="roadtrip" data-countries="Slovénie" data-cities="">
+        <a href="./travel/Europe/slovenie.html" class="card-image-link">
+          <div class="card-image card-image-placeholder" role="img" aria-label="Photo à venir : Slovénie"><span>Photos à venir</span></div>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a href="./travel/Europe/slovenie.html">Slovénie</a></h3>
+          <a href="./travel/Europe/slovenie.html" class="card-link">Voir l'itinéraire &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Interrail -->
+      <article class="card" data-region="europe" data-status="past" data-types="citytrip" data-countries="Croatie|Slovénie|Hongrie|Autriche|République tchèque|Allemagne|Belgique" data-cities="">
+        <a href="./travel/Europe/interrail.html" class="card-image-link">
+          <div class="card-image card-image-placeholder" role="img" aria-label="Photo à venir : Interrail"><span>Photos à venir</span></div>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a href="./travel/Europe/interrail.html">Interrail</a></h3>
+          <a href="./travel/Europe/interrail.html" class="card-link">Voir l'itinéraire &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Finlande - Laponie -->
+      <article class="card" data-region="europe" data-status="past" data-types="roadtrip" data-countries="Finlande" data-cities="">
+        <a href="./travel/Europe/finlande-laponie.html" class="card-image-link">
+          <div class="card-image card-image-placeholder" role="img" aria-label="Photo à venir : Laponie"><span>Photos à venir</span></div>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title"><a href="./travel/Europe/finlande-laponie.html">Finlande : Laponie</a></h3>
+          <a href="./travel/Europe/finlande-laponie.html" class="card-link">Voir l'itinéraire &rarr;</a>
+        </div>
+      </article>
+
       <!-- 5. Kirghizstan -->
-      <article class="card" data-region="asie" data-status="upcoming" data-types="roadtrip">
+      <article class="card" data-region="asie" data-status="upcoming" data-types="roadtrip" data-countries="Kirghizstan" data-cities="">
         <a href="./travel/Asie/kirghizistan.html" class="card-image-link">
           <div class="card-image">
             <img src="https://cdn.sanity.io/images/nu6yntji/production/98a2fc56ae24ad937fc6bb72b278ab7f7ecea884-799x533.jpg" alt="Paysage montagneux au Kirghizstan">
@@ -328,7 +405,7 @@
       </article>
 
       <!-- 4. Vietnam -->
-      <article class="card" data-region="asie" data-status="upcoming" data-types="roadtrip">
+      <article class="card" data-region="asie" data-status="upcoming" data-types="roadtrip" data-countries="Vietnam" data-cities="">
         <a href="./travel/Asie/vietnam.html" class="card-image-link">
           <div class="card-image">
             <img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80" alt="Baie de Lan Ha et rizières du Vietnam">
@@ -341,7 +418,7 @@
       </article>
 
       <!-- 5. Indonésie -->
-      <article class="card" data-region="asie" data-status="upcoming" data-types="roadtrip">
+      <article class="card" data-region="asie" data-status="upcoming" data-types="roadtrip" data-countries="Indonésie" data-cities="">
         <a href="./travel/Asie/indonesie.html" class="card-image-link">
           <div class="card-image">
             <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Rizières et volcans d'Indonésie">
@@ -376,20 +453,45 @@
 
   <!-- Filtres combinables des itinéraires -->
   <script>
-    const buttons = document.querySelectorAll('.filter-option');
     const cards = document.querySelectorAll('.card');
-    const filters = { region: 'all', status: 'all', type: 'all' };
+    const filters = { region: 'all', country: 'all', city: 'all', status: 'all', type: 'all' };
+    const allLabels = { region: 'Toutes', country: 'Tous', city: 'Toutes', status: 'Tous', type: 'Tous' };
     const resultCount = document.querySelector('.filter-result-count');
     const emptyState = document.querySelector('.filter-empty-state');
+    const listOf = value => (value || '').split('|').filter(Boolean);
+    const byName = (a, b) => a.localeCompare(b, 'fr');
+
+    const matchesRegion = card => filters.region === 'all' || card.dataset.region === filters.region;
+    const matchesCountry = card => filters.country === 'all' || listOf(card.dataset.countries).includes(filters.country);
+
+    // Options de Pays et Ville : seulement celles des destinations de la région (et du pays) choisis.
+    const optionButton = (group, value, label, isActive) =>
+      `<button class="filter-option${isActive ? ' active' : ''}" type="button" data-filter-group="${group}" data-filter-value="${value}" data-filter-label="${label}" aria-pressed="${isActive}">${label}</button>`;
+
+    const buildMenu = (group, values) => {
+      if (filters[group] !== 'all' && !values.includes(filters[group])) filters[group] = 'all';
+      const menu = document.querySelector(`[data-filter-menu="${group}"]`);
+      menu.innerHTML = optionButton(group, 'all', allLabels[group], filters[group] === 'all')
+        + values.map(value => optionButton(group, value, value, filters[group] === value)).join('');
+      const selectedLabel = menu.closest('.filter-dropdown').querySelector('.filter-selected');
+      selectedLabel.textContent = filters[group] === 'all' ? '' : filters[group];
+      selectedLabel.hidden = filters[group] === 'all';
+    };
+
+    const updateLinkedMenus = () => {
+      const inRegion = [...cards].filter(matchesRegion);
+      buildMenu('country', [...new Set(inRegion.flatMap(card => listOf(card.dataset.countries)))].sort(byName));
+      const inCountry = inRegion.filter(matchesCountry);
+      buildMenu('city', [...new Set(inCountry.flatMap(card => listOf(card.dataset.cities)))].sort(byName));
+    };
 
     const updateCards = () => {
       let visibleCount = 0;
       cards.forEach(card => {
-        const matchesRegion = filters.region === 'all' || card.dataset.region === filters.region;
+        const matchesCity = filters.city === 'all' || listOf(card.dataset.cities).includes(filters.city);
         const matchesStatus = filters.status === 'all' || card.dataset.status === filters.status;
-        const types = card.dataset.types.split(' ');
-        const matchesType = filters.type === 'all' || types.includes(filters.type);
-        const isVisible = matchesRegion && matchesStatus && matchesType;
+        const matchesType = filters.type === 'all' || card.dataset.types.split(' ').includes(filters.type);
+        const isVisible = matchesRegion(card) && matchesCountry(card) && matchesCity && matchesStatus && matchesType;
         card.hidden = !isVisible;
         if (isVisible) visibleCount += 1;
       });
@@ -398,24 +500,28 @@
       emptyState.hidden = visibleCount > 0;
     };
 
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const { filterGroup, filterValue } = btn.dataset;
-        filters[filterGroup] = filterValue;
-        document.querySelectorAll(`[data-filter-group="${filterGroup}"]`).forEach(groupButton => {
-          const isActive = groupButton === btn;
-          groupButton.classList.toggle('active', isActive);
-          groupButton.setAttribute('aria-pressed', String(isActive));
-        });
-        const selectedLabel = btn.closest('.filter-dropdown').querySelector('.filter-selected');
-        selectedLabel.textContent = btn.dataset.filterLabel;
-        selectedLabel.hidden = filterValue === 'all';
-        document.querySelectorAll('.filter-dropdown').forEach(dropdown => {
-          dropdown.open = false;
-        });
-
-        updateCards();
+    const closeDropdowns = () => {
+      document.querySelectorAll('.filter-dropdown').forEach(dropdown => {
+        dropdown.open = false;
       });
+    };
+
+    document.querySelector('.itinerary-filters').addEventListener('click', event => {
+      const btn = event.target.closest('.filter-option');
+      if (!btn) return;
+      const { filterGroup, filterValue } = btn.dataset;
+      filters[filterGroup] = filterValue;
+      document.querySelectorAll(`[data-filter-group="${filterGroup}"]`).forEach(groupButton => {
+        const isActive = groupButton === btn;
+        groupButton.classList.toggle('active', isActive);
+        groupButton.setAttribute('aria-pressed', String(isActive));
+      });
+      const selectedLabel = btn.closest('.filter-dropdown').querySelector('.filter-selected');
+      selectedLabel.textContent = btn.dataset.filterLabel;
+      selectedLabel.hidden = filterValue === 'all';
+      closeDropdowns();
+      if (filterGroup === 'region' || filterGroup === 'country') updateLinkedMenus();
+      updateCards();
     });
 
     // Un seul filtre ouvert à la fois : ouvrir un filtre ferme les autres.
@@ -441,12 +547,12 @@
         label.textContent = '';
         label.hidden = true;
       });
-      document.querySelectorAll('.filter-dropdown').forEach(dropdown => {
-        dropdown.open = false;
-      });
+      closeDropdowns();
+      updateLinkedMenus();
       updateCards();
     });
 
+    updateLinkedMenus();
     updateCards();
   </script>
   <script src="./menu.js?v=20261220"></script>
