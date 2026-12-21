@@ -8,6 +8,123 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .voyage-hero {
+      background-image: url("../../images/france-loire-a-velo/chambord.jpg");
+      background-position: center 60%;
+    }
+    .voyage-budget-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--bg-accent);
+    }
+    .voyage-day p {
+      margin: 0 0 10px;
+    }
+    .voyage-day h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-serif);
+    }
+    .voyage-day ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .voyage-gallery {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .voyage-gallery-1 {
+      --cols: 1;
+      max-width: 420px;
+    }
+    .voyage-gallery-2 {
+      --cols: 2;
+    }
+    .voyage-gallery-3 {
+      --cols: 3;
+    }
+    .callout-box ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+    }
+    .voyage-gallery + p {
+      margin-top: 16px;
+    }
+    .voyage-figure-pair {
+      grid-column: span 2;
+    }
+    .voyage-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .voyage-gallery img {
+      display: block;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .voyage-gallery figcaption {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    @media (max-width: 680px) {
+      .voyage-gallery-2,
+      .voyage-gallery-3 {
+        --cols: 1;
+      }
+      .voyage-figure-pair {
+        grid-column: auto;
+      }
+      .voyage-gallery img {
+        height: 240px;
+      }
+    }
+    .voyage-map-frame {
+      display: block;
+      width: 100%;
+      height: 640px;
+      border: 0;
+    }
+    .voyage-budget-line strong {
+      white-space: nowrap;
+    }
+    .voyage-steps-table {
+      width: 100%;
+      margin-top: 12px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .voyage-steps-table th,
+    .voyage-steps-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: top;
+    }
+    .voyage-steps-table th {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .trip-content > .callout-box:first-child {
+      margin-top: 0;
+      margin-bottom: 32px;
+    }
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -86,13 +203,13 @@
     </div>
   </header>
 
-  <header class="trip-hero trip-hero-placeholder">
+  <header class="trip-hero voyage-hero">
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
       <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>France</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Vélo</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>Passé</li></ul>
       <h1 class="hero-title">France : Loire à Vélo</h1>
-      <p class="hero-description">Un voyage à vélo le long de la Loire, en 2024.</p>
+      <p class="hero-description">Sept jours à vélo le long de la Loire, de Nevers jusqu’à l’océan à Saint-Brevin-les-Pins, par Orléans, Chambord, Amboise, Tours et Saumur.</p>
     </div>
   </header>
 
@@ -101,13 +218,190 @@
       <div class="info-box">
         <h3>Repères du voyage</h3>
         <ul class="info-list">
-          <li><strong>Dates :</strong> 2024</li>
+          <li><strong>Dates :</strong> août 2024</li>
+          <li><strong>Etapes :</strong> 7</li>
+          <li><strong>Distance :</strong> environ 640 km</li>
+          <li><strong>Trajet :</strong> de Nevers à Saint-Brevin-les-Pins</li>
+          <li><strong>Budget :</strong> <output id="sidebar-total">—</output></li>
         </ul>
+      </div>
+      <div class="info-box">
+        <h3>Sommaire</h3>
+        <nav class="toc-links">
+          <a href="#carte">Carte du voyage</a>
+          <a href="#detail-etapes">Itinéraire étape par étape</a>
+          <a href="#budget">Budget</a>
+        </nav>
       </div>
     </aside>
 
     <article class="trip-content">
-      <p class="lead-paragraph">Le récit, l’itinéraire et les photos de ce voyage arrivent bientôt.</p>
+      <div class="callout-box">
+        <p>C’est mon deuxième voyage à vélo, mais le premier relativement long, sur 7 jours. Vraiment très sympa, avec à chaque fois un hébergement à l’arrivée, à l’hôtel, en gîte ou en maison d’hôtes, histoire d’avoir un peu de confort.</p>
+        <p>J’avais déjà fait la Loire : c’était l’occasion de refaire certains châteaux, avec une expérience un peu plus sportive.</p>
+      </div>
+      <section id="carte" class="trip-step">
+        <h2>Carte du voyage</h2>
+        <p>Cliquez sur une étape pour afficher sa distance, son temps et son dénivelé.</p>
+        <iframe id="loire-map-frame" class="voyage-map-frame" src="../../carte/france-loire-a-velo-carte.html" title="Carte interactive de la Loire à Vélo, de Nevers à Saint-Brevin-les-Pins" loading="lazy"></iframe>
+      </section>
+
+      <section id="detail-etapes" class="trip-step">
+        <h2>Itinéraire étape par étape</h2>
+        <table class="voyage-steps-table">
+          <thead>
+            <tr>
+              <th>Etape</th>
+              <th>Départ</th>
+              <th>Arrivée</th>
+              <th>Distance</th>
+              <th>Temps</th>
+              <th>Dénivelé</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Nevers</td><td>Briare</td><td>110 km</td><td>4 h 30</td><td>100 m</td></tr>
+            <tr><td>2</td><td>Briare</td><td>Orléans</td><td>89 km</td><td>3 h 41</td><td>180 m</td></tr>
+            <tr><td>3</td><td>Orléans</td><td>Blois</td><td>69 km</td><td>2 h 56</td><td>198 m</td></tr>
+            <tr><td>4</td><td>Blois</td><td>Tours</td><td>73 km</td><td>3 h 04</td><td>372 m</td></tr>
+            <tr><td>5</td><td>Tours</td><td>Saumur</td><td>87 km</td><td>3 h 34</td><td>214 m</td></tr>
+            <tr><td>6</td><td>Saumur</td><td>Saint-Florent-le-Vieil</td><td>92 km</td><td>3 h 21</td><td>308 m</td></tr>
+            <tr><td>7</td><td>Saint-Florent-le-Vieil</td><td>Saint-Brevin-les-Pins</td><td>121 km</td><td>4 h 35</td><td>379 m</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="3">Total</td><td>641 km</td><td>25 h 41</td><td>1 751 m</td></tr>
+          </tfoot>
+        </table>
+
+        <div class="voyage-day">
+          <h3>Jour 1 : De Nevers à Briare</h3>
+          <p>Départ de Paris jusqu’à Nevers en TER : pas besoin de démonter le vélo, ce qui est très pratique. Bien penser à réserver les emplacements vélo. C’est là que démarre le périple de la Loire à Vélo, pour un peu plus de 600 km, vers l’aval. Premier arrêt à La Charité-sur-Loire et son église Notre-Dame, ancienne priorale clunisienne. On longe ensuite le canal latéral à la Loire, tout plat et à l’ombre des arbres, jusqu’à Briare, la ville du célèbre pont-canal.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/france-loire-a-velo/la-charite-eglise.jpg" alt="Le clocher de l’église Notre-Dame de La Charité-sur-Loire, au bout d’une rue" loading="lazy">
+              <figcaption>L’église Notre-Dame de La Charité-sur-Loire</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/france-loire-a-velo/canal-lateral.jpg" alt="Cycliste sur le chemin de halage du canal latéral à la Loire" loading="lazy">
+              <figcaption>Le long du canal latéral à la Loire</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/france-loire-a-velo/briare-canal.jpg" alt="Le canal et ses jardins au cœur de Briare" loading="lazy">
+              <figcaption>Le canal à Briare</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 2 : De Briare à Orléans</h3>
+          <p>Une étape par Gien, puis Sully-sur-Loire et son château médiéval entouré de douves. Arrivée à Orléans en fin de journée : la cathédrale Sainte-Croix, puis la statue de Jeanne d’Arc sur la place du Martroi, à la nuit tombée.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/france-loire-a-velo/sully-chateau.jpg" alt="Les tours du château de Sully-sur-Loire" loading="lazy">
+              <figcaption>Le château de Sully-sur-Loire</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/france-loire-a-velo/orleans-cathedrale.jpg" alt="La façade et les deux tours de la cathédrale Sainte-Croix d’Orléans" loading="lazy">
+              <figcaption>La cathédrale Sainte-Croix d’Orléans</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/france-loire-a-velo/orleans-jeanne-arc.jpg" alt="Statue équestre de Jeanne d’Arc sur la place du Martroi, le soir" loading="lazy">
+              <figcaption>Jeanne d’Arc, place du Martroi</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 3 : D’Orléans à Blois</h3>
+          <p>On quitte Orléans par les bords de Loire, puis détour par le domaine de Chambord, le plus grand des châteaux de la Loire, construit pour François I<sup>er</sup>. Visite du château et de ses terrasses, d’où l’on voit les jardins à la française. Arrivée à Blois le soir.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/france-loire-a-velo/chambord.jpg" alt="La façade du château de Chambord et ses toits hérissés de cheminées" loading="lazy">
+              <figcaption>Le château de Chambord</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/france-loire-a-velo/chambord-jardins.jpg" alt="Les jardins à la française de Chambord vus depuis les terrasses du château" loading="lazy">
+              <figcaption>Les jardins depuis les terrasses</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 4 : De Blois à Tours</h3>
+          <p>Étape jusqu’à Amboise, avec le Clos Lucé, la dernière demeure de Léonard de Vinci, et le château royal qui domine la Loire. On repart ensuite entre vignes et bords de Loire, jusqu’à Tours.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/france-loire-a-velo/amboise-clos-luce.jpg" alt="Le manoir en briques roses du Clos Lucé, à Amboise" loading="lazy">
+              <figcaption>Le Clos Lucé, à Amboise</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/france-loire-a-velo/vignes-loire.jpg" alt="Rangs de vigne sous un ciel bleu, au bord de la Loire" loading="lazy">
+              <figcaption>Entre les vignes, après Amboise</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 5 : De Tours à Saumur</h3>
+          <p>Passage par Villandry, puis le château d’Ussé, souvent appelé le château de la Belle au bois dormant. On continue jusqu’à la confluence avec la Vienne, puis jusqu’à Saumur et son château qui surplombe la Loire.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/france-loire-a-velo/usse.jpg" alt="Le château d’Ussé et ses tourelles blanches au-dessus des jardins" loading="lazy">
+              <figcaption>Le château d’Ussé</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/france-loire-a-velo/saumur.jpg" alt="Le château de Saumur au-dessus de la ville et de la Loire" loading="lazy">
+              <figcaption>Le château de Saumur</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 6 : De Saumur à Saint-Florent-le-Vieil</h3>
+          <p>On suit la Loire vers l’Anjou, en passant au sud d’Angers, puis par Ingrandes, jusqu’à Saint-Florent-le-Vieil.</p>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 7 : De Saint-Florent-le-Vieil à Saint-Brevin-les-Pins</h3>
+          <p>Dernière étape, et la plus longue : 121 km jusqu’à Saint-Brevin-les-Pins (nuit à Saint-Nazaire). Traversée de Nantes par les bords de Loire, puis l’estuaire jusqu’à Saint-Brevin-les-Pins, où la Loire à Vélo se termine face à l’océan et au pont de Saint-Nazaire.</p>
+        </div>
+      </section>
+
+      <section id="budget" class="trip-step">
+        <h2>Budget</h2>
+        <div class="voyage-budget">
+          
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Logements</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total : <output id="lodgings-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Nuit 1 : Briare<input type="number" min="0" step="1" value="50" data-budget-group="lodgings" aria-label="Logement à Briare, en euros"></label>
+              <label class="voyage-budget-line">Nuit 2 : Orléans<input type="number" min="0" step="1" value="70" data-budget-group="lodgings" aria-label="Logement à Orléans, en euros"></label>
+              <label class="voyage-budget-line">Nuit 3 : Blois<input type="number" min="0" step="1" value="60" data-budget-group="lodgings" aria-label="Logement à Blois, en euros"></label>
+              <label class="voyage-budget-line">Nuit 4 : Tours<input type="number" min="0" step="1" value="60" data-budget-group="lodgings" aria-label="Logement à Tours, en euros"></label>
+              <label class="voyage-budget-line">Nuit 5 : Saumur<input type="number" min="0" step="1" value="60" data-budget-group="lodgings" aria-label="Logement à Saumur, en euros"></label>
+              <label class="voyage-budget-line">Nuit 6 : Saint-Florent-le-Vieil<input type="number" min="0" step="1" value="80" data-budget-group="lodgings" aria-label="Logement à Saint-Florent-le-Vieil, en euros"></label>
+              <label class="voyage-budget-line">Nuit 7 : Saint-Nazaire<input type="number" min="0" step="1" value="100" data-budget-group="lodgings" aria-label="Logement à Saint-Nazaire, en euros"></label>
+            </div>
+          </details>
+          
+          <div class="voyage-budget-other">
+            <label class="voyage-budget-line">Transports<input type="number" min="0" step="1" value="50" aria-label="Transports, en euros"></label>
+            <label class="voyage-budget-line">Matériel<input type="number" min="0" step="1" value="240" aria-label="Matériel, en euros"></label>
+            <label class="voyage-budget-line">Nourriture<input type="number" min="0" step="1" value="170" aria-label="Nourriture, en euros"></label>
+            <label class="voyage-budget-line">Autres<input type="number" min="0" step="1" value="70" aria-label="Autres dépenses, en euros"></label>
+          </div>
+          <div class="voyage-budget-total" aria-live="polite">
+            <strong>Total</strong>
+            <output id="global-total">—</output>
+          </div>
+        </div>
+      </section>
     </article>
   </main>
 
@@ -128,6 +422,45 @@
     </div>
   </footer>
 
+  <script>
+    // La carte envoie sa hauteur pour que le cadre s'ajuste sans barre de défilement
+    const mapFrame = document.getElementById('loire-map-frame');
+    window.addEventListener('message', event => {
+      if (event.source !== mapFrame.contentWindow || event.data?.type !== 'loire-map-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 120 && height <= 10000) {
+        mapFrame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
+
+    const budgetInputs = document.querySelectorAll('.voyage-budget input');
+    const euroFormatter = new Intl.NumberFormat('fr-FR', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    });
+
+    function updateBudgetTotals() {
+      const groupedTotals = {};
+      const total = [...budgetInputs].reduce((sum, input) => {
+        const amount = input.value === '' ? 0 : Number(input.value);
+        if (!Number.isFinite(amount)) return sum;
+        const group = input.dataset.budgetGroup;
+        if (group) groupedTotals[group] = (groupedTotals[group] || 0) + amount;
+        return sum + amount;
+      }, 0);
+      Object.entries(groupedTotals).forEach(([group, amount]) => {
+        const output = document.getElementById(`${group}-total`);
+        if (output) output.textContent = euroFormatter.format(amount);
+      });
+      document.getElementById('global-total').textContent = euroFormatter.format(total);
+      document.getElementById('sidebar-total').textContent = euroFormatter.format(total);
+    }
+
+    budgetInputs.forEach(input => input.addEventListener('input', updateBudgetTotals));
+    updateBudgetTotals();
+  </script>
   <script src="../../menu.js?v=20261220"></script>
 </body>
 </html>
