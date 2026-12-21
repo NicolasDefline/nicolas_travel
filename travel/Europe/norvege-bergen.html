@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Norvège&nbsp;: Bergen et les fjords — Itinéraires de voyages</title>
-  <link rel="stylesheet" href="../../style.css?v=20261221">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css?v=20261222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -136,6 +137,7 @@
   <header class="navbar">
     <div class="container nav-content">
       <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
       <nav class="nav-links" aria-label="Régions">
         <details class="nav-region is-current">
           <summary>Europe</summary>
@@ -180,7 +182,7 @@
               </div>
             </details>
             <a href="./irlande.html">Irlande</a>
-            <a href="./ecosse.html">Ecosse</a>
+            <a href="./ecosse.html">Écosse</a>
             <a href="./slovenie.html">Slovénie</a>
             <a href="./interrail.html">Interrail</a>
           </div>
@@ -209,7 +211,7 @@
     </div>
   </header>
 
-  <header class="trip-hero" style="background-image: url('https://www.hostelworld.com/blog/wp-content/uploads/mike-benna-zxVAtwtxv1Q-unsplash-1-scaled.jpg');">
+  <header class="trip-hero" style="background-image: url('../../images/norvege-bergen/miniature-bergen.jpg');">
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
@@ -248,7 +250,7 @@
 
       <section id="carte" class="trip-step">
         <h2>Carte du voyage</h2>
-        <p>Cliquez sur une étape de la carte pour afficher son programme.</p>
+        <p>Clique sur une étape de la carte pour afficher son programme.</p>
         <iframe class="route-map-frame" src="../../carte/norvege-bergen-carte.html" title="Carte interactive de l’itinéraire en Norvège" loading="lazy"></iframe>
         <p><a href="../../carte/norvege-bergen-carte.html" target="_blank" rel="noopener" class="card-link">Ouvrir la carte dans une nouvelle fenêtre &rarr;</a></p>
       </section>
@@ -540,6 +542,6 @@
     routeMapFrame.addEventListener('load', fitRouteMap);
     window.addEventListener('resize', fitRouteMap);
   </script>
-  <script src="../../menu.js?v=20261220"></script>
+  <script src="../../menu.js?v=20261222"></script>
 </body>
 </html>

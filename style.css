@@ -149,12 +149,12 @@ body {
   text-decoration: none;
 }
 
-.nav-region-menu a {
+.nav-links .nav-region-menu a {
   color: var(--text-main);
 }
 
-.nav-region-menu a:hover,
-.nav-region-menu a[aria-current="page"] {
+.nav-links .nav-region-menu a:hover,
+.nav-links .nav-region-menu a[aria-current="page"] {
   background: var(--bg-accent);
   color: var(--primary);
 }
@@ -396,12 +396,14 @@ body {
   transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.filter-reset:hover {
-  transform: translateY(-1px);
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(31, 36, 33, 0.14);
+@media (hover: hover) {
+  .filter-reset:hover {
+    transform: translateY(-1px);
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(31, 36, 33, 0.14);
+  }
 }
 
 .filter-reset:focus-visible {
@@ -461,6 +463,16 @@ body {
   color: var(--text-muted);
   font-size: 0.88rem;
   text-align: right;
+}
+
+.photo-credits {
+  margin-top: 40px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.photo-credits a {
+  color: inherit;
 }
 
 .filter-empty-state {
@@ -559,6 +571,43 @@ body {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* Badges statut et durée, posés sur la photo de la carte */
+.card {
+  position: relative;
+}
+
+.card-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  pointer-events: none;
+}
+
+.card-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text-main);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  box-shadow: 0 1px 4px rgba(31, 36, 33, 0.18);
+}
+
+.card-badge-upcoming {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.card-badge-past {
+  background: rgba(31, 36, 33, 0.82);
+  color: #ffffff;
 }
 
 .card-body {
@@ -816,6 +865,18 @@ body {
   margin-bottom: 16px;
 }
 
+/* Liens dans les textes : couleur du site plutôt que le bleu du navigateur */
+.trip-content a:not([class]) {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.trip-content a:not([class]):hover {
+  color: var(--primary-hover);
+}
+
 /* Encadré style "Callout" Notion */
 .callout-box {
   background-color: var(--bg-accent);
@@ -935,7 +996,42 @@ body {
   }
   .trip-sidebar {
     position: static;
+    gap: 12px;
   }
+  /* Repères et sommaire compacts, pour arriver vite au contenu */
+  .trip-sidebar .info-box {
+    padding: 14px 16px;
+  }
+  .trip-sidebar .info-box h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+  }
+  .trip-sidebar .info-list {
+    gap: 4px;
+  }
+  .toc-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .toc-links a {
+    padding: 4px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--bg-page);
+    font-size: 0.84rem;
+  }
+  .trip-layout {
+    padding-top: 28px;
+    gap: 28px;
+  }
+}
+
+/* Bouton du menu et bouton des filtres : visibles seulement sur mobile */
+.nav-toggle,
+.filters-toggle {
+  display: none;
 }
 
 @media (max-width: 720px) {
@@ -947,31 +1043,165 @@ body {
     align-items: flex-start;
     flex-direction: column;
   }
+
+  /* Menu : un bouton ouvre la liste des régions sous la barre */
   .nav-content {
-    align-items: flex-start;
-    flex-direction: column;
+    position: relative;
+    min-height: 60px;
+  }
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
-    padding-top: 12px;
-    padding-bottom: 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nav-toggle-icon,
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    display: block;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  .nav-toggle-icon {
+    position: relative;
+  }
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    position: absolute;
+    left: 0;
+    content: "";
+  }
+  .nav-toggle-icon::before {
+    top: -5px;
+  }
+  .nav-toggle-icon::after {
+    top: 5px;
+  }
+  .navbar.nav-open .nav-toggle-icon {
+    background: transparent;
+  }
+  .navbar.nav-open .nav-toggle-icon::before {
+    transform: translateY(5px) rotate(45deg);
+  }
+  .navbar.nav-open .nav-toggle-icon::after {
+    transform: translateY(-5px) rotate(-45deg);
   }
   .nav-links {
-    justify-content: flex-start;
-    gap: 8px 14px;
-    flex-wrap: nowrap;
-    width: 100%;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-  .nav-region-menu {
-    position: fixed;
-    top: var(--nav-menu-top, 80px);
-    left: var(--nav-menu-left, 0);
-    min-width: 0;
-    width: 190px;
-  }
-  .nav-region:last-child .nav-region-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
     right: 0;
-    left: auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100vh - 70px);
+    max-height: calc(100dvh - 70px);
+    padding: 4px 24px 16px;
+    overflow-y: auto;
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 12px 24px rgba(31, 36, 33, 0.12);
+  }
+  .navbar.nav-open .nav-links {
+    display: flex;
+  }
+  .nav-region {
+    border-bottom: 1px solid var(--border-color);
+  }
+  .nav-region:last-child {
+    border-bottom: 0;
+  }
+  .nav-region > summary {
+    justify-content: space-between;
+    padding: 14px 0;
+    color: var(--text-main);
+    font-size: 1rem;
+  }
+  .nav-region-menu,
+  .nav-region:last-child .nav-region-menu {
+    position: static;
+    min-width: 0;
+    max-height: none;
+    margin-bottom: 12px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .nav-region-menu a,
+  .nav-region-empty,
+  .nav-country > summary {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+  }
+
+  /* Filtres : repliés derrière un bouton « Filtrer » */
+  .filters-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 9px 18px;
+    border: 1px solid #aeb8c6;
+    border-radius: 999px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filters-toggle-count:not([hidden]) {
+    min-width: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 0.78rem;
+    line-height: 22px;
+    text-align: center;
+  }
+  .filters-toggle-icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+  .itinerary-filters {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .itinerary-filters.is-open {
+    display: flex;
+  }
+  .filter-pill {
+    justify-content: space-between;
+  }
+  .filter-pill > span:first-child {
+    margin-right: auto;
+  }
+  .filter-menu {
+    right: 0;
+  }
+  .section-header-flex {
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  #voyages.section {
+    padding-top: 24px;
   }
 }
 /* ===== Modèle randonnée (pages GR) ===== */
