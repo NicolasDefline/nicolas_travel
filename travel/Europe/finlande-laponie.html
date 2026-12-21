@@ -3,11 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Finlande : Laponie — Itinéraires de voyages</title>
+  <title>Finlande&nbsp;: Laponie — Itinéraires de voyages</title>
   <link rel="stylesheet" href="../../style.css?v=20261221">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .voyage-hero {
+      background-image: url("../../images/finlande-laponie/banniere-levi.jpg");
+      background-position: center 60%;
+    }
+    .voyage-budget-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--bg-accent);
+    }
+    .voyage-day p {
+      margin: 0 0 10px;
+    }
+    .voyage-day h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-serif);
+    }
+    .voyage-day ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .voyage-gallery {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .voyage-gallery-1 {
+      --cols: 1;
+      max-width: 420px;
+    }
+    .voyage-gallery-2 {
+      --cols: 2;
+    }
+    .voyage-gallery-3 {
+      --cols: 3;
+    }
+    .callout-box ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+    }
+    .voyage-gallery + p {
+      margin-top: 16px;
+    }
+    .voyage-figure-pair {
+      grid-column: span 2;
+    }
+    .voyage-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .voyage-gallery img {
+      display: block;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .voyage-gallery figcaption {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    @media (max-width: 680px) {
+      .voyage-gallery-2,
+      .voyage-gallery-3 {
+        --cols: 1;
+      }
+      .voyage-figure-pair {
+        grid-column: auto;
+      }
+      .voyage-gallery img {
+        height: 240px;
+      }
+    }
+    .voyage-map-frame {
+      display: block;
+      width: 100%;
+      height: 640px;
+      border: 0;
+    }
+    .voyage-budget-line strong {
+      white-space: nowrap;
+    }
+    .trip-content > .callout-box:first-child {
+      margin-top: 0;
+      margin-bottom: 32px;
+    }
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -86,13 +184,13 @@
     </div>
   </header>
 
-  <header class="trip-hero trip-hero-placeholder">
+  <header class="trip-hero voyage-hero">
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
       <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Finlande</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Roadtrip</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>Passé</li></ul>
-      <h1 class="hero-title">Finlande : Laponie</h1>
-      <p class="hero-description">Un road trip en Laponie finlandaise, en 2022.</p>
+      <h1 class="hero-title">Finlande&nbsp;: Laponie</h1>
+      <p class="hero-description">Une journée à Helsinki sous la neige, puis Levi, en Laponie, au nord du cercle polaire&nbsp;: chiens de traîneau, fat bike, ski, forêts givrées et aurores boréales.</p>
     </div>
   </header>
 
@@ -101,13 +199,176 @@
       <div class="info-box">
         <h3>Repères du voyage</h3>
         <ul class="info-list">
-          <li><strong>Dates :</strong> 2022</li>
+          <li><strong>Dates&nbsp;:</strong> février 2022</li>
+          <li><strong>Durée&nbsp;:</strong> 6 jours</li>
+          <li><strong>Etapes&nbsp;:</strong> Helsinki, puis Levi en Laponie</li>
+          <li><strong>Budget&nbsp;:</strong> <output id="sidebar-total">—</output></li>
         </ul>
+      </div>
+      <div class="info-box">
+        <h3>Sommaire</h3>
+        <nav class="toc-links">
+          <a href="#helsinki">Helsinki</a>
+          <a href="#laponie">Levi, en Laponie</a>
+          <a href="#budget">Budget</a>
+        </nav>
       </div>
     </aside>
 
     <article class="trip-content">
-      <p class="lead-paragraph">Le récit, l’itinéraire et les photos de ce voyage arrivent bientôt.</p>
+      <div class="callout-box">
+        <p>J’ai vraiment apprécié ce voyage en Laponie&nbsp;: des paysages glacés et en même temps apaisants, et un dépaysement incroyable. Ça a été un super voyage !</p>
+        <p><strong>Météo&nbsp;:</strong> plutôt de la chance, même si tout est relatif. Beaucoup de nuages, donc peu de soleil, mais une température plus clémente, autour de -10 °C. Par contre, -25 °C le dernier jour.</p>
+        <p><strong>Lumière&nbsp;:</strong> le jour tombe assez tôt, généralement vers 15 h (nous y étions en février).</p>
+      </div>
+
+      <section id="helsinki" class="trip-step">
+        <h2>Helsinki <span class="subtitle-muted">Jour 1</span></h2>
+        <div class="voyage-day">
+          <h3>Jour 1&nbsp;: Helsinki sous la neige</h3>
+          <p>Train jusqu’à Milan, puis vol pour Helsinki. Une journée dans la capitale finlandaise, entièrement enneigée&nbsp;: la cathédrale luthérienne et ses colonnes blanches sur la place du Sénat, le port et la mer gelée, puis la cathédrale orthodoxe Ouspenski, en briques rouges et coupoles dorées.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/finlande-laponie/helsinki-cathedrale.jpg" alt="La cathédrale blanche d’Helsinki en haut de ses marches enneigées" loading="lazy">
+              <figcaption>La cathédrale d’Helsinki</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/finlande-laponie/helsinki-port.jpg" alt="Le port d’Helsinki couvert de glace, avec la grande roue au fond" loading="lazy">
+              <figcaption>Le port gelé</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/finlande-laponie/helsinki-uspenski.jpg" alt="La cathédrale Ouspenski en briques rouges et ses coupoles dorées, sous la neige" loading="lazy">
+              <figcaption>La cathédrale Ouspenski</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="laponie" class="trip-step">
+        <h2>Levi, en Laponie <span class="subtitle-muted">Jours 2 à 6</span></h2>
+        <div class="voyage-day">
+          <h3>Jour 2&nbsp;: Direction la Laponie</h3>
+          <p>Vol d’Helsinki vers la Laponie et arrivée à Levi, station de ski à environ 140 km au nord du cercle polaire, à la tombée de la nuit. Installation dans un mobil-home avec son propre sauna, très agréable, qu’on a pris chaque soir du séjour.</p>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 3&nbsp;: Chiens de traîneau, forêt enneigée et première aurore</h3>
+          <p>Le matin, balade en traîneau tiré par des chiens. Coup de chance&nbsp;: nos chiens étaient des chiens de compétition qui, nous a-t-on dit, avaient gagné une ou deux courses la semaine précédente. Des sensations assez agréables, d’être tiré à vive allure dans la neige. L’après-midi, marche dans la forêt sous une épaisse couche de neige, jusqu’à une rivière qui coule encore entre la glace, avec la vue sur les pistes de Levi au crépuscule.</p>
+          <p>Le soir, sauna puis premières aurores boréales.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/finlande-laponie/foret-lac-gele.jpg" alt="Lac gelé bordé de sapins enneigés" loading="lazy">
+              <figcaption>Un lac gelé dans la forêt</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/finlande-laponie/levi-pistes-crepuscule.jpg" alt="Les pistes éclairées de Levi au loin, derrière des sapins enneigés, à l’heure bleue" loading="lazy">
+              <figcaption>Les pistes de Levi au crépuscule</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/finlande-laponie/riviere-gelee.jpg" alt="Rivière sombre entre des berges de neige et des sapins blancs" loading="lazy">
+              <figcaption>Une rivière entre la glace</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 4&nbsp;: Fat bike dans la forêt</h3>
+          <p>Après une balade le matin, sortie en fat bike l’après-midi&nbsp;: des vélos aux pneus très larges, qui permettent de rouler sur les pistes enneigées au milieu des sapins. Une bonne façon d’explorer un peu les alentours de Levi, de manière plus ludique qu’une simple randonnée ou une sortie en raquettes.</p>
+          <p>Le soir, un saumon entier cuisiné au mobil-home, puis le sauna.</p>
+          <div class="voyage-gallery voyage-gallery-1">
+            <figure>
+              <img src="../../images/finlande-laponie/foret-enneigee.jpg" alt="Sapins couverts de neige sous un ciel bleu pâle" loading="lazy">
+              <figcaption>La forêt enneigée</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 5&nbsp;: Ski à Levi</h3>
+          <p>Une journée de ski sur les pistes de Levi, la plus grande station de Finlande. En fin de journée, au sommet, les arbres entièrement recouverts de givre et de neige, éclairés par les lampadaires des pistes. Retour au mobil-home pour le sauna.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/finlande-laponie/ski-levi.jpg" alt="Skieurs sur une piste dans la brume, entre des sapins enneigés" loading="lazy">
+              <figcaption>Sur les pistes de Levi</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/finlande-laponie/arbre-givre-nuit.jpg" alt="Sapin entièrement recouvert de givre, éclairé la nuit" loading="lazy">
+              <figcaption>Un arbre givré au sommet, à la nuit tombée</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="voyage-day">
+          <h3>Jour 6&nbsp;: Forêt givrée et grand show d’aurores boréales</h3>
+          <p>Dernier jour, et le plus froid&nbsp;: -25 °C. Balade sur les hauteurs, dans la forêt où les arbres sont pris dans la neige et le givre (le <em>tykky</em>), avec un coucher de soleil sur toute la Laponie.</p>
+          <p>Le soir, sortie pour observer les aurores boréales&nbsp;: de grands voiles verts qui dansent dans tout le ciel pendant plus d’une heure. Un dernier sauna pour se réchauffer.</p>
+          <p>L’une des plus belles journées en termes de paysages, notamment grâce au soleil, combiné aux arbres enneigés. Et il est très facile de faire des petites randonnées&nbsp;: pas besoin d’être très équipé.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/finlande-laponie/coucher-soleil-givre.jpg" alt="Coucher de soleil derrière des arbres recouverts de neige et de givre" loading="lazy">
+              <figcaption>Coucher de soleil sur la forêt givrée</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/finlande-laponie/vue-sommet.jpg" alt="Arbres givrés au premier plan et vue sur la forêt et les collines de Laponie" loading="lazy">
+              <figcaption>La vue depuis les hauteurs</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/finlande-laponie/aurore-foret.jpg" alt="Aurore boréale verte au-dessus d’une ligne de sapins" loading="lazy">
+              <figcaption>Aurore au-dessus de la forêt</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/finlande-laponie/aurore-spirale.jpg" alt="Grand voile vert d’aurore boréale en spirale dans le ciel noir" loading="lazy">
+              <figcaption>Les aurores en plein ciel</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="budget" class="trip-step">
+        <h2>Budget</h2>
+        <div class="voyage-budget">
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Transports</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="transport-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Train aller jusqu’à Milan<input type="number" min="0" step="1" value="20" data-budget-group="transport" aria-label="Train aller jusqu’à Milan, en euros"></label>
+              <label class="voyage-budget-line">Billet pour Helsinki<input type="number" min="0" step="1" value="210" data-budget-group="transport" aria-label="Billet pour Helsinki, en euros"></label>
+              <label class="voyage-budget-line">Vol pour la Laponie<input type="number" min="0" step="1" value="130" data-budget-group="transport" aria-label="Vol pour la Laponie, en euros"></label>
+              <label class="voyage-budget-line">Transports en Laponie<input type="number" min="0" step="1" value="20" data-budget-group="transport" aria-label="Transports en Laponie, en euros"></label>
+              <label class="voyage-budget-line">Transports à Helsinki<input type="number" min="0" step="1" value="10" data-budget-group="transport" aria-label="Transports à Helsinki, en euros"></label>
+              <label class="voyage-budget-line">Train retour depuis Milan<input type="number" min="0" step="1" value="30" data-budget-group="transport" aria-label="Train retour depuis Milan, en euros"></label>
+            </div>
+          </details>
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Activités</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="activities-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Chiens de traîneau<input type="number" min="0" step="1" value="100" data-budget-group="activities" aria-label="Chiens de traîneau, en euros"></label>
+              <label class="voyage-budget-line">Fat bike<input type="number" min="0" step="1" value="30" data-budget-group="activities" aria-label="Fat bike, en euros"></label>
+              <label class="voyage-budget-line">Ski<input type="number" min="0" step="1" value="110" data-budget-group="activities" aria-label="Ski, en euros"></label>
+              <label class="voyage-budget-line">Sortie aurores boréales<input type="number" min="0" step="1" value="70" data-budget-group="activities" aria-label="Sortie aurores boréales, en euros"></label>
+            </div>
+          </details>
+          <div class="voyage-budget-other">
+            <label class="voyage-budget-line">Logement Levi<input type="number" min="0" step="1" value="150" aria-label="Logement Levi, en euros"></label>
+            <label class="voyage-budget-line">Autre<input type="number" min="0" step="1" value="50" aria-label="Autres dépenses, en euros"></label>
+          </div>
+          <div class="voyage-budget-total" aria-live="polite">
+            <strong>Total</strong>
+            <output id="global-total">—</output>
+          </div>
+        </div>
+      </section>
     </article>
   </main>
 
@@ -128,6 +389,35 @@
     </div>
   </footer>
 
+  <script>
+    const budgetInputs = document.querySelectorAll('.voyage-budget input');
+    const euroFormatter = new Intl.NumberFormat('fr-FR', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    });
+
+    function updateBudgetTotals() {
+      const groupedTotals = {};
+      const total = [...budgetInputs].reduce((sum, input) => {
+        const amount = input.value === '' ? 0 : Number(input.value);
+        if (!Number.isFinite(amount)) return sum;
+        const group = input.dataset.budgetGroup;
+        if (group) groupedTotals[group] = (groupedTotals[group] || 0) + amount;
+        return sum + amount;
+      }, 0);
+      Object.entries(groupedTotals).forEach(([group, amount]) => {
+        const output = document.getElementById(`${group}-total`);
+        if (output) output.textContent = euroFormatter.format(amount);
+      });
+      document.getElementById('global-total').textContent = euroFormatter.format(total);
+      document.getElementById('sidebar-total').textContent = euroFormatter.format(total);
+    }
+
+    budgetInputs.forEach(input => input.addEventListener('input', updateBudgetTotals));
+    updateBudgetTotals();
+  </script>
   <script src="../../menu.js?v=20261220"></script>
 </body>
 </html>

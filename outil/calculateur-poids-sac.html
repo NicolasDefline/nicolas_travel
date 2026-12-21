@@ -285,7 +285,7 @@
         <h2>Matériel</h2>
         <button id="add-gear-row" type="button">Ajouter une ligne</button>
       </div>
-      <p class="backpack-note">La poche à eau est comptée pleine : 3 050 g, dont 3 000 g d’eau et environ 50 g à vide. Déroule les lignes des trousses pour afficher et modifier leur composition; leur poids est inclus dans le total.</p>
+      <p class="backpack-note">La poche à eau est comptée pleine&nbsp;: 3 050 g, dont 3 000 g d’eau et environ 50 g à vide. Déroule les lignes des trousses pour afficher et modifier leur composition; leur poids est inclus dans le total.</p>
       <div class="backpack-table-wrap">
         <table class="backpack-table">
           <thead>
@@ -403,7 +403,7 @@
 
         const total = document.createElement('span');
         total.className = 'backpack-kit-total';
-        total.append('Total : ');
+        total.append('Total : ');
         const output = document.createElement('output');
         output.id = item.derivedKit === 'toiletry' ? 'toiletry-total' : 'first-aid-total';
         output.dataset.weightOutput = '';

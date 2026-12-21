@@ -221,7 +221,7 @@
     <header class="gr-list-intro">
       <span class="gr-list-kicker">Randonnée</span>
       <h1>Liste des GR</h1>
-      <p class="gr-list-note">Les grandes randonnées déjà faites et celles qui restent à faire, avec leurs principales caractéristiques. « Durée choisie » est la durée faite ou prévue : modifie-la pour recalculer la distance et le D+ par jour.</p>
+      <p class="gr-list-note">Les grandes randonnées déjà faites et celles qui restent à faire, avec leurs principales caractéristiques. « Durée choisie » est la durée faite ou prévue&nbsp;: modifie-la pour recalculer la distance et le D+ par jour.</p>
     </header>
 
     <section class="gr-list-summary" aria-live="polite" aria-label="Résumé">
@@ -311,8 +311,8 @@
     const dash = value => value || '—';
     const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 
-    const perDay = gr => gr.days ? `${fmt(gr.distance / gr.days)} km` : '—';
-    const ascentPerDay = gr => gr.days && gr.ascent ? `+${fmt(gr.ascent / gr.days)} m` : '—';
+    const perDay = gr => gr.days ? `${fmt(gr.distance / gr.days)} km` : '—';
+    const ascentPerDay = gr => gr.days && gr.ascent ? `+${fmt(gr.ascent / gr.days)} m` : '—';
 
     function render() {
       const status = statusFilter.value;
@@ -325,14 +325,14 @@
       });
 
       rows.innerHTML = visible.length ? visible.map(gr => {
-        const name = gr.page ? `<a href="${gr.page}">${escapeHtml(gr.name)}</a>` : escapeHtml(gr.name);
+        const name = gr.page ? `<a href="${gr.page}">${escapeHtml(gr.name)}</a>` : escapeHtml(gr.name);
         return `
           <tr data-index="${grs.indexOf(gr)}">
             <td>${name}</td>
             <td class="gr-list-code">${escapeHtml(dash(gr.code))}</td>
-            <td><span class="gr-list-badge${gr.done ? ' is-done' : ''}">${gr.done ? 'Fait' : 'À faire'}</span></td>
+            <td><span class="gr-list-badge${gr.done ? ' is-done' : ''}">${gr.done ? 'Fait' : 'À faire'}</span></td>
             <td class="num">${fmt(gr.distance)} km</td>
-            <td class="num">${gr.ascent ? `+${fmt(gr.ascent)} m` : '—'}</td>
+            <td class="num">${gr.ascent ? `+${fmt(gr.ascent)} m` : '—'}</td>
             <td>${escapeHtml(dash(gr.recommended))}</td>
             <td><label class="gr-list-days"><input type="number" min="1" max="365" step="1" value="${gr.days || ''}" placeholder="—" aria-label="Durée choisie pour ${escapeHtml(gr.name)}, en jours"> jours</label></td>
             <td class="num" data-cell="distance-day">${perDay(gr)}</td>
@@ -340,7 +340,7 @@
             <td>${escapeHtml(dash(gr.start))}</td>
             <td>${escapeHtml(dash(gr.end))}</td>
           </tr>`;
-      }).join('') : '<tr><td class="gr-list-empty" colspan="11">Aucun GR ne correspond à ta recherche.</td></tr>';
+      }).join('') : '<tr><td class="gr-list-empty" colspan="11">Aucun GR ne correspond à ta recherche.</td></tr>';
     }
 
     const done = grs.filter(gr => gr.done);
@@ -355,7 +355,7 @@
       const row = input.closest('tr');
       const gr = grs[Number(row.dataset.index)];
       const days = Math.round(Number(input.value));
-      gr.days = Number.isFinite(days) && days >= 1 ? days : 0;
+      gr.days = Number.isFinite(days) && days >= 1 ? days : 0;
       row.querySelector('[data-cell="distance-day"]').textContent = perDay(gr);
       row.querySelector('[data-cell="ascent-day"]').textContent = ascentPerDay(gr);
     });

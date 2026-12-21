@@ -47,7 +47,7 @@
         color: route.color, weight: route.planned ? 4 : 5, opacity: .92, lineCap: "round", lineJoin: "round",
         dashArray: route.planned ? "8 8" : null
       }).addTo(map);
-      line.bindPopup(`<strong>${route.name} : ${route.label}</strong><br>${Math.round(route.km)} km${route.planned ? " · étape non réalisée, tracé indicatif" : ""}`);
+      line.bindPopup(`<strong>${route.name} : ${route.label}</strong><br>${Math.round(route.km)} km${route.planned ? " · étape non réalisée, tracé indicatif" : ""}`);
       bounds.push(line.getBounds());
     });
     const stops = [

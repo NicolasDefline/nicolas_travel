@@ -97,11 +97,11 @@ function openCard(l,markers){
 const offsets=[{dx:16,dy:-14,anchor:"start"},{dx:16,dy:6,anchor:"start"},{dx:-16,dy:-14,anchor:"end"}];
 LOD.forEach((l,i)=>{
  const o=offsets[i];
- const g=el(map,"g",{class:"shelter-marker",tabindex:0,role:"button","aria-label":`Hébergement nuit ${l.night} : ${l.name}`,transform:`translate(${mxf(l.lng).toFixed(1)} ${myf(l.lat).toFixed(1)})`});
+ const g=el(map,"g",{class:"shelter-marker",tabindex:0,role:"button","aria-label":`Hébergement nuit ${l.night} : ${l.name}`,transform:`translate(${mxf(l.lng).toFixed(1)} ${myf(l.lat).toFixed(1)})`});
  el(g,"circle",{r:12,fill:"var(--accent)",stroke:"var(--card)","stroke-width":4});
  el(g,"path",{d:"M-7 2L0 -5L7 2V7H-7Z",fill:"var(--card)","pointer-events":"none"});
  el(g,"text",{x:o.dx,y:o.dy,"text-anchor":o.anchor,"font-size":15,"font-weight":700,fill:"var(--ink)",stroke:"var(--card)","stroke-width":4.5,"paint-order":"stroke","pointer-events":"none"}).textContent=l.label;
- const pm=el(prof,"g",{class:"profile-shelter-marker",tabindex:0,role:"button","aria-label":`Hébergement nuit ${l.night} : ${l.name}, ${f1(l.km)} km, ${fmt(l.alt)} m`});
+ const pm=el(prof,"g",{class:"profile-shelter-marker",tabindex:0,role:"button","aria-label":`Hébergement nuit ${l.night} : ${l.name}, ${f1(l.km)} km, ${fmt(l.alt)} m`});
  el(pm,"line",{x1:gx(l.km),x2:gx(l.km),y1:gy(l.alt),y2:PH-B,stroke:"var(--accent)","stroke-width":1,"stroke-dasharray":"3 3",opacity:.45});
  el(pm,"circle",{cx:gx(l.km),cy:gy(l.alt),r:6,fill:"var(--accent)",stroke:"var(--card)","stroke-width":2.5});
  el(pm,"text",{x:gx(l.km),y:gy(l.alt)+24,"text-anchor":"middle","font-size":11,"font-weight":700,fill:"var(--ink)",stroke:"var(--card)","stroke-width":3.5,"paint-order":"stroke","pointer-events":"none"}).textContent=l.label;

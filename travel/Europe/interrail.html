@@ -8,6 +8,104 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .voyage-hero {
+      background-image: url("../../images/interrail/banniere-prague.jpg");
+      background-position: center 60%;
+    }
+    .voyage-budget-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--bg-accent);
+    }
+    .voyage-day p {
+      margin: 0 0 10px;
+    }
+    .voyage-day h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-serif);
+    }
+    .voyage-day ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .voyage-gallery {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .voyage-gallery-1 {
+      --cols: 1;
+      max-width: 420px;
+    }
+    .voyage-gallery-2 {
+      --cols: 2;
+    }
+    .voyage-gallery-3 {
+      --cols: 3;
+    }
+    .callout-box ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+    }
+    .voyage-gallery + p {
+      margin-top: 16px;
+    }
+    .voyage-figure-pair {
+      grid-column: span 2;
+    }
+    .voyage-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .voyage-gallery img {
+      display: block;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .voyage-gallery figcaption {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    @media (max-width: 680px) {
+      .voyage-gallery-2,
+      .voyage-gallery-3 {
+        --cols: 1;
+      }
+      .voyage-figure-pair {
+        grid-column: auto;
+      }
+      .voyage-gallery img {
+        height: 240px;
+      }
+    }
+    .voyage-map-frame {
+      display: block;
+      width: 100%;
+      height: 640px;
+      border: 0;
+    }
+    .voyage-budget-line strong {
+      white-space: nowrap;
+    }
+    .trip-content > .callout-box:first-child {
+      margin-top: 0;
+      margin-bottom: 32px;
+    }
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -86,13 +184,13 @@
     </div>
   </header>
 
-  <header class="trip-hero trip-hero-placeholder">
+  <header class="trip-hero voyage-hero">
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
       <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Croatie</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Slovénie</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Hongrie</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Autriche</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>République tchèque</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Allemagne</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Belgique</li><li class="trip-tag"><span class="visually-hidden">Type : </span>City Trip</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>Passé</li></ul>
       <h1 class="hero-title">Interrail</h1>
-      <p class="hero-description">Un voyage en Interrail à travers sept pays d’Europe, en 2022.</p>
+      <p class="hero-description">Un mois en Interrail à travers sept pays d’Europe, de Split à Bruxelles&nbsp;: la côte croate, la Slovénie, Budapest, Vienne et Prague, puis une deuxième partie en solo par Dresde, Berlin, Munich, Francfort et la Belgique.</p>
     </div>
   </header>
 
@@ -101,14 +199,407 @@
       <div class="info-box">
         <h3>Repères du voyage</h3>
         <ul class="info-list">
-          <li><strong>Dates :</strong> 2022</li>
-          <li><strong>Pays :</strong> Croatie, Slovénie, Hongrie, Autriche, République tchèque, Allemagne, Belgique</li>
+          <li><strong>Dates&nbsp;:</strong> juin – juillet 2022</li>
+          <li><strong>Durée&nbsp;:</strong> 31 jours</li>
+          <li><strong>Etapes&nbsp;:</strong> 12 villes dans 7 pays</li>
+          <li><strong>Transport&nbsp;:</strong> avion jusqu’à Split, puis pass Interrail</li>
+          <li><strong>Budget&nbsp;:</strong> <output id="sidebar-total">—</output></li>
         </ul>
+      </div>
+      <div class="info-box">
+        <h3>Sommaire</h3>
+        <nav class="toc-links">
+          <a href="#carte">Carte du voyage</a>
+          <a href="#croatie">Croatie</a>
+          <a href="#slovenie">Slovénie</a>
+          <a href="#budapest">Budapest</a>
+          <a href="#vienne">Vienne</a>
+          <a href="#prague">Prague</a>
+          <a href="#allemagne">Allemagne, en solo</a>
+          <a href="#belgique">Belgique</a>
+          <a href="#budget">Budget</a>
+        </nav>
       </div>
     </aside>
 
     <article class="trip-content">
-      <p class="lead-paragraph">Le récit, l’itinéraire et les photos de ce voyage arrivent bientôt.</p>
+      <div class="callout-box">
+        <p>On a eu le pass Interrail d’un mois en illimité avec 50 % de réduction&nbsp;: il y a souvent des promotions de ce genre sur les pass. De quoi voyager de manière quasiment illimitée.</p>
+      </div>
+      <section id="carte" class="trip-step">
+        <h2>Carte du voyage</h2>
+        <iframe id="interrail-map-frame" class="voyage-map-frame" src="../../carte/interrail-carte.html" title="Carte interactive du voyage en Interrail, de Split à Bruxelles" loading="lazy"></iframe>
+      </section>
+
+      <section id="croatie" class="trip-step">
+        <h2>Croatie <span class="subtitle-muted">Jours 1 à 5</span></h2>
+        <div class="voyage-day">
+          <h3>Split <span class="subtitle-muted">Jours 1 à 4</span></h3>
+          <p>Arrivée en avion à Split. Premier tour dans le palais de Dioclétien, le palais romain au cœur de la vieille ville, avec le clocher de la cathédrale Saint-Domnius, puis montée sur la colline de Marjan pour la vue sur la ville et les îles. Météo magnifique, presque un peu trop chaude.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/interrail/split-palais-diocletien.jpg" alt="Les arcades de pierre du palais de Dioclétien à Split" loading="lazy">
+              <figcaption>Le palais de Dioclétien</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/split-vue-marjan.jpg" alt="Split, son port et les îles vus depuis la colline de Marjan" loading="lazy">
+              <figcaption>Split depuis la colline de Marjan</figcaption>
+            </figure>
+          </div>
+          <p>Une journée sur l’île de Brač, au large de Split, que l’on traverse en randonnée&nbsp;: c’est là qu’on se rend compte que les 35 °C de la Méditerranée sont compliqués à gérer. Un petit port, une montée jusqu’à un point de vue sur la mer et les îles voisines, puis des criques à l’eau turquoise et un coucher de soleil sur la mer. Le lendemain, retour dans les ruelles de Split.</p>
+          <div class="voyage-gallery voyage-gallery-1">
+            <figure>
+              <img src="../../images/interrail/ile-crique.jpg" alt="Crique à l’eau turquoise avec des bateaux au mouillage" loading="lazy">
+              <figcaption>L’eau turquoise de l’Adriatique</figcaption>
+            </figure>
+          </div>
+          <p>Excursion sur l’île de Hvar&nbsp;: la place et la cathédrale Saint-Étienne, puis la montée à la forteresse, d’où l’on voit le port, les toits orange et les îles Pakleni.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/interrail/hvar-cathedrale.jpg" alt="La cathédrale Saint-Étienne de Hvar et son clocher" loading="lazy">
+              <figcaption>La cathédrale de Hvar</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/hvar-vue-forteresse.jpg" alt="Le port de Hvar et les îles vus depuis la forteresse" loading="lazy">
+              <figcaption>Hvar depuis la forteresse</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="voyage-day">
+          <h3>Zagreb <span class="subtitle-muted">Jour 5</span></h3>
+          <p>Bus de Split jusqu’à Zagreb. Visite de la capitale croate&nbsp;: la place Ban Jelačić et sa statue équestre, l’église Saint-Marc et son toit de tuiles aux armoiries colorées, puis la cathédrale. Petite déception&nbsp;: la ville est mignonne, mais sans plus.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/interrail/zagreb-eglise-saint-marc.jpg" alt="L’église Saint-Marc de Zagreb et son toit de tuiles colorées" loading="lazy">
+              <figcaption>L’église Saint-Marc</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/zagreb-cathedrale.jpg" alt="Les deux flèches de la cathédrale de Zagreb" loading="lazy">
+              <figcaption>La cathédrale de Zagreb</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="slovenie" class="trip-step">
+        <h2>Slovénie <span class="subtitle-muted">Jours 6 à 10</span></h2>
+        <div class="voyage-day">
+          <h3>Ljubljana <span class="subtitle-muted">Jour 6</span></h3>
+          <p>Train jusqu’à Ljubljana. Montée au château pour la vue sur la ville, balade le long de la Ljubljanica et de ses ponts, et visite de la cathédrale Saint-Nicolas. Très, très bon souvenir de Ljubljana&nbsp;: on y mange très bien, il fait un peu plus frais qu’à Split, et la ville est très sympa.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/interrail/ljubljana-vue-chateau.jpg" alt="Les toits de Ljubljana et les montagnes vus depuis le château" loading="lazy">
+              <figcaption>Ljubljana depuis le château</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/ljubljana-riviere.jpg" alt="La rivière Ljubljanica bordée de quais et de saules" loading="lazy">
+              <figcaption>Les quais de la Ljubljanica</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="voyage-day">
+          <h3>Bled <span class="subtitle-muted">Jours 7 à 10</span></h3>
+          <p>On enchaîne avec quelques jours à Bled, au bord du lac et de son île surmontée d’une église, pour en profiter, prendre un peu de temps pour se poser et se rafraîchir dans le lac. Une balade à vélo jusqu’à la cascade de Peričnik, que l’on peut longer par-derrière, sous la roche&nbsp;: très sympa. Retour pour un coucher de soleil sur le lac.</p>
+          <p>Après Bled, on reprend le train jusqu’à Budapest, en repassant par Ljubljana.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/interrail/bled-lac.jpg" alt="Le lac de Bled et son île avec l’église, devant les montagnes" loading="lazy">
+              <figcaption>Le lac de Bled</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/cascade-pericnik.jpg" alt="La cascade de Peričnik vue depuis l’abri sous la roche" loading="lazy">
+              <figcaption>La cascade de Peričnik</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/bled-coucher-soleil.jpg" alt="Le lac de Bled et son île au coucher du soleil" loading="lazy">
+              <figcaption>Coucher de soleil sur Bled</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="budapest" class="trip-step">
+        <h2>Budapest <span class="subtitle-muted">Jours 11 à 14</span></h2>
+        <div class="voyage-day">
+          <p>La basilique Saint-Étienne, puis la traversée du Danube pour Buda, la partie de la ville que j’ai le plus aimée&nbsp;: le quartier du château, le palais royal, l’église Matthias et le bastion des Pêcheurs. L’après-midi, visite du Parlement, à l’intérieur comme à l’extérieur.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/interrail/budapest-eglise-matthias.jpg" alt="Le clocher gothique de l’église Matthias à Budapest" loading="lazy">
+              <figcaption>L’église Matthias</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/budapest-parlement.jpg" alt="La façade néogothique du Parlement de Budapest et sa pelouse" loading="lazy">
+              <figcaption>Le Parlement</figcaption>
+            </figure>
+          </div>
+          <p>Le premier matin, une session des championnats du monde de natation, organisés à Budapest cette année-là. L’après-midi, les bains Széchenyi et la place des Héros. Le lendemain, la Maison de la Terreur, puis la montée sur la colline Gellért jusqu’à la statue de la Liberté, avec la vue sur le Danube et ses ponts.</p>
+          <p>Petite anecdote avant de quitter Budapest&nbsp;: un toit a failli nous ensevelir. Heureusement, on en sort indemnes, mais avec un petit choc au moment de prendre le train pour Vienne.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/interrail/budapest-place-heros.jpg" alt="La colonnade et les statues de la place des Héros à Budapest" loading="lazy">
+              <figcaption>La place des Héros</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/budapest-vue-gellert.jpg" alt="Le Danube et ses ponts vus depuis la colline Gellért" loading="lazy">
+              <figcaption>Le Danube depuis la colline Gellért</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="vienne" class="trip-step">
+        <h2>Vienne <span class="subtitle-muted">Jours 14 à 17</span></h2>
+        <div class="voyage-day">
+          <p>Pas trop de chance à Vienne, à cause de la canicule (40 °C), qui nous a un peu assommés. On profite quand même de la ville, qui est très, très belle&nbsp;: en termes d’architecture et d’histoire, on y ressent une énergie proche de celle de Paris.</p>
+          <p>Arrivée le soir, avec la Karlskirche et la Hofburg illuminée. Le lendemain, le Belvédère, ses jardins et ses collections de peinture, puis le monument à Marie-Thérèse. Le jour suivant, la Hundertwasserhaus et sa façade colorée, puis le toit en tuiles vernissées de la cathédrale Saint-Étienne. Le dernier jour, le château de Schönbrunn et la Gloriette, et l’intérieur de la Karlskirche et ses fresques.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/interrail/vienne-karlskirche.jpg" alt="La Karlskirche de Vienne, son dôme vert et ses deux colonnes" loading="lazy">
+              <figcaption>La Karlskirche</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/vienne-belvedere.jpg" alt="Le palais du Belvédère à Vienne" loading="lazy">
+              <figcaption>Le Belvédère</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/vienne-schonbrunn.jpg" alt="La Gloriette de Schönbrunn se reflétant dans un bassin" loading="lazy">
+              <figcaption>La Gloriette de Schönbrunn</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="prague" class="trip-step">
+        <h2>Prague <span class="subtitle-muted">Jours 18 à 21</span></h2>
+        <div class="voyage-day">
+          <p>J’avoue, c’est une de mes villes préférées du trajet&nbsp;: très belle, et on y ressent beaucoup d’histoire. Comme Ljubljana, c’est une ville où l’on peut venir entre amis, en couple ou en famille, avec beaucoup de possibilités.</p>
+          <p>Le premier jour, la tour du pont Charles, la Vltava et l’horloge astronomique de la place de la Vieille-Ville. Le deuxième, la traversée du pont Charles et la montée vers le quartier du château&nbsp;: la cathédrale Saint-Guy, les jardins Wallenstein et la vue sur les toits de Malá Strana. Le troisième, retour dans la vieille ville et le Musée national. Le dernier, la tour d’observation de Petřín et le mur John Lennon.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/interrail/prague-tour-pont-charles.jpg" alt="La tour gothique à l’entrée du pont Charles à Prague" loading="lazy">
+              <figcaption>La tour du pont Charles</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/prague-horloge.jpg" alt="L’horloge astronomique de Prague sur la tour de l’hôtel de ville" loading="lazy">
+              <figcaption>L’horloge astronomique</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/prague-vltava-chateau.jpg" alt="La Vltava, le pont Charles et le château de Prague" loading="lazy">
+              <figcaption>La Vltava et le château</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="allemagne" class="trip-step">
+        <h2>Allemagne, en solo <span class="subtitle-muted">Jours 22 à 29</span></h2>
+        <div class="voyage-day">
+          <h3>Berlin, avec un arrêt à Dresde <span class="subtitle-muted">Jours 22 à 24</span></h3>
+          <p>En Allemagne, je quitte le groupe, qui rentre en France, et je continue seul. On commence par Dresde, une ville qui avait été complètement rasée pendant la guerre et en partie reconstruite. Arrêt d’une journée&nbsp;: le Zwinger, la cathédrale de la Sainte-Trinité, le Cortège des princes peint sur porcelaine, la Frauenkirche reconstruite et la vue sur l’Elbe. Le soir, train pour Berlin.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/interrail/dresde-frauenkirche.jpg" alt="La Frauenkirche de Dresde et son dôme de pierre" loading="lazy">
+              <figcaption>La Frauenkirche</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/dresde-vue.jpg" alt="Les toits de Dresde et l’Elbe vus d’en haut" loading="lazy">
+              <figcaption>Dresde vue d’en haut</figcaption>
+            </figure>
+          </div>
+          <p>Malheureusement, il fait relativement frais à Berlin, 14-15 °C avec de la pluie&nbsp;: pas les conditions idéales. J’en profite quand même, et je teste une ou deux brasseries locales pour boire un peu de bière.</p>
+          <p>Arrivée le soir avec l’East Side Gallery, le plus long morceau du Mur encore debout, couvert de fresques. Le lendemain, la tour de télévision, l’hôtel de ville rouge, la cathédrale de Berlin, le Gendarmenmarkt, Checkpoint Charlie, la porte de Brandebourg, le château de Charlottenburg puis le Reichstag. Le dernier jour, un musée de l’île aux Musées.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/interrail/berlin-cathedrale.jpg" alt="La cathédrale de Berlin et son grand dôme vert" loading="lazy">
+              <figcaption>La cathédrale de Berlin</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/berlin-porte-brandebourg.jpg" alt="La porte de Brandebourg et son quadrige" loading="lazy">
+              <figcaption>La porte de Brandebourg</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/berlin-reichstag.jpg" alt="Le Reichstag et sa pelouse" loading="lazy">
+              <figcaption>Le Reichstag</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="voyage-day">
+          <h3>Munich <span class="subtitle-muted">Jours 25 et 26</span></h3>
+          <p>À Munich, je retrouve des amis. Une journée pour visiter la ville&nbsp;: la Marienplatz et le nouvel hôtel de ville avec son carillon, les églises du centre et la vue sur les toits. On passe aussi à côté du spot de surf en pleine ville. Le lendemain, un Biergarten à plusieurs.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/interrail/munich-nouvel-hotel-de-ville.jpg" alt="Le nouvel hôtel de ville néogothique sur la Marienplatz à Munich" loading="lazy">
+              <figcaption>Le nouvel hôtel de ville</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/munich-vue.jpg" alt="Les toits de Munich vus d’en haut" loading="lazy">
+              <figcaption>Munich vue d’en haut</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="voyage-day">
+          <h3>Francfort <span class="subtitle-muted">Jours 27 à 29</span></h3>
+          <p>Là aussi, je retrouve une amie&nbsp;: très sympa. Arrivée le soir, devant le symbole de l’euro et l’Alte Oper. Le lendemain, les gratte-ciel au bord du Main, les maisons à colombages du Römer, la sauce verte locale et la vue depuis la Main Tower. Le troisième jour, train pour Bruxelles, avec un passage par Cologne et sa cathédrale.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/interrail/francfort-romer.jpg" alt="Les façades à pignons du Römer à Francfort" loading="lazy">
+              <figcaption>Le Römer</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/francfort-vue-main-tower.jpg" alt="Francfort et ses gratte-ciel vus depuis la Main Tower" loading="lazy">
+              <figcaption>Depuis la Main Tower</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="belgique" class="trip-step">
+        <h2>Belgique <span class="subtitle-muted">Jours 29 à 31</span></h2>
+        <div class="voyage-day">
+          <p>Arrivée en Belgique, avec à la fois Bruxelles et surtout une journée à Bruges. Tour du quartier européen&nbsp;: le Parlement européen, le Berlaymont de la Commission, puis le parc et l’arcade du Cinquantenaire.</p>
+          <p>Journée à Bruges&nbsp;: les canaux, le Burg et son hôtel de ville gothique, le Markt et son beffroi, et une dégustation de bières belges.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/interrail/bruges-markt.jpg" alt="Les maisons à pignons colorées du Markt de Bruges" loading="lazy">
+              <figcaption>Le Markt</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/bruges-canal.jpg" alt="Un canal de Bruges bordé de maisons en brique" loading="lazy">
+              <figcaption>Les canaux</figcaption>
+            </figure>
+          </div>
+          <p>Dernier jour sur le parcours BD de Bruxelles, entre les fresques de bandes dessinées sur les façades, le Manneken-Pis et la Grand-Place.</p>
+          <p>En Belgique, j’en profite aussi pour faire honneur aux traditions&nbsp;: quelques bières, un bon moules-frites et des gaufres liégeoises à la chaîne.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/interrail/bruxelles-hotel-de-ville.jpg" alt="La flèche gothique de l’hôtel de ville de Bruxelles" loading="lazy">
+              <figcaption>L’hôtel de ville</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/interrail/bruxelles-grand-place.jpg" alt="Les maisons des corporations de la Grand-Place de Bruxelles" loading="lazy">
+              <figcaption>La Grand-Place</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="budget" class="trip-step">
+        <h2>Budget</h2>
+        <p>La partie en solo (Allemagne et Belgique) est comptée en plus de la partie en groupe.</p>
+        <div class="voyage-budget">
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Trajets</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="transport-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Billet d’avion pour Split<input type="number" min="0" step="1" value="100" data-budget-group="transport" aria-label="Billet d’avion pour Split, en euros"></label>
+              <label class="voyage-budget-line">Pass Interrail<input type="number" min="0" step="1" value="270" data-budget-group="transport" aria-label="Pass Interrail, en euros"></label>
+              <label class="voyage-budget-line">Suppléments, réservations de train et bus Split – Zagreb<input type="number" min="0" step="1" value="40" data-budget-group="transport" aria-label="Suppléments, réservations de train et bus Split – Zagreb, en euros"></label>
+            </div>
+          </details>
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Croatie</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="croatie-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Logement à Split<input type="number" min="0" step="1" value="110" data-budget-group="croatie" aria-label="Logement à Split, en euros"></label>
+              <label class="voyage-budget-line">Logement à Zagreb<input type="number" min="0" step="1" value="20" data-budget-group="croatie" aria-label="Logement à Zagreb, en euros"></label>
+              <label class="voyage-budget-line">Autre (nourriture, activités, sorties, transports)<input type="number" min="0" step="1" value="140" data-budget-group="croatie" aria-label="Autre (nourriture, activités, sorties, transports), en euros"></label>
+            </div>
+          </details>
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Slovénie</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="slovenie-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Logement à Ljubljana<input type="number" min="0" step="1" value="30" data-budget-group="slovenie" aria-label="Logement à Ljubljana, en euros"></label>
+              <label class="voyage-budget-line">Logement à Bled<input type="number" min="0" step="1" value="60" data-budget-group="slovenie" aria-label="Logement à Bled, en euros"></label>
+              <label class="voyage-budget-line">Autre (nourriture, activités, sorties)<input type="number" min="0" step="1" value="110" data-budget-group="slovenie" aria-label="Autre (nourriture, activités, sorties), en euros"></label>
+            </div>
+          </details>
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Hongrie (Budapest)</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="hongrie-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Logement à Budapest<input type="number" min="0" step="1" value="80" data-budget-group="hongrie" aria-label="Logement à Budapest, en euros"></label>
+              <label class="voyage-budget-line">Autre (nourriture, activités, sorties, transports)<input type="number" min="0" step="1" value="140" data-budget-group="hongrie" aria-label="Autre (nourriture, activités, sorties, transports), en euros"></label>
+            </div>
+          </details>
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Autriche (Vienne)</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="autriche-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Logement à Vienne<input type="number" min="0" step="1" value="100" data-budget-group="autriche" aria-label="Logement à Vienne, en euros"></label>
+              <label class="voyage-budget-line">Autre (nourriture, activités, sorties, transports)<input type="number" min="0" step="1" value="180" data-budget-group="autriche" aria-label="Autre (nourriture, activités, sorties, transports), en euros"></label>
+            </div>
+          </details>
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>République tchèque (Prague)</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="tchequie-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Logement à Prague<input type="number" min="0" step="1" value="130" data-budget-group="tchequie" aria-label="Logement à Prague, en euros"></label>
+              <label class="voyage-budget-line">Autre (nourriture, activités, sorties, transports)<input type="number" min="0" step="1" value="130" data-budget-group="tchequie" aria-label="Autre (nourriture, activités, sorties, transports), en euros"></label>
+            </div>
+          </details>
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Allemagne (en solo)</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="allemagne-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Logement à Berlin<input type="number" min="0" step="1" value="80" data-budget-group="allemagne" aria-label="Logement à Berlin, en euros"></label>
+              <label class="voyage-budget-line">Autre (nourriture, activités, sorties, transports)<input type="number" min="0" step="1" value="320" data-budget-group="allemagne" aria-label="Autre (nourriture, activités, sorties, transports), en euros"></label>
+            </div>
+          </details>
+          <details class="voyage-budget-toggle">
+            <summary>
+              <span class="voyage-budget-toggle-summary">
+                <span>Belgique (en solo)</span>
+                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
+              </span>
+              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="belgique-total">—</output></span>
+            </summary>
+            <div class="voyage-budget-toggle-content">
+              <label class="voyage-budget-line">Logement<input type="number" min="0" step="1" value="80" data-budget-group="belgique" aria-label="Logement, en euros"></label>
+              <label class="voyage-budget-line">Autre (nourriture, activités, sorties, transports)<input type="number" min="0" step="1" value="110" data-budget-group="belgique" aria-label="Autre (nourriture, activités, sorties, transports), en euros"></label>
+            </div>
+          </details>
+          <div class="voyage-budget-total" aria-live="polite">
+            <strong>Total</strong>
+            <output id="global-total">—</output>
+          </div>
+        </div>
+      </section>
     </article>
   </main>
 
@@ -129,6 +620,45 @@
     </div>
   </footer>
 
+  <script>
+    // La carte envoie sa hauteur pour que le cadre s'ajuste sans barre de défilement
+    const mapFrame = document.getElementById('interrail-map-frame');
+    window.addEventListener('message', event => {
+      if (event.source !== mapFrame.contentWindow || event.data?.type !== 'interrail-map-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 200 && height <= 10000) {
+        mapFrame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
+
+    const budgetInputs = document.querySelectorAll('.voyage-budget input');
+    const euroFormatter = new Intl.NumberFormat('fr-FR', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    });
+
+    function updateBudgetTotals() {
+      const groupedTotals = {};
+      const total = [...budgetInputs].reduce((sum, input) => {
+        const amount = input.value === '' ? 0 : Number(input.value);
+        if (!Number.isFinite(amount)) return sum;
+        const group = input.dataset.budgetGroup;
+        if (group) groupedTotals[group] = (groupedTotals[group] || 0) + amount;
+        return sum + amount;
+      }, 0);
+      Object.entries(groupedTotals).forEach(([group, amount]) => {
+        const output = document.getElementById(`${group}-total`);
+        if (output) output.textContent = euroFormatter.format(amount);
+      });
+      document.getElementById('global-total').textContent = euroFormatter.format(total);
+      document.getElementById('sidebar-total').textContent = euroFormatter.format(total);
+    }
+
+    budgetInputs.forEach(input => input.addEventListener('input', updateBudgetTotals));
+    updateBudgetTotals();
+  </script>
   <script src="../../menu.js?v=20261220"></script>
 </body>
 </html>
