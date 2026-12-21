@@ -708,7 +708,7 @@ body {
 
 .trip-layout {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 300px minmax(0, 1fr);
   gap: 48px;
   padding-top: 56px;
   padding-bottom: 80px;
@@ -931,7 +931,7 @@ body {
 
 @media (max-width: 860px) {
   .trip-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .trip-sidebar {
     position: static;
@@ -1282,6 +1282,9 @@ body {
   margin-top: 14px;
   color: var(--text-muted);
   font-size: 0.88rem;
+}
+.table-wrapper {
+  overflow-x: auto;
 }
 .season-table {
   width: 100%;
