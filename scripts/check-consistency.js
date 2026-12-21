@@ -2,7 +2,7 @@
 // 1. le menu des régions est le même sur toutes les pages (à part le chemin des liens et la page courante) ;
 // 2. le pied de page (Outils, Listes de voyages) est le même sur toutes les pages ;
 // 3. chaque page de destination a une carte sur l'accueil et une entrée dans le menu ;
-// 4. la région, le statut et le type d'une carte de l'accueil correspondent aux tags affichés sur la page.
+// 4. la région, le statut, le type et les pays d'une carte de l'accueil correspondent aux tags affichés sur la page.
 // Usage : node scripts/check-consistency.js   (code de sortie 1 si une règle n'est pas respectée)
 const fs = require('fs');
 const path = require('path');
@@ -63,8 +63,21 @@ for (const m of index.matchAll(/data-filter-group="(region|type)" data-filter-va
   if (m[2] !== 'all') labels[m[1]][m[2]] = [m[3]];
 }
 const cards = new Map();
-for (const m of index.matchAll(/<article class="card" data-region="([^"]*)" data-status="([^"]*)" data-types="([^"]*)">[\s\S]*?href="\.\/([^"]+\.html)"/g)) {
-  cards.set(m[4], { region: m[1], status: m[2], types: m[3].split(/\s+/).filter(Boolean) });
+for (const m of index.matchAll(/<article class="card"([^>]*)>[\s\S]*?href="\.\/([^"]+\.html)"/g)) {
+  const attr = name => (m[1].match(new RegExp(`${name}="([^"]*)"`)) || [])[1];
+  for (const name of ['data-region', 'data-status', 'data-types', 'data-countries', 'data-cities']) {
+    if (attr(name) === undefined) problems.push(`index.html : la carte de ${m[2]} n'a pas d'attribut ${name}`);
+  }
+  cards.set(m[2], {
+    region: attr('data-region'),
+    status: attr('data-status'),
+    types: (attr('data-types') || '').split(/\s+/).filter(Boolean),
+    countries: (attr('data-countries') || '').split('|').filter(Boolean),
+  });
+  // Le filtre Ville ne concerne que les City Trips.
+  if (attr('data-cities') && !(attr('data-types') || '').split(/\s+/).includes('citytrip')) {
+    problems.push(`index.html : la carte de ${m[2]} a des villes (data-cities) mais n'est pas un City Trip`);
+  }
 }
 const menuLinks = new Set([...(index.match(/<nav class="nav-links"[\s\S]*?<\/nav>/) || [''])[0].matchAll(/href="\.\/([^"]+\.html)"/g)].map(m => m[1]));
 
@@ -75,7 +88,14 @@ for (const file of destinations) {
   const card = cards.get(page);
   if (!card) { problems.push(`${page} : pas de carte sur l'accueil`); continue; }
   const tags = {};
-  for (const m of html.matchAll(/<li class="trip-tag"><span class="visually-hidden">([^:<]+?) : <\/span>([^<]+)<\/li>/g)) tags[m[1].trim()] = m[2].trim();
+  const countries = [];
+  for (const m of html.matchAll(/<li class="trip-tag"><span class="visually-hidden">([^:<]+?) : <\/span>([^<]+)<\/li>/g)) {
+    tags[m[1].trim()] = m[2].trim();
+    if (m[1].trim() === 'Pays') countries.push(m[2].trim());
+  }
+  if ([...countries].sort().join('|') !== [...card.countries].sort().join('|')) {
+    problems.push(`${page} : les tags Pays sont « ${countries.join(', ') || 'absents'} » mais la carte de l'accueil indique « ${card.countries.join(', ')} »`);
+  }
   const expect = (name, group, value) => {
     const allowed = labels[group][value];
     if (!allowed) problems.push(`index.html : valeur « ${value} » inconnue pour ${name} (carte de ${page})`);
