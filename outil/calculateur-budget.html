@@ -27,13 +27,6 @@
     .budget-intro { margin-bottom: 24px; }
     .budget-intro a { color: var(--primary); }
     .budget-intro a:hover { color: var(--primary-hover); }
-    .budget-kicker {
-      color: var(--primary);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
     .budget-intro h1 {
       margin: 4px 0 8px;
       font-family: var(--font-serif);
@@ -207,10 +200,12 @@
     .budget-scenarios .budget-note { margin: 0; }
     .scenario-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 8px 12px;
     }
+    #add-scenario { white-space: nowrap; }
     .scenario-head h2,
     .budget-compare h2 {
       font-family: var(--font-serif);
@@ -251,6 +246,42 @@
     .budget-compare[hidden] { display: none; }
     .budget-compare .budget-note { margin: 0; }
     .budget-compare-scroll { overflow-x: auto; }
+    .compare-cards { display: none; }
+    @media (max-width: 720px) {
+      .budget-compare-scroll { display: none; }
+      .compare-cards { display: grid; gap: 10px; }
+      .compare-card {
+        padding: 12px 14px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background: var(--bg-page);
+      }
+      .compare-card.is-active { border-color: var(--primary); }
+      .compare-card.is-cheapest { background: var(--bg-accent); }
+      .compare-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .compare-card-head button { padding: 6px 12px; font-weight: 700; }
+      .compare-badge,
+      .compare-gap-badge { font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+      .compare-badge { color: var(--primary-hover); }
+      .compare-gap-badge { color: var(--text-muted); }
+      .compare-stages { margin: 10px 0 0; padding-left: 20px; font-size: 0.9rem; }
+      .compare-facts {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 12px;
+        margin: 10px 0 0;
+        font-size: 0.9rem;
+      }
+      .compare-facts dt { color: var(--text-muted); }
+      .compare-facts dd { margin: 0; text-align: right; }
+      .compare-facts dt:last-of-type,
+      .compare-facts dd:last-of-type { font-weight: 700; color: var(--text-main); }
+    }
     .budget-compare table {
       width: 100%;
       border-collapse: collapse;
@@ -303,7 +334,8 @@
       color: var(--text-muted);
       font-size: 0.9rem;
     }
-    .budget-total-card .budget-total-group { display: none; }
+    .budget-total-card .budget-total-group,
+    .budget-total-card .budget-total-scenario-name { display: none; }
     .budget-total-card output {
       display: block;
       margin-top: 4px;
@@ -433,6 +465,36 @@
     }
     .budget-share .budget-note { margin: 0; }
     .budget-share .budget-save-status { font-size: 0.82rem; }
+    .undo-toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 8px 8px 16px;
+      border-radius: 8px;
+      background: var(--text-main);
+      color: var(--bg-card);
+      font-size: 0.92rem;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      box-shadow: 0 6px 18px rgba(31, 36, 33, 0.25);
+      transform: translateX(-50%);
+    }
+    .undo-toast[hidden] { display: none; }
+    .undo-toast button {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid currentColor;
+      border-radius: 6px;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .budget-scenario-limit { color: var(--primary-hover); font-weight: 600; }
     .budget-scenario-limit[hidden] { display: none; }
     @media print {
@@ -480,6 +542,17 @@
       /* Un champ atteint au clavier ou au toucher ne reste pas caché sous le total */
       html { scroll-padding-bottom: 72px; }
       .budget-total-card .budget-total-scenario { flex-basis: 100%; }
+      /* Sur mobile, la barre montre le nom du scénario : on en change avec les onglets */
+      .budget-total-card .budget-total-scenario { display: none !important; }
+      .budget-total-card .budget-total-scenario-name:not([hidden]) {
+        display: block;
+        flex-basis: 100%;
+        order: -1;
+        margin-bottom: -2px;
+        color: var(--primary-hover);
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
       .budget-total-card .budget-total-group {
         display: block;
         flex-basis: 100%;
@@ -518,6 +591,7 @@
       .budget-row .row-label { grid-column: 1 / -1; }
       .budget-row .budget-row-link { grid-row: 3; }
       .budget-page .row-add-link { min-height: 44px; padding: 8px 16px; }
+      .budget-page .scenario-delete { min-height: 44px; padding: 8px 14px; font-size: 0.88rem; }
       .budget-row:not(.has-nights) .row-amount-wrap { grid-column: 1 / 3; }
     }
   </style>
@@ -602,7 +676,6 @@
 
   <main class="container budget-page">
     <header class="budget-intro">
-      <span class="budget-kicker">Outil voyage</span>
       <h1>Budget de voyage</h1>
       <p class="budget-note">Prépare le budget d’un voyage et compare plusieurs scénarios.</p>
       <p class="budget-unit-note"><strong>Montants pour tout le groupe</strong>, sauf la nourriture (par jour et par personne).</p>
@@ -610,6 +683,7 @@
         <summary>Comment ça marche&nbsp;?</summary>
         <ul>
           <li>Ajoute tes transports, logements et activités, puis crée jusqu’à 6&nbsp;scénarios pour les comparer.</li>
+          <li>Un nouveau scénario part d’une copie de celui affiché&nbsp;: modifie ce qui diffère (transports, logements), puis compare les totaux en bas de page. Activités, nourriture et autres frais sont communs à tous les scénarios.</li>
           <li>Un billet à 160&nbsp;€ pour 2&nbsp;personnes se saisit 320&nbsp;€&nbsp;: le total par personne se calcule tout seul.</li>
           <li>Ton dernier budget est gardé sur cet appareil, et le lien de partage permet de le retrouver ailleurs.</li>
           <li>Pour un exemple rempli, vois <a href="../travel/Europe/irlande.html#budget">le budget de mon road trip en Irlande</a>. Tu pars en randonnée&nbsp;? Calcule aussi <a href="./calculateur-poids-sac.html">le poids de ton sac</a>.</li>
@@ -622,6 +696,7 @@
         <section class="budget-total-card">
           <span>Total / personne</span><output id="person-total" aria-live="polite">—</output>
           <span class="budget-total-group" aria-hidden="true">Groupe&nbsp;: <strong id="group-total-mini">0&nbsp;€</strong></span>
+          <span id="sticky-scenario" class="budget-total-scenario-name" aria-hidden="true" hidden></span>
           <label class="budget-total-scenario" for="sidebar-scenario" hidden>Scénario affiché<select id="sidebar-scenario"></select></label>
         </section>
         <section class="budget-breakdown" aria-label="Répartition du budget">
@@ -651,7 +726,7 @@
             <h2>Scénarios</h2>
             <button id="add-scenario" type="button">+ Nouveau scénario</button>
           </div>
-          <p class="budget-note">Les transports et les logements changent d’un scénario à l’autre. Un nouveau scénario part d’une copie de celui affiché&nbsp;: modifie ce qui diffère, puis compare les totaux en bas de page. Jusqu’à 6&nbsp;scénarios.</p>
+          <p class="budget-note">Compare jusqu’à 6&nbsp;versions de ton voyage&nbsp;: seuls les transports et les logements changent d’un scénario à l’autre.</p>
           <p id="scenario-limit" class="budget-note budget-scenario-limit" hidden>Tu as atteint les 6&nbsp;scénarios&nbsp;: supprime-en un pour en créer un autre.</p>
           <div id="scenario-tabs" class="scenario-tabs" aria-label="Choisir un scénario"></div>
           <div class="scenario-fields">
@@ -693,6 +768,7 @@
           <h2>Comparer les scénarios</h2>
           <p class="budget-note">Les étapes (logements) de chaque scénario, puis le coût par personne. Clique sur le nom d’un scénario pour l’afficher et le modifier.</p>
           <div class="budget-compare-scroll"><table id="compare-table"></table></div>
+          <div id="compare-cards" class="compare-cards"></div>
         </section>
 
       </div>
@@ -716,6 +792,9 @@
       </nav>
     </div>
   </footer>
+
+<!-- Une ligne supprimée peut être remise pendant quelques secondes -->
+  <div id="undo-toast" class="undo-toast" role="status" hidden><span id="undo-text"></span><button id="undo-button" type="button">Annuler</button></div>
 
   <script>
     const groups = ['transport', 'lodgings', 'activities'];
@@ -781,10 +860,7 @@
       remove.textContent = '×';
       remove.title = 'Supprimer cette ligne';
       remove.setAttribute('aria-label', 'Supprimer cette ligne');
-      remove.addEventListener('click', () => {
-        row.remove();
-        update();
-      });
+      remove.addEventListener('click', () => removeWithUndo(row, row.querySelector('.row-label').value.trim()));
       const cells = [labelInput];
       if (linkGroups.includes(group)) {
         row.classList.add('has-link');
@@ -923,6 +999,8 @@
       // Choix du scénario dans la colonne de gauche.
       sidebarScenario.replaceChildren(...scenarios.map((scenario, index) => new Option(scenarioLabel(scenario, index), String(index), false, index === active)));
       sidebarScenario.closest('label').hidden = scenarios.length < 2;
+      byId('sticky-scenario').hidden = scenarios.length < 2;
+      byId('sticky-scenario').textContent = scenarioLabel(scenarios[active], active);
       addScenarioButton.disabled = scenarios.length >= maxScenarios;
       addScenarioButton.title = addScenarioButton.disabled ? `${maxScenarios} scénarios au maximum` : '';
       byId('scenario-limit').hidden = !addScenarioButton.disabled;
@@ -1013,6 +1091,36 @@
         }), 'compare-gap');
       }
       compareTable.replaceChildren(head, stages, costs);
+
+      // Sur mobile, une fiche par scénario remplace le tableau.
+      byId('compare-cards').replaceChildren(...scenarios.map((scenario, index) => {
+        const t = totals[index];
+        const card = cell('article', undefined, columnClass(index, 'compare-card'));
+        const head = cell('div', undefined, 'compare-card-head');
+        const name = cell('button', scenarioLabel(scenario, index));
+        name.type = 'button';
+        name.addEventListener('click', () => switchTo(index));
+        head.append(name);
+        if (highlight && t.perPerson === cheapest) head.append(cell('span', 'Le moins cher', 'compare-badge'));
+        else if (highlight) head.append(cell('span', `+ ${euro.format(t.perPerson - cheapest)}`, 'compare-gap-badge'));
+        const nights = scenario.lodgings.reduce((acc, lodging) => acc + Math.max(0, Math.floor(num(lodging[3]))), 0);
+        const stagesList = cell('ol', undefined, 'compare-stages');
+        scenario.lodgings.forEach(lodging => {
+          const n = Math.floor(num(lodging[3]));
+          stagesList.append(cell('li', `${lodging[0].trim() || 'Logement sans nom'}${n > 0 ? ` · ${nightsLabel(n)}` : ''}`));
+        });
+        const facts = cell('dl', undefined, 'compare-facts');
+        [
+          ['Nuits', nights ? nightsLabel(nights) : '—'],
+          ['Transport / pers.', euro.format(t.transport / t.travellers)],
+          ['Logement / pers.', euro.format(t.lodgings / t.travellers)],
+          ['Total / personne', euro.format(t.perPerson)]
+        ].forEach(([label, value]) => facts.append(cell('dt', label), cell('dd', value)));
+        card.append(head);
+        if (scenario.lodgings.length) card.append(stagesList);
+        card.append(facts);
+        return card;
+      }));
     }
 
     const toBase64Url = text => {
@@ -1270,6 +1378,28 @@
       document.querySelectorAll('.budget-section').forEach((section, index) => { section.open = openBeforePrint[index] ?? section.open; });
     });
     byId('print-budget').addEventListener('click', () => window.print());
+    // Suppression d’une ligne : elle peut être remise pendant 6 secondes.
+    let undoTimer;
+    let lastRemoved = null;
+    function removeWithUndo(row, label) {
+      lastRemoved = { row, parent: row.parentNode, next: row.nextSibling };
+      row.remove();
+      update();
+      byId('undo-text').textContent = label ? `« ${label} » supprimé` : 'Ligne supprimée';
+      byId('undo-toast').hidden = false;
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(() => { byId('undo-toast').hidden = true; lastRemoved = null; }, 6000);
+    }
+    byId('undo-button').addEventListener('click', () => {
+      if (!lastRemoved) return;
+      const { row, parent, next } = lastRemoved;
+      if (parent.isConnected) parent.insertBefore(row, next && next.parentNode === parent ? next : null);
+      lastRemoved = null;
+      byId('undo-toast').hidden = true;
+      clearTimeout(undoTimer);
+      update();
+    });
+
     window.addEventListener('hashchange', loadState);
     loadState();
   </script>

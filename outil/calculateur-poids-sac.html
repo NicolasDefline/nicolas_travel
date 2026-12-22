@@ -33,13 +33,6 @@
       font-size: clamp(2rem, 4vw, 2.8rem);
       line-height: 1.15;
     }
-    .backpack-kicker {
-      color: var(--primary);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
     .backpack-note {
       color: var(--text-muted);
       font-size: 0.92rem;
@@ -292,6 +285,25 @@
       accent-color: var(--primary);
     }
     .is-packing .is-packed .gear-name { color: var(--text-muted); text-decoration: line-through; }
+    /* En préparation, la liste ne garde que les cases et les noms */
+    .is-packing .backpack-table thead,
+    .is-packing .backpack-table .weight-cell,
+    .is-packing .backpack-table .cat-cell,
+    .is-packing .backpack-table .worn-cell,
+    .is-packing .backpack-table .remove-cell,
+    .is-packing .backpack-table .row-flag,
+    .is-packing .gear-add,
+    .is-packing .backpack-kit-settings,
+    .is-packing .remove-kit,
+    .is-packing #sorting-toggle { display: none !important; }
+    .is-packing .backpack-table tr { display: block; padding: 4px 0; }
+    .is-packing .backpack-table td { display: block; padding: 0; border: 0; }
+    .is-packing .backpack-table td.name-cell { display: flex; flex-wrap: nowrap; }
+    .is-packing .backpack-table .gear-name {
+      border-color: transparent;
+      background: none;
+      cursor: pointer;
+    }
     .backpack-packing-progress { font-weight: 600; }
     .backpack-packing-progress[hidden],
     #packing-reset[hidden] { display: none; }
@@ -314,7 +326,53 @@
       color: var(--text-muted);
       font-size: 0.82rem;
     }
-    .backpack-kit-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .backpack-kit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .backpack-page .remove-kit {
+      padding: 6px 0;
+      border: 0;
+      background: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 400;
+      text-decoration: underline;
+    }
+    .backpack-page .remove-kit:hover { color: var(--primary-hover); }
+    .undo-toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 8px 8px 16px;
+      border-radius: 8px;
+      background: var(--text-main);
+      color: var(--bg-card);
+      font-size: 0.92rem;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      box-shadow: 0 6px 18px rgba(31, 36, 33, 0.25);
+      transform: translateX(-50%);
+    }
+    .undo-toast[hidden] { display: none; }
+    .undo-toast button {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid currentColor;
+      border-radius: 6px;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .needs-weight .weight-input { border-color: var(--primary); }
     .gear-add { font-size: 0.9rem; }
     .backpack-kit {
@@ -341,6 +399,17 @@
       .backpack-controls,
       .backpack-summary { grid-template-columns: 1fr; }
       .backpack-save-status { flex-basis: 100%; margin-left: 0; }
+      /* Boutons rangés sur deux colonnes, comme dans le budget */
+      .backpack-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .backpack-actions button { padding: 8px 6px; font-size: 0.88rem; }
+      .backpack-actions #copy-gear-link,
+      .backpack-actions .backpack-note,
+      .backpack-actions .backpack-packing-progress { grid-column: 1 / -1; }
+      .backpack-actions .backpack-note:empty { display: none; }
       /* Réglages sur deux colonnes : le mode en entier, les nombres côte à côte */
       .backpack-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
       .backpack-controls .backpack-field:first-child { grid-column: 1 / -1; }
@@ -486,7 +555,6 @@
 
   <main class="container backpack-page">
     <header class="backpack-intro">
-      <span class="backpack-kicker">Outil randonnée</span>
       <h1>Poids du sac</h1>
       <p class="backpack-note">Voici mon matériel de randonnée, poids compris&nbsp;: pars de cette liste et adapte-la à ton sac.</p>
       <details class="tool-help">
@@ -584,6 +652,9 @@
     </div>
   </footer>
 
+<!-- Une ligne supprimée peut être remise pendant quelques secondes -->
+  <div id="undo-toast" class="undo-toast" role="status" hidden><span id="undo-text"></span><button id="undo-button" type="button">Annuler</button></div>
+
   <script>
     // Seuls les vêtements peuvent être « portés » sur soi plutôt que dans le sac.
     const wornCategory = 'vetements';
@@ -670,10 +741,7 @@
       button.type = 'button';
       button.title = 'Retirer cette ligne';
       button.setAttribute('aria-label', `Retirer ${name || 'cette ligne'}`);
-      button.addEventListener('click', () => {
-        row.remove();
-        updateTotals();
-      });
+      button.addEventListener('click', () => removeWithUndo(row, row.querySelector('.gear-name').value.trim()));
       cell.appendChild(button);
       return cell;
     }
@@ -800,10 +868,12 @@
         kit.remove();
         updateTotals();
       });
-      settings.append(nameLabel, removeKit);
+      settings.append(nameLabel);
       const add = el('button', 'gear-add add-kit-row', 'Ajouter dans la trousse');
       add.type = 'button';
-      content.append(settings, table, add);
+      const kitActions = el('div', 'backpack-kit-actions');
+      kitActions.append(add, removeKit);
+      content.append(settings, table, kitActions);
       kit.append(summary, content);
       section.appendChild(kit);
       return kit;
@@ -1065,6 +1135,7 @@
       packingToggle.textContent = on ? 'Terminer la préparation' : 'Préparer mon sac';
       byId('packing-reset').hidden = !on;
       byId('packing-progress').hidden = !on;
+      gearCategories.querySelectorAll('.gear-name').forEach(input => { input.readOnly = on; });
       if (on) gearCategories.querySelectorAll('.gear-category').forEach(section => { section.open = true; });
     }
     const sortingToggle = byId('sorting-toggle');
@@ -1074,6 +1145,14 @@
       sortingToggle.setAttribute('aria-pressed', String(on));
       sortingToggle.textContent = on ? 'Terminer' : 'Changer les catégories';
       if (on) gearCategories.querySelectorAll('.gear-category').forEach(section => { section.open = true; });
+    });
+    // En préparation, toucher le nom d’un objet le coche.
+    gearCategories.addEventListener('click', event => {
+      const name = event.target.closest('.gear-name');
+      if (!name || !document.querySelector('.backpack-page.is-packing')) return;
+      const check = name.closest('tr').querySelector('.pack-check');
+      check.checked = !check.checked;
+      updateTotals();
     });
     packingToggle.addEventListener('click', () => setPacking(packingToggle.getAttribute('aria-pressed') !== 'true'));
     byId('packing-reset').addEventListener('click', () => {
@@ -1086,6 +1165,28 @@
     try { hikerWeight.value = localStorage.getItem(hikerKey) || ''; } catch { /* rien */ }
     hikerWeight.addEventListener('input', () => {
       try { localStorage.setItem(hikerKey, hikerWeight.value); } catch { /* rien */ }
+      updateTotals();
+    });
+
+    // Suppression d’une ligne : elle peut être remise pendant 6 secondes.
+    let undoTimer;
+    let lastRemoved = null;
+    function removeWithUndo(row, label) {
+      lastRemoved = { row, parent: row.parentNode, next: row.nextSibling };
+      row.remove();
+      updateTotals();
+      byId('undo-text').textContent = label ? `« ${label} » supprimé` : 'Ligne supprimée';
+      byId('undo-toast').hidden = false;
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(() => { byId('undo-toast').hidden = true; lastRemoved = null; }, 6000);
+    }
+    byId('undo-button').addEventListener('click', () => {
+      if (!lastRemoved) return;
+      const { row, parent, next } = lastRemoved;
+      if (parent.isConnected) parent.insertBefore(row, next && next.parentNode === parent ? next : null);
+      lastRemoved = null;
+      byId('undo-toast').hidden = true;
+      clearTimeout(undoTimer);
       updateTotals();
     });
 
