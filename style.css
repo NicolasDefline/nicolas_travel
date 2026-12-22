@@ -21,6 +21,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Un lien du sommaire ou une ancre amène la section sous la barre du haut, pas derrière */
+[id] {
+  scroll-margin-top: 80px;
+}
+
 /* Contour visible au clavier, dans la couleur du site */
 :focus-visible {
   outline: 2px solid var(--primary);

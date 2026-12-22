@@ -17,7 +17,7 @@
     .not-found {
       display: grid;
       place-items: center;
-      min-height: 100vh;
+      min-height: 60vh;
       padding: 24px;
       text-align: center;
     }
@@ -32,6 +32,83 @@
   </style>
 </head>
 <body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="./index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+      <nav class="nav-links" aria-label="Régions">
+        <details class="nav-region">
+          <summary>Europe</summary>
+          <div class="nav-region-menu">
+            <details class="nav-country">
+              <summary>Norvège</summary>
+              <div class="nav-country-menu">
+                <a href="./travel/Europe/norvege-bergen.html">Bergen</a>
+                <a href="./travel/Europe/norvege-nord.html">Nord et Lofoten</a>
+              </div>
+            </details>
+            <details class="nav-country">
+              <summary>Italie</summary>
+              <div class="nav-country-menu">
+                <a href="./travel/Europe/italie-dolomites.html">Dolomites</a>
+                <a href="./travel/Europe/italie-verone-venise.html">Vérone et Venise</a>
+                <a href="./travel/Europe/italie-toscane.html">Toscane</a>
+              </div>
+            </details>
+            <details class="nav-country">
+              <summary>Portugal</summary>
+              <div class="nav-country-menu">
+                <a href="./travel/Europe/portugal-madere.html">Madère</a>
+                <a href="./travel/Europe/portugal-lisbonne-nazare-coimbra-porto.html">Lisbonne, Nazaré, Coimbra et Porto</a>
+              </div>
+            </details>
+            <details class="nav-country">
+              <summary>France</summary>
+              <div class="nav-country-menu">
+                <a href="./travel/Europe/france-gr52.html">GR 52</a>
+                <a href="./travel/Europe/france-gr54.html">GR 54</a>
+                <a href="./travel/Europe/france-gr58.html">GR 58</a>
+                <a href="./travel/Europe/france-grtmb.html">GR TMB</a>
+                <a href="./travel/Europe/france-loire-a-velo.html">Loire à Vélo</a>
+                <a href="./travel/Europe/velo-maritime.html">Vélo Maritime</a>
+              </div>
+            </details>
+            <details class="nav-country">
+              <summary>Finlande</summary>
+              <div class="nav-country-menu">
+                <a href="./travel/Europe/finlande-laponie.html">Laponie</a>
+              </div>
+            </details>
+            <a href="./travel/Europe/irlande.html">Irlande</a>
+            <a href="./travel/Europe/ecosse.html">Ecosse</a>
+            <a href="./travel/Europe/slovenie.html">Slovénie</a>
+            <a href="./travel/Europe/interrail.html">Interrail</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Asie</summary>
+          <div class="nav-region-menu">
+            <a href="./travel/Asie/kirghizistan.html">Kirghizstan</a>
+            <a href="./travel/Asie/vietnam.html">Vietnam</a>
+            <a href="./travel/Asie/indonesie.html">Indonésie</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Amérique</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Afrique &amp; Moyen-Orient</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
   <main class="not-found">
     <div>
       <h1>Page introuvable</h1>
@@ -39,5 +116,24 @@
       <a class="card-link" href="./index.html">Voir toutes les destinations &rarr;</a>
     </div>
   </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <nav class="footer-tools" aria-label="Outils">
+        <strong>Outils</strong>
+        <a href="./outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
+        <a href="./outil/calculateur-budget.html">Planificateur &amp; Calculateur de budget</a>
+      </nav>
+      <nav class="footer-tools" aria-label="Listes de voyages">
+        <strong>Listes de voyages</strong>
+        <a href="./outil/liste-gr.html">Tous les GRs</a>
+        <a href="./outil/liste-bike-trips.html">Tous les bike trips</a>
+        <a href="./index.html">Toutes les destinations</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./menu.js?v=20261222"></script>
 </body>
 </html>
