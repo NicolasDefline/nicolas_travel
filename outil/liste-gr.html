@@ -4,7 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Liste des GR — Itinéraires de voyages</title>
-  <link rel="stylesheet" href="../style.css?v=20261221">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Les grandes randonnées déjà faites et celles qui restent à faire, avec leurs principales caractéristiques. « Durée choisie » est la durée faite ou prévue : modifie-la pour recalculer la distance…">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Itinéraires de voyages">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Liste des GR">
+  <meta property="og:description" content="Les grandes randonnées déjà faites et celles qui restent à faire, avec leurs principales caractéristiques. « Durée choisie » est la durée faite ou prévue : modifie-la pour recalculer la distance…">
+  <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/outil/liste-gr.html">
+  <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/italie-dolomites.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css?v=20261222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -137,6 +147,44 @@
       .gr-list-summary { grid-template-columns: 1fr; }
       .gr-list-section { padding: 14px; }
       .gr-list-controls { align-items: flex-start; flex-direction: column; }
+      /* Chaque GR devient une fiche : le nom de la colonne (ajouté par menu.js) à gauche, la valeur à droite */
+      .gr-list-table,
+      .gr-list-table tbody,
+      .gr-list-table tr,
+      .gr-list-table td { display: block; width: 100%; min-width: 0; }
+      .gr-list-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+      .gr-list-table tr {
+        margin-bottom: 12px;
+        padding: 6px 14px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        background: var(--bg-card);
+      }
+      .gr-list-table td,
+      .gr-list-table td:first-child {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding: 7px 0;
+        text-align: right;
+        white-space: normal;
+      }
+      .gr-list-table td:first-child { font-weight: 600; text-align: left; }
+      .gr-list-table td:last-child { border-bottom: 0; }
+      .gr-list-table td[data-label]::before {
+        flex: none;
+        max-width: 50%;
+        color: var(--text-muted);
+        font-size: 0.82rem;
+        font-weight: 500;
+        text-align: left;
+        content: attr(data-label);
+      }
+      .gr-list-table td:first-child::before { content: none; }
+      .gr-list-table td.gr-list-empty { display: block; text-align: center; }
+      .gr-list-table td.gr-list-empty::before { content: none; }
     }
   </style>
 </head>
@@ -144,6 +192,7 @@
   <header class="navbar">
     <div class="container nav-content">
       <a href="../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
       <nav class="nav-links" aria-label="Régions">
         <details class="nav-region">
           <summary>Europe</summary>
@@ -270,8 +319,8 @@
       <p>&copy; 2026 Itinéraires de voyages.</p>
       <nav class="footer-tools" aria-label="Outils">
         <strong>Outils</strong>
-        <a href="./calculateur-poids-sac.html">Calculateur poids du sac</a>
-        <a href="./calculateur-budget.html">Planificateur &amp; Calculateur de budget</a>
+        <a href="./calculateur-poids-sac.html">Poids du sac</a>
+        <a href="./calculateur-budget.html">Budget de voyage</a>
       </nav>
       <nav class="footer-tools" aria-label="Listes de voyages">
         <strong>Listes de voyages</strong>
@@ -298,7 +347,7 @@
       { name: 'Vallée des Merveilles', code: 'GR52', done: false, distance: 118, ascent: 12900, recommended: '16 jours', days: 6, start: 'Saint-Dalmas-de-Valdeblore', end: 'Menton', page: '../travel/Europe/france-gr52.html' },
       { name: 'Tour du Larzac', code: 'GR71', done: false, distance: 88, ascent: 3000, recommended: '5 jours', days: 3, start: 'Millau', end: 'Millau' },
       { name: 'Tour de l’Oisans', code: 'GR54', done: false, distance: 200, ascent: 12000, recommended: '9 jours', days: 9, start: "Bourg-d'Oisans", page: '../travel/Europe/france-gr54.html' },
-      { name: 'Tour de Belle-Île-en-Mer', code: 'GR340', done: false, distance: 73, ascent: 3000, recommended: '3,5 jours', days: 3, start: 'Le Palais', end: 'Le Palais' },
+      { name: 'Tour de Belle-Ile-en-Mer', code: 'GR340', done: false, distance: 73, ascent: 3000, recommended: '3,5 jours', days: 3, start: 'Le Palais', end: 'Le Palais' },
       { name: 'Tour du volcan cantalien', code: 'GR400', done: false, distance: 140, ascent: 6100, recommended: '8 jours', days: 7, start: 'Murat', end: 'Murat' },
       { name: 'Tour du Beaufortain', code: 'GRP', done: false, distance: 100, ascent: 5700, recommended: '7 jours', days: 4, start: 'Albertville' },
       { name: 'Tour des Glaciers de la Vanoise', code: '', done: true, distance: 75, ascent: 5000, recommended: '4 - 7 jours', days: 2, start: 'Aussois', end: 'Aussois' }
@@ -330,7 +379,7 @@
           <tr data-index="${grs.indexOf(gr)}">
             <td>${name}</td>
             <td class="gr-list-code">${escapeHtml(dash(gr.code))}</td>
-            <td><span class="gr-list-badge${gr.done ? ' is-done' : ''}">${gr.done ? 'Fait' : 'À faire'}</span></td>
+            <td><span class="gr-list-badge${gr.done ? ' is-done' : ''}">${gr.done ? 'Fait' : 'A faire'}</span></td>
             <td class="num">${fmt(gr.distance)} km</td>
             <td class="num">${gr.ascent ? `+${fmt(gr.ascent)} m` : '—'}</td>
             <td>${escapeHtml(dash(gr.recommended))}</td>
@@ -361,6 +410,6 @@
     });
     render();
   </script>
-  <script src="../menu.js?v=20261220"></script>
+  <script src="../menu.js?v=20261222"></script>
 </body>
 </html>

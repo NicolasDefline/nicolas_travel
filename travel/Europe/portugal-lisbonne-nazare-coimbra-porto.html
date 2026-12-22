@@ -4,7 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portugal&nbsp;: Lisbonne, Nazaré, Coimbra et Porto — Itinéraires de voyages</title>
-  <link rel="stylesheet" href="../../style.css?v=20261221">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta name="description" content="La suite du voyage après Madère : cinq jours à Lisbonne et Sintra, un road trip par Óbidos, Nazaré, Batalha, Tomar et Coimbra, puis Porto, avant un dernier soir à Lisbonne pour un match du Benfica.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Itinéraires de voyages">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Portugal : Lisbonne, Nazaré, Coimbra et Porto">
+  <meta property="og:description" content="La suite du voyage après Madère : cinq jours à Lisbonne et Sintra, un road trip par Óbidos, Nazaré, Batalha, Tomar et Coimbra, puis Porto, avant un dernier soir à Lisbonne pour un match du Benfica.">
+  <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/travel/Europe/portugal-lisbonne-nazare-coimbra-porto.html">
+  <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/portugal-lisbonne-nazare-coimbra-porto.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css?v=20261222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -98,6 +108,7 @@
   <header class="navbar">
     <div class="container nav-content">
       <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
       <nav class="nav-links" aria-label="Régions">
         <details class="nav-region is-current">
           <summary>Europe</summary>
@@ -190,7 +201,7 @@
           <li><strong>Durée&nbsp;:</strong> 14 jours, après 10 jours à Madère</li>
           <li><strong>Etapes&nbsp;:</strong> Lisbonne, Nazaré, Coimbra et Porto</li>
           <li><strong>Voiture&nbsp;:</strong> 5 jours, de Lisbonne à Porto</li>
-          <li><strong>Budget continent&nbsp;:</strong> <output id="sidebar-total">—</output></li>
+          <li><strong>Budget continent&nbsp;:</strong> 1 420&nbsp;€ par personne</li>
         </ul>
       </div>
       <div class="info-box">
@@ -394,7 +405,7 @@
           <h3>Jour 9&nbsp;: Coimbra</h3>
           <p>Une journée complète à Coimbra, l’une des plus anciennes villes universitaires d’Europe. Je visite l’université, et notamment sa Biblioteca Joanina&nbsp;: une bibliothèque baroque du XVIII<sup>e</sup> siècle aux boiseries dorées, où les rayonnages montent jusqu’au plafond. Une colonie de chauves-souris y vit encore et protège les livres en mangeant les insectes la nuit.</p>
           <p>Je fais ensuite la Sé Velha et la ville haute, puis, l’après-midi, les dernières grandes églises de la ville et le Mosteiro de Santa Cruz.</p>
-          <p>Moins de chance avec la météo&nbsp;: elle n’est pas top et il commence à faire un peu froid. Ça change vraiment de Lisbonne et de Nazaré.</p>
+          <p>Moins de chance avec la météo&nbsp;: elle n’est pas top et il commence à faire un peu froid. Ca change vraiment de Lisbonne et de Nazaré.</p>
           <div class="voyage-gallery voyage-gallery-3">
             <figure>
               <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/coimbra-universite.jpg" alt="Cour du Paço das Escolas de l’université de Coimbra et son escalier" loading="lazy">
@@ -446,7 +457,7 @@
               <figcaption>Les tonneaux des Caves Burmester</figcaption>
             </figure>
             <figure>
-              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/serra-do-pilar.jpg" alt="Église ronde du Mosteiro da Serra do Pilar éclairée par le soleil couchant" loading="lazy">
+              <img src="../../images/portugal-lisbonne-nazare-coimbra-porto/serra-do-pilar.jpg" alt="Eglise ronde du Mosteiro da Serra do Pilar éclairée par le soleil couchant" loading="lazy">
               <figcaption>Le Mosteiro da Serra do Pilar</figcaption>
             </figure>
             <figure>
@@ -496,70 +507,48 @@
 
       <section id="budget" class="trip-step">
         <h2>Budget <span class="subtitle-muted">Portugal continental uniquement</span></h2>
-        <div class="voyage-budget">
-          <details class="voyage-budget-toggle">
-            <summary>
-              <span class="voyage-budget-toggle-summary">
-                <span>Transports</span>
-                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
-              </span>
-              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="transport-total">—</output></span>
-            </summary>
-            <div class="voyage-budget-toggle-content">
-              <label class="voyage-budget-line">Vol retour<input type="number" min="0" step="1" value="80" data-budget-group="transport" aria-label="Vol retour, en euros"></label>
-              <label class="voyage-budget-line">Voiture de location<input type="number" min="0" step="1" value="40" data-budget-group="transport" aria-label="Voiture de location, en euros"></label>
-              <label class="voyage-budget-line">Frais Europcar<input type="number" min="0" step="1" value="80" data-budget-group="transport" aria-label="Frais Europcar, en euros"></label>
-              <label class="voyage-budget-line">Essence<input type="number" min="0" step="1" value="50" data-budget-group="transport" aria-label="Essence, en euros"></label>
-              <label class="voyage-budget-line">Péages<input type="number" min="0" step="1" value="20" data-budget-group="transport" aria-label="Péages, en euros"></label>
-              <label class="voyage-budget-line">Train Porto-Lisbonne<input type="number" min="0" step="1" value="30" data-budget-group="transport" aria-label="Train Porto-Lisbonne, en euros"></label>
-              <label class="voyage-budget-line">Métro, train pour Sintra et parking<input type="number" min="0" step="1" value="20" data-budget-group="transport" aria-label="Métro, train pour Sintra et parking, en euros"></label>
-            </div>
+        <div class="voyage-budget budget-spent">
+          <p class="budget-spent-note">Dépenses réelles par personne · novembre 2024</p>
+          <details class="voyage-budget-toggle budget-spent-toggle">
+            <summary><span>Transports</span><span class="budget-spent-amount">320&nbsp;€</span></summary>
+            <ul class="budget-spent-items">
+              <li><span>Vol retour</span><span class="budget-spent-amount">80&nbsp;€</span></li>
+              <li><span>Voiture de location</span><span class="budget-spent-amount">40&nbsp;€</span></li>
+              <li><span>Frais Europcar</span><span class="budget-spent-amount">80&nbsp;€</span></li>
+              <li><span>Essence</span><span class="budget-spent-amount">50&nbsp;€</span></li>
+              <li><span>Péages</span><span class="budget-spent-amount">20&nbsp;€</span></li>
+              <li><span>Train Porto-Lisbonne</span><span class="budget-spent-amount">30&nbsp;€</span></li>
+              <li><span>Métro, train pour Sintra et parking</span><span class="budget-spent-amount">20&nbsp;€</span></li>
+            </ul>
           </details>
-          <details class="voyage-budget-toggle">
-            <summary>
-              <span class="voyage-budget-toggle-summary">
-                <span>Logements</span>
-                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
-              </span>
-              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="lodgings-total">—</output></span>
-            </summary>
-            <div class="voyage-budget-toggle-content">
-              <label class="voyage-budget-line">Lisbonne (5 nuits)<input type="number" min="0" step="1" value="160" data-budget-group="lodgings" aria-label="Lisbonne, en euros"></label>
-              <label class="voyage-budget-line">Nazaré (2 nuits)<input type="number" min="0" step="1" value="60" data-budget-group="lodgings" aria-label="Nazaré, en euros"></label>
-              <label class="voyage-budget-line">Coimbra (2 nuits)<input type="number" min="0" step="1" value="100" data-budget-group="lodgings" aria-label="Coimbra, en euros"></label>
-              <label class="voyage-budget-line">Porto (3 nuits)<input type="number" min="0" step="1" value="70" data-budget-group="lodgings" aria-label="Porto, en euros"></label>
-              <label class="voyage-budget-line">Lisbonne, dernière nuit<input type="number" min="0" step="1" value="60" data-budget-group="lodgings" aria-label="Lisbonne dernière nuit, en euros"></label>
-            </div>
+          <details class="voyage-budget-toggle budget-spent-toggle">
+            <summary><span>Logements</span><span class="budget-spent-amount">450&nbsp;€</span></summary>
+            <ul class="budget-spent-items">
+              <li><span>Lisbonne (5 nuits)</span><span class="budget-spent-amount">160&nbsp;€</span></li>
+              <li><span>Nazaré (2 nuits)</span><span class="budget-spent-amount">60&nbsp;€</span></li>
+              <li><span>Coimbra (2 nuits)</span><span class="budget-spent-amount">100&nbsp;€</span></li>
+              <li><span>Porto (3 nuits)</span><span class="budget-spent-amount">70&nbsp;€</span></li>
+              <li><span>Lisbonne, dernière nuit</span><span class="budget-spent-amount">60&nbsp;€</span></li>
+            </ul>
           </details>
-          <details class="voyage-budget-toggle">
-            <summary>
-              <span class="voyage-budget-toggle-summary">
-                <span>Activités</span>
-                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
-              </span>
-              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="activities-total">—</output></span>
-            </summary>
-            <div class="voyage-budget-toggle-content">
-              <label class="voyage-budget-line">Pass Lisbonne et Sé de Lisboa<input type="number" min="0" step="1" value="50" data-budget-group="activities" aria-label="Pass Lisbonne et Sé de Lisboa, en euros"></label>
-              <label class="voyage-budget-line">Palácio da Pena<input type="number" min="0" step="1" value="20" data-budget-group="activities" aria-label="Palácio da Pena, en euros"></label>
-              <label class="voyage-budget-line">Quinta da Regaleira<input type="number" min="0" step="1" value="10" data-budget-group="activities" aria-label="Quinta da Regaleira, en euros"></label>
-              <label class="voyage-budget-line">Monastères d’Alcobaça et de Batalha, Convento de Cristo<input type="number" min="0" step="1" value="20" data-budget-group="activities" aria-label="Monastères d’Alcobaça et de Batalha, Convento de Cristo, en euros"></label>
-              <label class="voyage-budget-line">Cours de surf (2)<input type="number" min="0" step="1" value="60" data-budget-group="activities" aria-label="Cours de surf, en euros"></label>
-              <label class="voyage-budget-line">Université, églises et monastère de Coimbra<input type="number" min="0" step="1" value="20" data-budget-group="activities" aria-label="Université, églises et monastère de Coimbra, en euros"></label>
-              <label class="voyage-budget-line">Cathédrale de Porto et Palais de la Bourse<input type="number" min="0" step="1" value="20" data-budget-group="activities" aria-label="Cathédrale de Porto et Palais de la Bourse, en euros"></label>
-              <label class="voyage-budget-line">Dégustation de porto<input type="number" min="0" step="1" value="20" data-budget-group="activities" aria-label="Dégustation de porto, en euros"></label>
-              <label class="voyage-budget-line">Livraria Lello<input type="number" min="0" step="1" value="10" data-budget-group="activities" aria-label="Livraria Lello, en euros"></label>
-              <label class="voyage-budget-line">Match du Benfica<input type="number" min="0" step="1" value="40" data-budget-group="activities" aria-label="Match du Benfica, en euros"></label>
-            </div>
+          <details class="voyage-budget-toggle budget-spent-toggle">
+            <summary><span>Activités</span><span class="budget-spent-amount">270&nbsp;€</span></summary>
+            <ul class="budget-spent-items">
+              <li><span>Pass Lisbonne et Sé de Lisboa</span><span class="budget-spent-amount">50&nbsp;€</span></li>
+              <li><span>Palácio da Pena</span><span class="budget-spent-amount">20&nbsp;€</span></li>
+              <li><span>Quinta da Regaleira</span><span class="budget-spent-amount">10&nbsp;€</span></li>
+              <li><span>Monastères d’Alcobaça et de Batalha, Convento de Cristo</span><span class="budget-spent-amount">20&nbsp;€</span></li>
+              <li><span>Cours de surf (2)</span><span class="budget-spent-amount">60&nbsp;€</span></li>
+              <li><span>Université, églises et monastère de Coimbra</span><span class="budget-spent-amount">20&nbsp;€</span></li>
+              <li><span>Cathédrale de Porto et Palais de la Bourse</span><span class="budget-spent-amount">20&nbsp;€</span></li>
+              <li><span>Dégustation de porto</span><span class="budget-spent-amount">20&nbsp;€</span></li>
+              <li><span>Livraria Lello</span><span class="budget-spent-amount">10&nbsp;€</span></li>
+              <li><span>Match du Benfica</span><span class="budget-spent-amount">40&nbsp;€</span></li>
+            </ul>
           </details>
-          <div class="voyage-budget-other">
-            <label class="voyage-budget-line">Food (courses, restaurants, dîner fado, pastéis de nata)<input type="number" min="0" step="1" value="350" aria-label="Nourriture, en euros"></label>
-            <label class="voyage-budget-line">Autres (matériel, souvenirs)<input type="number" min="0" step="1" value="30" aria-label="Autres dépenses, en euros"></label>
-          </div>
-          <div class="voyage-budget-total" aria-live="polite">
-            <strong>Total</strong>
-            <output id="global-total">—</output>
-          </div>
+          <div class="budget-spent-line"><span>Food (courses, restaurants, dîner fado, pastéis de nata)</span><span class="budget-spent-amount">350&nbsp;€</span></div>
+          <div class="budget-spent-line"><span>Autres (matériel, souvenirs)</span><span class="budget-spent-amount">30&nbsp;€</span></div>
+          <div class="budget-spent-total"><span>Total par personne</span><span class="budget-spent-amount">1 420&nbsp;€</span></div>
         </div>
       </section>
 
@@ -571,8 +560,8 @@
       <p>&copy; 2026 Itinéraires de voyages.</p>
       <nav class="footer-tools" aria-label="Outils">
         <strong>Outils</strong>
-        <a href="../../outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
-        <a href="../../outil/calculateur-budget.html">Planificateur &amp; Calculateur de budget</a>
+        <a href="../../outil/calculateur-poids-sac.html">Poids du sac</a>
+        <a href="../../outil/calculateur-budget.html">Budget de voyage</a>
       </nav>
       <nav class="footer-tools" aria-label="Listes de voyages">
         <strong>Listes de voyages</strong>
@@ -582,39 +571,6 @@
       </nav>
     </div>
   </footer>
-  <script>
-    const budgetInputs = document.querySelectorAll('.voyage-budget input');
-    const groupedBudgetOutputs = {
-      transport: document.getElementById('transport-total'),
-      lodgings: document.getElementById('lodgings-total'),
-      activities: document.getElementById('activities-total')
-    };
-    const euroFormatter = new Intl.NumberFormat('fr-FR', {
-      style: 'currency',
-      currency: 'EUR',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 2
-    });
-
-    function updateBudgetTotals() {
-      const groupedTotals = { transport: 0, lodgings: 0, activities: 0 };
-      const total = [...budgetInputs].reduce((sum, input) => {
-        const amount = input.value === '' ? 0 : Number(input.value);
-        if (!Number.isFinite(amount)) return sum;
-        const group = input.dataset.budgetGroup;
-        if (group in groupedTotals) groupedTotals[group] += amount;
-        return sum + amount;
-      }, 0);
-      Object.entries(groupedBudgetOutputs).forEach(([group, output]) => {
-        output.textContent = euroFormatter.format(groupedTotals[group]);
-      });
-      document.getElementById('global-total').textContent = euroFormatter.format(total);
-      document.getElementById('sidebar-total').textContent = euroFormatter.format(total);
-    }
-
-    budgetInputs.forEach(input => input.addEventListener('input', updateBudgetTotals));
-    updateBudgetTotals();
-  </script>
-  <script src="../../menu.js?v=20261220"></script>
+  <script src="../../menu.js?v=20261222"></script>
 </body>
 </html>

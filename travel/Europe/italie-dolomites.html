@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Italie&nbsp;: Dolomites (8 jours) — Itinéraires de voyages</title>
-  <link rel="stylesheet" href="../../style.css?v=20261221">
+  <title>Italie&nbsp;: Dolomites — Itinéraires de voyages</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Road trip de 8 jours dans les Dolomites, en deuxième quinzaine d’août 2026 : 4 nuits à Auronzo di Cadore, dans la région de Cortina d’Ampezzo, puis 3 nuits à Siusi, côté Val Gardena.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Itinéraires de voyages">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Italie : Dolomites">
+  <meta property="og:description" content="Road trip de 8 jours dans les Dolomites, en deuxième quinzaine d’août 2026 : 4 nuits à Auronzo di Cadore, dans la région de Cortina d’Ampezzo, puis 3 nuits à Siusi, côté Val Gardena.">
+  <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/travel/Europe/italie-dolomites.html">
+  <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/italie-dolomites.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css?v=20261222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -156,6 +166,7 @@
   <header class="navbar">
     <div class="container nav-content">
       <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
       <nav class="nav-links" aria-label="Régions">
         <details class="nav-region is-current">
           <summary>Europe</summary>
@@ -248,13 +259,17 @@
           <li><strong>Durée&nbsp;:</strong> 8 jours</li>
           <li><strong>Transport&nbsp;:</strong> voiture de location</li>
           <li><strong>Etapes&nbsp;:</strong> 4 nuits à Auronzo, puis 3 nuits à Siusi</li>
-          <li><strong>Budget&nbsp;:</strong> <output id="sidebar-total">—</output></li>
+          <li><strong>Budget&nbsp;:</strong> 1 610&nbsp;€ par personne</li>
         </ul>
       </div>
       <div class="info-box">
         <h3>Sommaire</h3>
         <nav class="toc-links">
+          <a href="#carte">Carte du voyage</a>
           <a href="#depart">Itinéraire jour par jour</a>
+          <a href="#auronzo">Région 1 : Auronzo / Cortina</a>
+          <a href="#val-gardena">Région 2 : Val Gardena</a>
+          <a href="#conseils">Conseils</a>
           <a href="#budget">Budget</a>
         </nav>
       </div>
@@ -377,45 +392,29 @@
       <section id="budget" class="trip-step">
         <h2>Budget</h2>
         <p><strong>Nombre de personnes&nbsp;:</strong> 5</p>
-        <div class="voyage-budget">
-          <details class="voyage-budget-toggle">
-            <summary>
-              <span class="voyage-budget-toggle-summary">
-                <span>Logements</span>
-                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
-              </span>
-              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="lodgings-total">—</output></span>
-            </summary>
-            <div class="voyage-budget-toggle-content">
-              <label class="voyage-budget-line">Cortina<input type="number" min="0" step="10" value="290" data-budget-group="lodgings" aria-label="Logement région de Cortina, en euros"></label>
-              <label class="voyage-budget-line">Val Gardena<input type="number" min="0" step="10" value="240" data-budget-group="lodgings" aria-label="Logement Val Gardena, en euros"></label>
-              <label class="voyage-budget-line">Vérone<input type="number" min="0" step="10" value="150" data-budget-group="lodgings" aria-label="Logement Vérone, en euros"></label>
-              <label class="voyage-budget-line">Milan<input type="number" min="0" step="10" value="90" data-budget-group="lodgings" aria-label="Logement Milan, en euros"></label>
-            </div>
+        <div class="voyage-budget budget-spent">
+          <p class="budget-spent-note">Dépenses réelles par personne · août 2026</p>
+          <details class="voyage-budget-toggle budget-spent-toggle">
+            <summary><span>Logements</span><span class="budget-spent-amount">770&nbsp;€</span></summary>
+            <ul class="budget-spent-items">
+              <li><span>Cortina</span><span class="budget-spent-amount">290&nbsp;€</span></li>
+              <li><span>Val Gardena</span><span class="budget-spent-amount">240&nbsp;€</span></li>
+              <li><span>Vérone</span><span class="budget-spent-amount">150&nbsp;€</span></li>
+              <li><span>Milan</span><span class="budget-spent-amount">90&nbsp;€</span></li>
+            </ul>
           </details>
-          <details class="voyage-budget-toggle">
-            <summary>
-              <span class="voyage-budget-toggle-summary">
-                <span>Transports</span>
-                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
-              </span>
-              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="transport-total">—</output></span>
-            </summary>
-            <div class="voyage-budget-toggle-content">
-              <label class="voyage-budget-line">Aller-retour depuis Paris<input type="number" min="0" step="10" value="160" data-budget-group="transport" aria-label="Aller-retour depuis Paris, en euros"></label>
-              <label class="voyage-budget-line">Location de voiture<input type="number" min="0" step="10" value="80" data-budget-group="transport" aria-label="Location de voiture, en euros"></label>
-              <label class="voyage-budget-line">Essence, péages et parkings<input type="number" min="0" step="10" value="50" data-budget-group="transport" aria-label="Essence, péages et parkings, en euros"></label>
-              <label class="voyage-budget-line">Venise et divers<input type="number" min="0" step="10" value="60" data-budget-group="transport" aria-label="Transports Venise et divers, en euros"></label>
-            </div>
+          <details class="voyage-budget-toggle budget-spent-toggle">
+            <summary><span>Transports</span><span class="budget-spent-amount">350&nbsp;€</span></summary>
+            <ul class="budget-spent-items">
+              <li><span>Aller-retour depuis Paris</span><span class="budget-spent-amount">160&nbsp;€</span></li>
+              <li><span>Location de voiture</span><span class="budget-spent-amount">80&nbsp;€</span></li>
+              <li><span>Essence, péages et parkings</span><span class="budget-spent-amount">50&nbsp;€</span></li>
+              <li><span>Venise et divers</span><span class="budget-spent-amount">60&nbsp;€</span></li>
+            </ul>
           </details>
-          <div class="voyage-budget-other">
-            <label class="voyage-budget-line">Activités<input type="number" min="0" step="10" value="90" aria-label="Activités, en euros"></label>
-            <label class="voyage-budget-line">Nourriture (repas et refuges)<input type="number" min="0" step="10" value="400" aria-label="Nourriture, en euros"></label>
-          </div>
-          <div class="voyage-budget-total" aria-live="polite">
-            <strong>Total</strong>
-            <output id="global-total">—</output>
-          </div>
+          <div class="budget-spent-line"><span>Activités</span><span class="budget-spent-amount">90&nbsp;€</span></div>
+          <div class="budget-spent-line"><span>Nourriture (repas et refuges)</span><span class="budget-spent-amount">400&nbsp;€</span></div>
+          <div class="budget-spent-total"><span>Total par personne</span><span class="budget-spent-amount">1 610&nbsp;€</span></div>
         </div>
       </section>
     </article>
@@ -426,8 +425,8 @@
       <p>&copy; 2026 Itinéraires de voyages.</p>
       <nav class="footer-tools" aria-label="Outils">
         <strong>Outils</strong>
-        <a href="../../outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
-        <a href="../../outil/calculateur-budget.html">Planificateur &amp; Calculateur de budget</a>
+        <a href="../../outil/calculateur-poids-sac.html">Poids du sac</a>
+        <a href="../../outil/calculateur-budget.html">Budget de voyage</a>
       </nav>
       <nav class="footer-tools" aria-label="Listes de voyages">
         <strong>Listes de voyages</strong>
@@ -439,47 +438,20 @@
   </footer>
 
   <script>
-    const budgetInputs = document.querySelectorAll('.voyage-budget input');
-    const groupedBudgetOutputs = {
-      lodgings: document.getElementById('lodgings-total'),
-      transport: document.getElementById('transport-total')
-    };
-    const euroFormatter = new Intl.NumberFormat('fr-FR', {
-      style: 'currency',
-      currency: 'EUR',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 2
-    });
-
-    function updateBudgetTotals() {
-      const groupedTotals = { lodgings: 0, transport: 0 };
-      const total = [...budgetInputs].reduce((sum, input) => {
-        const amount = input.value === '' ? 0 : Number(input.value);
-        if (!Number.isFinite(amount)) return sum;
-        const group = input.dataset.budgetGroup;
-        if (group in groupedTotals) groupedTotals[group] += amount;
-        return sum + amount;
-      }, 0);
-      Object.entries(groupedBudgetOutputs).forEach(([group, output]) => {
-        output.textContent = euroFormatter.format(groupedTotals[group]);
-      });
-      document.getElementById('global-total').textContent = euroFormatter.format(total);
-      document.getElementById('sidebar-total').textContent = euroFormatter.format(total);
-    }
-
-    budgetInputs.forEach(input => input.addEventListener('input', updateBudgetTotals));
-    updateBudgetTotals();
-
     const dolomitesMapFrame = document.querySelector('.voyage-map-frame');
     function resizeDolomitesMapFrame() {
       const mapContent = dolomitesMapFrame.contentDocument?.querySelector('main');
       if (!mapContent) return;
       dolomitesMapFrame.style.height = `${mapContent.scrollHeight + 2}px`;
     }
-    dolomitesMapFrame.addEventListener('load', resizeDolomitesMapFrame);
+    dolomitesMapFrame.addEventListener('load', () => {
+      resizeDolomitesMapFrame();
+      const mapContent = dolomitesMapFrame.contentDocument?.querySelector('main');
+      if (mapContent) new ResizeObserver(resizeDolomitesMapFrame).observe(mapContent);
+    });
     window.addEventListener('resize', resizeDolomitesMapFrame);
     resizeDolomitesMapFrame();
   </script>
-  <script src="../../menu.js?v=20261220"></script>
+  <script src="../../menu.js?v=20261222"></script>
 </body>
 </html>

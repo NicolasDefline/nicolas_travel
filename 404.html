@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- GitHub Pages affiche cette page pour toute adresse introuvable, quelle que soit sa profondeur :
+       la base fixe garde la feuille de style et les liens valides partout. -->
+  <base href="https://nicolasdefline.github.io/nicolas_travel/">
+  <script>
+    // Hors du site publié (test en local), la page prend les fichiers du dossier où elle se trouve.
+    if (!location.hostname.endsWith('github.io')) {
+      document.querySelector('base').href = new URL('.', location.href).href;
+    }
+  </script>
+  <title>Page introuvable — Itinéraires de voyages</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=20261222">
+  <style>
+    .not-found {
+      display: grid;
+      place-items: center;
+      min-height: 60vh;
+      padding: 24px;
+      text-align: center;
+    }
+    .not-found h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+    }
+    .not-found p {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="./index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+      <nav class="nav-links" aria-label="Régions">
+        <details class="nav-region">
+          <summary>Europe</summary>
+          <div class="nav-region-menu">
+            <details class="nav-country">
+              <summary>Norvège</summary>
+              <div class="nav-country-menu">
+                <a href="./travel/Europe/norvege-bergen.html">Bergen</a>
+                <a href="./travel/Europe/norvege-nord.html">Nord et Lofoten</a>
+              </div>
+            </details>
+            <details class="nav-country">
+              <summary>Italie</summary>
+              <div class="nav-country-menu">
+                <a href="./travel/Europe/italie-dolomites.html">Dolomites</a>
+                <a href="./travel/Europe/italie-verone-venise.html">Vérone et Venise</a>
+                <a href="./travel/Europe/italie-toscane.html">Toscane</a>
+              </div>
+            </details>
+            <details class="nav-country">
+              <summary>Portugal</summary>
+              <div class="nav-country-menu">
+                <a href="./travel/Europe/portugal-madere.html">Madère</a>
+                <a href="./travel/Europe/portugal-lisbonne-nazare-coimbra-porto.html">Lisbonne, Nazaré, Coimbra et Porto</a>
+              </div>
+            </details>
+            <details class="nav-country">
+              <summary>France</summary>
+              <div class="nav-country-menu">
+                <a href="./travel/Europe/france-gr52.html">GR 52</a>
+                <a href="./travel/Europe/france-gr54.html">GR 54</a>
+                <a href="./travel/Europe/france-gr58.html">GR 58</a>
+                <a href="./travel/Europe/france-grtmb.html">GR TMB</a>
+                <a href="./travel/Europe/france-loire-a-velo.html">Loire à Vélo</a>
+                <a href="./travel/Europe/velo-maritime.html">Vélo Maritime</a>
+              </div>
+            </details>
+            <details class="nav-country">
+              <summary>Finlande</summary>
+              <div class="nav-country-menu">
+                <a href="./travel/Europe/finlande-laponie.html">Laponie</a>
+              </div>
+            </details>
+            <a href="./travel/Europe/irlande.html">Irlande</a>
+            <a href="./travel/Europe/ecosse.html">Ecosse</a>
+            <a href="./travel/Europe/slovenie.html">Slovénie</a>
+            <a href="./travel/Europe/interrail.html">Interrail</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Asie</summary>
+          <div class="nav-region-menu">
+            <a href="./travel/Asie/kirghizistan.html">Kirghizstan</a>
+            <a href="./travel/Asie/vietnam.html">Vietnam</a>
+            <a href="./travel/Asie/indonesie.html">Indonésie</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Amérique</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Afrique &amp; Moyen-Orient</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main class="not-found">
+    <div>
+      <h1>Page introuvable</h1>
+      <p>Cette page n’existe pas ou a été déplacée.</p>
+      <a class="card-link" href="./index.html">Voir toutes les destinations &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <nav class="footer-tools" aria-label="Outils">
+        <strong>Outils</strong>
+        <a href="./outil/calculateur-poids-sac.html">Poids du sac</a>
+        <a href="./outil/calculateur-budget.html">Budget de voyage</a>
+      </nav>
+      <nav class="footer-tools" aria-label="Listes de voyages">
+        <strong>Listes de voyages</strong>
+        <a href="./outil/liste-gr.html">Tous les GRs</a>
+        <a href="./outil/liste-bike-trips.html">Tous les bike trips</a>
+        <a href="./index.html">Toutes les destinations</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./menu.js?v=20261222"></script>
+</body>
+</html>

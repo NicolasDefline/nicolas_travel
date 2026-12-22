@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Simulateur de budget — Vietnam</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261222">
+</head>
+<body class="simulateur-page">
+<div id="simulateur"></div>
+<script>
+window.SIMULATEUR = {
+  "voyageurs": 1,
+  "imprevus": 0,
+  "preset": {
+    "label": "Niveau de budget",
+    "selected": 0,
+    "options": [
+      {
+        "label": "Petit budget",
+        "prix": {
+          "vol": 700,
+          "hb": 325,
+          "rp": 160,
+          "tr": 200,
+          "cr": 100,
+          "ac": 115
+        }
+      },
+      {
+        "label": "Confort",
+        "prix": {
+          "vol": 950,
+          "hb": 650,
+          "rp": 300,
+          "tr": 300,
+          "cr": 200,
+          "ac": 200
+        }
+      }
+    ]
+  },
+  "postes": [
+    [
+      "vol",
+      "Vol Paris – Hanoi A/R",
+      700,
+      1,
+      "par pers. · petit budget 600–800 €, confort 800–1 100 €",
+      "p"
+    ],
+    [
+      "hb",
+      "Hébergement · 13 nuits",
+      325,
+      1,
+      "par pers. · petit budget 250–400 €, confort 500–800 €",
+      "p"
+    ],
+    [
+      "rp",
+      "Repas",
+      160,
+      1,
+      "par pers. · petit budget 120–200 €, confort 250–350 €",
+      "p"
+    ],
+    [
+      "tr",
+      "Vols intérieurs et transports",
+      200,
+      1,
+      "par pers. · petit budget 150–250 €, confort 250–350 €",
+      "p"
+    ],
+    [
+      "cr",
+      "Croisière à Lan Ha · 1 nuit",
+      100,
+      1,
+      "par pers. · petit budget 80–120 €, confort 150–250 €",
+      "p"
+    ],
+    [
+      "ac",
+      "Visites et activités",
+      115,
+      1,
+      "par pers. · petit budget 80–150 €, confort 150–250 €",
+      "p"
+    ]
+  ],
+  "note": "Les niveaux de budget utilisent le milieu de chaque fourchette comme point de départ. Fourchettes de référence&nbsp;: 1 300–1 900 € en petit budget et 2 100–3 100 € en confort, par personne. Hors assurance, visa éventuel, vaccins, shopping et extras. Les prix sont indicatifs et à vérifier au moment de réserver."
+};
+</script>
+<script src="./simulateur.js?v=20261222"></script>
+</body>
+</html>

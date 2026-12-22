@@ -4,7 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>France&nbsp;: GR TMB — Tour du Mont-Blanc — Itinéraires de voyages</title>
-  <link rel="stylesheet" href="../../style.css?v=20261221">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Une randonnée itinérante autour du massif du Mont-Blanc, à choisir en 5, 6, 7, 8 ou 9 jours.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Itinéraires de voyages">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="France : GR TMB — Tour du Mont-Blanc">
+  <meta property="og:description" content="Une randonnée itinérante autour du massif du Mont-Blanc, à choisir en 5, 6, 7, 8 ou 9 jours.">
+  <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/travel/Europe/france-grtmb.html">
+  <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/france-grtmb.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css?v=20261222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -42,6 +52,7 @@
   <header class="navbar">
     <div class="container nav-content">
       <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
       <nav class="nav-links" aria-label="Régions">
         <details class="nav-region is-current">
           <summary>Europe</summary>
@@ -119,7 +130,7 @@
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
-      <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>France</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Randonnée itinérante</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>À venir</li></ul>
+      <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>France</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Randonnée itinérante</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>A venir</li></ul>
       <h1 class="hero-title">France&nbsp;: GR TMB — Tour du Mont-Blanc</h1>
       <p class="hero-description">Une randonnée itinérante autour du massif du Mont-Blanc, à choisir en 5, 6, 7, 8 ou 9 jours.</p>
     </div>
@@ -177,9 +188,9 @@
         <h2>Autres frais</h2>
         <p class="rando-note">Montants à saisir par personne pour l’ensemble du séjour.</p>
         <div class="rando-other-costs">
-          <label for="transport-cost"><strong>Transport A/R (€)</strong><input id="transport-cost" type="number" min="0" step="1" aria-label="Coût du transport aller-retour par personne en euros" placeholder="À renseigner"></label>
-          <label for="other-lodging-cost"><strong>Autres logements (€)</strong><input id="other-lodging-cost" type="number" min="0" step="1" aria-label="Coût des autres logements par personne en euros" placeholder="À renseigner"></label>
-          <label for="food-cost"><strong>Nourriture (€)</strong><input id="food-cost" type="number" min="0" step="1" aria-label="Coût de la nourriture par personne en euros" placeholder="À renseigner"></label>
+          <label for="transport-cost"><strong>Transport A/R (€)</strong><input id="transport-cost" type="number" min="0" step="1" aria-label="Coût du transport aller-retour par personne en euros" placeholder="A renseigner"></label>
+          <label for="other-lodging-cost"><strong>Autres logements (€)</strong><input id="other-lodging-cost" type="number" min="0" step="1" aria-label="Coût des autres logements par personne en euros" placeholder="A renseigner"></label>
+          <label for="food-cost"><strong>Nourriture (€)</strong><input id="food-cost" type="number" min="0" step="1" aria-label="Coût de la nourriture par personne en euros" placeholder="A renseigner"></label>
           <label for="traveller-count"><strong>Nombre de personnes</strong><input id="traveller-count" type="number" min="1" step="1" value="1" aria-label="Nombre de personnes"></label>
         </div>
         <p><strong>Total pour le groupe&nbsp;:</strong> <output id="budget-group" aria-live="polite">—</output></p>
@@ -191,6 +202,7 @@
           <li><a href="https://gr-go.fr/blog/itineraire-etapes-tour-du-mont-blanc-7-jours/" target="_blank" rel="noopener noreferrer">Construire le GR TMB en 7 jours (GR-Go)</a></li>
           <li><a href="https://hellolaroux.com/tmb-preparation-tour-du-mont-blanc-parcours/" target="_blank" rel="noopener noreferrer">Préparer le Tour du Mont-Blanc (Hello Laroux)</a></li>
           <li><a href="https://toporando.fr/gr-tour-du-mont-blanc-en-8-jours/#etapes-du-tour-du-mont-blanc-en-7-8-9-ou-10-jours-grr-tmb" target="_blank" rel="noopener noreferrer">Variantes 8 et 9 jours sur TopoRando</a></li>
+          <li><a href="../../outil/calculateur-poids-sac.html">Calculer le poids de ton sac avec mon matériel</a></li>
         </ul>
       </section>
 
@@ -202,8 +214,8 @@
       <p>&copy; 2026 Itinéraires de voyages.</p>
       <nav class="footer-tools" aria-label="Outils">
         <strong>Outils</strong>
-        <a href="../../outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
-        <a href="../../outil/calculateur-budget.html">Planificateur &amp; Calculateur de budget</a>
+        <a href="../../outil/calculateur-poids-sac.html">Poids du sac</a>
+        <a href="../../outil/calculateur-budget.html">Budget de voyage</a>
       </nav>
       <nav class="footer-tools" aria-label="Listes de voyages">
         <strong>Listes de voyages</strong>
@@ -300,7 +312,7 @@
     window.addEventListener('message', event => {
       if (event.source !== mapFrame.contentWindow || event.data?.type !== 'grtmb-map-height') return;
       const height = Number(event.data.height);
-      if (Number.isFinite(height) && height >= 560 && height <= 10000) {
+      if (Number.isFinite(height) && height >= 60 && height <= 10000) {
         mapFrame.style.height = `${Math.ceil(height)}px`;
       }
     });
@@ -334,8 +346,8 @@
       const travellers = Math.max(1, travellerCount.valueAsNumber || 1);
       const totalPerPerson = lodgingTotal + transport + otherLodging + food;
 
-      document.getElementById('budget-total-summary').textContent = formatMoney(totalPerPerson);
-      document.getElementById('budget-group').textContent = formatMoney(totalPerPerson * travellers);
+      document.getElementById('budget-total-summary').textContent = totalPerPerson > 0 ? formatMoney(totalPerPerson) : '—';
+      document.getElementById('budget-group').textContent = totalPerPerson > 0 ? formatMoney(totalPerPerson * travellers) : '—';
       priceInputs.forEach(input => {
         state.prices[input.dataset.priceIndex] = input.value;
       });
@@ -360,7 +372,7 @@
       itineraryRows.innerHTML = days.map((day, index) => {
         const hasLodging = index < days.length - 1;
         const lodgingCells = hasLodging
-          ? `<td><input type="number" data-price-index="${index}" aria-label="Prix de la nuit ${index + 1} à ${day.to}, par personne" min="0" step="0.01" placeholder="À renseigner"></td>
+          ? `<td><input type="number" data-price-index="${index}" aria-label="Prix de la nuit ${index + 1} à ${day.to}, par personne" min="0" step="0.01" placeholder="A renseigner"></td>
             <td>
               <div class="accommodation-link-cell">
                 <input type="url" data-link-index="${index}" aria-label="Lien hébergement nuit ${index + 1} à ${day.to}" placeholder="Coller une URL">
@@ -419,6 +431,6 @@
     travellerCount.addEventListener('input', updateBudget);
     renderPage();
   </script>
-  <script src="../../menu.js?v=20261220"></script>
+  <script src="../../menu.js?v=20261222"></script>
 </body>
 </html>

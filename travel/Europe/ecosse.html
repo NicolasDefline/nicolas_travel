@@ -4,7 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ecosse&nbsp;: road trip — Itinéraires de voyages</title>
-  <link rel="stylesheet" href="../../style.css?v=20261221">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Circuit : Edimbourg, puis Cairngorms, Inverness, Loch Ness, Skye, Glenfinnan, Glencoe, Loch Lomond et Stirling, avant le retour à Edimbourg.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Itinéraires de voyages">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Ecosse : road trip">
+  <meta property="og:description" content="Circuit : Edimbourg, puis Cairngorms, Inverness, Loch Ness, Skye, Glenfinnan, Glencoe, Loch Lomond et Stirling, avant le retour à Edimbourg.">
+  <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/travel/Europe/ecosse.html">
+  <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/ecosse.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css?v=20261222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -101,6 +111,7 @@
   <header class="navbar">
     <div class="container nav-content">
       <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
       <nav class="nav-links" aria-label="Régions">
         <details class="nav-region is-current">
           <summary>Europe</summary>
@@ -192,12 +203,13 @@
           <li><strong>Dates&nbsp;:</strong> août 2023</li>
           <li><strong>Durée&nbsp;:</strong> 9 jours</li>
           <li><strong>Etapes&nbsp;:</strong> Edimbourg, Cairngorms, Inverness, Loch Ness, Skye, Glencoe, Loch Lomond et Stirling</li>
-          <li><strong>Budget&nbsp;:</strong> <output id="sidebar-total">—</output></li>
+          <li><strong>Budget&nbsp;:</strong> 1 270&nbsp;€ par personne</li>
         </ul>
       </div>
       <div class="info-box">
         <h3>Sommaire</h3>
         <nav class="toc-links">
+          <a href="#carte">Carte du voyage</a>
           <a href="#itineraire">Itinéraire jour par jour</a>
           <a href="#budget">Budget</a>
         </nav>
@@ -271,7 +283,7 @@
         </div>
 
         <div class="voyage-day">
-          <h3>Jour 4&nbsp;: Île de Skye</h3>
+          <h3>Jour 4&nbsp;: Ile de Skye</h3>
           <p>On a décidé de passer deux jours sur l’île de Skye. Pour ce deuxième jour, on se lève tôt pour admirer le lever du soleil au Old Man of Storr, un piton rocheux au nord de l’île (<a href="https://www.alltrails.com/fr/explore/trail/scotland/highlands/needle-rock-the-storr-and-the-old-man-of-storr-circular" target="_blank" rel="noopener noreferrer">lien AllTrails</a>). Magnifique et très impressionnant, même s’il y a pas mal de touristes.</p>
           <p>On retrouve des paysages assez proches de ceux des jours précédents&nbsp;: beaucoup de verdure, peu d’arbres, vraiment magnifiques. On fait une randonnée au Quiraing (<a href="https://www.alltrails.com/fr/randonnee/scotland/highlands/the-quiraing-circuit" target="_blank" rel="noopener noreferrer">lien AllTrails</a>), puis on remonte jusqu’à la cascade de Kilt Rock, avant de passer par Portree et ses maisons colorées.</p>
           <div class="voyage-day-photos">
@@ -362,48 +374,32 @@
 
       <section id="budget" class="trip-step">
         <h2>Budget</h2>
-        <div class="voyage-budget">
-          <details class="voyage-budget-toggle">
-            <summary>
-              <span class="voyage-budget-toggle-summary">
-                <span>Logements</span>
-                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
-              </span>
-              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="lodgings-total">—</output></span>
-            </summary>
-            <div class="voyage-budget-toggle-content">
-              <label class="voyage-budget-line">J0 Londres<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J0 Londres, en euros"></label>
-              <label class="voyage-budget-line">J1, Edimbourg<input type="number" min="0" step="10" value="60" data-budget-group="lodgings" aria-label="Logement J1, Edimbourg, en euros"></label>
-              <label class="voyage-budget-line">J2, Cairngorms<input type="number" min="0" step="10" value="50" data-budget-group="lodgings" aria-label="Logement J2, Cairngorms, en euros"></label>
-              <label class="voyage-budget-line">J3 et J4, Skye<input type="number" min="0" step="10" value="170" data-budget-group="lodgings" aria-label="Logement J3 et J4, Skye, en euros"></label>
-              <label class="voyage-budget-line">J5, Glencoe<input type="number" min="0" step="10" value="80" data-budget-group="lodgings" aria-label="Logement J5, Glencoe, en euros"></label>
-              <label class="voyage-budget-line">J6, Loch Lomond<input type="number" min="0" step="10" value="60" data-budget-group="lodgings" aria-label="Logement J6, Loch Lomond, en euros"></label>
-              <label class="voyage-budget-line">J7, Edimbourg<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J7, Edimbourg, en euros"></label>
-              <label class="voyage-budget-line">J8, Edimbourg<input type="number" min="0" step="10" value="70" data-budget-group="lodgings" aria-label="Logement J8, Edimbourg, en euros"></label>
-            </div>
+        <div class="voyage-budget budget-spent">
+          <p class="budget-spent-note">Dépenses réelles par personne · août 2023</p>
+          <details class="voyage-budget-toggle budget-spent-toggle">
+            <summary><span>Logements</span><span class="budget-spent-amount">630&nbsp;€</span></summary>
+            <ul class="budget-spent-items">
+              <li><span>J0 Londres</span><span class="budget-spent-amount">70&nbsp;€</span></li>
+              <li><span>J1, Edimbourg</span><span class="budget-spent-amount">60&nbsp;€</span></li>
+              <li><span>J2, Cairngorms</span><span class="budget-spent-amount">50&nbsp;€</span></li>
+              <li><span>J3 et J4, Skye</span><span class="budget-spent-amount">170&nbsp;€</span></li>
+              <li><span>J5, Glencoe</span><span class="budget-spent-amount">80&nbsp;€</span></li>
+              <li><span>J6, Loch Lomond</span><span class="budget-spent-amount">60&nbsp;€</span></li>
+              <li><span>J7, Edimbourg</span><span class="budget-spent-amount">70&nbsp;€</span></li>
+              <li><span>J8, Edimbourg</span><span class="budget-spent-amount">70&nbsp;€</span></li>
+            </ul>
           </details>
-          <details class="voyage-budget-toggle">
-            <summary>
-              <span class="voyage-budget-toggle-summary">
-                <span>Transports</span>
-                <span class="voyage-budget-toggle-hint">Dérouler pour afficher et modifier le contenu</span>
-              </span>
-              <span class="voyage-budget-toggle-total">Total&nbsp;: <output id="transport-total">—</output></span>
-            </summary>
-            <div class="voyage-budget-toggle-content">
-              <label class="voyage-budget-line">Trains (de Paris à Londres et de Londres à Edimbourg)<input type="number" min="0" step="10" value="180" data-budget-group="transport" aria-label="Trains, en euros"></label>
-              <label class="voyage-budget-line">Voiture (location 6 jours et essence)<input type="number" min="0" step="10" value="170" data-budget-group="transport" aria-label="Voiture et essence, en euros"></label>
-              <label class="voyage-budget-line">Autres transports<input type="number" min="0" step="10" value="20" data-budget-group="transport" aria-label="Autres transports, en euros"></label>
-            </div>
+          <details class="voyage-budget-toggle budget-spent-toggle">
+            <summary><span>Transports</span><span class="budget-spent-amount">370&nbsp;€</span></summary>
+            <ul class="budget-spent-items">
+              <li><span>Trains (de Paris à Londres et de Londres à Edimbourg)</span><span class="budget-spent-amount">180&nbsp;€</span></li>
+              <li><span>Voiture (location 6 jours et essence)</span><span class="budget-spent-amount">170&nbsp;€</span></li>
+              <li><span>Autres transports</span><span class="budget-spent-amount">20&nbsp;€</span></li>
+            </ul>
           </details>
-          <div class="voyage-budget-other">
-            <label class="voyage-budget-line">Activités (dont château d’Edimbourg)<input type="number" min="0" step="10" value="40" aria-label="Activités et château d’Edimbourg, en euros"></label>
-            <label class="voyage-budget-line">Nourriture<input type="number" min="0" step="10" value="230" aria-label="Nourriture, en euros"></label>
-          </div>
-          <div class="voyage-budget-total" aria-live="polite">
-            <strong>Total</strong>
-            <output id="global-total">—</output>
-          </div>
+          <div class="budget-spent-line"><span>Activités (dont château d’Edimbourg)</span><span class="budget-spent-amount">40&nbsp;€</span></div>
+          <div class="budget-spent-line"><span>Nourriture</span><span class="budget-spent-amount">230&nbsp;€</span></div>
+          <div class="budget-spent-total"><span>Total par personne</span><span class="budget-spent-amount">1 270&nbsp;€</span></div>
         </div>
       </section>
 
@@ -415,8 +411,8 @@
       <p>&copy; 2026 Itinéraires de voyages.</p>
       <nav class="footer-tools" aria-label="Outils">
         <strong>Outils</strong>
-        <a href="../../outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
-        <a href="../../outil/calculateur-budget.html">Planificateur &amp; Calculateur de budget</a>
+        <a href="../../outil/calculateur-poids-sac.html">Poids du sac</a>
+        <a href="../../outil/calculateur-budget.html">Budget de voyage</a>
       </nav>
       <nav class="footer-tools" aria-label="Listes de voyages">
         <strong>Listes de voyages</strong>
@@ -427,48 +423,20 @@
     </div>
   </footer>
   <script>
-    const budgetInputs = document.querySelectorAll('.voyage-budget input');
-    const groupedBudgetOutputs = {
-      lodgings: document.getElementById('lodgings-total'),
-      transport: document.getElementById('transport-total')
-    };
-    const euroFormatter = new Intl.NumberFormat('fr-FR', {
-      style: 'currency',
-      currency: 'EUR',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 2
-    });
-
+    // La carte prend la hauteur de son contenu, y compris la bulle d’une étape affichée sous la carte sur mobile
     const scotlandMapFrame = document.querySelector('.voyage-map-frame');
-    function resizeScotlandMapFrame() {
+    function fitScotlandMap() {
       const mapContent = scotlandMapFrame.contentDocument?.querySelector('main');
-      if (!mapContent) return;
-      scotlandMapFrame.style.height = `${mapContent.scrollHeight + 2}px`;
+      if (mapContent) scotlandMapFrame.style.height = `${mapContent.scrollHeight + 2}px`;
     }
-
-    scotlandMapFrame.addEventListener('load', resizeScotlandMapFrame);
-    window.addEventListener('resize', resizeScotlandMapFrame);
-    resizeScotlandMapFrame();
-
-    function updateBudgetTotals() {
-      const groupedTotals = { lodgings: 0, transport: 0 };
-      const total = [...budgetInputs].reduce((sum, input) => {
-        const amount = input.value === '' ? 0 : Number(input.value);
-        if (!Number.isFinite(amount)) return sum;
-        const group = input.dataset.budgetGroup;
-        if (group in groupedTotals) groupedTotals[group] += amount;
-        return sum + amount;
-      }, 0);
-      Object.entries(groupedBudgetOutputs).forEach(([group, output]) => {
-        output.textContent = euroFormatter.format(groupedTotals[group]);
-      });
-      document.getElementById('global-total').textContent = euroFormatter.format(total);
-      document.getElementById('sidebar-total').textContent = euroFormatter.format(total);
-    }
-
-    budgetInputs.forEach(input => input.addEventListener('input', updateBudgetTotals));
-    updateBudgetTotals();
+    scotlandMapFrame.addEventListener('load', () => {
+      fitScotlandMap();
+      const mapContent = scotlandMapFrame.contentDocument?.querySelector('main');
+      if (mapContent) new ResizeObserver(fitScotlandMap).observe(mapContent);
+    });
+    window.addEventListener('resize', fitScotlandMap);
+    fitScotlandMap();
   </script>
-  <script src="../../menu.js?v=20261220"></script>
+  <script src="../../menu.js?v=20261222"></script>
 </body>
 </html>

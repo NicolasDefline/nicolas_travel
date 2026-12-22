@@ -1,52 +1,164 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<meta charset="utf-8">
 <title>Simulateur de budget — Kirghizstan</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="../style.css?v=20261220">
-<style>
-body{background:var(--bg-page);padding:12px;font-size:15px}
-.mut{color:var(--text-muted);font-size:.88rem}
-.ov{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--border-color);padding:4px 6px;text-align:left}td.r,th.r{text-align:right;white-space:nowrap}
-.sim{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}.sim>div{flex:1 1 150px}.sim>.sim-action{flex:0 0 auto}
-label{display:block;font-size:.82rem;color:var(--text-muted)}input,select,button{font:inherit;padding:5px 6px;border:1px solid var(--border-color);border-radius:6px;background:var(--bg-card);color:var(--text-main)}
-.sim input,.sim select{width:100%}td input{width:72px;text-align:right}td input.qty{width:56px}button{cursor:pointer}
-.tot{font-weight:700;font-size:1.2rem;color:var(--primary)}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261222">
 </head>
-<body>
-<div class="sim">
-<div><label for="p">Voyageurs</label><input id="p" type="number" min="1" max="12" value="2"></div>
-<div><label for="pre">Préréglage hébergement et repas</label><select id="pre"><option value="0">Budget (guesthouses)</option><option value="1" selected>Confort moyen</option><option value="2">Confort +</option></select></div>
-<div><label for="dep">Déplacements</label><select id="dep"><option value="tx" selected>Taxis</option><option value="lv">4×4 loué</option></select></div>
-<div><label for="im">Imprévus (%)</label><input id="im" type="number" min="0" max="50" value="10"></div>
-<div class="sim-action"><button id="rz" type="button">Réinitialiser</button></div>
-</div>
-<div class="ov"><table id="cost"></table></div>
-<p class="tot" id="total"></p>
-<p class="mut">Les 3 treks comptent leurs nuits et repas&nbsp;: hébergement 10 nuits et repas 8 jours hors treks. Le choix «&nbsp;4×4 loué&nbsp;» remplace les taxis par 16 jours de location (un jour de moins que les 17 jours sur place) (75 € + ~15 € de carburant par jour).</p>
-<script>var DEF={hb:[15,30,60],rp:[12,20,35]};
-var ROWS=[["vol","Vol A/R Paris – Bishkek",700,1,"par pers.","p"],["hb","Hébergement",30,10,"€/nuit/pers. × nuits hors treks","p"],["rp","Repas",20,8,"€/jour/pers. × jours hors treks","p"],["ak","Trek Ala-Kul (3 j, agence)",180,1,"par pers.","p"],["ks","Trek Kol-Suu (3 j, permis inclus)",300,1,"par pers.","p"],["sk","Song-Kul à cheval (3 j, yourtes)",270,1,"par pers.","p"],["tx","Taxis et marshrutkas",320,1,"par véhicule (4 pers.)","v"],["lv","Location 4×4 + carburant",90,0,"€/jour par véhicule","v"],["ac","Entrées, activités, aigle, sources chaudes",80,1,"par pers.","p"],["as","Assurance voyage",70,1,"par pers.","p"],["es","eSIM, pourboires, divers",40,1,"par pers.","p"]];
-var T=document.getElementById("cost"),H='<tr><th>Poste</th><th class="r">Prix (€)</th><th class="r">Qté</th><th>Base</th><th class="r">Groupe</th><th class="r">Par pers.</th></tr>';
-ROWS.forEach(function(r,i){H+='<tr><td>'+r[1]+'</td><td class="r"><input type="number" min="0" step="10" id="pu'+i+'" value="'+r[2]+'"></td><td class="r"><input type="number" min="0" step="1" id="q'+i+'" value="'+r[3]+'" class="qty"></td><td class="mut">'+r[4]+'</td><td class="r" id="g'+i+'"></td><td class="r" id="h'+i+'"></td></tr>'});
-H+='<tr><td>Imprévus</td><td></td><td></td><td class="mut" id="imt"></td><td class="r" id="gim"></td><td class="r" id="him"></td></tr>';T.innerHTML=H;
-function $(i){return document.getElementById(i)}
-function f(x){return Math.round(x).toLocaleString("fr-FR")+" €"}
-function calc(){var p=Math.max(1,+$("p").value||1),v=Math.ceil(p/4),sum=0;
-ROWS.forEach(function(r,i){var t=(+$("pu"+i).value||0)*(+$("q"+i).value||0)*(r[5]=="p"?p:v);sum+=t;$("g"+i).textContent=f(t);$("h"+i).textContent=f(t/p)});
-var pc=+$("im").value||0,im=sum*pc/100;sum+=im;$("imt").textContent=pc+" % du sous-total";$("gim").textContent=f(im);$("him").textContent=f(im/p);
-$("total").textContent="Total : "+f(sum/p)+" par personne"}
-function pre(){var k=+$("pre").value;$("pu1").value=DEF.hb[k];$("pu2").value=DEF.rp[k];calc()}
-$("pre").addEventListener("change",pre);
-// Taxis (ligne 6) ou 4×4 de location (ligne 7) : 16 jours, un de moins que les 17 jours sur place
-function dep(){var lv=$("dep").value=="lv";$("q6").value=lv?0:1;$("q7").value=lv?16:0;calc()}
-$("dep").addEventListener("change",dep);
-$("rz").onclick=function(){ROWS.forEach(function(r,i){$("pu"+i).value=r[2];$("q"+i).value=r[3]});$("p").value=2;$("im").value=10;$("pre").value=1;$("dep").value="tx";calc()};
-T.addEventListener("input",calc);$("p").addEventListener("input",calc);$("im").addEventListener("input",calc);calc();
-// Hauteur du contenu envoyée à la page qui l’intègre
-function contentHeight(){const b=document.body,bottom=Math.max(0,...[...b.children].map(e=>e.getBoundingClientRect().bottom+parseFloat(getComputedStyle(e).marginBottom||0)));return Math.ceil(bottom+scrollY+parseFloat(getComputedStyle(b).marginBottom||0)+parseFloat(getComputedStyle(b).paddingBottom||0))}
-function reportHeight(){if(window.parent!==window)window.parent.postMessage({type:"trip-embed-height",height:contentHeight()},"*")}
-new ResizeObserver(reportHeight).observe(document.documentElement);
-addEventListener("message",e=>{if(e.source===window.parent&&e.data?.type==="trip-embed-ping")reportHeight()});
-</script></body></html>
+<body class="simulateur-page">
+<div id="simulateur"></div>
+<script>
+window.SIMULATEUR = {
+  "voyageurs": 2,
+  "placesParVehicule": 4,
+  "imprevus": 10,
+  "preset": {
+    "label": "Préréglage hébergement et repas",
+    "selected": 1,
+    "options": [
+      {
+        "label": "Budget (guesthouses)",
+        "prix": {
+          "hb": 15,
+          "rp": 12
+        }
+      },
+      {
+        "label": "Confort moyen",
+        "prix": {
+          "hb": 30,
+          "rp": 20
+        }
+      },
+      {
+        "label": "Confort +",
+        "prix": {
+          "hb": 60,
+          "rp": 35
+        }
+      }
+    ]
+  },
+  "choix": [
+    {
+      "label": "Déplacements",
+      "selected": 0,
+      "options": [
+        {
+          "label": "Taxis",
+          "qte": {
+            "tx": 1,
+            "lv": 0
+          }
+        },
+        {
+          "label": "4×4 loué",
+          "qte": {
+            "tx": 0,
+            "lv": 16
+          }
+        }
+      ]
+    }
+  ],
+  "postes": [
+    [
+      "vol",
+      "Vol A/R Paris – Bishkek",
+      700,
+      1,
+      "par pers.",
+      "p"
+    ],
+    [
+      "hb",
+      "Hébergement",
+      30,
+      10,
+      "€/nuit/pers. × nuits hors treks",
+      "p"
+    ],
+    [
+      "rp",
+      "Repas",
+      20,
+      8,
+      "€/jour/pers. × jours hors treks",
+      "p"
+    ],
+    [
+      "ak",
+      "Trek Ala-Kul (3 j, agence)",
+      180,
+      1,
+      "par pers.",
+      "p"
+    ],
+    [
+      "ks",
+      "Trek Kol-Suu (3 j, permis inclus)",
+      300,
+      1,
+      "par pers.",
+      "p"
+    ],
+    [
+      "sk",
+      "Song-Kul à cheval (3 j, yourtes)",
+      270,
+      1,
+      "par pers.",
+      "p"
+    ],
+    [
+      "tx",
+      "Taxis et marshrutkas",
+      320,
+      1,
+      "par véhicule (4 pers.)",
+      "v"
+    ],
+    [
+      "lv",
+      "Location 4×4 + carburant",
+      90,
+      0,
+      "€/jour par véhicule",
+      "v"
+    ],
+    [
+      "ac",
+      "Entrées, activités, aigle, sources chaudes",
+      80,
+      1,
+      "par pers.",
+      "p"
+    ],
+    [
+      "as",
+      "Assurance voyage",
+      70,
+      1,
+      "par pers.",
+      "p"
+    ],
+    [
+      "es",
+      "eSIM, pourboires, divers",
+      40,
+      1,
+      "par pers.",
+      "p"
+    ]
+  ],
+  "note": "Les 3 treks comptent leurs nuits et repas&nbsp;: hébergement 10 nuits et repas 8 jours hors treks. Le choix «&nbsp;4×4 loué&nbsp;» remplace les taxis par 16 jours de location (un jour de moins que les 17 jours sur place) (75 € + ~15 € de carburant par jour)."
+};
+</script>
+<script src="./simulateur.js?v=20261222"></script>
+</body>
+</html>

@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Planificateur &amp; Calculateur de budget — Itinéraires de voyages</title>
-  <link rel="stylesheet" href="../style.css?v=20261221">
+  <title>Budget de voyage — Itinéraires de voyages</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Planifie le budget d’un voyage : ajoute tes transports, logements et activités, crée plusieurs scénarios pour les comparer, puis partage le lien pour retrouver exactement les mêmes valeurs.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Itinéraires de voyages">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Budget de voyage">
+  <meta property="og:description" content="Planifie le budget d’un voyage : ajoute tes transports, logements et activités, crée plusieurs scénarios pour les comparer, puis partage le lien pour retrouver exactement les mêmes valeurs.">
+  <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/outil/calculateur-budget.html">
+  <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/italie-dolomites.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css?v=20261222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -15,6 +25,8 @@
       padding-bottom: 80px;
     }
     .budget-intro { margin-bottom: 24px; }
+    .budget-intro a { color: var(--primary); }
+    .budget-intro a:hover { color: var(--primary-hover); }
     .budget-intro h1 {
       margin: 4px 0 8px;
       font-family: var(--font-serif);
@@ -66,11 +78,106 @@
       padding-left: 14px;
       border-left: 3px solid var(--primary);
     }
-    .budget-shared-note {
-      margin: 0 0 8px;
+    /* Explications repliées : l’outil commence tout de suite */
+    .tool-help { margin-top: 10px; font-size: 0.92rem; }
+    .tool-help summary {
+      display: inline-block;
+      color: var(--primary);
       font-weight: 600;
+      cursor: pointer;
     }
-    .budget-shared-note[hidden] { display: none; }
+    .tool-help summary:hover { color: var(--primary-hover); }
+    .tool-help ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--text-muted);
+    }
+    .tool-help li { margin: 4px 0; }
+    .budget-unit-note {
+      margin: 12px 0 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--primary);
+      background: var(--bg-accent);
+      font-size: 0.92rem;
+    }
+    .budget-breakdown {
+      padding: 16px 18px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .budget-group-total { margin: 0 0 10px; font-size: 0.92rem; color: var(--text-muted); }
+    .budget-group-total strong { color: var(--text-main); }
+    .budget-bar {
+      display: flex;
+      height: 12px;
+      overflow: hidden;
+      border-radius: 6px;
+      background: var(--bg-accent);
+    }
+    .budget-bar[hidden] { display: none; }
+    .budget-legend {
+      display: grid;
+      gap: 4px;
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.85rem;
+    }
+    .budget-legend li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .budget-legend li span:first-child::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 6px;
+      border-radius: 2px;
+      background: var(--part-color);
+    }
+    .budget-legend li span:last-child { color: var(--text-muted); white-space: nowrap; }
+    .budget-legend .budget-legend-empty { color: var(--text-muted); }
+    .budget-bar span { background: var(--part-color); }
+    .budget-part-0 { --part-color: var(--primary); }
+    .budget-part-1 { --part-color: color-mix(in srgb, var(--primary) 72%, var(--bg-card)); }
+    .budget-part-2 { --part-color: color-mix(in srgb, var(--primary) 48%, var(--bg-card)); }
+    .budget-part-3 { --part-color: var(--text-muted); }
+    .budget-part-4 { --part-color: var(--border-color); }
+    .budget-nights-check {
+      margin: 8px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .budget-nights-check.is-off { color: var(--primary-hover); font-weight: 600; }
+    .row-amount-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .row-unit { color: var(--text-muted); font-size: 0.9rem; }
+    .budget-row .remove-row {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+    .budget-shared-badge {
+      margin-right: auto;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-accent);
+      color: var(--primary-hover);
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .budget-shared-badge[hidden] { display: none; }
+    .budget-section summary { flex-wrap: wrap; }
     .budget-settings label,
     .scenario-fields label {
       display: flex;
@@ -93,10 +200,12 @@
     .budget-scenarios .budget-note { margin: 0; }
     .scenario-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 8px 12px;
     }
+    #add-scenario { white-space: nowrap; }
     .scenario-head h2,
     .budget-compare h2 {
       font-family: var(--font-serif);
@@ -137,6 +246,42 @@
     .budget-compare[hidden] { display: none; }
     .budget-compare .budget-note { margin: 0; }
     .budget-compare-scroll { overflow-x: auto; }
+    .compare-cards { display: none; }
+    @media (max-width: 720px) {
+      .budget-compare-scroll { display: none; }
+      .compare-cards { display: grid; gap: 10px; }
+      .compare-card {
+        padding: 12px 14px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background: var(--bg-page);
+      }
+      .compare-card.is-active { border-color: var(--primary); }
+      .compare-card.is-cheapest { background: var(--bg-accent); }
+      .compare-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .compare-card-head button { padding: 6px 12px; font-weight: 700; }
+      .compare-badge,
+      .compare-gap-badge { font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+      .compare-badge { color: var(--primary-hover); }
+      .compare-gap-badge { color: var(--text-muted); }
+      .compare-stages { margin: 10px 0 0; padding-left: 20px; font-size: 0.9rem; }
+      .compare-facts {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 12px;
+        margin: 10px 0 0;
+        font-size: 0.9rem;
+      }
+      .compare-facts dt { color: var(--text-muted); }
+      .compare-facts dd { margin: 0; text-align: right; }
+      .compare-facts dt:last-of-type,
+      .compare-facts dd:last-of-type { font-weight: 700; color: var(--text-main); }
+    }
     .budget-compare table {
       width: 100%;
       border-collapse: collapse;
@@ -189,6 +334,8 @@
       color: var(--text-muted);
       font-size: 0.9rem;
     }
+    .budget-total-card .budget-total-group,
+    .budget-total-card .budget-total-scenario-name { display: none; }
     .budget-total-card output {
       display: block;
       margin-top: 4px;
@@ -251,8 +398,20 @@
       min-width: 0;
     }
     .budget-row-link a { white-space: nowrap; font-size: 0.85rem; }
-    .budget-row-link a[hidden] { display: none; }
+    .budget-row-link a[hidden],
+    .budget-row-link input[hidden],
+    .budget-row-link button[hidden] { display: none; }
+    .budget-page .row-add-link {
+      padding: 4px 10px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
     .budget-row.has-nights { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto auto; }
+    /* Sans lien, le nom de la ligne prend la place du champ lien */
+    @media (min-width: 721px) {
+      .budget-row.has-link:not(.link-open) { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+      .budget-row.has-nights:not(.link-open) { grid-template-columns: minmax(0, 1fr) auto auto auto auto; }
+    }
     .row-nights-wrap {
       display: flex;
       align-items: center;
@@ -305,9 +464,115 @@
       background: var(--bg-card);
     }
     .budget-share .budget-note { margin: 0; }
+    .budget-share .budget-save-status { font-size: 0.82rem; }
+    .undo-toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 8px 8px 16px;
+      border-radius: 8px;
+      background: var(--text-main);
+      color: var(--bg-card);
+      font-size: 0.92rem;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      box-shadow: 0 6px 18px rgba(31, 36, 33, 0.25);
+      transform: translateX(-50%);
+    }
+    .undo-toast[hidden] { display: none; }
+    .undo-toast button {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid currentColor;
+      border-radius: 6px;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .budget-scenario-limit { color: var(--primary-hover); font-weight: 600; }
+    .budget-scenario-limit[hidden] { display: none; }
+    @media print {
+      .navbar,
+      .footer,
+      .budget-share,
+      .budget-unit-note,
+      .add-row,
+      .row-add-link,
+      .remove-row,
+      #add-scenario,
+      .scenario-delete,
+      .budget-total-scenario { display: none !important; }
+      .budget-page { padding: 0; }
+      .budget-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      /* Sur papier, la page est étroite : on annule la barre collée du mobile */
+      .budget-sidebar { display: grid !important; grid-template-columns: 1fr 2fr; gap: 16px; }
+      .budget-total-card { position: static !important; box-shadow: none !important; }
+      .budget-section > summary::after { display: none; }
+      .budget-page input,
+      .budget-page select { border: 0; background: none; }
+      .budget-section,
+      .budget-breakdown { break-inside: avoid; }
+    }
     @media (max-width: 860px) {
-      .budget-layout { grid-template-columns: 1fr; }
-      .budget-sidebar { position: static; }
+      .budget-layout { grid-template-columns: minmax(0, 1fr); }
+      /* Le total reste collé en bas de l'écran pendant qu'on remplit le budget */
+      .budget-sidebar { display: contents; }
+      .budget-main { order: 1; }
+      .budget-total-card {
+        order: 2;
+        position: sticky;
+        bottom: 6px;
+        z-index: 5;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2px 12px;
+        padding: 7px 16px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 14px rgba(31, 36, 33, 0.14);
+      }
+      .budget-total-card output { margin-top: 0; font-size: 1.2rem; }
+      /* Un champ atteint au clavier ou au toucher ne reste pas caché sous le total */
+      html { scroll-padding-bottom: 72px; }
+      .budget-total-card .budget-total-scenario { flex-basis: 100%; }
+      /* Sur mobile, la barre montre le nom du scénario : on en change avec les onglets */
+      .budget-total-card .budget-total-scenario { display: none !important; }
+      .budget-total-card .budget-total-scenario-name:not([hidden]) {
+        display: block;
+        flex-basis: 100%;
+        order: -1;
+        margin-bottom: -2px;
+        color: var(--primary-hover);
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .budget-total-card .budget-total-group {
+        display: block;
+        flex-basis: 100%;
+        margin-top: -4px;
+        font-size: 0.8rem;
+        text-align: right;
+      }
+      .budget-total-card .budget-total-group strong { color: var(--text-main); }
+      .budget-breakdown { order: 3; }
+      /* Sur mobile, les boutons de partage passent avant le formulaire */
+      .budget-share {
+        order: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 12px;
+      }
+      .budget-share button { padding: 8px 6px; font-size: 0.88rem; }
+      .budget-share #copy-link,
+      .budget-share .budget-note { grid-column: 1 / -1; }
+      .budget-share .budget-note:empty { display: none; }
     }
     @media (max-width: 720px) {
       .budget-settings { grid-template-columns: 1fr; }
@@ -317,7 +582,17 @@
       .budget-row.has-link { grid-template-columns: minmax(0, 1fr) auto; }
       .budget-row.has-nights { grid-template-columns: minmax(0, 1fr) auto auto; }
       .budget-row-link { grid-column: 1 / -1; grid-row: 2; }
-      .budget-row .remove-row { grid-column: 1 / -1; justify-self: start; }
+      .budget-row,
+      .budget-row.has-link { grid-template-columns: minmax(0, 1fr) auto auto; }
+      /* Sur mobile : le nom en entier, puis le montant (et les nuits) avec la croix, puis le lien */
+      .budget-row,
+      .budget-row.has-link,
+      .budget-row.has-nights { grid-template-columns: minmax(0, 1fr) auto auto; }
+      .budget-row .row-label { grid-column: 1 / -1; }
+      .budget-row .budget-row-link { grid-row: 3; }
+      .budget-page .row-add-link { min-height: 44px; padding: 8px 16px; }
+      .budget-page .scenario-delete { min-height: 44px; padding: 8px 14px; font-size: 0.88rem; }
+      .budget-row:not(.has-nights) .row-amount-wrap { grid-column: 1 / 3; }
     }
   </style>
 </head>
@@ -325,6 +600,7 @@
   <header class="navbar">
     <div class="container nav-content">
       <a href="../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
       <nav class="nav-links" aria-label="Régions">
         <details class="nav-region">
           <summary>Europe</summary>
@@ -400,20 +676,40 @@
 
   <main class="container budget-page">
     <header class="budget-intro">
-      <h1>Planificateur &amp; Calculateur de budget</h1>
-      <p class="budget-note">Planifie le budget d’un voyage&nbsp;: ajoute tes transports, logements et activités, crée plusieurs scénarios pour les comparer, puis partage le lien pour retrouver exactement les mêmes valeurs.</p>
+      <h1>Budget de voyage</h1>
+      <p class="budget-note">Prépare le budget d’un voyage et compare plusieurs scénarios.</p>
+      <p class="budget-unit-note"><strong>Montants pour tout le groupe</strong>, sauf la nourriture (par jour et par personne).</p>
+      <details class="tool-help">
+        <summary>Comment ça marche&nbsp;?</summary>
+        <ul>
+          <li>Ajoute tes transports, logements et activités, puis crée jusqu’à 6&nbsp;scénarios pour les comparer.</li>
+          <li>Un nouveau scénario part d’une copie de celui affiché&nbsp;: modifie ce qui diffère (transports, logements), puis compare les totaux en bas de page. Activités, nourriture et autres frais sont communs à tous les scénarios.</li>
+          <li>Un billet à 160&nbsp;€ pour 2&nbsp;personnes se saisit 320&nbsp;€&nbsp;: le total par personne se calcule tout seul.</li>
+          <li>Ton dernier budget est gardé sur cet appareil, et le lien de partage permet de le retrouver ailleurs.</li>
+          <li>Pour un exemple rempli, vois <a href="../travel/Europe/irlande.html#budget">le budget de mon road trip en Irlande</a>. Tu pars en randonnée&nbsp;? Calcule aussi <a href="./calculateur-poids-sac.html">le poids de ton sac</a>.</li>
+        </ul>
+      </details>
     </header>
 
     <div class="budget-layout">
       <aside class="budget-sidebar" aria-label="Totaux et partage">
         <section class="budget-total-card">
           <span>Total / personne</span><output id="person-total" aria-live="polite">—</output>
+          <span class="budget-total-group" aria-hidden="true">Groupe&nbsp;: <strong id="group-total-mini">0&nbsp;€</strong></span>
+          <span id="sticky-scenario" class="budget-total-scenario-name" aria-hidden="true" hidden></span>
           <label class="budget-total-scenario" for="sidebar-scenario" hidden>Scénario affiché<select id="sidebar-scenario"></select></label>
+        </section>
+        <section class="budget-breakdown" aria-label="Répartition du budget">
+          <p class="budget-group-total">Total du groupe&nbsp;: <strong id="group-total">0&nbsp;€</strong></p>
+          <div id="budget-bar" class="budget-bar" aria-hidden="true"></div>
+          <ul id="budget-legend" class="budget-legend"></ul>
         </section>
         <section class="budget-share" aria-label="Partage">
           <button id="copy-link" type="button">Copier le lien de partage</button>
           <button id="reset-budget" type="button">Tout effacer</button>
+          <button id="print-budget" type="button">Imprimer ou enregistrer en PDF</button>
           <span id="copy-status" class="budget-note" aria-live="polite"></span>
+          <span id="save-status" class="budget-note budget-save-status"></span>
         </section>
       </aside>
 
@@ -430,7 +726,8 @@
             <h2>Scénarios</h2>
             <button id="add-scenario" type="button">+ Nouveau scénario</button>
           </div>
-          <p class="budget-note">Les transports et les logements changent d’un scénario à l’autre. Un nouveau scénario part d’une copie de celui affiché&nbsp;: modifie ce qui diffère, puis compare les totaux en bas de page.</p>
+          <p class="budget-note">Compare jusqu’à 6&nbsp;versions de ton voyage&nbsp;: seuls les transports et les logements changent d’un scénario à l’autre.</p>
+          <p id="scenario-limit" class="budget-note budget-scenario-limit" hidden>Tu as atteint les 6&nbsp;scénarios&nbsp;: supprime-en un pour en créer un autre.</p>
           <div id="scenario-tabs" class="scenario-tabs" aria-label="Choisir un scénario"></div>
           <div class="scenario-fields">
             <label for="scenario-name">Nom du scénario<input id="scenario-name" type="text" placeholder="Ex. Camping"></label>
@@ -448,14 +745,13 @@
           <summary><h2>Logements</h2><span class="budget-section-total">Total&nbsp;: <output>—</output></span></summary>
           <p class="budget-note budget-section-note">Une ligne par logement&nbsp;: le prix total du séjour (pour tout le groupe) et, pour info, le nombre de nuits.</p>
           <div class="budget-rows"></div>
+          <p id="nights-check" class="budget-nights-check" aria-live="polite" hidden></p>
           <div class="budget-section-actions"><button type="button" class="add-row">Ajouter une ligne</button></div>
         </details>
         </div>
 
-        <p id="shared-note" class="budget-note budget-shared-note" hidden>Commun à tous les scénarios</p>
-
         <details class="budget-section" data-group="activities">
-          <summary><h2>Activités</h2><span class="budget-section-total">Total&nbsp;: <output>—</output></span></summary>
+          <summary><h2>Activités</h2><span id="shared-note" class="budget-shared-badge" hidden>Commun à tous les scénarios</span><span class="budget-section-total">Total&nbsp;: <output>—</output></span></summary>
           <div class="budget-rows"></div>
           <div class="budget-section-actions"><button type="button" class="add-row">Ajouter une ligne</button></div>
         </details>
@@ -465,13 +761,14 @@
             <label class="budget-line" for="food-cost">Nourriture (€ par jour et par personne)<input id="food-cost" type="number" min="0" step="1" placeholder="0"></label>
             <p id="food-total" class="budget-note" aria-live="polite"></p>
           </div>
-          <label class="budget-line" for="other-cost">Autre<input id="other-cost" type="number" min="0" step="1" placeholder="0"></label>
+          <label class="budget-line" for="other-cost">Autre (€ pour le groupe)<input id="other-cost" type="number" min="0" step="1" placeholder="0"></label>
         </section>
 
         <section id="scenario-compare" class="budget-compare" aria-label="Comparaison des scénarios" hidden>
           <h2>Comparer les scénarios</h2>
           <p class="budget-note">Les étapes (logements) de chaque scénario, puis le coût par personne. Clique sur le nom d’un scénario pour l’afficher et le modifier.</p>
           <div class="budget-compare-scroll"><table id="compare-table"></table></div>
+          <div id="compare-cards" class="compare-cards"></div>
         </section>
 
       </div>
@@ -484,8 +781,8 @@
       <p>&copy; 2026 Itinéraires de voyages.</p>
       <nav class="footer-tools" aria-label="Outils">
         <strong>Outils</strong>
-        <a href="./calculateur-poids-sac.html">Calculateur poids du sac</a>
-        <a href="./calculateur-budget.html" aria-current="page">Planificateur &amp; Calculateur de budget</a>
+        <a href="./calculateur-poids-sac.html">Poids du sac</a>
+        <a href="./calculateur-budget.html" aria-current="page">Budget de voyage</a>
       </nav>
       <nav class="footer-tools" aria-label="Listes de voyages">
         <strong>Listes de voyages</strong>
@@ -495,6 +792,9 @@
       </nav>
     </div>
   </footer>
+
+<!-- Une ligne supprimée peut être remise pendant quelques secondes -->
+  <div id="undo-toast" class="undo-toast" role="status" hidden><span id="undo-text"></span><button id="undo-button" type="button">Annuler</button></div>
 
   <script>
     const groups = ['transport', 'lodgings', 'activities'];
@@ -550,18 +850,17 @@
       amountInput.type = 'number';
       amountInput.min = '0';
       amountInput.step = '1';
-      amountInput.placeholder = isLodging ? 'Prix total' : '0 €';
+      amountInput.placeholder = 'groupe';
       amountInput.className = 'row-amount';
       amountInput.value = amount;
-      amountInput.setAttribute('aria-label', isLodging ? 'Prix total du logement en euros, pour tout le groupe' : 'Montant en euros');
+      amountInput.setAttribute('aria-label', isLodging ? 'Prix total du logement en euros, pour tout le groupe' : 'Montant en euros, pour tout le groupe');
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'remove-row';
-      remove.textContent = 'Supprimer';
-      remove.addEventListener('click', () => {
-        row.remove();
-        update();
-      });
+      remove.textContent = '×';
+      remove.title = 'Supprimer cette ligne';
+      remove.setAttribute('aria-label', 'Supprimer cette ligne');
+      remove.addEventListener('click', () => removeWithUndo(row, row.querySelector('.row-label').value.trim()));
       const cells = [labelInput];
       if (linkGroups.includes(group)) {
         row.classList.add('has-link');
@@ -586,10 +885,36 @@
         };
         linkInput.addEventListener('input', syncLink);
         syncLink();
-        linkCell.append(linkInput, open);
+        // Le champ lien n’apparaît que si on en veut un : la ligne reste courte.
+        const addLink = document.createElement('button');
+        addLink.type = 'button';
+        addLink.className = 'row-add-link';
+        addLink.textContent = '+ lien';
+        addLink.setAttribute('aria-label', 'Ajouter un lien (réservation, site…)');
+        const showLink = show => {
+          linkInput.hidden = !show;
+          addLink.hidden = show;
+          row.classList.toggle('link-open', show);
+        };
+        addLink.addEventListener('click', () => {
+          showLink(true);
+          linkInput.focus();
+        });
+        linkInput.addEventListener('blur', () => {
+          if (!linkInput.value.trim()) showLink(false);
+        });
+        showLink(Boolean(link));
+        linkCell.append(addLink, linkInput, open);
         cells.push(linkCell);
       }
-      cells.push(amountInput);
+      const amountWrap = document.createElement('span');
+      amountWrap.className = 'row-amount-wrap';
+      const unit = document.createElement('span');
+      unit.className = 'row-unit';
+      unit.setAttribute('aria-hidden', 'true');
+      unit.textContent = '€';
+      amountWrap.append(amountInput, unit);
+      cells.push(amountWrap);
       if (isLodging) {
         row.classList.add('has-nights');
         const nightsWrap = document.createElement('label');
@@ -674,8 +999,11 @@
       // Choix du scénario dans la colonne de gauche.
       sidebarScenario.replaceChildren(...scenarios.map((scenario, index) => new Option(scenarioLabel(scenario, index), String(index), false, index === active)));
       sidebarScenario.closest('label').hidden = scenarios.length < 2;
+      byId('sticky-scenario').hidden = scenarios.length < 2;
+      byId('sticky-scenario').textContent = scenarioLabel(scenarios[active], active);
       addScenarioButton.disabled = scenarios.length >= maxScenarios;
       addScenarioButton.title = addScenarioButton.disabled ? `${maxScenarios} scénarios au maximum` : '';
+      byId('scenario-limit').hidden = !addScenarioButton.disabled;
       deleteScenarioButton.hidden = scenarios.length < 2;
     }
 
@@ -732,11 +1060,11 @@
 
       // 1. Les étapes : les logements de chaque scénario, dans l'ordre.
       const stages = document.createElement('tbody');
-      groupRow(stages, 'Étapes');
+      groupRow(stages, 'Etapes');
       const nightsLabel = nights => `${nights} nuit${nights > 1 ? 's' : ''}`;
       const stageCount = Math.max(...scenarios.map(scenario => scenario.lodgings.length));
       for (let i = 0; i < stageCount; i += 1) {
-        line(stages, `Étape ${i + 1}`, scenarios.map(scenario => {
+        line(stages, `Etape ${i + 1}`, scenarios.map(scenario => {
           const lodging = scenario.lodgings[i];
           if (!lodging) return '—';
           const name = lodging[0].trim() || 'Logement sans nom';
@@ -744,7 +1072,7 @@
           return nights > 0 ? `${name} · ${nightsLabel(nights)}` : name;
         }), '', 'compare-text');
       }
-      if (!stageCount) line(stages, 'Étapes', scenarios.map(() => '—'), '', 'compare-text');
+      if (!stageCount) line(stages, 'Etapes', scenarios.map(() => '—'), '', 'compare-text');
       line(stages, 'Nuits au total', scenarios.map(scenario => {
         const nights = scenario.lodgings.reduce((acc, lodging) => acc + Math.max(0, Math.floor(num(lodging[3]))), 0);
         return nights ? nightsLabel(nights) : '—';
@@ -757,12 +1085,42 @@
       line(costs, 'Logement / personne', totals.map(t => euro.format(t.lodgings / t.travellers)));
       line(costs, 'Total / personne', totals.map(t => euro.format(t.perPerson)), 'compare-total');
       if (highlight) {
-        line(costs, 'Écart', totals.map(t => {
+        line(costs, 'Ecart', totals.map(t => {
           const gap = t.perPerson - cheapest;
           return gap === 0 ? 'Le moins cher' : `+ ${euro.format(gap)}`;
         }), 'compare-gap');
       }
       compareTable.replaceChildren(head, stages, costs);
+
+      // Sur mobile, une fiche par scénario remplace le tableau.
+      byId('compare-cards').replaceChildren(...scenarios.map((scenario, index) => {
+        const t = totals[index];
+        const card = cell('article', undefined, columnClass(index, 'compare-card'));
+        const head = cell('div', undefined, 'compare-card-head');
+        const name = cell('button', scenarioLabel(scenario, index));
+        name.type = 'button';
+        name.addEventListener('click', () => switchTo(index));
+        head.append(name);
+        if (highlight && t.perPerson === cheapest) head.append(cell('span', 'Le moins cher', 'compare-badge'));
+        else if (highlight) head.append(cell('span', `+ ${euro.format(t.perPerson - cheapest)}`, 'compare-gap-badge'));
+        const nights = scenario.lodgings.reduce((acc, lodging) => acc + Math.max(0, Math.floor(num(lodging[3]))), 0);
+        const stagesList = cell('ol', undefined, 'compare-stages');
+        scenario.lodgings.forEach(lodging => {
+          const n = Math.floor(num(lodging[3]));
+          stagesList.append(cell('li', `${lodging[0].trim() || 'Logement sans nom'}${n > 0 ? ` · ${nightsLabel(n)}` : ''}`));
+        });
+        const facts = cell('dl', undefined, 'compare-facts');
+        [
+          ['Nuits', nights ? nightsLabel(nights) : '—'],
+          ['Transport / pers.', euro.format(t.transport / t.travellers)],
+          ['Logement / pers.', euro.format(t.lodgings / t.travellers)],
+          ['Total / personne', euro.format(t.perPerson)]
+        ].forEach(([label, value]) => facts.append(cell('dt', label), cell('dd', value)));
+        card.append(head);
+        if (scenario.lodgings.length) card.append(stagesList);
+        card.append(facts);
+        return card;
+      }));
     }
 
     const toBase64Url = text => {
@@ -778,7 +1136,27 @@
 
     function writeUrl() {
       const state = { n: tripName.value, ...readShared(), a: active, s: scenarios };
-      history.replaceState(null, '', `${location.pathname}${location.search}#b=${toBase64Url(JSON.stringify(state))}`);
+      const encoded = toBase64Url(JSON.stringify(state));
+      history.replaceState(null, '', `${location.pathname}${location.search}#b=${encoded}`);
+      saveLocally(encoded);
+    }
+
+    // Le dernier budget est gardé dans le navigateur : il revient quand on rouvre l’outil depuis le menu.
+    const storageKey = 'budget-voyage';
+    function saveLocally(encoded) {
+      const saveStatus = byId('save-status');
+      // Le message n’apparaît qu’après une première modification.
+      const changed = baseline !== null && encoded !== baseline;
+      if (baseline === null) baseline = encoded;
+      try {
+        localStorage.setItem(storageKey, encoded);
+        if (changed) saveStatus.textContent = `Enregistré sur cet appareil à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
+      } catch {
+        saveStatus.textContent = 'Non enregistré sur cet appareil (navigation privée) : garde le lien de partage.';
+      }
+    }
+    function savedLocally() {
+      try { return localStorage.getItem(storageKey) || ''; } catch { return ''; }
     }
 
     function update() {
@@ -795,10 +1173,70 @@
         foodTotal.textContent = '';
       }
       byId('person-total').textContent = euro.format(t.perPerson);
+      renderBreakdown(t);
+      renderNightsCheck(scenarios[active], t.days);
       byId('shared-note').hidden = scenarios.length < 2;
       renderTabs();
       renderComparison();
       writeUrl();
+    }
+
+    // Total du groupe et part de chaque poste dans le budget du scénario affiché.
+    const breakdownParts = [
+      ['transport', 'Transports'],
+      ['lodgings', 'Logements'],
+      ['activities', 'Activités'],
+      ['food', 'Nourriture'],
+      ['other', 'Autre']
+    ];
+    function renderBreakdown(t) {
+      byId('group-total').textContent = euro.format(t.total);
+      byId('group-total-mini').textContent = euro.format(t.total);
+      const bar = byId('budget-bar');
+      const legend = byId('budget-legend');
+      const parts = breakdownParts.map(([key, label], index) => ({ key, label, index, amount: t[key] })).filter(part => part.amount > 0);
+      bar.hidden = !parts.length;
+      bar.replaceChildren(...parts.map(part => {
+        const segment = document.createElement('span');
+        segment.className = `budget-part-${part.index}`;
+        segment.style.width = `${(part.amount / t.total) * 100}%`;
+        return segment;
+      }));
+      if (!parts.length) {
+        legend.replaceChildren(cell('li', 'Remplis le budget pour voir sa répartition.', 'budget-legend-empty'));
+        return;
+      }
+      legend.replaceChildren(...parts.map(part => {
+        const item = cell('li', undefined, `budget-part-${part.index}`);
+        item.append(cell('span', part.label), cell('span', `${euro.format(part.amount)} · ${Math.round((part.amount / t.total) * 100)} %`));
+        return item;
+      }));
+    }
+
+    // Rappel : un voyage de N jours compte en général N − 1 nuits de logement.
+    function renderNightsCheck(scenario, days) {
+      const note = byId('nights-check');
+      const nights = scenario.lodgings.reduce((acc, lodging) => acc + Math.max(0, Math.floor(num(lodging[3]))), 0);
+      note.hidden = !days || !scenario.lodgings.length;
+      if (note.hidden) return;
+      const expected = Math.max(0, days - 1);
+      const plural = (count, word) => `${count} ${word}${count > 1 ? 's' : ''}`;
+      const missing = expected - nights;
+      let text = `${plural(nights, 'nuit')} de logement pour ${plural(days, 'jour')} de voyage (${plural(expected, 'nuit')}).`;
+      // Une nuit sans logement est courante (train ou vol de nuit) : on ne l’affiche pas comme une erreur.
+      if (missing === 0) text += ' Le compte est bon.';
+      else if (missing === 1) text += ' Une nuit sans logement : normal si tu voyages de nuit.';
+      else if (missing > 1) text += ` Il manque peut-être ${plural(missing, 'nuit')}, hors nuits en train ou en avion.`;
+      else text += ' Il y a plus de nuits que de jours de voyage.';
+      note.textContent = text;
+      note.classList.toggle('is-off', missing > 1 || missing < 0);
+    }
+
+    // A l’ouverture : tout est déplié pour un budget vide, sinon seules les sections remplies.
+    function openSections() {
+      const filled = group => (group === 'activities' ? readShared().activities : scenarios[active][group]).length > 0;
+      const empty = !groups.some(filled);
+      groups.forEach(group => { sectionFor(group).open = empty || filled(group); });
     }
 
     function switchTo(index) {
@@ -832,8 +1270,11 @@
       return scenario;
     }
 
+    let baseline = null;
     function loadState() {
-      const match = location.hash.match(/^#b=([A-Za-z0-9_-]+)$/);
+      baseline = null;
+      byId('save-status').textContent = '';
+      const match = location.hash.match(/^#b=([A-Za-z0-9_-]+)$/) || `#b=${savedLocally()}`.match(/^#b=([A-Za-z0-9_-]+)$/);
       let state = null;
       if (match) {
         try {
@@ -860,6 +1301,7 @@
       if (!scenarios.length) scenarios = [normalizeScenario(null, 0)];
       active = Math.min(Math.max(0, Math.floor(Number(state?.a)) || 0), scenarios.length - 1);
       renderScenario(scenarios[active]);
+      openSections();
       update();
     }
 
@@ -916,14 +1358,51 @@
       }
     });
     byId('reset-budget').addEventListener('click', () => {
-      if (scenarios.length > 1 && !confirm('Effacer tous les scénarios ?')) return;
+      const hasData = scenarios.length > 1 || [...document.querySelectorAll('.budget-page input')]
+        .some(input => input !== travellerCount && !input.classList.contains('row-nights') && input.value.trim() !== '');
+      const question = scenarios.length > 1 ? 'Effacer tout le budget, avec tous ses scénarios ?' : 'Effacer tout le budget ?';
+      if (hasData && !confirm(`${question} Cette action ne peut pas être annulée.`)) return;
       history.replaceState(null, '', `${location.pathname}${location.search}`);
+      try { localStorage.removeItem(storageKey); } catch { /* rien à effacer */ }
       copyStatus.textContent = '';
       loadState();
     });
+    // Impression : toutes les sections sont dépliées, puis reprennent leur état.
+    let openBeforePrint = [];
+    window.addEventListener('beforeprint', () => {
+      const sections = [...document.querySelectorAll('.budget-section')];
+      openBeforePrint = sections.map(section => section.open);
+      sections.forEach(section => { section.open = true; });
+    });
+    window.addEventListener('afterprint', () => {
+      document.querySelectorAll('.budget-section').forEach((section, index) => { section.open = openBeforePrint[index] ?? section.open; });
+    });
+    byId('print-budget').addEventListener('click', () => window.print());
+    // Suppression d’une ligne : elle peut être remise pendant 6 secondes.
+    let undoTimer;
+    let lastRemoved = null;
+    function removeWithUndo(row, label) {
+      lastRemoved = { row, parent: row.parentNode, next: row.nextSibling };
+      row.remove();
+      update();
+      byId('undo-text').textContent = label ? `« ${label} » supprimé` : 'Ligne supprimée';
+      byId('undo-toast').hidden = false;
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(() => { byId('undo-toast').hidden = true; lastRemoved = null; }, 6000);
+    }
+    byId('undo-button').addEventListener('click', () => {
+      if (!lastRemoved) return;
+      const { row, parent, next } = lastRemoved;
+      if (parent.isConnected) parent.insertBefore(row, next && next.parentNode === parent ? next : null);
+      lastRemoved = null;
+      byId('undo-toast').hidden = true;
+      clearTimeout(undoTimer);
+      update();
+    });
+
     window.addEventListener('hashchange', loadState);
     loadState();
   </script>
-  <script src="../menu.js?v=20261220"></script>
+  <script src="../menu.js?v=20261222"></script>
 </body>
 </html>
