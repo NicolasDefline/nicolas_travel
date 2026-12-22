@@ -6,6 +6,12 @@
   <!-- GitHub Pages affiche cette page pour toute adresse introuvable, quelle que soit sa profondeur :
        la base fixe garde la feuille de style et les liens valides partout. -->
   <base href="https://nicolasdefline.github.io/nicolas_travel/">
+  <script>
+    // Hors du site publié (test en local), la page prend les fichiers du dossier où elle se trouve.
+    if (!location.hostname.endsWith('github.io')) {
+      document.querySelector('base').href = new URL('.', location.href).href;
+    }
+  </script>
   <title>Page introuvable — Itinéraires de voyages</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <meta name="robots" content="noindex">
@@ -122,8 +128,8 @@
       <p>&copy; 2026 Itinéraires de voyages.</p>
       <nav class="footer-tools" aria-label="Outils">
         <strong>Outils</strong>
-        <a href="./outil/calculateur-poids-sac.html">Calculateur poids du sac</a>
-        <a href="./outil/calculateur-budget.html">Planificateur &amp; Calculateur de budget</a>
+        <a href="./outil/calculateur-poids-sac.html">Poids du sac</a>
+        <a href="./outil/calculateur-budget.html">Budget de voyage</a>
       </nav>
       <nav class="footer-tools" aria-label="Listes de voyages">
         <strong>Listes de voyages</strong>
