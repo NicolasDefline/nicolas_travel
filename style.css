@@ -4,8 +4,8 @@
   --bg-accent: #f1ece4;
   --text-main: #1f2421;
   --text-muted: #5c635e;
-  --primary: #b85d3b;
-  --primary-hover: #9a4a2c;
+  --primary: #a5522f;
+  --primary-hover: #8a4227;
   --border-color: #e5dfd5;
   --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -19,6 +19,12 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Contour visible au clavier, dans la couleur du site */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 body {
@@ -407,7 +413,7 @@ body {
 }
 
 .filter-reset:focus-visible {
-  outline: 3px solid rgba(184, 93, 59, 0.28);
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
 

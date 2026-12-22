@@ -182,6 +182,34 @@
       .backpack-summary { grid-template-columns: 1fr; }
       .backpack-section { padding: 14px; }
       .backpack-controls { align-items: flex-start; flex-direction: column; }
+      /* Chaque ligne devient une fiche : le nom en entier, puis le poids et « Retirer » */
+      .backpack-table { min-width: 0; margin: 6px 0; }
+      .backpack-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      .backpack-table,
+      .backpack-table tbody { display: block; }
+      .backpack-table tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 6px 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .backpack-table td {
+        display: block;
+        padding: 0;
+        border: 0;
+      }
+      .backpack-table td:first-child,
+      .backpack-table td[colspan] { grid-column: 1 / -1; }
+      .backpack-table .remove-cell { width: auto; }
+      .backpack-table .weight-input { width: 96px; }
     }
   </style>
 </head>

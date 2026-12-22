@@ -323,18 +323,20 @@
       .budget-total-card {
         order: 2;
         position: sticky;
-        bottom: 12px;
+        bottom: 6px;
         z-index: 5;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 4px 12px;
-        padding: 12px 18px;
+        gap: 2px 12px;
+        padding: 7px 16px;
         border: 1px solid var(--border-color);
-        box-shadow: 0 8px 24px rgba(31, 36, 33, 0.16);
+        box-shadow: 0 4px 14px rgba(31, 36, 33, 0.14);
       }
-      .budget-total-card output { margin-top: 0; font-size: 1.45rem; }
+      .budget-total-card output { margin-top: 0; font-size: 1.2rem; }
+      /* Un champ atteint au clavier ou au toucher ne reste pas caché sous le total */
+      html { scroll-padding-bottom: 72px; }
       .budget-total-card .budget-total-scenario { flex-basis: 100%; }
       .budget-share { order: 3; }
     }
