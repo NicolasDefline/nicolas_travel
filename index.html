@@ -5,31 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Itinéraires de voyages</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Itinéraires jour par jour, cartes et budgets de mes voyages passés et à venir : road trips, randonnées et voyages à vélo en Europe et en Asie.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Itinéraires de voyages">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Itinéraires de voyages">
+  <meta property="og:description" content="Itinéraires jour par jour, cartes et budgets de mes voyages passés et à venir : road trips, randonnées et voyages à vélo en Europe et en Asie.">
+  <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/">
+  <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/italie-dolomites.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./style.css?v=20261222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     .scotland-card-art {
-      background-image: url("./images/ecosse/skye-header.jpg");
+      background-image: url("./images/accueil/ecosse.jpg");
       background-position: 72% 45%;
       background-repeat: no-repeat;
       background-size: cover;
     }
     .maritime-card-art {
-      background-image: url("./images/velo-maritime/fecamp.jpg");
+      background-image: url("./images/accueil/velo-maritime.jpg");
       background-position: center 48%;
       background-repeat: no-repeat;
       background-size: cover;
     }
     .madere-card-art {
-      background-image: url("./images/portugal-madere/ponta-sao-lourenco.jpg");
+      background-image: url("./images/accueil/portugal-madere.jpg");
       background-position: center 55%;
       background-repeat: no-repeat;
       background-size: cover;
     }
     .portugal-card-art {
-      background-image: url("./images/portugal-lisbonne-nazare-coimbra-porto/torre-de-belem.jpg");
+      background-image: url("./images/accueil/portugal-lisbonne-nazare-coimbra-porto.jpg");
       background-position: center 45%;
       background-repeat: no-repeat;
       background-size: cover;
@@ -87,7 +96,7 @@
               </div>
             </details>
             <a href="./travel/Europe/irlande.html">Irlande</a>
-            <a href="./travel/Europe/ecosse.html">Écosse</a>
+            <a href="./travel/Europe/ecosse.html">Ecosse</a>
             <a href="./travel/Europe/slovenie.html">Slovénie</a>
             <a href="./travel/Europe/interrail.html">Interrail</a>
           </div>
@@ -118,6 +127,12 @@
 
   <!-- Itinéraires et filtres -->
   <main id="voyages" class="container section">
+    <header class="home-intro">
+      <h1>Mes itinéraires de voyage</h1>
+      <p>Road trips, randonnées et voyages à vélo&nbsp;: itinéraires jour par jour, cartes et budgets de mes voyages passés et à venir.</p>
+      <p class="home-intro-stats" id="home-stats">21 destinations · 13 passées · 8 à venir</p>
+    </header>
+
     <div class="section-header-flex">
       <button class="filters-toggle" type="button" aria-expanded="false" aria-controls="itinerary-filters">
         <svg class="filters-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -161,7 +176,7 @@
           </summary>
           <div class="filter-menu" role="group" aria-label="Statut du voyage">
             <button class="filter-option active" type="button" data-filter-group="status" data-filter-value="all" data-filter-label="Tous" aria-pressed="true">Tous</button>
-            <button class="filter-option" type="button" data-filter-group="status" data-filter-value="upcoming" data-filter-label="À venir" aria-pressed="false">À venir</button>
+            <button class="filter-option" type="button" data-filter-group="status" data-filter-value="upcoming" data-filter-label="A venir" aria-pressed="false">A venir</button>
             <button class="filter-option" type="button" data-filter-group="status" data-filter-value="past" data-filter-label="Passés" aria-pressed="false">Passés</button>
           </div>
         </details>
@@ -194,10 +209,10 @@
       <article class="card" data-region="europe" data-status="upcoming" data-types="roadtrip" data-countries="Norvège" data-cities="">
         <a href="./travel/Europe/norvege-bergen.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/norvege-bergen/miniature-bergen.jpg" alt="Paysage de fjord en Norvège">
+            <img src="./images/accueil/norvege-bergen.jpg" alt="Paysage de fjord en Norvège">
           </div>
         </a>
-        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">À venir</li><li class="card-badge">16&nbsp;jours</li></ul>
+        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">A venir</li><li class="card-badge">16&nbsp;jours</li></ul>
         <div class="card-body">
           <h3 class="card-title"><a href="./travel/Europe/norvege-bergen.html">Norvège&nbsp;: Bergen et les fjords</a></h3>
           <a href="./travel/Europe/norvege-bergen.html" class="card-link">Voir l'itinéraire &rarr;</a>
@@ -208,10 +223,10 @@
       <article class="card" data-region="europe" data-status="upcoming" data-types="roadtrip" data-countries="Norvège" data-cities="">
         <a href="./travel/Europe/norvege-nord.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/norvege-nord/miniature-lofoten.jpg" alt="Paysage des îles Lofoten" loading="lazy">
+            <img src="./images/accueil/norvege-nord.jpg" alt="Paysage des îles Lofoten" loading="lazy">
           </div>
         </a>
-        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">À venir</li><li class="card-badge">11&nbsp;jours</li></ul>
+        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">A venir</li><li class="card-badge">11&nbsp;jours</li></ul>
         <div class="card-body">
           <h3 class="card-title"><a href="./travel/Europe/norvege-nord.html">Norvège&nbsp;: de Tromsø aux Lofoten</a></h3>
           <a href="./travel/Europe/norvege-nord.html" class="card-link">Voir l'itinéraire &rarr;</a>
@@ -222,7 +237,7 @@
       <article class="card" data-region="europe" data-status="past" data-types="roadtrip" data-countries="Italie" data-cities="">
         <a href="./travel/Europe/italie-dolomites.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/italie-dolomites/couverture-dolomites.jpg" alt="Crête de montagne des Dolomites au-dessus des nuages" style="object-position: center 70%;">
+            <img src="./images/accueil/italie-dolomites.jpg" alt="Crête de montagne des Dolomites au-dessus des nuages" style="object-position: center 70%;">
           </div>
         </a>
         <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">8&nbsp;jours</li></ul>
@@ -235,7 +250,7 @@
       <article class="card" data-region="europe" data-status="past" data-types="citytrip" data-countries="Italie" data-cities="Vérone|Venise">
         <a href="./travel/Europe/italie-verone-venise.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/italie-verone-venise/venise-salute-fleurs.jpg" alt="La basilique de la Salute et les gondoles sur le Grand Canal, derrière des fleurs rouges" loading="lazy">
+            <img src="./images/accueil/italie-verone-venise.jpg" alt="La basilique de la Salute et les gondoles sur le Grand Canal, derrière des fleurs rouges" loading="lazy">
           </div>
         </a>
         <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">2&nbsp;jours</li></ul>
@@ -248,7 +263,7 @@
       <article class="card" data-region="europe" data-status="past" data-types="roadtrip citytrip" data-countries="Italie" data-cities="Florence">
         <a href="./travel/Europe/italie-toscane.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/italie-toscane/miniature-san-gimignano.jpg" alt="San Gimignano et la campagne toscane vus d’en haut" loading="lazy">
+            <img src="./images/accueil/italie-toscane.jpg" alt="San Gimignano et la campagne toscane vus d’en haut" loading="lazy">
           </div>
         </a>
         <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">6&nbsp;jours</li></ul>
@@ -284,10 +299,10 @@
       <article class="card" data-region="europe" data-status="upcoming" data-types="randonnee" data-countries="France" data-cities="">
         <a href="./travel/Europe/france-gr52.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/france-gr52/miniature-lac-long.jpg" alt="Lac d’altitude dans le parc du Mercantour" loading="lazy">
+            <img src="./images/accueil/france-gr52.jpg" alt="Lac d’altitude dans le parc du Mercantour" loading="lazy">
           </div>
         </a>
-        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">À venir</li><li class="card-badge">4&nbsp;à&nbsp;6&nbsp;jours</li></ul>
+        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">A venir</li><li class="card-badge">4&nbsp;à&nbsp;6&nbsp;jours</li></ul>
         <div class="card-body">
           <h3 class="card-title"><a href="./travel/Europe/france-gr52.html">France&nbsp;: GR 52 — Traversée du Mercantour</a></h3>
           <a href="./travel/Europe/france-gr52.html" class="card-link">Voir l'itinéraire &rarr;</a>
@@ -301,7 +316,7 @@
             <img src="https://www.itinera-magica.com/wp-content/uploads/gr54-ecrins-7292-1024x682.jpg" alt="Sentier de randonnée dans le massif des Ecrins">
           </div>
         </a>
-        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">À venir</li><li class="card-badge">7&nbsp;à&nbsp;10&nbsp;jours</li></ul>
+        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">A venir</li><li class="card-badge">7&nbsp;à&nbsp;10&nbsp;jours</li></ul>
         <div class="card-body">
           <h3 class="card-title"><a href="./travel/Europe/france-gr54.html">France&nbsp;: GR 54 — Tour des Ecrins</a></h3>
           <a href="./travel/Europe/france-gr54.html" class="card-link">Voir l'itinéraire &rarr;</a>
@@ -312,7 +327,7 @@
       <article class="card" data-region="europe" data-status="past" data-types="randonnee" data-countries="France" data-cities="">
         <a href="./travel/Europe/france-gr58.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/france-gr58/miniature-col-agnel.jpg" alt="Col Agnel dans le Queyras" loading="lazy">
+            <img src="./images/accueil/france-gr58.jpg" alt="Col Agnel dans le Queyras" loading="lazy">
           </div>
         </a>
         <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">4&nbsp;jours</li></ul>
@@ -326,10 +341,10 @@
       <article class="card" data-region="europe" data-status="upcoming" data-types="randonnee" data-countries="France" data-cities="">
         <a href="./travel/Europe/france-grtmb.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/france-grtmb/miniature-tmb.jpg" alt="Massif montagneux enneigé">
+            <img src="./images/accueil/france-grtmb.jpg" alt="Massif montagneux enneigé">
           </div>
         </a>
-        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">À venir</li><li class="card-badge">5&nbsp;à&nbsp;9&nbsp;jours</li></ul>
+        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">A venir</li><li class="card-badge">5&nbsp;à&nbsp;9&nbsp;jours</li></ul>
         <div class="card-body">
           <h3 class="card-title"><a href="./travel/Europe/france-grtmb.html">France&nbsp;: GR TMB — Tour du Mont-Blanc</a></h3>
           <a href="./travel/Europe/france-grtmb.html" class="card-link">Voir l'itinéraire &rarr;</a>
@@ -340,24 +355,24 @@
       <article class="card" data-region="europe" data-status="past" data-types="roadtrip" data-countries="Irlande" data-cities="">
         <a href="./travel/Europe/irlande.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/irlande/diamond-hill.jpg" alt="Sentier sur la crête de Diamond Hill, dans le Connemara" style="object-position: center 72%;" loading="lazy">
+            <img src="./images/accueil/irlande.jpg" alt="Sentier sur la crête de Diamond Hill, dans le Connemara" style="object-position: center 72%;" loading="lazy">
           </div>
         </a>
         <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">6&nbsp;jours</li></ul>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Europe/irlande.html">Irlande</a></h3>
+          <h3 class="card-title"><a href="./travel/Europe/irlande.html">Irlande&nbsp;: road trip</a></h3>
           <a href="./travel/Europe/irlande.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
 
-      <!-- 6. Écosse -->
-      <article class="card" data-region="europe" data-status="past" data-types="roadtrip" data-countries="Écosse" data-cities="">
+      <!-- 6. Ecosse -->
+      <article class="card" data-region="europe" data-status="past" data-types="roadtrip" data-countries="Ecosse" data-cities="">
         <a href="./travel/Europe/ecosse.html" class="card-image-link">
           <div class="card-image scotland-card-art" role="img" aria-label="Le Old Man of Storr sur l’île de Skye"></div>
         </a>
         <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">9&nbsp;jours</li></ul>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Europe/ecosse.html">Écosse</a></h3>
+          <h3 class="card-title"><a href="./travel/Europe/ecosse.html">Ecosse&nbsp;: road trip</a></h3>
           <a href="./travel/Europe/ecosse.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
@@ -366,7 +381,7 @@
       <article class="card" data-region="europe" data-status="past" data-types="velo" data-countries="France" data-cities="">
         <a href="./travel/Europe/france-loire-a-velo.html" class="card-image-link">
           <div class="card-image">
-            <img style="object-position: center 70%;" src="./images/france-loire-a-velo/miniature-chambord.jpg" alt="Le château de Chambord" loading="lazy">
+            <img style="object-position: center 70%;" src="./images/accueil/france-loire-a-velo.jpg" alt="Le château de Chambord" loading="lazy">
           </div>
         </a>
         <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">7&nbsp;jours</li></ul>
@@ -383,7 +398,7 @@
         </a>
         <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">4&nbsp;jours</li></ul>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Europe/velo-maritime.html">Vélo Maritime&nbsp;: Le Havre-Calais</a></h3>
+          <h3 class="card-title"><a href="./travel/Europe/velo-maritime.html">France&nbsp;: Vélo Maritime, du Havre à Calais</a></h3>
           <a href="./travel/Europe/velo-maritime.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
@@ -392,12 +407,12 @@
       <article class="card" data-region="europe" data-status="past" data-types="roadtrip" data-countries="Slovénie" data-cities="">
         <a href="./travel/Europe/slovenie.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/slovenie/bled-panorama.jpg" alt="Le lac de Bled et son île vus d’en haut, avec les montagnes dans les nuages" loading="lazy">
+            <img src="./images/accueil/slovenie.jpg" alt="Le lac de Bled et son île vus d’en haut, avec les montagnes dans les nuages" loading="lazy">
           </div>
         </a>
         <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">4&nbsp;jours</li></ul>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Europe/slovenie.html">Slovénie</a></h3>
+          <h3 class="card-title"><a href="./travel/Europe/slovenie.html">Slovénie&nbsp;: road trip</a></h3>
           <a href="./travel/Europe/slovenie.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
@@ -406,12 +421,12 @@
       <article class="card" data-region="europe" data-status="past" data-types="citytrip" data-countries="Croatie|Slovénie|Hongrie|Autriche|République tchèque|Allemagne|Belgique" data-cities="Zagreb|Ljubljana|Budapest|Vienne|Prague|Dresde|Berlin|Munich|Francfort|Bruxelles|Bruges">
         <a href="./travel/Europe/interrail.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/interrail/miniature-budapest.jpg" alt="Le Parlement de Budapest" loading="lazy">
+            <img src="./images/accueil/interrail.jpg" alt="Le Parlement de Budapest" loading="lazy">
           </div>
         </a>
         <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">31&nbsp;jours</li></ul>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Europe/interrail.html">Interrail</a></h3>
+          <h3 class="card-title"><a href="./travel/Europe/interrail.html">Europe&nbsp;: un mois en Interrail</a></h3>
           <a href="./travel/Europe/interrail.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
@@ -420,7 +435,7 @@
       <article class="card" data-region="europe" data-status="past" data-types="roadtrip" data-countries="Finlande" data-cities="">
         <a href="./travel/Europe/finlande-laponie.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/finlande-laponie/miniature-levi.jpg" alt="Arbres couverts de neige et de givre en Laponie" loading="lazy">
+            <img src="./images/accueil/finlande-laponie.jpg" alt="Arbres couverts de neige et de givre en Laponie" loading="lazy">
           </div>
         </a>
         <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">6&nbsp;jours</li></ul>
@@ -437,9 +452,9 @@
             <img src="https://cdn.sanity.io/images/nu6yntji/production/98a2fc56ae24ad937fc6bb72b278ab7f7ecea884-799x533.jpg" alt="Paysage montagneux au Kirghizstan">
           </div>
         </a>
-        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">À venir</li><li class="card-badge">17&nbsp;jours</li></ul>
+        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">A venir</li><li class="card-badge">17&nbsp;jours</li></ul>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Asie/kirghizistan.html">Kirghizstan</a></h3>
+          <h3 class="card-title"><a href="./travel/Asie/kirghizistan.html">Kirghizstan&nbsp;: Steppes &amp; Hauts Plateaux</a></h3>
           <a href="./travel/Asie/kirghizistan.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
@@ -448,12 +463,12 @@
       <article class="card" data-region="asie" data-status="upcoming" data-types="roadtrip" data-countries="Vietnam" data-cities="">
         <a href="./travel/Asie/vietnam.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/vietnam/miniature-vietnam.jpg" alt="Baie de Lan Ha et rizières du Vietnam">
+            <img src="./images/accueil/vietnam.jpg" alt="Baie de Lan Ha et rizières du Vietnam">
           </div>
         </a>
-        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">À venir</li><li class="card-badge">14&nbsp;jours</li></ul>
+        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">A venir</li><li class="card-badge">14&nbsp;jours</li></ul>
         <div class="card-body">
-          <h3 class="card-title"><a href="./travel/Asie/vietnam.html">Vietnam</a></h3>
+          <h3 class="card-title"><a href="./travel/Asie/vietnam.html">Vietnam&nbsp;: du Nord karstique au Centre</a></h3>
           <a href="./travel/Asie/vietnam.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
@@ -462,10 +477,10 @@
       <article class="card" data-region="asie" data-status="upcoming" data-types="roadtrip" data-countries="Indonésie" data-cities="">
         <a href="./travel/Asie/indonesie.html" class="card-image-link">
           <div class="card-image">
-            <img src="./images/indonesie/miniature-indonesie.jpg" alt="Rizières et volcans d'Indonésie">
+            <img src="./images/accueil/indonesie.jpg" alt="Rizières et volcans d'Indonésie">
           </div>
         </a>
-        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">À venir</li><li class="card-badge">14&nbsp;jours</li></ul>
+        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-upcoming">A venir</li><li class="card-badge">14&nbsp;jours</li></ul>
         <div class="card-body">
           <h3 class="card-title"><a href="./travel/Asie/indonesie.html">Indonésie&nbsp;: Bali, Java et Komodo</a></h3>
           <a href="./travel/Asie/indonesie.html" class="card-link">Voir l'itinéraire &rarr;</a>
@@ -497,6 +512,11 @@
   <!-- Filtres combinables des itinéraires -->
   <script>
     const cards = document.querySelectorAll('.card');
+
+    // Compteur de l’en-tête, calculé à partir des cartes pour rester juste quand un voyage est ajouté
+    const countStatus = status => [...cards].filter(card => card.dataset.status === status).length;
+    document.getElementById('home-stats').textContent =
+      `${cards.length} destinations · ${countStatus('past')} passées · ${countStatus('upcoming')} à venir`;
     const filters = { region: 'all', country: 'all', city: 'all', status: 'all', type: 'all' };
     const allLabels = { region: 'Toutes', country: 'Tous', city: 'Toutes', status: 'Tous', type: 'Tous' };
     const resultCount = document.querySelector('.filter-result-count');
@@ -615,7 +635,7 @@
       if (!event.target.closest('.filter-dropdown')) closeDropdowns();
     });
 
-    // La touche Échap ferme le filtre ouvert et rend la main à son bouton.
+    // La touche Echap ferme le filtre ouvert et rend la main à son bouton.
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
       const openDropdown = document.querySelector('.filter-dropdown[open]');

@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculateur poids du sac — Itinéraires de voyages</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Modifie les poids, ajoute du matériel et choisis ton mode de nuit pour recalculer le poids du sac.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Itinéraires de voyages">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Calculateur poids du sac">
+  <meta property="og:description" content="Modifie les poids, ajoute du matériel et choisis ton mode de nuit pour recalculer le poids du sac.">
+  <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/outil/calculateur-poids-sac.html">
+  <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/italie-dolomites.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../style.css?v=20261222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -225,7 +234,7 @@
               </div>
             </details>
             <a href="../travel/Europe/irlande.html">Irlande</a>
-            <a href="../travel/Europe/ecosse.html">Écosse</a>
+            <a href="../travel/Europe/ecosse.html">Ecosse</a>
             <a href="../travel/Europe/slovenie.html">Slovénie</a>
             <a href="../travel/Europe/interrail.html">Interrail</a>
           </div>
@@ -264,11 +273,11 @@
     <section class="backpack-controls" aria-label="Paramètres du calculateur">
       <label for="sleeping-mode">Mode de randonnée</label>
       <select id="sleeping-mode">
-        <option value="refuge">Refuge Only</option>
-        <option value="mixed" selected>Refuge &amp; Camping</option>
-        <option value="camping">Camping Only</option>
+        <option value="refuge">Refuge uniquement</option>
+        <option value="mixed" selected>Refuge et camping</option>
+        <option value="camping">Camping uniquement</option>
       </select>
-      <span class="backpack-note">Camping Only masque le sac à viande. Refuge Only masque la tente, le duvet et le tapis de sol.</span>
+      <span class="backpack-note">« Camping uniquement » masque le sac à viande. « Refuge uniquement » masque la tente, le duvet et le tapis de sol.</span>
     </section>
 
     <section class="backpack-summary" aria-live="polite" aria-label="Poids total du sac">
@@ -503,8 +512,8 @@
         if (row.dataset.waterGrams) waterWeight += Math.min(weight, Number(row.dataset.waterGrams));
       });
 
-      document.getElementById('weight-without-water').textContent = `${(Math.max(0, totalWithWater - waterWeight) / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} kg`;
-      document.getElementById('weight-with-water').textContent = `${(totalWithWater / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} kg`;
+      document.getElementById('weight-without-water').textContent = `${(Math.max(0, totalWithWater - waterWeight) / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kg`;
+      document.getElementById('weight-with-water').textContent = `${(totalWithWater / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kg`;
     }
 
     function updateMode() {

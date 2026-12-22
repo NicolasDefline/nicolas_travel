@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>France&nbsp;: GR 58 — Tour du Queyras — Itinéraires de voyages</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Une boucle de 4 jours autour du Queyras au départ de Ceillac, réalisée en juin 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Itinéraires de voyages">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="France : GR 58 — Tour du Queyras">
+  <meta property="og:description" content="Une boucle de 4 jours autour du Queyras au départ de Ceillac, réalisée en juin 2026.">
+  <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/travel/Europe/france-gr58.html">
+  <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/france-gr58.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../../style.css?v=20261222">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,7 +158,7 @@
               </div>
             </details>
             <a href="./irlande.html">Irlande</a>
-            <a href="./ecosse.html">Écosse</a>
+            <a href="./ecosse.html">Ecosse</a>
             <a href="./slovenie.html">Slovénie</a>
             <a href="./interrail.html">Interrail</a>
           </div>
@@ -276,8 +285,8 @@
           <section id="budget" class="trip-step">
             <h2>Autres frais</h2>
             <div class="rando-other-costs">
-              <label for="transport-cost"><strong>Transport A/R (€)</strong><input id="transport-cost" type="number" min="0" step="1" value="95" aria-label="Coût du transport aller-retour par personne en euros" placeholder="À renseigner"></label>
-              <label for="food-cost"><strong>Nourriture — gels, barres… (€)</strong><input id="food-cost" type="number" min="0" step="1" value="55" aria-label="Coût de la nourriture par personne en euros" placeholder="À renseigner"></label>
+              <label for="transport-cost"><strong>Transport A/R (€)</strong><input id="transport-cost" type="number" min="0" step="1" value="95" aria-label="Coût du transport aller-retour par personne en euros" placeholder="A renseigner"></label>
+              <label for="food-cost"><strong>Nourriture — gels, barres… (€)</strong><input id="food-cost" type="number" min="0" step="1" value="55" aria-label="Coût de la nourriture par personne en euros" placeholder="A renseigner"></label>
             </div>
             <p><strong>Total / personne&nbsp;:</strong> <output id="budget-group" aria-live="polite">—</output></p>
           </section>
@@ -353,8 +362,8 @@
       const food = foodCost.valueAsNumber || 0;
       const totalPerPerson = lodgingTotal + transport + food;
 
-      document.getElementById('budget-total-summary').textContent = formatMoney(totalPerPerson);
-      document.getElementById('budget-group').textContent = formatMoney(totalPerPerson);
+      document.getElementById('budget-total-summary').textContent = totalPerPerson > 0 ? formatMoney(totalPerPerson) : '—';
+      document.getElementById('budget-group').textContent = totalPerPerson > 0 ? formatMoney(totalPerPerson) : '—';
     }
 
     function renderPage() {
@@ -402,7 +411,7 @@
     window.addEventListener('message', event => {
       if (event.source !== mapFrame.contentWindow || event.data?.type !== 'gr58-map-height') return;
       const height = Number(event.data.height);
-      if (Number.isFinite(height) && height >= 560 && height <= 10000) {
+      if (Number.isFinite(height) && height >= 100 && height <= 10000) {
         mapFrame.style.height = `${Math.ceil(height) + 2}px`;
       }
     });

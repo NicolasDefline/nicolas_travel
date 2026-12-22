@@ -67,7 +67,7 @@
     setMobileMenu(false);
   });
 
-  // La touche Échap ferme le menu et rend la main au bouton qui l'avait ouvert.
+  // La touche Echap ferme le menu et rend la main au bouton qui l'avait ouvert.
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     const openRegion = navbar.querySelector('.nav-region[open]');
@@ -84,4 +84,94 @@
   window.addEventListener('resize', () => {
     document.querySelectorAll('.nav-region[open]').forEach(positionNavMenu);
   });
+})();
+
+// Champs de budget : pas de montant sous le minimum prévu (0 en général).
+// Ecouté en phase de capture, donc corrigé avant que les calculs de la page ne lisent la valeur.
+(function () {
+  const isBounded = field => field.matches && field.matches('input[type="number"]') && field.min !== '';
+
+  document.addEventListener('keydown', event => {
+    if (event.key === '-' && isBounded(event.target) && Number(event.target.min) >= 0) event.preventDefault();
+  }, true);
+
+  ['input', 'change'].forEach(type => {
+    document.addEventListener(type, event => {
+      const field = event.target;
+      if (!isBounded(field) || field.value === '') return;
+      if (Number(field.value) < Number(field.min)) field.value = field.min;
+    }, true);
+  });
+})();
+
+// Tableaux : chaque cellule reçoit le nom de sa colonne (affiché en fiche sur mobile),
+// et une note apparaît quand un tableau est plus large que la place disponible.
+(function () {
+  function labelCells(table) {
+    const head = table.tHead && table.tHead.rows[0];
+    if (!head) return;
+    // labelText garde l’intitulé d’origine, avec ses accents, si le texte affiché en capitales a été modifié
+    const labels = [...head.cells].map(cell => (cell.dataset.labelText || cell.textContent).trim());
+    [...table.tBodies].forEach(body => {
+      [...body.rows].forEach(row => {
+        [...row.cells].forEach((cell, index) => {
+          if (labels[index]) cell.dataset.label = labels[index];
+        });
+      });
+    });
+  }
+
+  const scrollBoxes = [];
+  function updateHints() {
+    scrollBoxes.forEach(({ box, hint }) => {
+      hint.hidden = box.scrollWidth <= box.clientWidth + 2;
+    });
+  }
+
+  document.querySelectorAll('table').forEach(table => {
+    labelCells(table);
+    new MutationObserver(() => {
+      labelCells(table);
+      updateHints();
+    }).observe(table, { childList: true, subtree: true });
+
+    const box = table.parentElement;
+    if (!box || !['auto', 'scroll'].includes(getComputedStyle(box).overflowX)) return;
+    const hint = document.createElement('p');
+    hint.className = 'scroll-hint';
+    hint.hidden = true;
+    hint.textContent = 'Fais défiler le tableau vers la droite pour voir toutes les colonnes →';
+    box.before(hint);
+    scrollBoxes.push({ box, hint });
+  });
+
+  updateHints();
+  window.addEventListener('resize', updateHints);
+  window.addEventListener('load', updateHints);
+})();
+
+// Pas de majuscule accentuée : les textes affichés en capitales par le style (étiquettes,
+// petits titres, en-têtes de tableau) perdent leurs accents à l'écran (« PASSÉ » devient « PASSE »).
+(function () {
+  const accented = /[àâäéèêëîïôöùûüç]/i;
+  const plain = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function stripUppercaseAccents(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (accented.test(node.textContent) && node.parentElement
+        && getComputedStyle(node.parentElement).textTransform === 'uppercase') nodes.push(node);
+    }
+    nodes.forEach(node => {
+      const cell = node.parentElement.closest('th, td');
+      if (cell && !cell.dataset.labelText) cell.dataset.labelText = cell.textContent;
+      node.textContent = plain(node.textContent);
+    });
+  }
+  stripUppercaseAccents(document.body);
+  new MutationObserver(records => {
+    records.forEach(record => record.addedNodes.forEach(node => {
+      if (node.nodeType === Node.ELEMENT_NODE) stripUppercaseAccents(node);
+    }));
+  }).observe(document.body, { childList: true, subtree: true });
 })();

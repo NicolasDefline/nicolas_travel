@@ -866,14 +866,14 @@ body {
 }
 
 /* Liens dans les textes : couleur du site plutôt que le bleu du navigateur */
-.trip-content a:not([class]) {
+:where(.trip-content, .info-list, .gr-list-table-wrap, .bike-list-section) a:not([class]) {
   color: var(--primary);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
 
-.trip-content a:not([class]):hover {
+:where(.trip-content, .info-list, .gr-list-table-wrap, .bike-list-section) a:not([class]):hover {
   color: var(--primary-hover);
 }
 
@@ -1235,6 +1235,151 @@ body {
 .rando-table-wrap {
   overflow-x: auto;
 }
+/* Note affichée au-dessus d'un tableau plus large que la place disponible (voir menu.js) */
+.scroll-hint {
+  margin: 4px 0 6px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+.scroll-hint[hidden] {
+  display: none;
+}
+/* Sur mobile, chaque étape des GR devient une fiche : le nom de la colonne à gauche, la valeur à droite */
+@media (max-width: 720px) {
+  .rando-table,
+  .rando-table tbody,
+  .rando-table tr,
+  .rando-table tbody th,
+  .rando-table td {
+    display: block;
+    width: 100%;
+  }
+  .rando-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .rando-table tr {
+    margin-bottom: 12px;
+    padding: 6px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-card);
+  }
+  .rando-table tbody th,
+  .rando-table td,
+  .rando-table .cumulative-column {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 7px 0;
+    text-align: right;
+    white-space: normal;
+  }
+  .rando-table tbody th {
+    color: var(--primary);
+  }
+  .rando-table td:last-child {
+    border-bottom: 0;
+  }
+  /* Les pages GR imposent une largeur minimale au tableau (et à certaines colonnes) : annulée en fiches */
+  .rando-table-wrap .rando-table,
+  .rando-table-wrap .rando-table td,
+  .rando-table-wrap .rando-table tbody th {
+    min-width: 0;
+    margin: 0;
+  }
+  .rando-table-wrap .rando-table td {
+    padding-right: 0;
+    padding-left: 0;
+  }
+  .rando-table tbody th::before,
+  .rando-table td::before {
+    flex: none;
+    max-width: 55%;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-align: left;
+    content: attr(data-label);
+  }
+  .rando-table .accommodation-link-cell {
+    flex-wrap: wrap;
+  }
+}
+/* Tableau des étapes (vélo) : sur mobile, chaque étape devient une fiche
+   « Etape 1 », puis « Départ → Arrivée », puis distance, cumul ou temps en petites colonnes */
+@media (max-width: 600px) {
+  table.voyage-steps-table {
+    display: block;
+    overflow: visible;
+    white-space: normal;
+  }
+  table.voyage-steps-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  table.voyage-steps-table tbody {
+    display: grid;
+    gap: 10px;
+  }
+  table.voyage-steps-table tr {
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-card);
+  }
+  table.voyage-steps-table td {
+    padding: 0;
+    border: 0;
+    font-size: 0.92rem;
+  }
+  table.voyage-steps-table td:nth-child(1) {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  table.voyage-steps-table td:nth-child(1)::before {
+    content: "Etape ";
+  }
+  table.voyage-steps-table td:nth-child(2),
+  table.voyage-steps-table td:nth-child(3) {
+    display: inline;
+    font-weight: 600;
+  }
+  table.voyage-steps-table td:nth-child(2)::after {
+    content: " → ";
+    color: var(--primary);
+  }
+  /* Retour à la ligne après l'arrivée */
+  table.voyage-steps-table td:nth-child(3)::after {
+    content: "\A";
+    white-space: pre;
+  }
+  table.voyage-steps-table td:nth-child(n+4) {
+    display: inline-block;
+    min-width: 30%;
+    margin-top: 8px;
+    vertical-align: top;
+  }
+  table.voyage-steps-table td:nth-child(n+4)::before {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    content: attr(data-label);
+  }
+}
 .rando-table th,
 .rando-table td {
   padding: 9px 8px;
@@ -1368,6 +1513,28 @@ body {
   padding: 8px 0;
   font-weight: 600;
   cursor: pointer;
+  list-style: none;
+}
+.voyage-budget-toggle summary::-webkit-details-marker {
+  display: none;
+}
+/* Petite flèche des volets repliables du budget : vers le bas fermé, vers le haut ouvert */
+.voyage-budget-toggle > summary::after,
+.budget-section > summary::after {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 4px 0 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  color: var(--text-muted);
+  content: "";
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.voyage-budget-toggle[open] > summary::after,
+.budget-section[open] > summary::after {
+  transform: translateY(2px) rotate(225deg);
 }
 .voyage-budget-toggle-summary {
   min-width: 0;
@@ -1540,5 +1707,235 @@ body {
   }
   .season-table {
     min-width: 560px;
+  }
+}
+
+/* ===== Budgets : style commun (simulateur des voyages à venir, dépenses des voyages passés) ===== */
+.budget-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.budget-table th,
+.budget-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  vertical-align: middle;
+}
+.budget-table th {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.budget-table .r,
+.budget-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.budget-table .mut {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.budget-table tfoot th,
+.budget-table tfoot td {
+  border-bottom: 0;
+  padding-top: 12px;
+  color: var(--primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Simulateur (page budget/<voyage>-budget.html intégrée dans la page du voyage) */
+.simulateur-page {
+  padding: 12px;
+  background: var(--bg-page);
+  font-size: 15px;
+}
+.simulateur-page .sim {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.simulateur-page .sim > div {
+  flex: 1 1 150px;
+}
+.simulateur-page label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+.simulateur-page input,
+.simulateur-page select {
+  padding: 5px 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font: inherit;
+}
+.simulateur-page .sim input,
+.simulateur-page .sim select {
+  width: 100%;
+}
+.simulateur-page td input {
+  width: 76px;
+  text-align: right;
+}
+.simulateur-page td input.qty {
+  width: 56px;
+}
+.simulateur-page .ov {
+  overflow-x: auto;
+}
+.simulateur-page .tot {
+  margin-top: 12px;
+  color: var(--primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.simulateur-page .mut {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+.simulateur-page p.mut {
+  margin-top: 8px;
+}
+/* Sur mobile, chaque poste devient une fiche : prix et quantité côte à côte, puis les montants */
+@media (max-width: 560px) {
+  .simulateur-page .budget-table,
+  .simulateur-page .budget-table tbody {
+    display: block;
+  }
+  .simulateur-page .budget-table tr.head {
+    display: none;
+  }
+  .simulateur-page .budget-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .simulateur-page .budget-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+  .simulateur-page .budget-table td.poste {
+    grid-column: 1 / -1;
+    font-weight: 600;
+  }
+  .simulateur-page .budget-table td.base {
+    grid-column: 1 / -1;
+  }
+  .simulateur-page .budget-table td[data-label]::before {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    content: attr(data-label);
+  }
+  .simulateur-page .budget-table tr.imprevus td:nth-child(2),
+  .simulateur-page .budget-table tr.imprevus td:nth-child(3) {
+    display: none;
+  }
+}
+
+/* Dépenses réelles (voyages passés) : volets par catégorie, en lecture seule */
+.budget-spent-note {
+  margin: 0 0 4px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.budget-spent .budget-spent-toggle {
+  margin-top: 0;
+}
+.budget-spent-toggle > summary {
+  padding: 10px 0;
+}
+.budget-spent-amount {
+  white-space: nowrap;
+}
+.budget-spent-toggle > summary .budget-spent-amount {
+  margin-left: auto;
+  font-weight: 700;
+}
+.budget-spent-items {
+  margin: 0 0 8px;
+  padding: 0 26px 0 16px;
+  list-style: none;
+}
+.budget-spent-items li,
+.budget-spent-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.budget-spent-items li {
+  padding: 6px 0;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.92rem;
+}
+.budget-spent-items li .budget-spent-amount {
+  color: var(--text-muted);
+}
+.budget-spent-line {
+  padding: 10px 26px 10px 0;
+  border-top: 1px solid var(--border-color);
+  font-weight: 600;
+}
+.budget-spent-line .budget-spent-amount {
+  font-weight: 700;
+}
+.budget-spent-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--bg-accent);
+  color: var(--primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Un menu de région sans voyage (aucun lien) n'est pas affiché : il réapparaît dès qu'un voyage y est ajouté */
+.nav-region:not(:has(.nav-region-menu a)) {
+  display: none;
+}
+
+/* Accueil : titre, phrase d'introduction et compteur au-dessus des filtres */
+.home-intro {
+  margin-bottom: 24px;
+}
+.home-intro h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1.15;
+}
+.home-intro p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--text-muted);
+}
+.home-intro .home-intro-stats {
+  margin-top: 10px;
+  color: var(--primary);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  .home-intro {
+    margin-bottom: 16px;
+  }
+  .home-intro p:not(.home-intro-stats) {
+    font-size: 0.95rem;
   }
 }

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Simulateur de budget — Norvège, Bergen et les fjords</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261222">
+</head>
+<body class="simulateur-page">
+<div id="simulateur"></div>
+<script>
+window.SIMULATEUR = {
+  "voyageurs": 4,
+  "imprevus": 0,
+  "postes": [
+    [
+      "va",
+      "Vol aller",
+      210,
+      1,
+      "par pers.",
+      "p"
+    ],
+    [
+      "vr",
+      "Vol retour",
+      190,
+      1,
+      "par pers.",
+      "p"
+    ],
+    [
+      "car",
+      "Location de voiture",
+      1350,
+      1,
+      "groupe",
+      "g"
+    ],
+    [
+      "fu",
+      "Essence",
+      400,
+      1,
+      "groupe",
+      "g"
+    ],
+    [
+      "to",
+      "Péages et ferries",
+      200,
+      1,
+      "groupe",
+      "g"
+    ],
+    [
+      "pk",
+      "Parkings",
+      200,
+      1,
+      "groupe",
+      "g"
+    ],
+    [
+      "fo",
+      "Nourriture (facultatif)",
+      0,
+      1,
+      "par pers.",
+      "p"
+    ],
+    [
+      "at",
+      "Activités et croisières (facultatif)",
+      0,
+      1,
+      "par pers.",
+      "p"
+    ],
+    [
+      "l0",
+      "Airbnb Bergen (14 → 15 août)",
+      150,
+      1,
+      "groupe · 1 nuit",
+      "g"
+    ],
+    [
+      "l1",
+      "Airbnb Odda (15 → 17 août)",
+      400,
+      1,
+      "groupe · 2 nuits",
+      "g"
+    ],
+    [
+      "l2",
+      "Airbnb Flåm/Aurland (17 → 20 août)",
+      750,
+      1,
+      "groupe · 3 nuits",
+      "g"
+    ],
+    [
+      "l3",
+      "Airbnb Solvorn (20 → 22 août)",
+      500,
+      1,
+      "groupe · 2 nuits",
+      "g"
+    ],
+    [
+      "l4",
+      "Airbnb Olden/Loen (22 → 25 août)",
+      675,
+      1,
+      "groupe · 3 nuits",
+      "g"
+    ],
+    [
+      "l5",
+      "Airbnb Geiranger (25 → 27 août)",
+      450,
+      1,
+      "groupe · 2 nuits",
+      "g"
+    ],
+    [
+      "l6",
+      "Airbnb Ålesund (27 → 28 août)",
+      0,
+      1,
+      "groupe · 1 nuit, à renseigner",
+      "g"
+    ],
+    [
+      "l7",
+      "Airbnb Bergen (28 → 30 août)",
+      520,
+      1,
+      "groupe · 2 nuits",
+      "g"
+    ]
+  ],
+  "note": "Avion A/R Bergen et full Airbnb (16 nuits). Budget logement indicatif par étape, à ajuster selon les annonces&nbsp;: les montants sont pour le groupe."
+};
+</script>
+<script src="./simulateur.js?v=20261222"></script>
+</body>
+</html>

@@ -58,7 +58,7 @@ compareBlock('pied de page', html => (html.match(/<footer class="footer">[\s\S]*
 
 // Cartes de l'accueil.
 const index = read(path.join(root, 'index.html'));
-const labels = { region: {}, status: { upcoming: ['À venir'], past: ['Passé', 'Passés'] }, type: {} };
+const labels = { region: {}, status: { upcoming: ['A venir'], past: ['Passé', 'Passés'] }, type: {} };
 for (const m of index.matchAll(/data-filter-group="(region|type)" data-filter-value="([^"]+)" data-filter-label="([^"]+)"/g)) {
   if (m[2] !== 'all') labels[m[1]][m[2]] = [m[3]];
 }

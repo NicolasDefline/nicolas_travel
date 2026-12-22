@@ -41,7 +41,7 @@ ST.forEach((st,i)=>{const d=i?LEGS[i-1]:null;if(d)s+=`<path class="case" d="${d}
 VIA.forEach(v=>{const r=v.side=='r',t=v.side=='t';s+=`<g class="via" data-l="${v.leg}"><circle cx="${v.x}" cy="${v.y}" r="4.5"/><text x="${t?v.x:r?v.x+9:v.x-9}" y="${t?v.y-10:v.y+4}" text-anchor="${t?'middle':r?'start':'end'}">${v.n}</text><title>${v.n}</title></g>`});
 const grp={};ST.forEach((st,i)=>{(grp[st.k]=grp[st.k]||[]).push(i)});
 Object.entries(grp).forEach(([k,ix])=>{const[la,lo]=xy(k),x=X(lo),y=Y(la),t=ix.map(i=>i+1).join('·'),w=Math.max(24,t.length*9+10),left=LEFT.includes(k);
-s+=`<g class="pin" id="p${k.replace(/\W/g,'')}" data-i="${ix.join(',')}" data-k="${k}" tabindex="0" role="button" aria-label="Étape ${t} : ${k}"><rect x="${x-w/2}" y="${y-12}" width="${w}" height="24" rx="12"/><text x="${x}" y="${y+4}">${t}</text></g>`;
+s+=`<g class="pin" id="p${k.replace(/\W/g,'')}" data-i="${ix.join(',')}" data-k="${k}" tabindex="0" role="button" aria-label="Etape ${t} : ${k}"><rect x="${x-w/2}" y="${y-12}" width="${w}" height="24" rx="12"/><text x="${x}" y="${y+4}">${t}</text></g>`;
 s+=`<text class="lb" x="${left?x-w/2-6:x+w/2+6}" y="${y+5}" text-anchor="${left?'end':'start'}">${k}</text>`});
 $('#svgbox').innerHTML=s+'</svg>';
 document.querySelectorAll('.pin').forEach(p=>{p.onclick=e=>{e.stopPropagation();open(p.dataset.k)};p.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();open(p.dataset.k)}}});

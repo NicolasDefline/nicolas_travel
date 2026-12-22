@@ -116,7 +116,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&selected.length)clo
 function pt(svg,e){const r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;return[(e.clientX-r.left)/r.width*v.width,(e.clientY-r.top)/r.height*v.height]}
 prof.addEventListener("pointermove",e=>show(ki((pt(prof,e)[0]-L)/(PW-L-R)*tot)));
 map.addEventListener("pointermove",e=>{const[x,y]=pt(map,e);let b=0,m=1e9;D.forEach((p,i)=>{const q=(px(i)-x)**2+(py(i)-y)**2;if(q<m){m=q;b=i}});show(b)});
-const reportHeight=()=>window.parent.postMessage({type:"gr58-map-height",height:document.documentElement.scrollHeight},"*");
+const reportHeight=()=>{const b=document.body,bottom=Math.max(0,...[...b.children].map(e=>e.getBoundingClientRect().bottom+parseFloat(getComputedStyle(e).marginBottom||0)));window.parent.postMessage({type:"gr58-map-height",height:Math.ceil(bottom+scrollY+parseFloat(getComputedStyle(b).paddingBottom||0))},"*")};
 new ResizeObserver(reportHeight).observe(document.documentElement);
 window.addEventListener("load",reportHeight);
 </script>
