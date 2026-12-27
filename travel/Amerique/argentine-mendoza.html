@@ -18,6 +18,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
+    .voyage-day {
+      padding: 0;
+      border-bottom: 0;
+    }
     .voyage-day p {
       margin: 0 0 10px;
     }
@@ -28,6 +32,15 @@
     .trip-content > .callout-box:first-child {
       margin-top: 0;
       margin-bottom: 32px;
+    }
+    .voyage-map-frame {
+      display: block;
+      width: 100%;
+      height: 440px;
+      border: 0;
+    }
+    .callout-box p + p {
+      margin-top: 10px;
     }
     .callout-box p:last-child {
       margin-bottom: 0;
@@ -138,35 +151,31 @@
         <ul class="info-list">
           <li><strong>Dates&nbsp;:</strong> début septembre 2019</li>
           <li><strong>Durée&nbsp;:</strong> 4 jours, dont 3 jours pleins sur place</li>
-          <li><strong>Etapes&nbsp;:</strong> canyon de l’Atuel, Mendoza, San Juan</li>
           <li><strong>Transport&nbsp;:</strong> voiture de location, à 3 conducteurs</li>
           <li><strong>Période conseillée&nbsp;:</strong> agréable toute l’année</li>
         </ul>
-      </div>
-      <div class="info-box">
-        <h3>Sommaire</h3>
-        <nav class="toc-links">
-          <a href="#atuel">Le canyon de l’Atuel</a>
-          <a href="#bodega">Mendoza et la route de San Juan</a>
-          <a href="#parcs">Ischigualasto et Talampaya</a>
-          <a href="#retour">Retour à Buenos Aires</a>
-          <a href="#bilan">Bilan</a>
-        </nav>
       </div>
     </aside>
 
     <article class="trip-content">
       <div class="callout-box">
-        <p>Un voyage où l’on passe beaucoup de temps sur la route&nbsp;: à faire sous une autre forme si l’on n’a pas plusieurs conducteurs. Nous étions trois à nous relayer.</p>
+        <p>Mendoza est la <strong>grande région viticole d’Argentine</strong>&nbsp;: il y a plein de bodegas, les domaines où l’on visite et déguste, et la ville est connue pour ça.</p>
+        <p>C’est un voyage où l’on passe <strong>beaucoup de temps sur la route</strong>&nbsp;: à faire sous une autre forme si l’on n’a pas <strong>plusieurs conducteurs</strong>. Nous étions trois à nous relayer.</p>
+        <p>Avec le recul, il aurait fallu <strong>un jour de plus pour le parc de l’Aconcagua</strong>, le plus haut sommet d’Amérique du Sud, à plus de 6&nbsp;900&nbsp;m. Un autre jour permettrait d’ajouter des dégustations, même si le deuxième jour, assez peu rempli, laisse déjà de la place pour cela.</p>
       </div>
+
+      <section id="carte" class="trip-step">
+        <h2>Carte du voyage</h2>
+        <iframe id="mendoza-map-frame" class="voyage-map-frame" src="../../carte/argentine-mendoza-carte.html" title="Carte interactive du voyage à Mendoza et San Juan" loading="lazy"></iframe>
+      </section>
 
       <section id="atuel" class="trip-step">
         <h2>Le canyon de l’Atuel <span class="subtitle-muted">Jour 1</span></h2>
         <div class="voyage-day">
-          <p>Départ de Buenos Aires le soir en voiture de location, environ 12&nbsp;h de route, et arrivée au canyon vers 11&nbsp;h.</p>
-          <p>On suit toute la route à l’intérieur du canyon, vraiment magnifique&nbsp;: d’abord la vue depuis un barrage, avec des reflets impressionnants, puis un décor aux allures de Far West. Il n’y a absolument personne, et l’endroit est magique. On reprend ensuite la route jusqu’à Mendoza, où l’on dort.</p>
+          <p>Départ de Buenos Aires vers 23&nbsp;h, en voiture de location. On traverse le pays d’est en ouest pendant la nuit, environ 12&nbsp;h de route, pour arriver au canyon vers 11&nbsp;h.</p>
+          <p>On suit toute la route à l’intérieur du canyon. On pensait en avoir pour 20 à 30&nbsp;min&nbsp;: ça nous a pris la journée. Il faut dire que c’est vraiment magnifique&nbsp;: d’abord la vue depuis un barrage, avec des reflets impressionnants, puis un décor aux allures de Far West. Il n’y a absolument personne, et l’endroit est magique.</p>
+          <p>On reprend ensuite la route jusqu’à Mendoza, où l’on dort.</p>
         </div>
-        <div class="callout-box"><p>Si l’on arrive d’abord à Mendoza, compter une journée entière pour l’excursion au canyon.</p></div>
       </section>
 
       <section id="bodega" class="trip-step">
@@ -181,21 +190,7 @@
         <h2>Ischigualasto et Talampaya <span class="subtitle-muted">Jour 3</span></h2>
         <div class="voyage-day">
           <p>Départ à 5&nbsp;h 30 pour les deux parcs nationaux, à presque 4&nbsp;h au nord de San Juan. Classés au patrimoine mondial de l’Unesco, ils sont à voir absolument. Ils sont à moins d’une heure de route l’un de l’autre, mais l’ambiance change du tout au tout, et les deux sont superbes. Le canyon de Talampaya est digne de Lucky Luke.</p>
-          <p>Vers 18&nbsp;h 30, on reprend la route pour Buenos Aires.</p>
-        </div>
-      </section>
-
-      <section id="retour" class="trip-step">
-        <h2>Retour à Buenos Aires <span class="subtitle-muted">Jour 4</span></h2>
-        <div class="voyage-day">
-          <p>Arrivée vers 10&nbsp;h du matin, après une nuit de route. Mieux vaut éviter de rentrer un lundi matin en voiture&nbsp;: les embouteillages sont longs.</p>
-        </div>
-      </section>
-
-      <section id="bilan" class="trip-step">
-        <h2>Bilan</h2>
-        <div class="voyage-day">
-          <p>Il aurait fallu un jour de plus pour le parc de l’Aconcagua, le plus haut sommet d’Amérique du Sud, à plus de 6&nbsp;900&nbsp;m. Un autre jour permettrait d’ajouter des dégustations, même si le deuxième jour, assez peu rempli, laisse déjà de la place pour cela.</p>
+          <p>Vers 18&nbsp;h 30, on reprend la route directement pour Buenos Aires. Après une nuit de route, on arrive vers 10&nbsp;h du matin.</p>
         </div>
       </section>
     </article>
@@ -218,6 +213,16 @@
     </div>
   </footer>
 
+  <script>
+    const mapFrame = document.getElementById('mendoza-map-frame');
+    window.addEventListener('message', event => {
+      if (event.source !== mapFrame.contentWindow || event.data?.type !== 'mendoza-map-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 60 && height <= 10000) {
+        mapFrame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
+  </script>
   <script src="../../menu.js?v=20261222"></script>
 </body>
 </html>
