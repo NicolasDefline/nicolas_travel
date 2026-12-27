@@ -6,10 +6,11 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
+html{font-size:93.75%}
 :root{--bg:#faf8f5;--fg:#1f2421;--mut:#5c635e;--card:#fff;--bd:#e5dfd5;--sea:#e4edf0;--land:#fff;--ne:#f1efe9;--coast:#cfd8cf;--halo:#fffffff2;--route:#b85d3b}
 *{box-sizing:border-box}
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,sans-serif}
 .bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.bar:empty{display:none}
 .bar button{font:inherit;font-size:.88rem;padding:5px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
 .bar button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
@@ -33,7 +34,7 @@ svg{display:block;width:100%;height:auto;max-height:720px;overflow:hidden;backgr
 .town{fill:var(--mut)}.tl{fill:var(--mut);font:11px Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--halo);stroke-width:3px}
 .pk path{fill:var(--fg)}.pk text{font:700 11px Inter,system-ui,sans-serif;fill:var(--fg);text-anchor:middle;paint-order:stroke;stroke:var(--halo);stroke-width:3px}.pk text.alt{font-weight:500;font-size:10.5px}
 .legend:empty{display:none}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 2px 0;color:var(--mut);font-size:.75rem}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 2px 0;color:var(--mut);font-size:.77rem}
 .legend i{display:inline-block;vertical-align:middle;margin-right:6px;width:22px;border-top:3px solid var(--route)}
 .legend i.bateau{border-top:2.5px dashed var(--mut)}.legend i.avion{border-top:3px dotted var(--mut)}
 .legend i.pt{width:12px;height:12px;border:0;border-radius:50%;background:var(--fg)}
@@ -46,7 +47,7 @@ li.on{border-color:var(--route);background:color-mix(in srgb,var(--route) 8%,var
 li .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--fg);color:#fff;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center}
 li.on .n{background:var(--route)}
 li small{display:block;color:var(--mut)}
-.src{color:var(--mut);font-size:.75rem;margin:10px 2px 0}
+.src{color:var(--mut);font-size:.77rem;margin:10px 2px 0}
 .sg.hl{stroke:var(--fg);stroke-width:5.5}
 /* fond en relief : contours en pointillés, tracé rouge bordé de blanc */
 body.relief{--route:#c8202f}

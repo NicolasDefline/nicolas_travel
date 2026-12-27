@@ -8,95 +8,79 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=20261222">
+<link rel="stylesheet" href="../style.css?v=20261227">
 </head>
 <body class="simulateur-page">
+<div id="itineraires" hidden><div class="sim-presets" role="group" aria-label="Choix de l’itinéraire">
+  <button type="button" data-choix="nord">Nord seulement</button>
+  <button type="button" data-choix="sans">Incl. Hué et Hoi An</button>
+  <button type="button" data-choix="avec">Incl. Phong Nha</button>
+</div></div>
 <div id="simulateur"></div>
 <script>
+// Un budget par itinéraire. Chaque poste : [id, libellé, petit budget, confort, précision]
+const POSTES_COMMUNS = [
+  ["rp", "Repas", 160, 300, "petit budget 120–200 €, confort 250–350 €"],
+  ["tr", "Transports sur place", 200, 300, "petit budget 150–250 €, confort 250–350 €"],
+  ["cr", "Croisière baie d’Halong · 1 nuit", 185, 230, "3 ou 4 étoiles, transfert depuis Hanoi compris"],
+  ["ac", "Visites et activités", 115, 200, "petit budget 80–150 €, confort 150–250 €"]
+];
+const NORD_CENTRE = [
+  ["vol", "Vol Paris – Hanoi, retour depuis Da Nang", 800, 950, "estimation, prix du retour depuis Da Nang à vérifier"],
+  ["hb", "Hébergement · 11 nuits", 275, 550, "hors nuit de croisière et nuit de transport"],
+  ...POSTES_COMMUNS
+];
+const BUDGETS = {
+  avec: NORD_CENTRE,
+  sans: NORD_CENTRE,
+  nord: [
+    ["vol", "Vol Paris – Hanoi A/R", 750, 950, "petit budget 600–800 €, confort 800–1 100 €"],
+    ["hb", "Hébergement · 9 nuits", 225, 450, "hors nuit de croisière et 3 nuits de la boucle"],
+    ["rp", "Repas", 115, 215, "hors repas de la boucle"],
+    ["tr", "Transports sur place", 120, 200, "estimation, hors boucle"],
+    ["cr", "Croisière baie d’Halong · 1 nuit", 185, 230, "3 ou 4 étoiles, transfert depuis Hanoi compris"],
+    ["hg", "Boucle de Hà Giang · 4 jours", 240, 300, "avec chauffeur et permis, nuits et repas supposés compris"],
+    ["ac", "Visites et activités", 100, 185, "estimation"]
+  ]
+};
+const params = new URLSearchParams(location.search);
+const itineraire = Object.hasOwn(BUDGETS, params.get("itineraire")) ? params.get("itineraire") : "avec";
+const niveau = params.get("niveau") === "1" ? 1 : 0;
+const postes = BUDGETS[itineraire];
+const prix = colonne => Object.fromEntries(postes.map(poste => [poste[0], poste[colonne]]));
 window.SIMULATEUR = {
-  "voyageurs": 1,
-  "imprevus": 0,
-  "preset": {
-    "label": "Niveau de budget",
-    "selected": 0,
-    "options": [
-      {
-        "label": "Petit budget",
-        "prix": {
-          "vol": 700,
-          "hb": 325,
-          "rp": 160,
-          "tr": 200,
-          "cr": 100,
-          "ac": 115
-        }
-      },
-      {
-        "label": "Confort",
-        "prix": {
-          "vol": 950,
-          "hb": 650,
-          "rp": 300,
-          "tr": 300,
-          "cr": 200,
-          "ac": 200
-        }
-      }
-    ]
+  voyageurs: Math.min(20, Math.max(1, Math.floor(Number(params.get("voyageurs"))) || 1)),
+  imprevus: Math.min(50, Math.max(0, Number(params.get("imprevus")) || 0)),
+  preset: {
+    label: "Niveau de budget",
+    selected: niveau,
+    options: [{ label: "Petit budget", prix: prix(2) }, { label: "Confort", prix: prix(3) }]
   },
-  "postes": [
-    [
-      "vol",
-      "Vol Paris – Hanoi A/R",
-      700,
-      1,
-      "par pers. · petit budget 600–800 €, confort 800–1 100 €",
-      "p"
-    ],
-    [
-      "hb",
-      "Hébergement · 13 nuits",
-      325,
-      1,
-      "par pers. · petit budget 250–400 €, confort 500–800 €",
-      "p"
-    ],
-    [
-      "rp",
-      "Repas",
-      160,
-      1,
-      "par pers. · petit budget 120–200 €, confort 250–350 €",
-      "p"
-    ],
-    [
-      "tr",
-      "Vols intérieurs et transports",
-      200,
-      1,
-      "par pers. · petit budget 150–250 €, confort 250–350 €",
-      "p"
-    ],
-    [
-      "cr",
-      "Croisière à Lan Ha · 1 nuit",
-      100,
-      1,
-      "par pers. · petit budget 80–120 €, confort 150–250 €",
-      "p"
-    ],
-    [
-      "ac",
-      "Visites et activités",
-      115,
-      1,
-      "par pers. · petit budget 80–150 €, confort 150–250 €",
-      "p"
-    ]
-  ],
-  "note": "Les niveaux de budget utilisent le milieu de chaque fourchette comme point de départ. Fourchettes de référence&nbsp;: 1 300–1 900 € en petit budget et 2 100–3 100 € en confort, par personne. Hors assurance, visa éventuel, vaccins, shopping et extras. Les prix sont indicatifs et à vérifier au moment de réserver."
+  postes: postes.map(poste => [poste[0], poste[1], poste[2 + niveau], 1, `par pers. · ${poste[4]}`, "p"]),
+  note: "Montants par personne, à vérifier au moment de réserver. Hors assurance, visa éventuel, vaccins, shopping et extras."
+    + (itineraire === "nord"
+      ? " Si les nuits et les repas de la boucle de Hà Giang ne sont pas compris, ajouter environ 120 € en petit budget ou 235 € en confort."
+      : " Pour une personne seule, la voiture entre Hué et Hoi An (environ 75 à 95 €) pèse davantage sur les transports.")
 };
 </script>
 <script src="./simulateur.js?v=20261222"></script>
+<script>
+// Changement d'itinéraire : par les boutons ou depuis la page du voyage, en gardant voyageurs, niveau et imprévus
+function ouvrirItineraire(value) {
+  if (value === itineraire || !Object.hasOwn(BUDGETS, value)) return;
+  const reglages = new URLSearchParams({ itineraire: value });
+  ["voyageurs", "imprevus"].forEach(id => reglages.set(id, document.getElementById(id).value));
+  reglages.set("niveau", document.getElementById("preset").value);
+  location.replace(`${location.pathname}?${reglages}`);
+}
+document.getElementById("itineraires").hidden = window.parent !== window;
+document.querySelectorAll("[data-choix]").forEach(button => {
+  button.setAttribute("aria-pressed", String(button.dataset.choix === itineraire));
+  button.addEventListener("click", () => ouvrirItineraire(button.dataset.choix));
+});
+window.addEventListener("message", event => {
+  if (event.source === window.parent && event.data?.type === "trip-budget-variant") ouvrirItineraire(event.data.value);
+});
+</script>
 </body>
 </html>

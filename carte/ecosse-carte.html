@@ -4,8 +4,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
+html{font-size:93.75%}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf8f5;--sea:#dcecf2;--land:#fff;--coast:#d7c8b3;--route:#b85d3b;--ink:#1f2421;--mute:#5c635e;--halo:#fffffff2;--line:#e5dfd5;--park:#8a9b79;--parkink:#60704f;--loch:#8aa8b2;--lochink:#5c7d88;--seaink:#548192}
-*{box-sizing:border-box}html,body{margin:0}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
 main{margin:0;padding:0}
 h1{font:600 clamp(1.8rem,6vw,2.6rem)/1.1 Inter,system-ui,sans-serif;margin:0 0 6px}
 .sub{margin:0 0 18px;color:var(--mute)}
@@ -35,8 +36,8 @@ ol li::before{content:counter(s);grid-row:span 2;width:24px;height:24px;border-r
 li.on{background:color-mix(in srgb,var(--route) 14%,transparent)}
 li span{color:var(--mute);font-size:.9rem}
 main{position:relative}
-.pop{position:absolute;z-index:5;max-width:240px;padding:9px 30px 9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 6px 18px rgba(31,36,33,.18);font-size:13px;line-height:1.4;pointer-events:auto}
-.pop[hidden]{display:none}.pop strong{display:block;margin-bottom:2px;font-size:14px}
+.pop{position:absolute;z-index:5;max-width:240px;padding:9px 30px 9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 6px 18px rgba(31,36,33,.18);font-size:12px;line-height:1.4;pointer-events:auto}
+.pop[hidden]{display:none}.pop strong{display:block;margin-bottom:2px;font-size:13px}
 .pop button{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer}
 
 @media(max-width:560px){.pop{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;margin:8px 0 0;box-shadow:none}}
