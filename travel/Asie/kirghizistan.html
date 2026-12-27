@@ -33,6 +33,42 @@
     #a-savoir h3 {
       margin: 20px 0 8px;
     }
+    .voyage-gallery {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .voyage-gallery-1 {
+      --cols: 1;
+    }
+    .voyage-gallery-2 {
+      --cols: 2;
+    }
+    .voyage-gallery img {
+      display: block;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .voyage-gallery-1 img {
+      height: 340px;
+    }
+    .voyage-gallery figcaption {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    @media (max-width: 680px) {
+      .voyage-gallery-2 {
+        --cols: 1;
+      }
+      .voyage-gallery img,
+      .voyage-gallery-1 img {
+        height: 240px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -215,18 +251,44 @@
           <h3>Jour 1&nbsp;: Bishkek</h3>
           <p>Arrivée et découverte de la ville&nbsp;: architecture soviétique, nombreux parcs (plus de 10), bazar Osh (le plus grand marché alimentaire), bazar Dordoï (le plus grand d’Asie centrale).</p>
           <div class="night-tag">🌙 Nuit&nbsp;: hôtel ou guesthouse à Bishkek</div>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/kirghizistan/bishkek-bazar-osh.jpg" alt="Étals de fruits secs et de noix au bazar Osh, à Bishkek" loading="lazy" decoding="async">
+              <figcaption>Fruits secs et noix au bazar Osh. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Osh_Bazaar_in_Bishkek,_Kyrgyzstan-_dried_fruits_and_nuts.jpg" target="_blank" rel="noopener noreferrer">neiljs</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/kirghizistan/bishkek-ala-too.jpg" alt="Bâtiment blanc à arcades et jets d’eau sur la place Ala-Too, à Bishkek" loading="lazy" decoding="async">
+              <figcaption>La place Ala-Too, à Bishkek. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Ala-Too_Square_in_Bishkek.jpg" target="_blank" rel="noopener noreferrer">Adam Harangozó</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="voyage-day" id="jour-2">
           <h3>Jour 2&nbsp;: de Bishkek à Karakol</h3>
           <p>Environ 400 km, soit 7–8 h par la rive nord. Il faut partir tôt. Arrêts possibles&nbsp;: tour de Burana (Tokmok), pétroglyphes de Cholpon-Ata, baignade dans l’Issyk-Kul. Deux options&nbsp;: taxi partagé ou louer une voiture.</p>
           <div class="night-tag">🌙 Nuit&nbsp;: guesthouse à Karakol</div>
+          <div class="voyage-gallery voyage-gallery-1">
+            <figure>
+              <img src="../../images/kirghizistan/tour-burana.jpg" alt="Tour de Burana en brique, stèles de pierre et montagnes enneigées" loading="lazy" decoding="async">
+              <figcaption>La tour de Burana, près de Tokmok. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Burana_Tower_(48215542576).jpg" target="_blank" rel="noopener noreferrer">Kalpak Travel</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="voyage-day" id="jour-3">
           <h3>Jour 3&nbsp;: Karakol</h3>
           <p>Mosquée dungane, église orthodoxe russe, musées de Karakol et Przewalski, bazar local. C’est l’occasion de se préparer pour le trek en faisant quelques provisions&nbsp;: fruits secs, pain, barres, eau.</p>
           <div class="night-tag">🌙 Nuit&nbsp;: guesthouse à Karakol</div>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/kirghizistan/karakol-mosquee-dungane.jpg" alt="Mosquée en bois aux pignons multicolores et colonnes jaunes, à Karakol" loading="lazy" decoding="async">
+              <figcaption>La mosquée dungane de Karakol. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dungan_Mosque_(48220870702).jpg" target="_blank" rel="noopener noreferrer">Kalpak Travel</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/kirghizistan/karakol-eglise-russe.jpg" alt="Église en bois à bulbes dorés, à Karakol" loading="lazy" decoding="async">
+              <figcaption>L’église orthodoxe russe de la Sainte-Trinité. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Holy_Trinity_Church,_Karakol_Kyrgyzstan.jpg" target="_blank" rel="noopener noreferrer">Kalpak Travel</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="voyage-day" id="jour-4">
@@ -237,6 +299,22 @@
             <li><strong>Jour 6&nbsp;:</strong> retour à Ak-Suu, puis Karakol.</li>
           </ul>
           <div class="night-tag">🌙 Nuits&nbsp;: Altyn Arashan (2 nuits), puis guesthouse à Karakol</div>
+          <div class="voyage-gallery voyage-gallery-1">
+            <figure>
+              <img src="../../images/kirghizistan/ala-kul.jpg" alt="Lac turquoise d’Ala-Kul entouré de montagnes, vu du col" loading="lazy" decoding="async">
+              <figcaption>Le lac d’Ala-Kul vu du col. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Ala-K%C3%B6l.jpg" target="_blank" rel="noopener noreferrer">Ondřej Žváček</a>, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener noreferrer">CC BY 2.5</a></figcaption>
+            </figure>
+          </div>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/kirghizistan/altyn-arashan-riviere.jpg" alt="Rivière entre une prairie et une forêt de sapins, à Altyn Arashan" loading="lazy" decoding="async">
+              <figcaption>La rivière Arashan. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Arashan_River_in_Altyn_Arashan,_Kyrgyzstan.jpg" target="_blank" rel="noopener noreferrer">Adam Harangozó</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/kirghizistan/altyn-arashan-yourtes.jpg" alt="Rangée de yourtes blanches dans la vallée d’Altyn Arashan" loading="lazy" decoding="async">
+              <figcaption>Yourtes à Altyn Arashan. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Yurts_in_Altyn_Arashan,_Kyrgyzstan.jpg" target="_blank" rel="noopener noreferrer">Adam Harangozó</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="voyage-day" id="jour-7">
@@ -249,18 +327,48 @@
           <h3>Jour 8&nbsp;: de Karakol à Bokonbaevo</h3>
           <p>Environ 3h30 par la rive sud du lac pour arriver à des sources chaudes en plein air, <a href="https://goo.gl/maps/n5rBDRV134mLmUNQA" target="_blank" rel="noopener noreferrer">Goryachiy Istochnik Nur</a> (avec vue sur le lac), puis le canyon Skazka. Essayer d’assister aussi à une démonstration de chasse à l’aigle en fin d’après-midi.</p>
           <div class="night-tag">🌙 Nuit&nbsp;: yourte au bord du lac</div>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/kirghizistan/canyon-skazka.jpg" alt="Crêtes de roche rouge du canyon Skazka" loading="lazy" decoding="async">
+              <figcaption>Les crêtes rouges du canyon Skazka. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Fairy_Tale_Canyon_(22-06-2026)_(120).jpg" target="_blank" rel="noopener noreferrer">Incall</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/kirghizistan/aiglier-barskoon.jpg" alt="Aiglier en chapeau traditionnel avec son aigle sur le bras" loading="lazy" decoding="async">
+              <figcaption>Un aiglier et son aigle, dans la vallée de Barskoon. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:2013-09-07_Falconer_with_his_eagle_in_Barskoon_valley,_Kyrgyzstan_01.jpg" target="_blank" rel="noopener noreferrer">tjabeljan</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="voyage-day" id="jour-9">
           <h3>Jour 9&nbsp;: de Bokonbaevo à Naryn en passant par Kochkor</h3>
           <p>Environ 5–6 h de route. Faire une pause à Kochkor (marché), puis enchaîner avec la route d’altitude vers Naryn.</p>
           <div class="night-tag">🌙 Nuit&nbsp;: guesthouse à Naryn</div>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/kirghizistan/col-dolon.jpg" alt="Piste qui descend entre des collines vertes, au col de Dolon" loading="lazy" decoding="async">
+              <figcaption>La descente du col de Dolon vers Naryn. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dolon_pass.jpg" target="_blank" rel="noopener noreferrer">Nurdjen</a>, domaine public</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/kirghizistan/naryn-vue.jpg" alt="Naryn dans sa vallée, entre des collines ocre sous un ciel sombre" loading="lazy" decoding="async">
+              <figcaption>Naryn vue depuis les hauteurs au sud. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Naryn_overlook.jpg" target="_blank" rel="noopener noreferrer">Pmelton87</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="voyage-day" id="jour-10">
           <h3>Jour 10&nbsp;: de Naryn à Tash Rabat</h3>
           <p>Environ 2 h de piste (aller-retour). Il s’agit du caravansérail de Tash Rabat, sur l’ancienne route de la soie, puis d’une balade dans la vallée.</p>
           <div class="night-tag">🌙 Nuit&nbsp;: yourte près de Tash Rabat</div>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/kirghizistan/tash-rabat.jpg" alt="Caravansérail en pierre de Tash Rabat au milieu des collines vertes" loading="lazy" decoding="async">
+              <figcaption>Le caravansérail de Tash Rabat. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Tash_Rabat.JPG" target="_blank" rel="noopener noreferrer">WikiTofu</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0 de</a></figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/kirghizistan/tash-rabat-vallee.jpg" alt="Vallée aux pentes dorées et sommets rocheux, au sud de Tash Rabat" loading="lazy" decoding="async">
+              <figcaption>La vallée au sud de Tash Rabat. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Landscape_near_Tash_Rabat_Kyrgyzstan.jpg" target="_blank" rel="noopener noreferrer">Laurent de Walick</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="voyage-day" id="jour-11">
@@ -271,6 +379,16 @@
             <li><strong>Jour 13&nbsp;:</strong> trek de retour puis route vers Naryn ou Kochkor, selon l’agence.</li>
           </ul>
           <div class="night-tag">🌙 Nuits&nbsp;: camp ou yourte, puis guesthouse</div>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/kirghizistan/kol-suu-reflets.jpg" alt="Falaises qui se reflètent dans l’eau verte du lac Kol-Suu" loading="lazy" decoding="async">
+              <figcaption>Les falaises de Kol-Suu et leur reflet. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Kol-Suu.jpg" target="_blank" rel="noopener noreferrer">Eventyrlys</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/kirghizistan/kol-suu-rive.jpg" alt="Lac Kol-Suu entre des parois rocheuses, vu de la rive herbeuse" loading="lazy" decoding="async">
+              <figcaption>Kol-Suu vu de la rive. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B5%D0%BB%D1%8C-%D0%A1%D1%83%D1%83_-_panoramio_(2).jpg" target="_blank" rel="noopener noreferrer">Калачев Сергей</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="voyage-day" id="jour-14">
@@ -281,6 +399,22 @@
             <li><strong>Jour 16&nbsp;:</strong> descente vers Kochkor ; dernier minibus Kyzart – Kochkor à 14 h, ou taxi privé (≈ 2 000 soms, à réserver).</li>
           </ul>
           <div class="night-tag">🌙 Nuits&nbsp;: yourte, puis guesthouse à Kochkor</div>
+          <div class="voyage-gallery voyage-gallery-1">
+            <figure>
+              <img src="../../images/kirghizistan/song-kul-cavaliers.jpg" alt="Deux cavaliers sur une piste au bord du lac Song-Kul" loading="lazy" decoding="async">
+              <figcaption>Cavaliers au bord de Song-Kul. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Riding_at_Song_Kol_lake.jpg" target="_blank" rel="noopener noreferrer">Kondephy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+            </figure>
+          </div>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/kirghizistan/song-kul-yourtes.jpg" alt="Yourte, tente et cheval sur les pâturages de Song-Kul" loading="lazy" decoding="async">
+              <figcaption>Un campement sur les pâturages. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Song-Kul,_Kyrgyzstan_(Unsplash).jpg" target="_blank" rel="noopener noreferrer">Oziel Gómez ozgomz</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a></figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/kirghizistan/song-kul-coucher-soleil.jpg" alt="Soleil couchant au-dessus du lac Song-Kul" loading="lazy" decoding="async">
+              <figcaption>Le soir, vu d’un camp de yourtes. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Song-Kul,_Kyrgyzstan_(44580008121).jpg" target="_blank" rel="noopener noreferrer">Ninara</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="voyage-day" id="jour-17">
