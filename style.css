@@ -17,7 +17,9 @@
   box-sizing: border-box;
 }
 
+/* Taille de base des textes : toutes les tailles en rem en dépendent (16 px × 93,75 % = 15 px) */
 html {
+  font-size: 93.75%;
   scroll-behavior: smooth;
 }
 
@@ -561,7 +563,7 @@ body {
   left: 14px;
   background-color: rgba(31, 36, 33, 0.82);
   color: #ffffff;
-  font-size: 0.74rem;
+  font-size: 0.77rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -578,7 +580,7 @@ body {
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.94);
   color: var(--text-main);
-  font-size: 0.74rem;
+  font-size: 0.77rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -605,7 +607,7 @@ body {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.94);
   color: var(--text-main);
-  font-size: 0.72rem;
+  font-size: 0.77rem;
   font-weight: 600;
   line-height: 1.5;
   box-shadow: 0 1px 4px rgba(31, 36, 33, 0.18);
@@ -648,7 +650,7 @@ body {
   border-radius: 999px;
   background-color: var(--bg-accent);
   color: var(--text-muted);
-  font-size: 0.74rem;
+  font-size: 0.77rem;
   line-height: 1.6;
 }
 
@@ -735,7 +737,7 @@ body {
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.28);
   color: #ffffff;
-  font-size: 0.74rem;
+  font-size: 0.77rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -759,7 +761,7 @@ body {
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.94);
   color: var(--text-main);
-  font-size: 0.74rem;
+  font-size: 0.77rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1761,7 +1763,7 @@ body {
 .simulateur-page {
   padding: 12px;
   background: var(--bg-page);
-  font-size: 15px;
+  font-size: 14px;
 }
 .simulateur-page .sim {
   display: flex;
