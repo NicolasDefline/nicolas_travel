@@ -34,6 +34,35 @@
       padding: 10px 0;
       border-bottom: 1px solid var(--border-color);
     }
+    .voyage-options {
+      flex-direction: column;
+      gap: 6px;
+      margin: 0;
+    }
+    .voyage-options button {
+      padding: 6px 14px;
+      font-size: 0.9rem;
+    }
+    @media (min-width: 861px) {
+      /* Colonne plus compacte : elle tient sur un écran de portable, sinon elle défile seule */
+      .trip-sidebar {
+        gap: 12px;
+        max-height: calc(100vh - 108px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
+      .trip-sidebar .info-box {
+        padding: 12px 18px;
+      }
+      .trip-sidebar .info-box h3 {
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+      }
+      .trip-sidebar .info-list,
+      .trip-sidebar .toc-links {
+        gap: 3px;
+      }
+    }
     .voyage-photo {
       margin: 14px 0 0;
     }
@@ -139,8 +168,8 @@
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
       <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Asie</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Vietnam</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Roadtrip</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>A venir</li></ul>
-      <h1 class="hero-title">Vietnam&nbsp;: de Sapa à Hoi An</h1>
-      <p class="hero-description">14 jours entre Nord et Centre&nbsp;: rizières de Sapa, baie d’Halong, <span data-variante="avec">grottes de Phong Nha, </span>Hué et Hoi An.</p>
+      <h1 class="hero-title">Vietnam&nbsp;: <span data-variante="avec sans">de Sapa à Hoi An</span><span data-variante="nord" hidden>le Nord et la boucle de Hà Giang</span></h1>
+      <p class="hero-description"><span data-variante="avec sans">14 jours entre Nord et Centre&nbsp;: rizières de Sapa, baie d’Halong, <span data-variante="avec">grottes de Phong Nha, </span>Hué et Hoi An.</span><span data-variante="nord" hidden>14 jours dans le Nord&nbsp;: rizières de Sapa, boucle de Hà Giang, Ninh Binh et baie d’Halong.</span></p>
     </div>
   </header>
 
@@ -151,9 +180,17 @@
         <ul class="info-list">
           <li><strong>Durée&nbsp;:</strong> 14 jours</li>
           <li><strong>Dates&nbsp;:</strong> fin mars / début avril</li>
-          <li><strong>Parcours&nbsp;:</strong> Nord et Centre</li>
+          <li><strong>Parcours&nbsp;:</strong> <span data-variante="avec sans">Nord et Centre</span><span data-variante="nord" hidden>Nord</span></li>
           <li><strong>Vols intérieurs&nbsp;:</strong> aucun</li>
         </ul>
+      </div>
+      <div class="info-box">
+        <h3>Itinéraire</h3>
+        <div class="sim-presets voyage-options" role="group" aria-label="Choix de l’itinéraire">
+          <button type="button" data-choix="nord" aria-pressed="false">Nord seulement</button>
+          <button type="button" data-choix="sans" aria-pressed="false">Incl. Hué et Hoi An</button>
+          <button type="button" data-choix="avec" aria-pressed="true">Incl. Phong Nha</button>
+        </div>
       </div>
       <div class="info-box">
         <h3>Sommaire</h3>
@@ -169,7 +206,7 @@
     </aside>
 
     <article class="trip-content">
-      <p class="lead-paragraph">Un itinéraire dans le Nord et le Centre, de Hanoi à Hoi An en passant par Sapa, sans vol intérieur. Prévu pour la fin mars et le début avril. 🥾 indique une journée avec randonnée ou marche.</p>
+      <p class="lead-paragraph"><span data-variante="avec sans">Un itinéraire dans le Nord et le Centre, de Hanoi à Hoi An en passant par Sapa, sans vol intérieur.</span><span data-variante="nord" hidden>Un itinéraire dans le Nord, au départ et au retour de Hanoi, par Sapa et la boucle de Hà Giang, sans vol intérieur.</span> Prévu pour la fin mars et le début avril. 🥾 indique une journée avec randonnée ou marche.</p>
 
       <section id="saison" class="trip-step">
         <h2>Saison idéale et durée conseillée</h2>
@@ -190,7 +227,7 @@
         <ul class="styled-list">
           <li>La baie d’Halong, avec ses pains de sucre émergeant de la mer.</li>
           <li>Hanoi et son Vieux Quartier animé.</li>
-          <li>Hoi An, sa vieille ville et ses lanternes, ainsi que la cité impériale de Hué.</li>
+          <li data-variante="avec sans">Hoi An, sa vieille ville et ses lanternes, ainsi que la cité impériale de Hué.</li>
           <li>Les montagnes du Nord&nbsp;: rizières en terrasses de Sapa et boucle de Hà Giang.</li>
           <li>La street food&nbsp;: phở, bún chả et bánh mì.</li>
         </ul>
@@ -198,21 +235,12 @@
 
       <section id="carte" class="trip-step">
         <h2>Carte du voyage</h2>
-        <div class="sim-presets" role="group" aria-label="Choix de l’itinéraire">
-          <button type="button" data-choix="avec" aria-pressed="true">Avec les grottes de Phong Nha</button>
-          <button type="button" data-choix="sans" aria-pressed="false">Sans les grottes</button>
-        </div>
-        <p>Les numéros de la carte indiquent le jour d’arrivée à chaque étape.</p>
+        <p>Les numéros de la carte indiquent le jour d’arrivée à chaque étape. Clique sur une étape pour voir le détail.</p>
         <iframe id="trip-map-frame" class="trip-embed" src="../../carte/vietnam-carte.html" title="Carte interactive des étapes au Vietnam" loading="lazy"></iframe>
-        <p><a id="lien-carte" href="../../carte/vietnam-carte.html" target="_blank" rel="noopener" class="card-link">Ouvrir la carte dans une nouvelle fenêtre &rarr;</a></p>
       </section>
 
       <section id="itineraire" class="trip-step">
         <h2>Itinéraire jour par jour <span class="subtitle-muted">Fin mars / début avril · 14 jours</span></h2>
-        <div class="sim-presets" role="group" aria-label="Choix de l’itinéraire">
-          <button type="button" data-choix="avec" aria-pressed="true">Avec les grottes de Phong Nha</button>
-          <button type="button" data-choix="sans" aria-pressed="false">Sans les grottes</button>
-        </div>
         <div class="voyage-day" id="jour-1">
           <h3>Jour 1&nbsp;: Hanoi</h3>
           <ul><li>Arrivée, découverte du Vieux Quartier et du lac Hoàn Kiếm, premiers plats de street food.</li></ul>
@@ -245,7 +273,7 @@
             <figcaption>Rayons de soleil sur les rizières de Trung Chai, près de Sapa. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Ray_over_terrace_rice_field_in_Sapa_-_Trung_Ch%E1%BA%A3i..jpg" target="_blank" rel="noopener noreferrer">Phi Phi Hoang</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
           </figure>
         </div>
-        <div class="voyage-day" id="jour-5">
+        <div class="voyage-day" id="jour-5" data-variante="avec sans">
           <h3>Jour 5&nbsp;: Sapa → Hanoi</h3>
           <ul><li>Mont Fansipan en téléphérique ou dernière balade, puis retour à Hanoi.</li></ul>
           <figure class="voyage-photo">
@@ -253,7 +281,7 @@
             <figcaption>Les pagodes du Fansipan au-dessus de la mer de nuages. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Fansipan_summit_pagoda_stupa_sea_of_clouds_aerial_view_Sa_Pa_Vietnam.jpg" target="_blank" rel="noopener noreferrer">Vivu Vietnam</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
           </figure>
         </div>
-        <div class="voyage-day" id="jour-6">
+        <div class="voyage-day" id="jour-6" data-variante="avec sans">
           <h3>Jour 6&nbsp;: Ninh Binh</h3>
           <ul><li>Balade en barque à Tràng An.</li><li>🥾 Grottes de Mua&nbsp;: environ 500 marches et 45 minutes de montée.</li></ul>
           <figure class="voyage-photo">
@@ -261,7 +289,7 @@
             <figcaption>L’escalier des grottes de Mua, un soir de fin mars. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:2024-03-30-Mua_Cave_Dragon_Mountain-3758.jpg" target="_blank" rel="noopener noreferrer">Superbass</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
           </figure>
         </div>
-        <div class="voyage-day" id="jour-7">
+        <div class="voyage-day" id="jour-7" data-variante="avec sans">
           <h3>Jour 7&nbsp;: Baie d’Halong</h3>
           <ul><li>Croisière, kayak et nuit à bord.</li></ul>
           <figure class="voyage-photo">
@@ -365,7 +393,7 @@
             <figcaption>Un temple du sanctuaire de My Son. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:My_Son_Sanctuary_Vietnam_03.jpg" target="_blank" rel="noopener noreferrer">PhilipNalangan</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption>
           </figure>
         </div>
-        <div class="voyage-day" id="jour-14">
+        <div class="voyage-day" id="jour-14" data-variante="avec sans">
           <h3>Jour 14&nbsp;: Hoi An → Da Nang</h3>
           <ul><li>Dernière balade à Hoi An, puis vol retour depuis Da Nang.</li></ul>
           <figure class="voyage-photo">
@@ -373,24 +401,105 @@
             <figcaption>Les lanternes de Hoi An. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Hoi_An_Laternen_und_Lampions_(39543426861).jpg" target="_blank" rel="noopener noreferrer">dronepicr</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
           </figure>
         </div>
+        <div class="voyage-day" id="jour-5-nord" data-variante="nord" hidden>
+          <h3>Jour 5&nbsp;: Sapa</h3>
+          <ul><li>Mont Fansipan en téléphérique ou dernière balade, puis nuit à Sapa.</li></ul>
+          <figure class="voyage-photo">
+            <img src="../../images/vietnam/fansipan-nuages.jpg" alt="Pagodes au sommet du Fansipan, avec des crêtes et une mer de nuages" loading="lazy" decoding="async">
+            <figcaption>Les pagodes du Fansipan au-dessus de la mer de nuages. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Fansipan_summit_pagoda_stupa_sea_of_clouds_aerial_view_Sa_Pa_Vietnam.jpg" target="_blank" rel="noopener noreferrer">Vivu Vietnam</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+          </figure>
+        </div>
+        <div class="voyage-day" id="jour-6-nord" data-variante="nord" hidden>
+          <h3>Jour 6&nbsp;: Sapa → Hà Giang</h3>
+          <ul><li>Bus de jour vers Hà Giang&nbsp;: environ 6 h. Préparation de la boucle et nuit sur place.</li></ul>
+          <figure class="voyage-photo">
+            <img src="../../images/vietnam/sapa-vallee.jpg" alt="Terrasses et montagnes de Sapa sous un ciel bleu" loading="lazy" decoding="async">
+            <figcaption>La vallée de Sapa. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Sapa,_Vietnam.jpg" target="_blank" rel="noopener noreferrer">Eerin25</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a></figcaption>
+          </figure>
+        </div>
+        <div class="voyage-day" id="jour-7-nord" data-variante="nord" hidden>
+          <h3>Jour 7&nbsp;: Hà Giang → Yen Minh</h3>
+          <ul><li>Boucle de Hà Giang, 1<sup>re</sup> journée&nbsp;: environ 100 km par Quan Ba.</li></ul>
+          <figure class="voyage-photo">
+            <img src="../../images/vietnam/ha-giang-rizieres.jpg" alt="Rizières vertes en terrasses devant les montagnes de Hà Giang" loading="lazy" decoding="async">
+            <figcaption>Des rizières près de Hà Giang. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Ha_Giang_rizieres_bis.jpg" target="_blank" rel="noopener noreferrer">Velvet</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+          </figure>
+        </div>
+        <div class="voyage-day" id="jour-8-nord" data-variante="nord" hidden>
+          <h3>Jour 8&nbsp;: Yen Minh → Dong Van</h3>
+          <ul><li>Boucle de Hà Giang, 2<sup>e</sup> journée&nbsp;: col de Tham Ma, avec un détour possible par Lung Cu.</li></ul>
+          <figure class="voyage-photo">
+            <img src="../../images/vietnam/col-tham-ma.jpg" alt="Route en lacets entre deux versants verts au col de Tham Ma" loading="lazy" decoding="async">
+            <figcaption>Les lacets du col de Tham Ma. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Tham_Ma_pass_-_Dong_Van.jpg" target="_blank" rel="noopener noreferrer">NKSTTSSHNVN</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+          </figure>
+        </div>
+        <div class="voyage-day" id="jour-9-nord" data-variante="nord" hidden>
+          <h3>Jour 9&nbsp;: Dong Van → Du Gia</h3>
+          <ul><li>Boucle de Hà Giang, 3<sup>e</sup> journée&nbsp;: environ 100 km par le col de Ma Pi Leng, le canyon de la Nho Que et Meo Vac.</li></ul>
+          <figure class="voyage-photo">
+            <img src="../../images/vietnam/nho-que.jpg" alt="Rivière turquoise au fond d’un canyon, près du col de Ma Pi Leng" loading="lazy" decoding="async">
+            <figcaption>La rivière Nho Que, au fond de son canyon. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:S%C3%B4ng_Nho_Qu%E1%BA%BF_2022_-_NKS.jpg" target="_blank" rel="noopener noreferrer">NKSTTSSHNVN</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+          </figure>
+        </div>
+        <div class="voyage-day" id="jour-10-nord" data-variante="nord" hidden>
+          <h3>Jour 10&nbsp;: Du Gia → Hà Giang → Hanoi</h3>
+          <ul><li>Fin de la boucle&nbsp;: environ 70 km, puis bus vers Hanoi (environ 5 h 30 à 8 h).</li></ul>
+          <figure class="voyage-photo">
+            <img src="../../images/vietnam/du-gia.jpg" alt="Sentier entre des rizières dorées, au pied des montagnes de Du Gia" loading="lazy" decoding="async">
+            <figcaption>La campagne de Du Gia. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Du_Gi%C3%A0.jpg" target="_blank" rel="noopener noreferrer">NKSTTSSHNVN</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+          </figure>
+        </div>
+        <div class="voyage-day" id="jour-11-nord" data-variante="nord" hidden>
+          <h3>Jour 11&nbsp;: Ninh Binh</h3>
+          <ul><li>Balade en barque à Tràng An.</li><li>🥾 Grottes de Mua&nbsp;: environ 500 marches et 45 minutes de montée.</li></ul>
+          <figure class="voyage-photo">
+            <img src="../../images/vietnam/mua-crepuscule.jpg" alt="Escalier éclairé qui monte sur un piton rocheux au crépuscule" loading="lazy" decoding="async">
+            <figcaption>L’escalier des grottes de Mua, un soir de fin mars. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:2024-03-30-Mua_Cave_Dragon_Mountain-3758.jpg" target="_blank" rel="noopener noreferrer">Superbass</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+          </figure>
+        </div>
+        <div class="voyage-day" id="jour-12-nord" data-variante="nord" hidden>
+          <h3>Jour 12&nbsp;: Baie d’Halong</h3>
+          <ul><li>Croisière, kayak et nuit à bord.</li></ul>
+          <figure class="voyage-photo">
+            <img src="../../images/vietnam/halong-coucher-soleil.jpg" alt="Eau turquoise et îlots de la baie d’Halong au coucher du soleil" loading="lazy" decoding="async">
+            <figcaption>Fin de journée dans la baie d’Halong. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Sunset_on_Halong_Bay_(16120687568).jpg" target="_blank" rel="noopener noreferrer">cloud.shepherd</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></figcaption>
+          </figure>
+        </div>
+        <div class="voyage-day" id="jour-13-nord" data-variante="nord" hidden>
+          <h3>Jour 13&nbsp;: Baie d’Halong → Hanoi</h3>
+          <ul><li>Retour à terre, puis route vers Hanoi. Soirée dans le Vieux Quartier.</li></ul>
+          <figure class="voyage-photo">
+            <img src="../../images/vietnam/halong-ciel-rouge.jpg" alt="Silhouettes des îlots d’Halong sous un ciel rouge et violet" loading="lazy" decoding="async">
+            <figcaption>Ciel rouge sur la baie d’Halong. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Sunset_at_Halong_Bay.jpg" target="_blank" rel="noopener noreferrer">qiv</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a></figcaption>
+          </figure>
+        </div>
+        <div class="voyage-day" id="jour-14-nord" data-variante="nord" hidden>
+          <h3>Jour 14&nbsp;: Hanoi</h3>
+          <ul><li>Derniers achats, puis vol retour depuis Hanoi.</li></ul>
+          <figure class="voyage-photo">
+            <img src="../../images/vietnam/hanoi-temple-jade.jpg" alt="Portes rouges et arbustes dans une cour du temple de la Montagne de Jade" loading="lazy" decoding="async">
+            <figcaption>Le temple de la Montagne de Jade, à Hanoi. Photo&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Hanoi_Vietnam_Temple-of-the-Jade-Mountain-01.jpg" target="_blank" rel="noopener noreferrer">CEphoto, Uwe Aranas</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="budget" class="trip-step">
         <h2>Budget <span class="subtitle-muted">Estimation modifiable · 14 jours</span></h2>
-        <iframe class="trip-embed" src="../../budget/vietnam-budget.html" title="Simulateur de budget pour le Vietnam" loading="lazy"></iframe>
-        <p><a href="../../budget/vietnam-budget.html" target="_blank" rel="noopener" class="card-link">Ouvrir le simulateur dans une nouvelle fenêtre &rarr;</a></p>
+        <iframe id="trip-budget-frame" class="trip-embed" src="../../budget/vietnam-budget.html" title="Simulateur de budget pour le Vietnam" loading="lazy"></iframe>
+        <p><a id="lien-budget" href="../../budget/vietnam-budget.html" target="_blank" rel="noopener" class="card-link">Ouvrir le simulateur dans une nouvelle fenêtre &rarr;</a></p>
       </section>
 
       <section id="a-savoir" class="trip-step">
         <h2>A savoir</h2>
         <ul class="styled-list">
-          <li><strong>Météo attendue&nbsp;:</strong> environ 20 à 27 °C à Hanoi avec crachin possible, 25 à 30 °C au Centre. Prévoir une petite veste pour Hanoi et la baie d’Halong, et une tenue plus chaude pour Sapa.</li>
+          <li><strong>Météo attendue&nbsp;:</strong> environ 20 à 27 °C à Hanoi avec crachin possible<span data-variante="avec sans">, 25 à 30 °C au Centre</span>. Prévoir une petite veste pour Hanoi et la baie d’Halong, et une tenue plus chaude pour Sapa<span data-variante="nord" hidden> et Hà Giang</span>.</li>
+          <li data-variante="nord" hidden><strong>Boucle de Hà Giang&nbsp;:</strong> 4 jours et 3 nuits, à moto derrière un chauffeur local («&nbsp;easy rider&nbsp;») ou en voiture avec chauffeur. Un permis de zone frontalière est demandé aux étrangers&nbsp;: voir avec l’agence ou l’hôtel à Hà Giang. Fin mars, les routes sont plutôt sèches, mais le brouillard reste possible sur les cols.</li>
           <li data-variante="sans" hidden><strong>Train de nuit Hanoi – Hué&nbsp;:</strong> environ 12 h 30 à 13 h 30 de trajet, avec des départs de Hanoi vers 19 h 20, 19 h 45 et 20 h 50. Viser le plus tardif, car la croisière ramène à Hanoi dans l’après-midi.</li>
           <li data-variante="avec"><strong>Bus de nuit Hanoi – Phong Nha&nbsp;:</strong> environ 8 à 12 h de route, en couchette ou en cabine. Viser un départ après 19 h, car la croisière ramène à Hanoi dans l’après-midi. Arrivée possible avant 6 h&nbsp;: demander à l’hôtel de garder les sacs. Prévoir une veste contre la climatisation.</li>
-          <li><strong>A vérifier avant de réserver&nbsp;:</strong> conditions d’entrée et visa, transport vers Sapa, <span data-variante="avec">horaires du bus de nuit Hanoi–Phong Nha,</span><span data-variante="sans" hidden>horaires du train de nuit Hanoi–Hué,</span> vol retour depuis Da Nang, réservation anticipée de la croisière dans la baie d’Halong.</li>
+          <li><strong>A vérifier avant de réserver&nbsp;:</strong> conditions d’entrée et visa, transport vers Sapa, <span data-variante="avec">horaires du bus de nuit Hanoi–Phong Nha,</span><span data-variante="sans" hidden>horaires du train de nuit Hanoi–Hué,</span><span data-variante="nord" hidden>bus Sapa–Hà Giang et Hà Giang–Hanoi, permis de zone frontalière, permis moto pour conduire soi-même, vol retour depuis Hanoi,</span><span data-variante="avec sans"> vol retour depuis Da Nang,</span> réservation anticipée de la croisière dans la baie d’Halong.</li>
         </ul>
         <p class="note-italic">Estimations budgétaires fondées sur des enquêtes de voyageurs et des prix publiés en 2026. A affiner avec les prix réels au moment de réserver ; le coût des vols dépend beaucoup des dates et de l’avance de réservation.</p>
-        <p class="photo-credits">Photos des étapes&nbsp;: Wikimedia Commons, sous licence libre, recadrées et réduites pour le site. Auteur et licence sous chaque photo.</p>
+        <p class="photo-credits">Photos des étapes&nbsp;: Wikimedia Commons, sous licence libre, recadrées et réduites pour le site. Auteur et licence sous chaque photo. Tracés de la carte&nbsp;: © contributeurs <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>.</p>
       </section>
 
     </article>
@@ -414,28 +523,33 @@
   </footer>
 
   <script>
-    // Itinéraire avec ou sans Phong Nha : même choix pour le texte, la carte et l'adresse de la page
+    // Trois itinéraires (avec Phong Nha, sans, ou que le Nord) : même choix pour le texte, la carte, le budget et l'adresse de la page
     const mapFrame = document.getElementById('trip-map-frame');
-    const mapLink = document.getElementById('lien-carte');
-    let itineraire = new URLSearchParams(location.search).get('grottes') === 'sans' ? 'sans' : 'avec';
+    const budgetFrame = document.getElementById('trip-budget-frame');
+    const budgetLink = document.getElementById('lien-budget');
+    const demande = new URLSearchParams(location.search).get('itineraire');
+    let itineraire = ['sans', 'nord'].includes(demande) ? demande : 'avec';
     const updateMap = () => mapFrame.contentWindow?.postMessage({ type: 'trip-map-variant', value: itineraire }, '*');
+    const updateBudget = () => budgetFrame.contentWindow?.postMessage({ type: 'trip-budget-variant', value: itineraire }, '*');
     function showItineraire() {
-      document.querySelectorAll('[data-variante]').forEach(item => { item.hidden = item.dataset.variante !== itineraire; });
+      document.querySelectorAll('[data-variante]').forEach(item => { item.hidden = !item.dataset.variante.split(' ').includes(itineraire); });
       document.querySelectorAll('[data-choix]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.choix === itineraire)));
-      mapLink.href = `../../carte/vietnam-carte.html${itineraire === 'sans' ? '?variante=sans' : ''}`;
+      budgetLink.href = `../../budget/vietnam-budget.html${itineraire === 'avec' ? '' : `?itineraire=${itineraire}`}`;
       updateMap();
+      updateBudget();
     }
     document.querySelectorAll('[data-choix]').forEach(button => button.addEventListener('click', () => {
       const top = button.getBoundingClientRect().top;
       itineraire = button.dataset.choix;
       const url = new URL(location.href);
-      if (itineraire === 'sans') url.searchParams.set('grottes', 'sans');
-      else url.searchParams.delete('grottes');
+      if (itineraire === 'avec') url.searchParams.delete('itineraire');
+      else url.searchParams.set('itineraire', itineraire);
       history.replaceState(null, '', url);
       showItineraire();
       window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
     }));
     mapFrame.addEventListener('load', updateMap);
+    budgetFrame.addEventListener('load', updateBudget);
     showItineraire();
 
     window.addEventListener('message', event => {
