@@ -18,6 +18,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
+    .voyage-day {
+      padding: 0;
+      border-bottom: 0;
+    }
+    .voyage-day + .voyage-day,
+    .voyage-day + .callout-box,
+    .callout-box + .voyage-day {
+      margin-top: 24px;
+    }
+    .voyage-day ul {
+      margin-bottom: 10px;
+      padding-left: 20px;
+    }
     .voyage-day p {
       margin: 0 0 10px;
     }
@@ -28,6 +41,15 @@
     .trip-content > .callout-box:first-child {
       margin-top: 0;
       margin-bottom: 32px;
+    }
+    .trip-content > .callout-box:first-child {
+      margin-bottom: 16px;
+    }
+    .trip-content > .callout-box + .callout-box {
+      margin: 0 0 32px;
+    }
+    .callout-box p + p {
+      margin-top: 10px;
     }
     .callout-box p:last-child {
       margin-bottom: 0;
@@ -142,7 +164,7 @@
       <div class="info-box">
         <h3>Repères du voyage</h3>
         <ul class="info-list">
-          <li><strong>Dates&nbsp;:</strong> 11 – 26 septembre 2019</li>
+          <li><strong>Dates&nbsp;:</strong> septembre 2019</li>
           <li><strong>Durée&nbsp;:</strong> 15 jours</li>
           <li><strong>Etapes&nbsp;:</strong> Cusco, Copacabana, Uyuni, San Pedro de Atacama, Purmamarca, Salta</li>
           <li><strong>Transport&nbsp;:</strong> avion, bus, 4×4 avec chauffeur et voiture de location</li>
@@ -157,7 +179,6 @@
           <a href="#chili">Chili</a>
           <a href="#argentine">Nord de l’Argentine</a>
           <a href="#equipement">Equipement</a>
-          <a href="#bilan">Bilan</a>
         </nav>
       </div>
     </aside>
@@ -165,6 +186,9 @@
     <article class="trip-content">
       <div class="callout-box">
         <p>Un voyage inoubliable, avec des paysages très divers et tous plus beaux les uns que les autres. On commence à deux au Pérou, puis on continue à quatre à partir de Cusco.</p>
+      </div>
+      <div class="callout-box">
+        <p><strong>Les bus&nbsp;:</strong> on en prend énormément, mais ils sont <strong>très confortables</strong> et l’on peut très bien dormir dedans. Les trajets de nuit font <strong>gagner pas mal de temps</strong> dans nos déplacements.</p>
       </div>
 
       <section id="carte" class="trip-step">
@@ -176,23 +200,32 @@
         <h2>Pérou <span class="subtitle-muted">Jours 1 à 5</span></h2>
         <div class="voyage-day">
           <h3>Arrivée à Cusco <span class="subtitle-muted">Jour 1</span></h3>
-          <p>Vol de nuit depuis Buenos Aires, avec des escales à Asunción et à Lima. Départ à minuit, arrivée à 13&nbsp;h 30&nbsp;: l’après-midi est consacré au repos, près de la Plaza de Armas.</p>
+          <p>Vol de nuit depuis Buenos Aires, avec des escales à Asunción et à Lima. Départ à minuit, arrivée à 13h30, et un peu de repos dans notre logement près de la Plaza de Armas.</p>
+          <p>On visite ensuite brièvement la ville. Ancienne capitale de l’empire inca, à environ 3&nbsp;400&nbsp;m d’altitude, Cusco est classée au patrimoine mondial de l’Unesco. Son cœur est la Plaza de Armas, bordée d’arcades, de la cathédrale et de l’église de la Compañía de Jesús.</p>
+        </div>
+        <div class="callout-box">
+          <p><strong>L’eau à Cusco&nbsp;:</strong> ne pas boire l’eau du robinet, ou alors la <strong>faire bouillir avant</strong>.</p>
         </div>
         <div class="voyage-day">
           <h3>Trek du Salkantay <span class="subtitle-muted">Jours 2 et 3</span></h3>
-          <p>Départ à 2&nbsp;h du matin. On monte jusqu’au col du Salkantay, à 4&nbsp;650&nbsp;m, avant de redescendre à 2&nbsp;900&nbsp;m, où l’on arrive vers 17&nbsp;h pour dormir sous la tente. Attention aux maux de tête liés à l’altitude&nbsp;: les feuilles de coca aident pas mal.</p>
-          <p>Le lendemain matin, randonnée dans la jungle, super jolie. L’après-midi, on marche le long des rails, d’Hidroeléctrica à Aguas Calientes, où l’on dort à l’hôtel.</p>
+          <p>Le trek peut se faire en 3, 4 ou 5 jours. Nous avons choisi la version en 3 jours&nbsp;: on rejoint donc un groupe après sa première journée de marche. Avec du recul, 4 jours est probablement l’idéal, pour mieux s’adapter à l’altitude.</p>
+          <p><strong>Premier jour de marche.</strong> Départ à 2h00 du matin&nbsp;: on vient nous chercher en voiture à Cusco pour rejoindre le groupe. On le retrouve le matin, puis on monte tranquillement jusqu’au col du Salkantay, à 4&nbsp;650&nbsp;m. Malgré l’altitude, on marche en t-shirt, alors même que la neige tombe.</p>
+          <p>L’après-midi, pendant la descente, la neige laisse place à la pluie. Le chemin devient très, très glissant&nbsp;: il faut vraiment faire attention. On arrive vers 17h00 à 2&nbsp;900&nbsp;m, dans une sorte de petit village où l’on dort sous la tente. Attention aussi aux maux de tête liés à l’altitude&nbsp;: les feuilles de coca aident pas mal.</p>
+          <p><strong>Deuxième jour.</strong> Changement complet de décor&nbsp;: la veille, on était sous la neige, et le matin on marche en pleine jungle. De la végétation partout, la jungle typique d’Amérique latine, telle qu’on l’imagine&nbsp;: très sympa. L’après-midi, on longe les rails, d’Hidroeléctrica à Aguas Calientes, où l’on dort à l’hôtel, au pied du Machu Picchu.</p>
           <p>Nous avions réservé le trek sur internet, mais on peut aussi s’adresser directement aux agences de Cusco.</p>
+        </div>
+        <div class="callout-box">
+          <p><strong>L’autre possibilité&nbsp;: l’Inca Trail.</strong> C’est le chemin historique des Incas jusqu’au Machu Picchu&nbsp;: une quarantaine de km, le plus souvent en 4 jours, avec des ruines tout au long du parcours et un col à 4&nbsp;200&nbsp;m. On arrive directement sur le site par la Porte du Soleil.</p>
+          <p>Il faut un permis, et leur nombre est limité à 500 par jour, guides et porteurs compris&nbsp;: mieux vaut <strong>réserver plusieurs mois à l’avance</strong>. Le sentier ferme chaque année en février.</p>
         </div>
         <div class="voyage-day">
           <h3>Machu Picchu <span class="subtitle-muted">Jour 4</span></h3>
-          <p>Départ à 4&nbsp;h du matin et visite du Machu Picchu jusqu’à 11&nbsp;h&nbsp;: exceptionnel. On revient ensuite à Hidroeléctrica prendre le bus, et on arrive à Cusco à 22&nbsp;h.</p>
-          <p>Le trek est vraiment incroyable. Si l’on a l’occasion de le faire en 4 ou 5 jours, il ne faut pas s’en priver.</p>
+          <p>Départ à 4h00 du matin et visite du Machu Picchu avec un guide, jusqu’à 11h00. Le soleil se découvre en fin de matinée&nbsp;: exceptionnel. On revient ensuite à Hidroeléctrica prendre le bus, et on arrive à Cusco à 22h00.</p>
         </div>
         <div class="voyage-day">
           <h3>Cusco <span class="subtitle-muted">Jour 5</span></h3>
-          <p>Le musée d’art précolombien, le marché couvert, la Plaza de Armas, la cathédrale et les églises, puis le Cristo Blanco. La ville est magnifique, mais relativement chère. C’est le meilleur endroit pour acheter les pulls et bonnets typiques&nbsp;: ceux que l’on retrouve en Bolivie, au Chili et dans le nord de l’Argentine sont produits au Pérou.</p>
-          <p>Départ à 22&nbsp;h 30 en bus de nuit pour Copacabana.</p>
+          <p>On en profite pour visiter la ville&nbsp;: le musée d’art précolombien, le marché couvert, la Plaza de Armas, la cathédrale et les églises, puis le Cristo Blanco. La ville est magnifique, mais relativement chère. C’est le meilleur endroit pour acheter les pulls et bonnets typiques&nbsp;: ceux que l’on retrouve en Bolivie, au Chili et dans le nord de l’Argentine sont produits au Pérou.</p>
+          <p>Départ à 22h30 en bus de nuit pour Copacabana (lac Titicaca).</p>
         </div>
       </section>
 
@@ -200,27 +233,39 @@
         <h2>Bolivie <span class="subtitle-muted">Jours 6 à 10</span></h2>
         <div class="voyage-day">
           <h3>Copacabana et l’Isla del Sol <span class="subtitle-muted">Jour 6</span></h3>
-          <p>Arrivée à 10&nbsp;h. A la frontière bolivienne, avoir des photocopies de son passeport. L’après-midi, visite de l’Isla del Sol, puis dîner à Copacabana, avec le fameux dessert banane-chocolat.</p>
-          <p>Nous avons dormi à Copacabana, mais l’Isla del Sol est beaucoup plus sympa&nbsp;: mieux vaut essayer d’y trouver un hôtel.</p>
+          <p>Arrivée à 10h00, après avoir franchi la frontière avec la Bolivie.</p>
+          <p>L’après-midi, on prend le bateau pour l’Isla del Sol, l’«&nbsp;île du Soleil&nbsp;», posée sur le lac Titicaca à plus de 3&nbsp;800&nbsp;m d’altitude. Selon la légende, c’est ici que serait né l’empire inca&nbsp;: le dieu Soleil y aurait envoyé son fils, Manco Cápac, pour le fonder. L’île garde des ruines incas, et aucune voiture n’y circule. Au loin, de l’autre côté du lac, on voit les sommets enneigés de Bolivie, à 6&nbsp;000&nbsp;m.</p>
+          <p>Le soir, dîner à Copacabana, où nous dormons, mais l’Isla del Sol est beaucoup plus sympa&nbsp;: mieux vaut essayer d’y trouver un hôtel.</p>
         </div>
         <div class="voyage-day">
           <h3>La Paz <span class="subtitle-muted">Jour 7</span></h3>
-          <p>Balade dans Copacabana, sans beaucoup d’intérêt, puis bus de 13&nbsp;h 30 à 17&nbsp;h 30 jusqu’à La Paz. Son emplacement, dans un creux et en altitude, est très impressionnant, mais la ville ne nous a pas plu&nbsp;: 5&nbsp;h sur place ont largement suffi. Les téléphériques, l’équivalent du métro, valent le coup pour la vue.</p>
-          <p>Bus de nuit pour Uyuni à 22&nbsp;h 30.</p>
+          <p>Balade dans Copacabana, sans beaucoup d’intérêt, puis 4h de bus jusqu’à La Paz. A environ 3&nbsp;650&nbsp;m d’altitude, c’est la capitale administrative la plus haute du monde&nbsp;: le gouvernement y siège, même si la capitale officielle est Sucre. Son emplacement, dans un creux et en altitude, est très impressionnant, mais la ville ne nous a pas plu&nbsp;: 5h sur place ont largement suffi. Les téléphériques, l’équivalent du métro, valent le coup pour la vue&nbsp;: c’est le plus grand réseau urbain de ce type au monde, et il relie La Paz à sa voisine El Alto, sur les hauteurs.</p>
+          <p>On prend ensuite un bus de nuit pour Uyuni à 22h30.</p>
         </div>
         <div class="voyage-day">
           <h3>Salar d’Uyuni <span class="subtitle-muted">Jour 8</span></h3>
-          <p>Arrivée à 6&nbsp;h 30 à Uyuni, où une trentaine d’agences proposent leurs circuits. Il faut en prendre un, car les routes ne sont pas du tout indiquées&nbsp;: nous avons choisi celui de 3 jours jusqu’à San Pedro de Atacama.</p>
-          <p>Départ à 10&nbsp;h 30 pour le cimetière de trains, puis déjeuner près du musée du sel, au bord du Salar. L’après-midi, l’île aux cactus et le miroir d’eau&nbsp;: un des plus beaux paysages d’Amérique du Sud. Nuit dans un hôtel en sel.</p>
+          <p>Arrivée très tôt (6h30) à Uyuni, où une trentaine d’agences proposent leurs circuits, dès la sortie du bus. Tout se négocie&nbsp;: la durée, l’eau, les transports, etc. Il faut prendre un circuit, car les routes ne sont pas du tout indiquées&nbsp;: nous avons choisi celui de 3 jours jusqu’à San Pedro de Atacama.</p>
+          <p>Départ à 10h30 pour <strong>le cimetière de trains</strong>, juste à la sortie de la ville. A la fin du XIXe siècle, Uyuni était un nœud ferroviaire qui servait à transporter les minerais vers la côte Pacifique. Quand l’activité minière s’est effondrée, dans les années 1940, des décennies après la perte de l’accès à la mer, les locomotives et les wagons ont été abandonnés sur place. Ils rouillent depuis en plein désert, rongés par le vent et le sel.</p>
+          <p>Déjeuner près du musée du sel, au bord du Salar, puis après-midi sur <strong>le Salar d’Uyuni</strong>. C’est le plus grand désert de sel du monde&nbsp;: plus de 10&nbsp;000&nbsp;km², à environ 3&nbsp;650&nbsp;m d’altitude. Cette immense croûte blanche, parfaitement plate, est ce qui reste d’anciens lacs préhistoriques asséchés. Le sous-sol contient aussi l’une des plus grandes réserves de lithium au monde.</p>
+          <p>On s’arrête à l’île aux cactus, Incahuasi&nbsp;: le sommet d’un ancien volcan, couvert de cactus géants, au milieu du blanc. Puis vient le miroir d’eau&nbsp;: là où une fine couche d’eau recouvre le sel, le ciel s’y reflète et l’horizon disparaît. Un des plus beaux paysages d’Amérique du Sud. Nuit dans un hôtel en sel.</p>
         </div>
         <div class="voyage-day">
           <h3>La route des lagunes <span class="subtitle-muted">Jour 9</span></h3>
           <p>Une route assez longue mais très belle jusqu’au parc national des lagunes, à travers un désert magnifique où l’on est tout seul, puis plusieurs lagunes pleines de flamants roses. De quoi se lier d’amitié avec nos trois compagnons de voiture, deux Boliviens et un Péruvien.</p>
+          <p>Les lagunes du circuit, du nord au sud&nbsp;:</p>
+          <ul>
+            <li><strong>Laguna Cañapa</strong></li>
+            <li><strong>Laguna Hedionda</strong>, réputée pour ses flamants roses</li>
+            <li><strong>Laguna Chiarkota</strong></li>
+            <li><strong>Laguna Honda</strong></li>
+            <li><strong>Laguna Colorada</strong>, aux eaux rouges, où l’on passe la soirée</li>
+            <li><strong>Laguna Blanca</strong> et <strong>Laguna Verde</strong>, côte à côte près de la frontière chilienne, le lendemain</li>
+          </ul>
           <p>Le soir, coucher de soleil sublime sur la Laguna Colorada, à environ 4&nbsp;300&nbsp;m. La nuit est très froide&nbsp;: prévoir beaucoup de pulls.</p>
         </div>
         <div class="voyage-day">
           <h3>Geysers et Laguna Verde <span class="subtitle-muted">Jour 10</span></h3>
-          <p>Réveil à 4&nbsp;h pour voir les geysers, à un peu moins de 5&nbsp;000&nbsp;m&nbsp;: c’est beau, mais il faut être bien couvert. Bain dans des sources d’eau chaude à plus de 4&nbsp;000&nbsp;m, puis la Laguna Verde, magnifique avec les deux volcans qui la surplombent, avant de passer la frontière chilienne.</p>
+          <p>Réveil à 4h00 pour voir les geysers, à un peu moins de 5&nbsp;000&nbsp;m&nbsp;: c’est beau, mais il faut être bien couvert. A cette altitude, on sent vraiment le manque d’oxygène. Bain dans des sources d’eau chaude à plus de 4&nbsp;000&nbsp;m, puis la Laguna Verde, magnifique avec les deux volcans qui la surplombent, avant de passer la frontière chilienne.</p>
         </div>
       </section>
 
@@ -232,12 +277,14 @@
         </div>
         <div class="voyage-day">
           <h3>Valle de la Luna et Valle de Marte <span class="subtitle-muted">Jour 11</span></h3>
-          <p>Location d’une voiture pour deux jours&nbsp;: moins cher que les excursions organisées, et plus sympa. La Valle de la Luna le matin, la Valle de Marte l’après-midi, deux endroits très cool.</p>
+          <p>Location d’une voiture pour deux jours&nbsp;: moins cher que les excursions organisées, et plus sympa. Les deux vallées du jour sont toutes proches de San Pedro, dans la Cordillera de la Sal, la «&nbsp;cordillère de sel&nbsp;». Deux endroits très cool.</p>
+          <p>Le matin, <strong>la Valle de la Luna</strong>, la «&nbsp;vallée de la Lune&nbsp;», à une quinzaine de kilomètres du village. Elle porte bien son nom&nbsp;: de grandes dunes, des collines de roche et de sel sculptées par le vent, et un sol couvert par endroits d’une croûte blanche.</p>
+          <p>L’après-midi, <strong>la Valle de Marte</strong>, encore plus près, avec ses rochers rouges et ses dunes qui rappellent la planète Mars. On l’appelle aussi Valle de la Muerte, la «&nbsp;vallée de la Mort&nbsp;»&nbsp;: on raconte qu’un prêtre étranger aurait dit «&nbsp;Marte&nbsp;» avec un tel accent que les habitants auraient compris «&nbsp;Muerte&nbsp;».</p>
         </div>
         <div class="voyage-day">
           <h3>Geysers, lagunes et étoiles <span class="subtitle-muted">Jour 12</span></h3>
-          <p>Réveil à 4&nbsp;h pour le lever du soleil sur les geysers, beaucoup plus impressionnants qu’en Bolivie. La route est très belle, il fait de nouveau froid, et l’on peut là aussi se baigner dans des sources chaudes.</p>
-          <p>L’après-midi, les lagunes et le Salar d’Atacama, jolis mais bien moins marquants qu’Uyuni. Mieux vaut explorer les différentes quebradas, comme la Garganta del Diablo, qui vaut le coup, et les ruines du Pukará de Quitor&nbsp;: nous n’avons pas pu les visiter, car elles fermaient avant 18&nbsp;h.</p>
+          <p>Réveil à 4h00 pour le lever du soleil sur les geysers, beaucoup plus impressionnants qu’en Bolivie. La route est très belle, il fait de nouveau froid, et l’on peut là aussi se baigner dans des sources chaudes.</p>
+          <p>L’après-midi, les lagunes et le Salar d’Atacama, jolis mais bien moins marquants qu’Uyuni. Mieux vaut explorer les différentes quebradas, comme la Garganta del Diablo, qui vaut le coup, et les ruines du Pukará de Quitor&nbsp;: nous n’avons pas pu les visiter, car elles fermaient avant 18h00.</p>
           <p>La nuit, observation des étoiles&nbsp;: le désert d’Atacama est l’un des endroits les plus connus au monde pour cela.</p>
         </div>
       </section>
@@ -247,10 +294,11 @@
         <div class="voyage-day">
           <h3>Purmamarca <span class="subtitle-muted">Jour 13</span></h3>
           <p>Bus jusqu’à Purmamarca. Asado à l’auberge, puis visite du village, magnifique.</p>
+          <p>Ce petit village aux maisons en adobe est blotti au pied du <strong>Cerro de los Siete Colores</strong>, la «&nbsp;montagne aux sept couleurs&nbsp;». Ses bandes ocre, jaunes, vertes, brunes et violettes sont des couches de sédiments empilées pendant des millions d’années. Le village se trouve dans une vallée voisine de la Quebrada de Humahuaca, classée au patrimoine mondial de l’Unesco.</p>
         </div>
         <div class="voyage-day">
           <h3>Salinas Grandes <span class="subtitle-muted">Jour 14</span></h3>
-          <p>Visite des Salinas Grandes et dégustation des tortillas typiques du nord de l’Argentine. Bus à 17&nbsp;h pour Jujuy, où l’on dort.</p>
+          <p>Visite des Salinas Grandes et dégustation des tortillas typiques du nord de l’Argentine. Bus à 17h00 pour Jujuy, où l’on dort.</p>
         </div>
         <div class="voyage-day">
           <h3>Jujuy et Salta <span class="subtitle-muted">Jour 15</span></h3>
@@ -263,13 +311,6 @@
         <div class="voyage-day">
           <p>Un sac à dos avec des vêtements très variés, car on passe d’un climat à l’autre&nbsp;: de quoi affronter des nuits très froides, un maillot de bain pour les sources chaudes et de la crème solaire.</p>
           <p>Pour l’altitude, il existe des médicaments, mais ils ne sont pas sans risque&nbsp;: des amis en sont tombés malades.</p>
-        </div>
-      </section>
-
-      <section id="bilan" class="trip-step">
-        <h2>Bilan</h2>
-        <div class="voyage-day">
-          <p>Le Pérou aurait mérité un ou deux jours de plus, pour voir la Rainbow Mountain, et le nord de l’Argentine deux jours de plus avec une voiture de location, pour pouvoir tout visiter.</p>
         </div>
       </section>
     </article>
