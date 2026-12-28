@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Itinéraires de voyages</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Itinéraires jour par jour, cartes et budgets de mes voyages passés et à venir : road trips, randonnées et voyages à vélo en Europe et en Asie.">
+  <meta name="description" content="Itinéraires jour par jour, cartes et budgets de mes voyages passés et à venir : road trips, randonnées et voyages à vélo en Europe, en Asie et en Amérique du Sud.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Itinéraires de voyages">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Itinéraires de voyages">
-  <meta property="og:description" content="Itinéraires jour par jour, cartes et budgets de mes voyages passés et à venir : road trips, randonnées et voyages à vélo en Europe et en Asie.">
+  <meta property="og:description" content="Itinéraires jour par jour, cartes et budgets de mes voyages passés et à venir : road trips, randonnées et voyages à vélo en Europe, en Asie et en Amérique du Sud.">
   <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/">
   <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/italie-dolomites.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -113,7 +113,16 @@
         <details class="nav-region">
           <summary>Amérique</summary>
           <div class="nav-region-menu">
-            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+            <details class="nav-country">
+              <summary>Argentine</summary>
+              <div class="nav-country-menu">
+                <a href="./travel/Amerique/argentine-iguazu.html">Iguazu</a>
+                <a href="./travel/Amerique/argentine-mendoza.html">Mendoza</a>
+                <a href="./travel/Amerique/argentine-peninsule-valdes.html">Péninsule Valdés</a>
+                <a href="./travel/Amerique/argentine-patagonie.html">Patagonie</a>
+              </div>
+            </details>
+            <a href="./travel/Amerique/perou-bolivie-chili-argentine.html">Pérou, Bolivie, Chili et Argentine</a>
           </div>
         </details>
         <details class="nav-region">
@@ -131,7 +140,7 @@
     <header class="home-intro">
       <h1>Mes itinéraires de voyage</h1>
       <p>Road trips, randonnées et voyages à vélo&nbsp;: itinéraires jour par jour, cartes et budgets de mes voyages passés et à venir.</p>
-      <p class="home-intro-stats" id="home-stats">22 destinations · 13 passées · 9 à venir</p>
+      <p class="home-intro-stats" id="home-stats">27 destinations · 18 passées · 9 à venir</p>
     </header>
 
     <div class="section-header-flex">
@@ -154,6 +163,7 @@
             <button class="filter-option active" type="button" data-filter-group="region" data-filter-value="all" data-filter-label="Toutes" aria-pressed="true">Toutes</button>
             <button class="filter-option" type="button" data-filter-group="region" data-filter-value="europe" data-filter-label="Europe" aria-pressed="false">Europe</button>
             <button class="filter-option" type="button" data-filter-group="region" data-filter-value="asie" data-filter-label="Asie" aria-pressed="false">Asie</button>
+            <button class="filter-option" type="button" data-filter-group="region" data-filter-value="amerique" data-filter-label="Amérique" aria-pressed="false">Amérique</button>
           </div>
         </details>
         <details class="filter-dropdown" data-filter-dropdown="country">
@@ -497,6 +507,76 @@
         <div class="card-body">
           <h3 class="card-title"><a href="./travel/Europe/italie-toscane.html">Italie&nbsp;: Toscane</a></h3>
           <a href="./travel/Europe/italie-toscane.html" class="card-link">Voir l'itinéraire &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Argentine : Patagonie -->
+      <article class="card" data-region="amerique" data-status="past" data-types="roadtrip" data-countries="Argentine" data-cities="">
+        <a href="./travel/Amerique/argentine-patagonie.html" class="card-image-link">
+          <div class="card-image">
+            <img src="./images/accueil/argentine-patagonie.jpg" alt="Le front bleu du glacier Perito Moreno et les montagnes derrière" loading="lazy">
+          </div>
+        </a>
+        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">10&nbsp;jours</li></ul>
+        <div class="card-body">
+          <h3 class="card-title"><a href="./travel/Amerique/argentine-patagonie.html">Argentine&nbsp;: Patagonie</a></h3>
+          <a href="./travel/Amerique/argentine-patagonie.html" class="card-link">Voir l'itinéraire &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Argentine : Puerto Madryn et péninsule Valdés -->
+      <article class="card" data-region="amerique" data-status="past" data-types="roadtrip" data-countries="Argentine" data-cities="">
+        <a href="./travel/Amerique/argentine-peninsule-valdes.html" class="card-image-link">
+          <div class="card-image">
+            <img src="./images/accueil/argentine-peninsule-valdes.jpg" alt="Queue de baleine qui sort de l’eau, près de la péninsule Valdés" loading="lazy">
+          </div>
+        </a>
+        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">4&nbsp;jours</li></ul>
+        <div class="card-body">
+          <h3 class="card-title"><a href="./travel/Amerique/argentine-peninsule-valdes.html">Argentine&nbsp;: Puerto Madryn et péninsule Valdés</a></h3>
+          <a href="./travel/Amerique/argentine-peninsule-valdes.html" class="card-link">Voir l'itinéraire &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Pérou, Bolivie, Chili et Argentine : de Cusco à Salta -->
+      <article class="card" data-region="amerique" data-status="past" data-types="roadtrip" data-countries="Pérou|Bolivie|Chili|Argentine" data-cities="">
+        <a href="./travel/Amerique/perou-bolivie-chili-argentine.html" class="card-image-link">
+          <div class="card-image">
+            <img src="./images/accueil/perou-bolivie-chili-argentine.jpg" alt="Cactus géants devant l’étendue blanche du Salar d’Uyuni" loading="lazy">
+          </div>
+        </a>
+        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">15&nbsp;jours</li></ul>
+        <div class="card-body">
+          <h3 class="card-title"><a href="./travel/Amerique/perou-bolivie-chili-argentine.html">Pérou, Bolivie, Chili et Argentine&nbsp;: de Cusco à Salta</a></h3>
+          <a href="./travel/Amerique/perou-bolivie-chili-argentine.html" class="card-link">Voir l'itinéraire &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Argentine : Mendoza et San Juan -->
+      <article class="card" data-region="amerique" data-status="past" data-types="roadtrip" data-countries="Argentine" data-cities="">
+        <a href="./travel/Amerique/argentine-mendoza.html" class="card-image-link">
+          <div class="card-image">
+            <img src="./images/accueil/argentine-mendoza.jpg" alt="Rochers en équilibre sculptés par l’érosion, à Ischigualasto" loading="lazy">
+          </div>
+        </a>
+        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">4&nbsp;jours</li></ul>
+        <div class="card-body">
+          <h3 class="card-title"><a href="./travel/Amerique/argentine-mendoza.html">Argentine&nbsp;: Mendoza et San Juan</a></h3>
+          <a href="./travel/Amerique/argentine-mendoza.html" class="card-link">Voir l'itinéraire &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Argentine : chutes d’Iguazu -->
+      <article class="card" data-region="amerique" data-status="past" data-types="roadtrip" data-countries="Argentine|Brésil" data-cities="">
+        <a href="./travel/Amerique/argentine-iguazu.html" class="card-image-link">
+          <div class="card-image">
+            <img src="./images/accueil/argentine-iguazu.jpg" alt="Les chutes d’Iguazu au milieu de la forêt, sous un ciel bleu" loading="lazy">
+          </div>
+        </a>
+        <ul class="card-badges" aria-label="Statut et durée"><li class="card-badge card-badge-past">Passé</li><li class="card-badge">2&nbsp;jours</li></ul>
+        <div class="card-body">
+          <h3 class="card-title"><a href="./travel/Amerique/argentine-iguazu.html">Argentine&nbsp;: chutes d’Iguazu</a></h3>
+          <a href="./travel/Amerique/argentine-iguazu.html" class="card-link">Voir l'itinéraire &rarr;</a>
         </div>
       </article>
     </div>
