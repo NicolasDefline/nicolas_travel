@@ -12,7 +12,8 @@
   <meta property="og:title" content="Argentine : Mendoza et San Juan">
   <meta property="og:description" content="Un long week-end en voiture depuis Buenos Aires : le canyon de l’Atuel, une bodega de Mendoza face aux Andes, puis les parcs d’Ischigualasto et de Talampaya.">
   <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/travel/Amerique/argentine-mendoza.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/argentine-mendoza.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../../style.css?v=20261227">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +45,44 @@
     }
     .callout-box p:last-child {
       margin-bottom: 0;
+    }
+    .voyage-gallery {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .voyage-gallery-1 {
+      --cols: 1;
+      max-width: 520px;
+    }
+    .voyage-gallery-2 {
+      --cols: 2;
+    }
+    .voyage-gallery-3 {
+      --cols: 3;
+    }
+    .voyage-gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .voyage-gallery-portrait img {
+      aspect-ratio: 4 / 5;
+    }
+    .voyage-gallery figcaption {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    @media (max-width: 680px) {
+      .voyage-gallery-2,
+      .voyage-gallery-3 {
+        --cols: 1;
+      }
     }
   </style>
 </head>
@@ -134,7 +173,7 @@
     </div>
   </header>
 
-  <header class="trip-hero trip-hero-placeholder">
+  <header class="trip-hero" style="background-image: url('../../images/argentine-mendoza/banniere-atuel.jpg'); background-position: center 90%;">
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
@@ -174,6 +213,24 @@
         <div class="voyage-day">
           <p>Départ de Buenos Aires vers 23&nbsp;h, en voiture de location. On traverse le pays d’est en ouest pendant la nuit, environ 12&nbsp;h de route, pour arriver au canyon vers 11&nbsp;h.</p>
           <p>On suit toute la route à l’intérieur du canyon. On pensait en avoir pour 20 à 30&nbsp;min&nbsp;: ça nous a pris la journée. Il faut dire que c’est vraiment magnifique&nbsp;: d’abord la vue depuis un barrage, avec des reflets impressionnants, puis un décor aux allures de Far West. Il n’y a absolument personne, et l’endroit est magique.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/argentine-mendoza/atuel-riviere.jpg" alt="Rivière bordée de verdure au pied de montagnes sombres" loading="lazy" decoding="async">
+              <figcaption>La rivière, à l’entrée du canyon</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-mendoza/atuel-reflets.jpg" alt="Falaises qui se reflètent dans l’eau sombre d’un lac de barrage" loading="lazy" decoding="async">
+              <figcaption>Les reflets sur le lac du barrage</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-mendoza/atuel-roches-rouges.jpg" alt="Collines de roche rouge parsemées de buissons" loading="lazy" decoding="async">
+              <figcaption>Un décor de Far West</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-mendoza/atuel-roches-claires.jpg" alt="Falaises aux couches roses, vertes et blanches" loading="lazy" decoding="async">
+              <figcaption>Les couleurs de la roche dans le canyon</figcaption>
+            </figure>
+          </div>
           <p>On reprend ensuite la route jusqu’à Mendoza, où l’on dort.</p>
         </div>
       </section>
@@ -182,6 +239,12 @@
         <h2>Mendoza et la route de San Juan <span class="subtitle-muted">Jour 2</span></h2>
         <div class="voyage-day">
           <p>Le matin, visite de la bodega Achaval Ferrer&nbsp;: une excellente dégustation dans un très beau décor, avec vue sur les sommets enneigés de la cordillère des Andes, à plus de 6&nbsp;600&nbsp;m.</p>
+          <div class="voyage-gallery voyage-gallery-1">
+            <figure>
+              <img src="../../images/argentine-mendoza/vignes-mendoza.jpg" style="object-position: center 70%;" alt="Rangées de vignes le long d’un petit canal, sous un ciel bleu" loading="lazy" decoding="async">
+              <figcaption>Les vignes en hiver, près de Mendoza</figcaption>
+            </figure>
+          </div>
           <p>On rejoint ensuite tranquillement San Juan, avec un détour par la Ruta Interlagos et ses beaux paysages au soleil couchant. La journée est un peu creuse&nbsp;: on aurait pu y ajouter deux ou trois bodegas.</p>
         </div>
       </section>
@@ -190,6 +253,30 @@
         <h2>Ischigualasto et Talampaya <span class="subtitle-muted">Jour 3</span></h2>
         <div class="voyage-day">
           <p>Départ à 5&nbsp;h 30 pour les deux parcs nationaux, à presque 4&nbsp;h au nord de San Juan. Classés au patrimoine mondial de l’Unesco, ils sont à voir absolument. Ils sont à moins d’une heure de route l’un de l’autre, mais l’ambiance change du tout au tout, et les deux sont superbes. Le canyon de Talampaya est digne de Lucky Luke.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/argentine-mendoza/ischigualasto-boules.jpg" alt="Dizaines de boules de pierre posées sur un sol clair" loading="lazy" decoding="async">
+              <figcaption>Des boules de pierre naturelles, à Ischigualasto</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-mendoza/ischigualasto-rochers.jpg" alt="Rochers en équilibre sculptés par l’érosion" loading="lazy" decoding="async">
+              <figcaption>Les rochers sculptés d’Ischigualasto</figcaption>
+            </figure>
+          </div>
+          <div class="voyage-gallery voyage-gallery-3 voyage-gallery-portrait">
+            <figure>
+              <img src="../../images/argentine-mendoza/talampaya-falaise.jpg" alt="Immense falaise rouge verticale" loading="lazy" decoding="async">
+              <figcaption>Les falaises rouges de Talampaya</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-mendoza/talampaya-cheminee.jpg" alt="Longue entaille arrondie creusée dans la falaise rouge" loading="lazy" decoding="async">
+              <figcaption>Une cheminée creusée dans la roche</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-mendoza/talampaya-tour.jpg" alt="Tour de roche rouge découpée par l’érosion" loading="lazy" decoding="async">
+              <figcaption>Une tour de grès rouge</figcaption>
+            </figure>
+          </div>
           <p>Vers 18&nbsp;h 30, on reprend la route directement pour Buenos Aires. Après une nuit de route, on arrive vers 10&nbsp;h du matin.</p>
         </div>
       </section>

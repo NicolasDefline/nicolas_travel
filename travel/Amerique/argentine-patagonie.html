@@ -12,12 +12,30 @@
   <meta property="og:title" content="Argentine : Patagonie">
   <meta property="og:description" content="Dix jours entre lacs, montagnes et glaciers : Bariloche et la route des 7 lacs, les randonnées d’El Chaltén au pied du Fitz Roy, puis le Perito Moreno.">
   <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/travel/Amerique/argentine-patagonie.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/argentine-patagonie.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../../style.css?v=20261227">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
+    .voyage-day h3 .subtitle-muted {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      vertical-align: middle;
+    }
+
+    .voyage-day {
+      padding: 0;
+      border-bottom: 0;
+    }
+    .voyage-day + .voyage-day,
+    .voyage-day + .callout-box {
+      margin-top: 24px;
+    }
     .voyage-day p {
       margin: 0 0 10px;
     }
@@ -31,6 +49,51 @@
     }
     .callout-box p:last-child {
       margin-bottom: 0;
+    }
+    .voyage-gallery {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .voyage-gallery-1 {
+      --cols: 1;
+      max-width: 520px;
+    }
+    .voyage-gallery-2 {
+      --cols: 2;
+    }
+    .voyage-gallery-3 {
+      --cols: 3;
+    }
+    .voyage-gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .voyage-gallery-portrait img {
+      aspect-ratio: 4 / 5;
+    }
+    .voyage-gallery-groupe {
+      margin: 14px 0 18px;
+    }
+    .voyage-gallery-groupe .voyage-gallery {
+      margin: 0;
+    }
+    .voyage-gallery-groupe figcaption,
+    .voyage-gallery figcaption {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    @media (max-width: 680px) {
+      .voyage-gallery-2,
+      .voyage-gallery-3 {
+        --cols: 1;
+      }
     }
   </style>
 </head>
@@ -121,7 +184,7 @@
     </div>
   </header>
 
-  <header class="trip-hero trip-hero-placeholder">
+  <header class="trip-hero" style="background-image: url('../../images/argentine-patagonie/perito-moreno.jpg'); background-position: center 45%;">
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
@@ -162,20 +225,54 @@
         <h2>Bariloche <span class="subtitle-muted">Jours 1 à 4</span></h2>
         <div class="voyage-day">
           <h3>La «&nbsp;Suisse argentine&nbsp;» <span class="subtitle-muted">Jour 1</span></h3>
-          <p>Avion jusqu’à Bariloche, de préférence avec Aerolíneas Argentinas plutôt que Flybondi. Balade dans la ville, puis tour à la Feria de Colonia Suiza.</p>
+          <p>Avion depuis Buenos Aires jusqu’à Bariloche. La ville est posée au bord du lac Nahuel Huapi, au pied des Andes, dans le plus ancien parc national d’Argentine. Avec ses lacs, ses forêts et sa grande station de ski, la région est surnommée la «&nbsp;Suisse argentine&nbsp;».</p>
+          <p>Pour ce premier jour, on se laisse porter. On flâne dans les rues de Bariloche, entre les façades de pierre et de bois du <strong>Centro Cívico</strong>, avec le bleu du lac et les montagnes toujours en toile de fond. Puis on file à la <strong>Feria de Colonia Suiza</strong>, un marché d’artisans installé dans un hameau fondé par des colons suisses à la fin du XIXe siècle&nbsp;: on passe d’un étal à l’autre, au milieu des arbres et des montagnes, et l’on se croirait presque dans les Alpes.</p>
         </div>
         <div class="voyage-day">
           <h3>Cerro Campanario et Llao Llao <span class="subtitle-muted">Jour 2</span></h3>
           <p>30&nbsp;min de bus puis 20&nbsp;min de montée jusqu’au Cerro Campanario&nbsp;: le panorama est splendide. L’après-midi, on reprend le bus jusqu’à la péninsule de Llao Llao, un des plus beaux endroits du voyage.</p>
+          <p>Pour marcher un peu sur la péninsule, le mirador du Cerro Llao Llao offre une vue sur les lacs Moreno et Nahuel Huapi&nbsp;: 5,8&nbsp;km aller-retour et 280&nbsp;m de dénivelé, soit environ 2&nbsp;h (<a href="https://www.alltrails.com/fr/randonnee/argentina/rio-negro/cerro-llao-llao-via-sendero-villa-tacul" target="_blank" rel="noopener noreferrer">lien AllTrails</a>).</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/argentine-patagonie/cerro-campanario.jpg" alt="Lacs et forêts vus du Cerro Campanario" loading="lazy" decoding="async">
+              <figcaption>La vue du Cerro Campanario</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-patagonie/cerro-campanario-montagnes.jpg" alt="Montagnes et bras de lac vus d’en haut" loading="lazy" decoding="async">
+              <figcaption>Lacs et montagnes à perte de vue</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-patagonie/llao-llao.jpg" alt="Montagne rocheuse au bord d’un lac bleu" loading="lazy" decoding="async">
+              <figcaption>Du côté de Llao Llao</figcaption>
+            </figure>
+          </div>
         </div>
         <div class="voyage-day">
           <h3>La route des 7 lacs <span class="subtitle-muted">Jour 3</span></h3>
-          <p>Voiture de location pour parcourir la route des 7 lacs, sur la mythique Ruta 40, entre lacs et forêts. Assez sympa, mais moins spectaculaire que la vue du Cerro Campanario. La journée est longue&nbsp;: mieux vaut être plusieurs conducteurs.</p>
+          <p>Voiture de location pour parcourir la route des 7 lacs, un tronçon de la mythique <strong>Ruta 40</strong>. Elle relie Villa La Angostura à San Martín de los Andes, sur environ 110&nbsp;km, à travers les parcs nationaux Nahuel Huapi et Lanín.</p>
+          <p>La route serpente entre forêts et montagnes, et les lacs se dévoilent les uns après les autres. Du sud au nord&nbsp;: Espejo, Correntoso, Escondido, Villarino, Falkner, Machónico et Lácar. Il suffit de s’arrêter aux points de vue pour en profiter.</p>
+          <p>Assez sympa, mais moins spectaculaire que la vue du Cerro Campanario. La journée est longue&nbsp;: mieux vaut être plusieurs conducteurs.</p>
+          <figure class="voyage-gallery-groupe">
+            <div class="voyage-gallery voyage-gallery-2">
+              <img src="../../images/argentine-patagonie/sept-lacs-genets.jpg" alt="Lac turquoise bordé de genêts jaunes" loading="lazy" decoding="async">
+              <img src="../../images/argentine-patagonie/sept-lacs.jpg" alt="Lac bleu entouré de forêts et de montagnes" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Deux des lacs de la route des 7 lacs</figcaption>
+          </figure>
         </div>
         <div class="voyage-day">
           <h3>Parc Nahuel Huapi et Cerro Tronador <span class="subtitle-muted">Jour 4</span></h3>
-          <p>De nouveau en voiture, direction le parc national Nahuel Huapi. On suit la piste du Cerro Tronador jusqu’à la Garganta del Diablo, une cascade que l’on atteint en 15&nbsp;min de marche. Le parc est vraiment magnifique, et il n’y a personne.</p>
-          <p>Attention, on ne peut pas repartir du parc avant 16&nbsp;h.</p>
+          <p>De nouveau en voiture, direction le parc national Nahuel Huapi. On suit la piste du Cerro Tronador jusqu’à la Garganta del Diablo, une cascade que l’on atteint en 15&nbsp;min de marche (<a href="https://www.alltrails.com/fr/randonnee/argentina/rio-negro/mirador-garganta-del-diablo-cerro-tronador" target="_blank" rel="noopener noreferrer">lien AllTrails</a>). Le parc est vraiment magnifique, et il n’y a personne. Attention, on ne peut pas repartir du parc avant 16&nbsp;h.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/argentine-patagonie/tronador-foret.jpg" alt="Montagne enneigée derrière une forêt vert vif" loading="lazy" decoding="async">
+              <figcaption>La forêt, au pied du Cerro Tronador</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-patagonie/tronador-glacier.jpg" alt="Le lac gris-vert du glacier Ventisquero Negro, au pied de parois enneigées" loading="lazy" decoding="async">
+              <figcaption>Le lac du Ventisquero Negro, le «&nbsp;glacier noir&nbsp;»</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -183,15 +280,47 @@
         <h2>El Chaltén <span class="subtitle-muted">Jours 5 à 7</span></h2>
         <div class="voyage-day">
           <h3>24&nbsp;h de bus <span class="subtitle-muted">Jour 5</span></h3>
-          <p>Longue route jusqu’à El Chaltén, petit village de randonneurs et d’alpinistes au pied du Fitz Roy. Plusieurs randonnées partent directement du village.</p>
+          <p>Longue route jusqu’à El Chaltén&nbsp;: environ 1&nbsp;450&nbsp;km vers le sud, presque entièrement sur la <strong>Ruta 40</strong>. On quitte les lacs et les forêts de Bariloche pour la steppe patagonienne, immense et presque vide, avant de retrouver les montagnes à l’arrivée.</p>
+          <p><strong>El Chaltén</strong> est un petit village de randonneurs et d’alpinistes, au pied du Fitz Roy. Fondé seulement en 1985, en plein différend frontalier avec le Chili, il est aujourd’hui la capitale nationale du trekking&nbsp;: plusieurs randonnées partent directement du village.</p>
         </div>
         <div class="voyage-day">
           <h3>Laguna Torre <span class="subtitle-muted">Jour 6</span></h3>
-          <p>Une randonnée assez plate, qui ne demande pas beaucoup d’efforts. Il faut pousser jusqu’au point de vue sur le glacier.</p>
+          <p>Une randonnée assez plate, qui ne demande pas beaucoup d’efforts. Il faut pousser jusqu’au point de vue sur le glacier, le mirador Maestri&nbsp;: 21&nbsp;km aller-retour et 650&nbsp;m de dénivelé en tout (<a href="https://www.alltrails.com/fr/randonnee/argentina/santa-cruz/laguna-torre-desde-el-chalten" target="_blank" rel="noopener noreferrer">lien AllTrails</a>).</p>
+          <p>La lagune, alimentée par le glacier, se trouve au pied du <strong>Cerro Torre</strong> (3&nbsp;102&nbsp;m), une aiguille de granite longtemps considérée comme la montagne la plus difficile à gravir au monde.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/argentine-patagonie/laguna-torre-vallee.jpg" alt="Vallée verte et sommets enneigés sur le chemin" loading="lazy" decoding="async">
+              <figcaption>Sur le chemin</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-patagonie/laguna-torre-fleurs.jpg" alt="Fleurs rouges devant la Laguna Torre et son glacier" loading="lazy" decoding="async">
+              <figcaption>La Laguna Torre</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-patagonie/laguna-torre-glacier.jpg" alt="Glacier qui descend vers la lagune" loading="lazy" decoding="async">
+              <figcaption>Le glacier, depuis le point de vue</figcaption>
+            </figure>
+          </div>
         </div>
         <div class="voyage-day">
           <h3>Laguna de los Tres et Fitz Roy <span class="subtitle-muted">Jour 7</span></h3>
-          <p>La meilleure randonnée d’El Chaltén, à ne pas manquer. Elle prend la journée, avec une fin assez difficile. Une fois en haut, grimper la petite colline qui cache un deuxième lac, d’un bleu incroyable.</p>
+          <p>La meilleure randonnée d’El Chaltén, à ne pas manquer. Elle prend la journée, avec une fin assez difficile, raide et rocheuse&nbsp;: 23&nbsp;km aller-retour et 1&nbsp;000&nbsp;m de dénivelé (<a href="https://www.alltrails.com/fr/randonnee/argentina/santa-cruz/laguna-de-los-tres-via-sendero-al-fitz-roy" target="_blank" rel="noopener noreferrer">lien AllTrails</a>). Une fois en haut, grimper la petite colline qui cache un deuxième lac, la <strong>Laguna Sucia</strong>, d’un bleu incroyable.</p>
+          <p>Le <strong>Fitz Roy</strong> (3&nbsp;405&nbsp;m) est le plus haut sommet du massif, à la frontière avec le Chili. Les Tehuelches, le peuple de la région, l’appelaient Chaltén, souvent traduit par «&nbsp;la montagne qui fume&nbsp;», à cause des nuages accrochés à sa cime. Deux Français, Lionel Terray et Guido Magnone, ont été les premiers à le gravir, en 1952.</p>
+          <p>La <strong>Laguna de los Tres</strong> se trouve juste en face, à près de 1&nbsp;200&nbsp;m d’altitude, au pied d’un glacier. Début décembre, elle était encore en partie gelée.</p>
+          <div class="voyage-gallery voyage-gallery-3">
+            <figure>
+              <img src="../../images/argentine-patagonie/fitz-roy-vallee.jpg" alt="Le massif du Fitz Roy au-dessus de la forêt" loading="lazy" decoding="async">
+              <figcaption>Le Fitz Roy, vu du sentier</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-patagonie/laguna-de-los-tres.jpg" alt="La Laguna de los Tres encore prise par la glace, sous le Fitz Roy" loading="lazy" decoding="async">
+              <figcaption>La Laguna de los Tres</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-patagonie/fitz-roy-deuxieme-lac.jpg" style="object-position: center 85%;" alt="La Laguna Sucia, d’un bleu profond, au pied d’un glacier" loading="lazy" decoding="async">
+              <figcaption>La Laguna Sucia</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -205,6 +334,16 @@
         <div class="voyage-day">
           <h3>Glacier Perito Moreno <span class="subtitle-muted">Jour 9</span></h3>
           <p>Le monument de la région. Une agence de la rue principale assure le transfert en bus jusqu’aux passerelles, où l’on a le temps de se balader et d’admirer ce glacier imposant sous différents angles. Nous conseillons l’agence Patagonia Chic. Le tour en bateau, pour s’approcher du glacier, suffit peut-être à lui seul&nbsp;: la vue d’en bas est incroyable.</p>
+          <p>Le <strong>Perito Moreno</strong> mesure 30&nbsp;km de long, et son front, large de près de 5&nbsp;km, s’élève jusqu’à 75&nbsp;m au-dessus du lac Argentino. Des blocs de glace s’en détachent et tombent dans l’eau, avec un bruit de tonnerre.</p>
+          <p>Certaines années, le glacier avance jusqu’à toucher la rive d’en face et coupe le lac en deux. L’eau monte d’un côté, puis le barrage de glace finit par céder. Longtemps épargné par le recul des glaciers, il recule lui aussi rapidement depuis 2018.</p>
+          <figure class="voyage-gallery-groupe">
+            <div class="voyage-gallery voyage-gallery-3">
+              <img src="../../images/argentine-patagonie/perito-moreno-fleurs.jpg" alt="Le Perito Moreno derrière des buissons à fleurs rouges" loading="lazy" decoding="async">
+              <img src="../../images/argentine-patagonie/perito-moreno-glace.jpg" alt="Pics de glace bleue et grise du glacier" loading="lazy" decoding="async">
+              <img src="../../images/argentine-patagonie/perito-moreno.jpg" alt="Le front du glacier et des morceaux de glace dans l’eau" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Le glacier Perito Moreno, sous différents angles</figcaption>
+          </figure>
         </div>
         <div class="voyage-day">
           <h3>Retour à Buenos Aires <span class="subtitle-muted">Jour 10</span></h3>

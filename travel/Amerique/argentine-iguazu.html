@@ -12,7 +12,8 @@
   <meta property="og:title" content="Argentine : chutes d’Iguazu">
   <meta property="og:description" content="Les chutes d’Iguazu, à la frontière de l’Argentine et du Brésil : les passerelles et la Garganta del Diablo d’un côté, la vue d’ensemble de l’autre.">
   <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/travel/Amerique/argentine-iguazu.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/argentine-iguazu.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../../style.css?v=20261227">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +45,51 @@
     }
     .callout-box p:last-child {
       margin-bottom: 0;
+    }
+    .voyage-gallery {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .voyage-gallery-1 {
+      --cols: 1;
+      max-width: 520px;
+    }
+    .voyage-gallery-2 {
+      --cols: 2;
+    }
+    .voyage-gallery-3 {
+      --cols: 3;
+    }
+    .voyage-gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .voyage-gallery-portrait img {
+      aspect-ratio: 4 / 5;
+    }
+    .voyage-gallery-groupe {
+      margin: 14px 0 18px;
+    }
+    .voyage-gallery-groupe .voyage-gallery {
+      margin: 0;
+    }
+    .voyage-gallery-groupe figcaption,
+    .voyage-gallery figcaption {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    @media (max-width: 680px) {
+      .voyage-gallery-2,
+      .voyage-gallery-3 {
+        --cols: 1;
+      }
     }
   </style>
 </head>
@@ -134,7 +180,7 @@
     </div>
   </header>
 
-  <header class="trip-hero trip-hero-placeholder">
+  <header class="trip-hero" style="background-image: url('../../images/argentine-iguazu/banniere-chutes.jpg'); background-position: center 40%;">
     <div class="hero-overlay"></div>
     <div class="container trip-hero-content">
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
@@ -149,7 +195,7 @@
       <div class="info-box">
         <h3>Repères du voyage</h3>
         <ul class="info-list">
-          <li><strong>Dates&nbsp;:</strong> début septembre 2019</li>
+          <li><strong>Dates&nbsp;:</strong> fin août 2019</li>
           <li><strong>Durée à prévoir&nbsp;:</strong> 2 jours pour les chutes</li>
           <li><strong>Période conseillée&nbsp;:</strong> mi-août à mi-octobre, avant les grosses chaleurs</li>
           <li><strong>Base&nbsp;:</strong> Puerto Iguazu, côté argentin</li>
@@ -182,6 +228,23 @@
             <li><strong>Le circuit inférieur</strong> descend au pied des chutes, dans la forêt&nbsp;: on les voit d’en bas, et de près.</li>
             <li><strong>La Garganta del Diablo</strong>, la «&nbsp;gorge du Diable&nbsp;», est le clou de la visite. Un petit train traverse le parc jusqu’à une passerelle d’environ 1&nbsp;km au-dessus du fleuve, qui mène juste au bord de la plus impressionnante des chutes.</li>
           </ul>
+          <figure class="voyage-gallery-groupe">
+            <div class="voyage-gallery voyage-gallery-2">
+              <img src="../../images/argentine-iguazu/garganta-del-diablo.jpg" alt="Le fleuve qui bascule dans la Garganta del Diablo" loading="lazy" decoding="async">
+              <img src="../../images/argentine-iguazu/garganta-embruns.jpg" alt="Rideau de cascades noyé dans les embruns" loading="lazy" decoding="async">
+            </div>
+            <figcaption>La Garganta del Diablo et ses embruns</figcaption>
+          </figure>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/argentine-iguazu/cascades-foret.jpg" alt="Cascades blanches qui plongent entre les rochers et la forêt" loading="lazy" decoding="async">
+              <figcaption>Les cascades vues d’en haut</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/argentine-iguazu/vue-ensemble-argentine.jpg" alt="Large ensemble de chutes au-dessus d’un bassin, entouré de forêt" loading="lazy" decoding="async">
+              <figcaption>Les chutes au milieu de la forêt</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
@@ -190,6 +253,13 @@
         <div class="voyage-day">
           <p>Les chutes forment la frontière entre les deux pays, et il vaut vraiment la peine de faire les deux côtés, dans l’ordre que l’on veut. Le côté brésilien est à 30&nbsp;min en taxi ou 1&nbsp;h en bus de Puerto Iguazu, et se visite en 2&nbsp;h.</p>
           <p>On peut y ajouter un tour en bateau qui passe sous une cascade, et le parc des oiseaux, avec ses toucans, perroquets, chouettes et flamants roses.</p>
+          <figure class="voyage-gallery-groupe">
+            <div class="voyage-gallery voyage-gallery-2">
+              <img src="../../images/argentine-iguazu/cote-bresilien-vue.jpg" alt="Les chutes d’Iguazu vues de loin, au-dessus de la forêt" loading="lazy" decoding="async">
+              <img src="../../images/argentine-iguazu/cote-bresilien-rapides.jpg" alt="Rapides entre des rochers sombres, avec une cascade au fond" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Les chutes et les rapides, côté brésilien</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -198,6 +268,13 @@
         <div class="voyage-day">
           <h3>Le point de vue des trois frontières</h3>
           <p>Dans la ville de Puerto Iguazu, le point de vue de la <em>triple frontera</em> est joli et vaut le coup.</p>
+          <figure class="voyage-gallery-groupe">
+            <div class="voyage-gallery voyage-gallery-2">
+              <img src="../../images/argentine-iguazu/trois-frontieres.jpg" alt="La rencontre de deux fleuves entre des rives boisées" loading="lazy" decoding="async">
+              <img src="../../images/argentine-iguazu/trois-frontieres-coucher-soleil.jpg" alt="Soleil bas au-dessus du fleuve, à Puerto Iguazu" loading="lazy" decoding="async">
+            </div>
+            <figcaption>La rencontre des fleuves, à la frontière des trois pays</figcaption>
+          </figure>
         </div>
         <div class="voyage-day">
           <h3>Les missions jésuites</h3>
