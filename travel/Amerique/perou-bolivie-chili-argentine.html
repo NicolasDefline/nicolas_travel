@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pérou, Bolivie, Chili et Argentine&nbsp;: de Cusco à Salta — Itinéraires de voyages</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Deux semaines à travers les Andes : le trek du Salkantay et le Machu Picchu, le lac Titicaca, le Salar d’Uyuni, le désert d’Atacama et le nord de l’Argentine.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Itinéraires de voyages">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Pérou, Bolivie, Chili et Argentine : de Cusco à Salta">
+  <meta property="og:description" content="Deux semaines à travers les Andes : le trek du Salkantay et le Machu Picchu, le lac Titicaca, le Salar d’Uyuni, le désert d’Atacama et le nord de l’Argentine.">
+  <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/travel/Amerique/perou-bolivie-chili-argentine.html">
+  <meta property="og:image" content="https://nicolasdefline.github.io/nicolas_travel/images/accueil/perou-bolivie-chili-argentine.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../style.css?v=20261227">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .voyage-day h3 .subtitle-muted {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      vertical-align: middle;
+    }
+
+    .voyage-day {
+      padding: 0;
+      border-bottom: 0;
+    }
+    .voyage-day + .voyage-day,
+    .voyage-day + .callout-box,
+    .callout-box + .voyage-day {
+      margin-top: 24px;
+    }
+    .voyage-day ul {
+      margin-bottom: 10px;
+      padding-left: 20px;
+    }
+    .voyage-day p {
+      margin: 0 0 10px;
+    }
+    .voyage-day h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-serif);
+    }
+    .trip-content > .callout-box:first-child {
+      margin-top: 0;
+      margin-bottom: 32px;
+    }
+    .trip-content > .callout-box:first-child {
+      margin-bottom: 16px;
+    }
+    .trip-content > .callout-box + .callout-box {
+      margin: 0 0 32px;
+    }
+    .callout-box p + p {
+      margin-top: 10px;
+    }
+    .callout-box p:last-child {
+      margin-bottom: 0;
+    }
+    .voyage-map-frame {
+      display: block;
+      width: 100%;
+      height: 640px;
+      border: 0;
+    }
+    .voyage-gallery {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .voyage-gallery-1 {
+      --cols: 1;
+      max-width: 520px;
+    }
+    .voyage-gallery-2 {
+      --cols: 2;
+    }
+    .voyage-gallery-3 {
+      --cols: 3;
+    }
+    .voyage-gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .voyage-gallery-portrait img {
+      aspect-ratio: 4 / 5;
+    }
+    .voyage-gallery-groupe {
+      margin: 14px 0 18px;
+    }
+    .voyage-gallery-groupe .voyage-gallery {
+      margin: 0;
+    }
+    .voyage-cote {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 20px;
+      align-items: start;
+    }
+    .voyage-cote p,
+    .voyage-cote figure {
+      margin: 0;
+    }
+    .voyage-cote-habille {
+      display: flow-root;
+    }
+    .voyage-cote-habille figure {
+      float: right;
+      width: 340px;
+      margin: 6px 0 2px 20px;
+    }
+    .voyage-cote img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .voyage-cote-habille p + p {
+      margin-top: 8px;
+    }
+    .voyage-cote-habille img {
+      aspect-ratio: 3 / 2;
+    }
+    .voyage-cote figcaption,
+    .voyage-gallery-groupe figcaption,
+    .voyage-gallery figcaption {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    @media (max-width: 680px) {
+      .voyage-cote {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .voyage-cote-habille {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .voyage-cote-habille figure {
+        order: 1;
+        float: none;
+        width: 100%;
+        margin: 14px 0 0;
+      }
+      .voyage-gallery-2,
+      .voyage-gallery-3 {
+        --cols: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../../index.html" class="logo">Itinéraires <span>de voyages</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+      <nav class="nav-links" aria-label="Régions">
+        <details class="nav-region">
+          <summary>Europe</summary>
+          <div class="nav-region-menu">
+            <details class="nav-country">
+              <summary>Norvège</summary>
+              <div class="nav-country-menu">
+                <a href="../Europe/norvege-bergen.html">Bergen</a>
+                <a href="../Europe/norvege-nord.html">Nord et Lofoten</a>
+              </div>
+            </details>
+            <details class="nav-country">
+              <summary>Italie</summary>
+              <div class="nav-country-menu">
+                <a href="../Europe/italie-dolomites.html">Dolomites</a>
+                <a href="../Europe/italie-verone-venise.html">Vérone et Venise</a>
+                <a href="../Europe/italie-toscane.html">Toscane</a>
+              </div>
+            </details>
+            <details class="nav-country">
+              <summary>Portugal</summary>
+              <div class="nav-country-menu">
+                <a href="../Europe/portugal-madere.html">Madère</a>
+                <a href="../Europe/portugal-lisbonne-nazare-coimbra-porto.html">Lisbonne, Nazaré, Coimbra et Porto</a>
+              </div>
+            </details>
+            <details class="nav-country">
+              <summary>France</summary>
+              <div class="nav-country-menu">
+                <a href="../Europe/france-gr52.html">GR 52</a>
+                <a href="../Europe/france-gr54.html">GR 54</a>
+                <a href="../Europe/france-gr58.html">GR 58</a>
+                <a href="../Europe/france-grtmb.html">GR TMB</a>
+                <a href="../Europe/france-loire-a-velo.html">Loire à Vélo</a>
+                <a href="../Europe/velo-maritime.html">Vélo Maritime</a>
+              </div>
+            </details>
+            <details class="nav-country">
+              <summary>Finlande</summary>
+              <div class="nav-country-menu">
+                <a href="../Europe/finlande-laponie.html">Laponie</a>
+              </div>
+            </details>
+            <a href="../Europe/irlande.html">Irlande</a>
+            <a href="../Europe/ecosse.html">Ecosse</a>
+            <a href="../Europe/slovenie.html">Slovénie</a>
+            <a href="../Europe/interrail.html">Interrail</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Asie</summary>
+          <div class="nav-region-menu">
+            <a href="../Asie/kirghizistan.html">Kirghizstan</a>
+            <a href="../Asie/vietnam.html">Vietnam</a>
+            <a href="../Asie/indonesie.html">Indonésie</a>
+          </div>
+        </details>
+        <details class="nav-region is-current">
+          <summary>Amérique</summary>
+          <div class="nav-region-menu">
+            <details class="nav-country">
+              <summary>Argentine</summary>
+              <div class="nav-country-menu">
+                <a href="./argentine-iguazu.html">Iguazu</a>
+                <a href="./argentine-mendoza.html">Mendoza</a>
+                <a href="./argentine-peninsule-valdes.html">Péninsule Valdés</a>
+                <a href="./argentine-patagonie.html">Patagonie</a>
+              </div>
+            </details>
+            <a href="./perou-bolivie-chili-argentine.html" aria-current="page">Pérou, Bolivie, Chili et Argentine</a>
+          </div>
+        </details>
+        <details class="nav-region">
+          <summary>Afrique &amp; Moyen-Orient</summary>
+          <div class="nav-region-menu">
+            <span class="nav-region-empty">Aucun itinéraire pour le moment</span>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <header class="trip-hero" style="background-image: url('../../images/perou-bolivie-chili-argentine/banniere-machu-picchu.jpg'); background-position: center 45%;">
+    <div class="hero-overlay"></div>
+    <div class="container trip-hero-content">
+      <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
+      <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Amérique</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Pérou</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Bolivie</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Chili</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Argentine</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Roadtrip</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>Passé</li></ul>
+      <h1 class="hero-title">Pérou, Bolivie, Chili et Argentine&nbsp;: de Cusco à Salta</h1>
+      <p class="hero-description">Deux semaines à travers les Andes&nbsp;: le trek du Salkantay et le Machu Picchu, le lac Titicaca, le Salar d’Uyuni, le désert d’Atacama et le nord de l’Argentine.</p>
+    </div>
+  </header>
+
+  <main class="container trip-layout">
+    <aside class="trip-sidebar">
+      <div class="info-box">
+        <h3>Repères du voyage</h3>
+        <ul class="info-list">
+          <li><strong>Dates&nbsp;:</strong> septembre 2019</li>
+          <li><strong>Durée&nbsp;:</strong> 15 jours</li>
+          <li><strong>Etapes&nbsp;:</strong> Cusco, Copacabana, Uyuni, San Pedro de Atacama, Purmamarca, Salta</li>
+          <li><strong>Transport&nbsp;:</strong> avion, bus, 4×4 avec chauffeur et voiture de location</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>Sommaire</h3>
+        <nav class="toc-links">
+          <a href="#carte">Carte du voyage</a>
+          <a href="#perou">Pérou</a>
+          <a href="#bolivie">Bolivie</a>
+          <a href="#chili">Chili</a>
+          <a href="#argentine">Nord de l’Argentine</a>
+          <a href="#equipement">Equipement</a>
+        </nav>
+      </div>
+    </aside>
+
+    <article class="trip-content">
+      <div class="callout-box">
+        <p>Un voyage inoubliable, avec des paysages très divers et tous plus beaux les uns que les autres. On commence à deux au Pérou, puis on continue à quatre à partir de Cusco.</p>
+      </div>
+      <div class="callout-box">
+        <p><strong>Les bus&nbsp;:</strong> on en prend énormément, mais ils sont <strong>très confortables</strong> et l’on peut très bien dormir dedans. Les trajets de nuit font <strong>gagner pas mal de temps</strong> dans nos déplacements.</p>
+      </div>
+
+      <section id="carte" class="trip-step">
+        <h2>Carte du voyage</h2>
+        <iframe id="andes-map-frame" class="voyage-map-frame" src="../../carte/perou-bolivie-chili-argentine-carte.html" title="Carte interactive du voyage de Cusco à Salta" loading="lazy"></iframe>
+      </section>
+
+      <section id="perou" class="trip-step">
+        <h2>Pérou <span class="subtitle-muted">Jours 1 à 5</span></h2>
+        <div class="voyage-day">
+          <h3>Arrivée à Cusco <span class="subtitle-muted">Jour 1</span></h3>
+          <div class="voyage-cote voyage-cote-habille">
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/cusco-eglise.jpg" alt="La cathédrale de Cusco, en pierre rose, avec ses deux clochers" loading="lazy" decoding="async">
+              <figcaption>La cathédrale, sur la Plaza de Armas</figcaption>
+            </figure>
+            <p>Vol de nuit depuis Buenos Aires, avec des escales à Asunción et à Lima. Départ à minuit, arrivée à 13h30, et un peu de repos dans notre logement près de la Plaza de Armas.</p>
+            <p>On visite ensuite brièvement la ville. Ancienne capitale de l’empire inca, à environ 3&nbsp;400&nbsp;m d’altitude, Cusco est classée au patrimoine mondial de l’Unesco. Son cœur est la Plaza de Armas, bordée d’arcades, de la cathédrale et de l’église de la Compañía de Jesús.</p>
+          </div>
+        </div>
+        <div class="callout-box">
+          <p><strong>L’eau à Cusco&nbsp;:</strong> ne pas boire l’eau du robinet, ou alors la <strong>faire bouillir avant</strong>.</p>
+        </div>
+        <div class="voyage-day">
+          <h3>Trek du Salkantay <span class="subtitle-muted">Jours 2 et 3</span></h3>
+          <p>Le trek peut se faire en 3, 4 ou 5 jours. Nous avons choisi la version en 3 jours&nbsp;: on rejoint donc un groupe après sa première journée de marche. Avec du recul, 4 jours est probablement l’idéal, pour mieux s’adapter à l’altitude.</p>
+          <p><strong>Premier jour de marche.</strong> Départ à 2h00 du matin&nbsp;: on vient nous chercher en voiture à Cusco pour rejoindre le groupe. On le retrouve le matin, puis on monte tranquillement jusqu’au col du Salkantay, à 4&nbsp;650&nbsp;m. Malgré l’altitude, on marche en t-shirt, alors même que la neige tombe.</p>
+          <p>L’après-midi, pendant la descente, la neige laisse place à la pluie. Le chemin devient très, très glissant&nbsp;: il faut vraiment faire attention. On arrive vers 17h00 à 2&nbsp;900&nbsp;m, dans une sorte de petit village où l’on dort sous la tente. Attention aussi aux maux de tête liés à l’altitude&nbsp;: les feuilles de coca aident pas mal.</p>
+          <p><strong>Deuxième jour.</strong> Changement complet de décor&nbsp;: la veille, on était sous la neige, et le matin on marche en pleine jungle. De la végétation partout, la jungle typique d’Amérique latine, telle qu’on l’imagine&nbsp;: très sympa. L’après-midi, on longe les rails, d’Hidroeléctrica à Aguas Calientes, où l’on dort à l’hôtel, au pied du Machu Picchu.</p>
+          <div class="voyage-gallery voyage-gallery-3 voyage-gallery-portrait">
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/salkantay-campement.jpg" alt="Campement au pied de montagnes orangées aux sommets enneigés" loading="lazy" decoding="async">
+              <figcaption>Au petit matin, au départ de la montée</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/salkantay-sommet.jpg" alt="Cabane isolée au pied d’un grand sommet enneigé" loading="lazy" decoding="async">
+              <figcaption>Un sommet dans les nuages</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/salkantay-jungle.jpg" alt="Vallée étroite couverte de jungle, avec un torrent au fond" loading="lazy" decoding="async">
+              <figcaption>La jungle, le lendemain</figcaption>
+            </figure>
+          </div>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/salkantay-vallee.jpg" alt="Vallée sombre avec un sommet enneigé éclairé au fond" loading="lazy" decoding="async">
+              <figcaption>La vallée, au pied des sommets</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/salkantay-nuages.jpg" alt="Nuages accrochés à des montagnes couvertes de végétation" loading="lazy" decoding="async">
+              <figcaption>La descente dans les nuages</figcaption>
+            </figure>
+          </div>
+          <p>Nous avions réservé le trek sur internet, mais on peut aussi s’adresser directement aux agences de Cusco.</p>
+        </div>
+        <div class="callout-box">
+          <p><strong>L’autre possibilité&nbsp;: l’Inca Trail.</strong> C’est le chemin historique des Incas jusqu’au Machu Picchu&nbsp;: une quarantaine de km, le plus souvent en 4 jours, avec des ruines tout au long du parcours et un col à 4&nbsp;200&nbsp;m. On arrive directement sur le site par la Porte du Soleil.</p>
+          <p>Il faut un permis, et leur nombre est limité à 500 par jour, guides et porteurs compris&nbsp;: mieux vaut <strong>réserver plusieurs mois à l’avance</strong>. Le sentier ferme chaque année en février.</p>
+        </div>
+        <div class="voyage-day">
+          <h3>Machu Picchu <span class="subtitle-muted">Jour 4</span></h3>
+          <div class="voyage-cote voyage-cote-habille">
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/machu-picchu-brume.jpg" style="object-position: center 80%;" alt="Le Machu Picchu et son pic à moitié cachés par la brume" loading="lazy" decoding="async">
+              <figcaption>Le site dans la brume</figcaption>
+            </figure>
+            <p>Départ à 4h00 du matin et visite du Machu Picchu avec un guide, jusqu’à 11h00. Au début, le site est dans la brume, puis le soleil se découvre en fin de matinée&nbsp;: exceptionnel.</p>
+            <p>Construite au XVe siècle, <strong>la cité inca</strong> est perchée sur une crête à 2&nbsp;430&nbsp;m d’altitude, entre les Andes et la forêt amazonienne. Le pic que l’on voit derrière, sur toutes les photos, est le Huayna Picchu, la «&nbsp;jeune montagne&nbsp;».</p>
+            <p>Abandonnée au XVIe siècle, au moment de la conquête espagnole, elle n’a été révélée au monde qu’en 1911. On y trouve près de 200 constructions, entourées de terrasses où les Incas cultivaient la montagne. Son rôle exact garde encore une part de mystère.</p>
+            <p>On revient ensuite à Hidroeléctrica prendre le bus, et on arrive à Cusco à 22h00.</p>
+          </div>
+        </div>
+        <div class="voyage-day">
+          <h3>Cusco <span class="subtitle-muted">Jour 5</span></h3>
+          <p>On en profite pour visiter la ville&nbsp;: le musée d’art précolombien, le marché couvert, la Plaza de Armas, la cathédrale et les églises, puis le Cristo Blanco. La ville est magnifique, mais relativement chère. C’est le meilleur endroit pour acheter les pulls et bonnets typiques&nbsp;: ceux que l’on retrouve en Bolivie, au Chili et dans le nord de l’Argentine sont produits au Pérou.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/cusco-plaza-de-armas.jpg" alt="La Plaza de Armas de Cusco et ses jardins vus d’en haut" loading="lazy" decoding="async">
+              <figcaption>La Plaza de Armas</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/cusco-vue.jpg" alt="Les toits de tuiles de Cusco entourés de montagnes" loading="lazy" decoding="async">
+              <figcaption>Cusco vue d’en haut</figcaption>
+            </figure>
+          </div>
+          <p>Départ à 22h30 en bus de nuit pour Copacabana (lac Titicaca).</p>
+        </div>
+      </section>
+
+      <section id="bolivie" class="trip-step">
+        <h2>Bolivie <span class="subtitle-muted">Jours 6 à 10</span></h2>
+        <div class="voyage-day">
+          <h3>Copacabana et l’Isla del Sol <span class="subtitle-muted">Jour 6</span></h3>
+          <div class="voyage-cote voyage-cote-habille">
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/copacabana-coucher-soleil.jpg" alt="Barques et pontons sur le lac Titicaca au coucher du soleil" loading="lazy" decoding="async">
+              <figcaption>Coucher de soleil sur le lac Titicaca</figcaption>
+            </figure>
+            <p>Arrivée à 10h00, après avoir franchi la frontière avec la Bolivie.</p>
+            <p>L’après-midi, on prend le bateau pour l’Isla del Sol, l’«&nbsp;île du Soleil&nbsp;», posée sur le lac Titicaca à plus de 3&nbsp;800&nbsp;m d’altitude. Selon la légende, c’est ici que serait né l’empire inca&nbsp;: le dieu Soleil y aurait envoyé son fils, Manco Cápac, pour le fonder. L’île garde des ruines incas, et aucune voiture n’y circule. Au loin, de l’autre côté du lac, on voit les sommets enneigés de Bolivie, à 6&nbsp;000&nbsp;m.</p>
+            <p>Le soir, dîner à Copacabana, où nous dormons, mais l’Isla del Sol est beaucoup plus sympa&nbsp;: mieux vaut essayer d’y trouver un hôtel.</p>
+          </div>
+        </div>
+        <div class="voyage-day">
+          <h3>La Paz <span class="subtitle-muted">Jour 7</span></h3>
+          <div class="voyage-cote voyage-cote-habille">
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/altiplano-bolivie.jpg" alt="Collines et herbes jaunes de l’altiplano sous un grand ciel bleu" loading="lazy" decoding="async">
+              <figcaption>Les paysages de l’altiplano, en Bolivie</figcaption>
+            </figure>
+            <p>Balade dans Copacabana, sans beaucoup d’intérêt, puis 4h de bus jusqu’à La Paz. A environ 3&nbsp;650&nbsp;m d’altitude, c’est la capitale administrative la plus haute du monde&nbsp;: le gouvernement y siège, même si la capitale officielle est Sucre. Son emplacement, dans un creux et en altitude, est très impressionnant, mais la ville ne nous a pas plu&nbsp;: 5h sur place ont largement suffi. Les téléphériques, l’équivalent du métro, valent le coup pour la vue&nbsp;: c’est le plus grand réseau urbain de ce type au monde, et il relie La Paz à sa voisine El Alto, sur les hauteurs. On prend ensuite un bus de nuit pour Uyuni à 22h30.</p>
+          </div>
+        </div>
+        <div class="voyage-day">
+          <h3>Salar d’Uyuni <span class="subtitle-muted">Jour 8</span></h3>
+          <p>Arrivée très tôt (6h30) à Uyuni, où une trentaine d’agences proposent leurs circuits, dès la sortie du bus. Tout se négocie&nbsp;: la durée, l’eau, les transports, etc. Il faut prendre un circuit, car les routes ne sont pas du tout indiquées&nbsp;: nous avons choisi celui de 3 jours jusqu’à San Pedro de Atacama.</p>
+          <p>Départ à 10h30 pour <strong>le cimetière de trains</strong>, juste à la sortie de la ville. A la fin du XIXe siècle, Uyuni était un nœud ferroviaire qui servait à transporter les minerais vers la côte Pacifique. Quand l’activité minière s’est effondrée, dans les années 1940, des décennies après la perte de l’accès à la mer, les locomotives et les wagons ont été abandonnés sur place. Ils rouillent depuis en plein désert, rongés par le vent et le sel.</p>
+          <p>Déjeuner près du musée du sel, au bord du Salar, puis après-midi sur <strong>le Salar d’Uyuni</strong>. C’est le plus grand désert de sel du monde&nbsp;: plus de 10&nbsp;000&nbsp;km², à environ 3&nbsp;650&nbsp;m d’altitude. Cette immense croûte blanche, parfaitement plate, est ce qui reste d’anciens lacs préhistoriques asséchés. Le sous-sol contient aussi l’une des plus grandes réserves de lithium au monde.</p>
+          <p>On s’arrête à l’île aux cactus, Incahuasi&nbsp;: le sommet d’un ancien volcan, couvert de cactus géants, au milieu du blanc. Puis vient le miroir d’eau&nbsp;: là où une fine couche d’eau recouvre le sel, le ciel s’y reflète et l’horizon disparaît. Un des plus beaux paysages d’Amérique du Sud. Nuit dans un hôtel en sel.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/uyuni-trains.jpg" alt="Locomotives rouillées alignées dans le désert" loading="lazy" decoding="async">
+              <figcaption>Le cimetière de trains</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/uyuni-salar.jpg" alt="Etendue blanche et plate du Salar d’Uyuni sous un ciel bleu" loading="lazy" decoding="async">
+              <figcaption>Le Salar, à perte de vue</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/uyuni-drapeaux.jpg" alt="Drapeaux de nombreux pays plantés dans le sel" loading="lazy" decoding="async">
+              <figcaption>Les drapeaux du monde entier, sur le Salar</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/uyuni-cactus.jpg" alt="Pente couverte de cactus géants" loading="lazy" decoding="async">
+              <figcaption>L’île aux cactus</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/uyuni-miroir.jpg" alt="Fine couche d’eau sur le sel, qui reflète le bleu du ciel" loading="lazy" decoding="async">
+              <figcaption>Le miroir d’eau</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/uyuni-coucher-soleil.jpg" alt="Soleil couchant sur l’horizon du Salar d’Uyuni" loading="lazy" decoding="async">
+              <figcaption>Coucher de soleil sur le Salar</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="voyage-day">
+          <h3>La route des lagunes <span class="subtitle-muted">Jour 9</span></h3>
+          <p>Une route assez longue mais très belle jusqu’au parc national des lagunes, à travers un désert magnifique où l’on est tout seul, puis plusieurs lagunes pleines de flamants roses. De quoi se lier d’amitié avec nos trois compagnons de voiture, deux Boliviens et un Péruvien.</p>
+          <p>Les lagunes du circuit, du nord au sud&nbsp;:</p>
+          <ul>
+            <li><strong>Laguna Cañapa</strong></li>
+            <li><strong>Laguna Hedionda</strong>, réputée pour ses flamants roses</li>
+            <li><strong>Laguna Chiarkota</strong></li>
+            <li><strong>Laguna Honda</strong></li>
+            <li><strong>Laguna Colorada</strong>, aux eaux rouges, où l’on passe la soirée</li>
+            <li><strong>Laguna Blanca</strong> et <strong>Laguna Verde</strong>, côte à côte près de la frontière chilienne, le lendemain</li>
+          </ul>
+          <p>Le soir, coucher de soleil sublime sur la Laguna Colorada, à environ 4&nbsp;300&nbsp;m. La nuit est très froide&nbsp;: prévoir beaucoup de pulls.</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/lagune-flamants.jpg" alt="Flamants roses dans la Laguna Cañapa, devant des montagnes" loading="lazy" decoding="async">
+              <figcaption>La Laguna Cañapa et ses flamants roses</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/lagune-flamant.jpg" alt="Flamant seul dans la Laguna Hedionda, bordée d’herbes jaunes, face à un volcan" loading="lazy" decoding="async">
+              <figcaption>La Laguna Hedionda</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/arbre-de-pierre.jpg" alt="Grand rocher en forme d’arbre au milieu du désert" loading="lazy" decoding="async">
+              <figcaption>Un rocher en forme d’arbre, sculpté par le vent</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/laguna-colorada.jpg" alt="Laguna Colorada aux eaux bleues et rouges, avec des îlots blancs" loading="lazy" decoding="async">
+              <figcaption>La Laguna Colorada</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="voyage-day">
+          <h3>Geysers et Laguna Verde <span class="subtitle-muted">Jour 10</span></h3>
+          <p>Réveil à 4h00 pour voir les geysers, à un peu moins de 5&nbsp;000&nbsp;m&nbsp;: c’est beau, mais il faut être bien couvert. A cette altitude, on sent vraiment le manque d’oxygène. Bain dans des sources d’eau chaude à plus de 4&nbsp;000&nbsp;m, puis la Laguna Verde, magnifique avec les deux volcans qui la surplombent, avant de passer la frontière chilienne.</p>
+          <figure class="voyage-gallery-groupe">
+            <div class="voyage-gallery voyage-gallery-2">
+              <img src="../../images/perou-bolivie-chili-argentine/geysers-aube.jpg" alt="Colonne de vapeur et silhouettes à l’aube" loading="lazy" decoding="async">
+              <img src="../../images/perou-bolivie-chili-argentine/geysers-vapeurs.jpg" alt="Vapeurs au-dessus de bassins d’eau chaude" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Les geysers et les sources chaudes, au lever du jour</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="chili" class="trip-step">
+        <h2>Chili&nbsp;: San Pedro de Atacama <span class="subtitle-muted">Jours 10 à 12</span></h2>
+        <div class="voyage-day">
+          <h3>San Pedro de Atacama <span class="subtitle-muted">Jour 10</span></h3>
+          <p>A l’arrivée, il fait d’un coup 20 degrés de plus, et la vie est bien plus chère qu’en Bolivie. Nuit dans une cabane au milieu d’un canyon, en face des ruines du Pukará de Quitor.</p>
+          <div class="voyage-gallery voyage-gallery-1">
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/atacama-canyon-soir.jpg" alt="Falaise orange éclairée par le soleil du soir" loading="lazy" decoding="async">
+              <figcaption>Le canyon, au soleil couchant</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="voyage-day">
+          <h3>Valle de la Luna et Valle de Marte <span class="subtitle-muted">Jour 11</span></h3>
+          <p>Location d’une voiture pour deux jours&nbsp;: moins cher que les excursions organisées, et plus sympa. Les deux vallées du jour sont toutes proches de San Pedro, dans la Cordillera de la Sal, la «&nbsp;cordillère de sel&nbsp;». Deux endroits très cool.</p>
+          <p>Le matin, <strong>la Valle de la Luna</strong>, la «&nbsp;vallée de la Lune&nbsp;», à une quinzaine de kilomètres du village. Elle porte bien son nom&nbsp;: de grandes dunes, des collines de roche et de sel sculptées par le vent, et un sol couvert par endroits d’une croûte blanche.</p>
+          <p>L’après-midi, <strong>la Valle de Marte</strong>, encore plus près, avec ses rochers rouges et ses dunes qui rappellent la planète Mars. On l’appelle aussi Valle de la Muerte, la «&nbsp;vallée de la Mort&nbsp;»&nbsp;: on raconte qu’un prêtre étranger aurait dit «&nbsp;Marte&nbsp;» avec un tel accent que les habitants auraient compris «&nbsp;Muerte&nbsp;».</p>
+          <div class="voyage-gallery voyage-gallery-2">
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/valle-de-la-luna.jpg" alt="Dune et rochers couverts de sel dans la Valle de la Luna" loading="lazy" decoding="async">
+              <figcaption>La Valle de la Luna</figcaption>
+            </figure>
+            <figure>
+              <img src="../../images/perou-bolivie-chili-argentine/valle-de-marte-volcans.jpg" alt="Vallée ocre avec des volcans à l’horizon" loading="lazy" decoding="async">
+              <figcaption>La Valle de Marte</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="voyage-day">
+          <h3>Geysers, lagunes et étoiles <span class="subtitle-muted">Jour 12</span></h3>
+          <p>Réveil à 4h00 pour le lever du soleil sur les geysers, beaucoup plus impressionnants qu’en Bolivie. La route est très belle, il fait de nouveau froid, et l’on peut là aussi se baigner dans des sources chaudes.</p>
+          <p>L’après-midi, les lagunes et le Salar d’Atacama, jolis mais bien moins marquants qu’Uyuni. Mieux vaut explorer les différentes quebradas, comme la Garganta del Diablo, qui vaut le coup, et les ruines du Pukará de Quitor&nbsp;: nous n’avons pas pu les visiter, car elles fermaient avant 18h00.</p>
+          <p>La nuit, observation des étoiles&nbsp;: le désert d’Atacama est l’un des endroits les plus connus au monde pour cela.</p>
+          <figure class="voyage-gallery-groupe">
+            <div class="voyage-gallery voyage-gallery-2">
+              <img src="../../images/perou-bolivie-chili-argentine/atacama-geysers.jpg" alt="Hautes colonnes de vapeur au lever du jour" loading="lazy" decoding="async">
+              <img src="../../images/perou-bolivie-chili-argentine/atacama-geyser-eau.jpg" alt="Petit geyser en activité au milieu d’un sol mouillé" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Les geysers d’Atacama, au lever du soleil</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="argentine" class="trip-step">
+        <h2>Nord de l’Argentine <span class="subtitle-muted">Jours 13 à 15</span></h2>
+        <div class="voyage-day">
+          <h3>Purmamarca <span class="subtitle-muted">Jour 13</span></h3>
+          <p>Bus jusqu’à Purmamarca. Asado à l’auberge, puis visite du village, magnifique.</p>
+          <p>Ce petit village aux maisons en adobe est blotti au pied du <strong>Cerro de los Siete Colores</strong>, la «&nbsp;montagne aux sept couleurs&nbsp;». Ses bandes ocre, jaunes, vertes, brunes et violettes sont des couches de sédiments empilées pendant des millions d’années. Le village se trouve dans une vallée voisine de la Quebrada de Humahuaca, classée au patrimoine mondial de l’Unesco.</p>
+          <figure class="voyage-gallery-groupe">
+            <div class="voyage-gallery voyage-gallery-3">
+              <img src="../../images/perou-bolivie-chili-argentine/purmamarca-roches.jpg" alt="Collines de roche rouge et ocre sous un ciel bleu" loading="lazy" decoding="async">
+              <img src="../../images/perou-bolivie-chili-argentine/purmamarca-colorados.jpg" alt="Chemin entre des collines rouges, près de Purmamarca" loading="lazy" decoding="async">
+              <img src="../../images/perou-bolivie-chili-argentine/purmamarca-village.jpg" alt="Le village de Purmamarca au pied d’une montagne rouge, avec des cactus" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Purmamarca et ses montagnes colorées</figcaption>
+          </figure>
+        </div>
+        <div class="voyage-day">
+          <h3>Salinas Grandes <span class="subtitle-muted">Jour 14</span></h3>
+          <p>Visite des Salinas Grandes et dégustation des tortillas typiques du nord de l’Argentine. Bus à 17h00 pour Jujuy, où l’on dort.</p>
+          <figure class="voyage-gallery-groupe">
+            <div class="voyage-gallery voyage-gallery-3">
+              <img src="../../images/perou-bolivie-chili-argentine/salinas-grandes-bassins.jpg" alt="Bassins d’eau turquoise creusés dans le sel" loading="lazy" decoding="async">
+              <img src="../../images/perou-bolivie-chili-argentine/salinas-grandes-sel.jpg" alt="Sol de sel craquelé en polygones" loading="lazy" decoding="async">
+              <img src="../../images/perou-bolivie-chili-argentine/salinas-grandes-eau.jpg" alt="Trou d’eau turquoise au milieu du sel" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Les Salinas Grandes et leurs bassins turquoise</figcaption>
+          </figure>
+        </div>
+        <div class="voyage-day">
+          <h3>Jujuy et Salta <span class="subtitle-muted">Jour 15</span></h3>
+          <p>Visite rapide de Jujuy, puis bus pour Salta. Les deux villes ont un intérêt relatif. Les alentours de Salta sont magnifiques, mais nous n’avons pas pu en profiter. Avion pour Buenos Aires.</p>
+        </div>
+      </section>
+
+      <section id="equipement" class="trip-step">
+        <h2>Equipement</h2>
+        <div class="voyage-day">
+          <p>Un sac à dos avec des vêtements très variés, car on passe d’un climat à l’autre&nbsp;: de quoi affronter des nuits très froides, un maillot de bain pour les sources chaudes et de la crème solaire.</p>
+          <p>Pour l’altitude, il existe des médicaments, mais ils ne sont pas sans risque&nbsp;: des amis en sont tombés malades.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Itinéraires de voyages.</p>
+      <nav class="footer-tools" aria-label="Outils">
+        <strong>Outils</strong>
+        <a href="../../outil/calculateur-poids-sac.html">Poids du sac</a>
+        <a href="../../outil/calculateur-budget.html">Budget de voyage</a>
+      </nav>
+      <nav class="footer-tools" aria-label="Listes de voyages">
+        <strong>Listes de voyages</strong>
+        <a href="../../outil/liste-gr.html">Tous les GRs</a>
+        <a href="../../outil/liste-bike-trips.html">Tous les bike trips</a>
+        <a href="../../index.html">Toutes les destinations</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const mapFrame = document.getElementById('andes-map-frame');
+    window.addEventListener('message', event => {
+      if (event.source !== mapFrame.contentWindow || event.data?.type !== 'andes-map-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 60 && height <= 10000) {
+        mapFrame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
+  </script>
+  <script src="../../menu.js?v=20261222"></script>
+</body>
+</html>
