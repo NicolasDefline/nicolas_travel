@@ -30,6 +30,7 @@ svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--sea
 .isl{font:italic 600 13px Inter,system-ui,sans-serif;fill:#8a958f;stroke:var(--halo);stroke-width:3;paint-order:stroke}
 .cty{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.14em;fill:#a9b0aa}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 2px 0;color:var(--mute);font-size:.77rem}
+.legend .src{margin-left:auto;color:inherit;text-decoration:none}.legend .src:hover{text-decoration:underline}
 .legend i{display:inline-block;vertical-align:middle;margin-right:6px}
 .lg-r{width:20px;height:3px;background:var(--route);border-radius:2px}
 .lg-f{width:20px;height:3px;background:repeating-linear-gradient(90deg,var(--ferry) 0 5px,transparent 5px 9px)}
@@ -69,7 +70,7 @@ svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--sea
 <g class="m stop" data-i="talam" data-x="218.3" data-y="37.8" tabindex="0" role="button" aria-label="Talampaya"><circle cx="218.3" cy="37.8" r="10"/><text class="n" x="218.3" y="42.3" text-anchor="middle">5</text><text class="l" x="233.3" y="36.8" text-anchor="start">Talampaya</text></g>
 <g class="m sight" data-i="ba" data-x="656.3" data-y="301" tabindex="0" role="button" aria-label="Buenos Aires"><circle cx="656.3" cy="301" r="5.5"/><text class="l ls" x="645.8" y="324" text-anchor="end">Buenos Aires</text></g>
 </svg>
-<div class="legend"><span><i class="lg-r"></i>Route de jour</span><span><i class="lg-t"></i>Route de nuit</span><span><i class="lg-n"></i>Etape</span><span><i class="lg-s"></i>Autre repère</span></div>
+<div class="legend"><span><i class="lg-r"></i>Route de jour</span><span><i class="lg-t"></i>Route de nuit</span><span><i class="lg-n"></i>Etape</span><span><i class="lg-s"></i>Autre repère</span><a class="src" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
 <div class="pop" id="pop" role="dialog" aria-live="polite" hidden><button type="button" aria-label="Fermer">×</button><b></b><span></span><p></p></div>
 </div><script>
 const info={"aconcagua":{"t":"Aconcagua","d":"Non visité","x":"Le plus haut sommet d’Amérique du Sud, à plus de 6 900 m. Il faudrait un jour de plus pour son parc."},"atuel":{"t":"Canyon de l’Atuel","d":"Jour 1","x":"Arrivée vers 11 h après une nuit de route, puis la journée dans le canyon."},"mendoza":{"t":"Mendoza","d":"Jours 1 et 2","x":"Une nuit sur place, puis dégustation à la bodega Achaval Ferrer, face aux Andes."},"sanjuan":{"t":"San Juan","d":"Jours 2 et 3","x":"Arrivée au soleil couchant par la Ruta Interlagos, départ à 5 h 30 le lendemain."},"ischi":{"t":"Ischigualasto","d":"Jour 3","x":"Parc classé au patrimoine mondial de l’Unesco, à presque 4 h de San Juan."},"talam":{"t":"Talampaya","d":"Jour 3","x":"Un canyon digne de Lucky Luke, à moins d’une heure de route d’Ischigualasto."},"ba":{"t":"Buenos Aires","d":"Départ et retour","x":"Départ vers 23 h, et retour vers 10 h du matin après une nuit de route."}};
