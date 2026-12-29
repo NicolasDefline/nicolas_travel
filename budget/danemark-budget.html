@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Simulateur de budget — Danemark</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261229">
+</head>
+<body class="simulateur-page">
+<div id="simulateur"></div>
+<script>
+window.SIMULATEUR = {
+  voyageurs: 4,
+  placesParVehicule: 5,
+  imprevus: 5,
+  preset: {
+    label: "Bagages en avion",
+    selected: 0,
+    options: [
+      { label: "Avec bagage en soute", prix: { vol: 373 } },
+      { label: "Avec petit sac", prix: { vol: 293 } }
+    ]
+  },
+  choix: [
+    {
+      label: "Trajet depuis Paris",
+      selected: 0,
+      options: [
+        { label: "Avion", qte: { vol: 1, nuit: 0, hambourg: 0, jour: 0, cphplus: 0, repas: 8 } },
+        { label: "Train de nuit, retour de jour", qte: { vol: 0, nuit: 1, hambourg: 2, jour: 1, cphplus: 1, repas: 9 } },
+        { label: "Train de nuit aller-retour", qte: { vol: 0, nuit: 2, hambourg: 2, jour: 0, cphplus: 2, repas: 10 } }
+      ]
+    },
+    {
+      label: "Nuits à Aarhus",
+      selected: 0,
+      options: [
+        { label: "1 nuit", qte: { aarhus: 1, cph2: 2, voiture: 4 } },
+        { label: "2 nuits", qte: { aarhus: 2, cph2: 1, voiture: 5 } }
+      ]
+    }
+  ],
+  // [id, libellé, prix, quantité, base, type]
+  postes: [
+    ["cph1", "Auberge à Copenhague (14 → 18 août)", 904, 1, "groupe · 4 nuits, chambre de 4", "g"],
+    ["mon", "Airbnb à Møn (18 → 19 août)", 349, 1, "groupe · 1 nuit", "g"],
+    ["aarhus", "Hôtel à Aarhus (dès le 19 août)", 430, 1, "groupe, par nuit", "g"],
+    ["cph2", "Auberge à Copenhague (jusqu’au 22 août)", 60, 2, "par pers. et par nuit", "p"],
+    ["cphplus", "Nuits en plus à Copenhague (si train)", 57, 0, "par pers. et par nuit", "p"],
+    ["vol", "Vol Paris – Copenhague A/R", 373, 1, "par pers.", "p"],
+    ["nuit", "Train de nuit Paris – Hambourg, couchette", 60, 0, "par pers. et par trajet, prix de départ", "p"],
+    ["hambourg", "Train Hambourg – Copenhague", 29, 0, "par pers. et par trajet, prix de départ", "p"],
+    ["jour", "Train de jour Hambourg – Paris (retour)", 50, 0, "par pers., prix de départ", "p"],
+    ["voiture", "Location de voiture", 56, 4, "par voiture et par jour", "v"],
+    ["essence", "Essence", 100, 1, "par voiture", "v"],
+    ["pont", "Péage du pont du Storebælt", 28, 2, "par voiture et par passage, ticket en ligne", "v"],
+    ["parking", "Parkings (Copenhague, Møn, Aarhus)", 100, 1, "par voiture, estimation", "v"],
+    ["transports", "Métro et bus à Copenhague", 40, 1, "par pers., aéroport compris", "p"],
+    ["repas", "Repas", 65, 8, "par pers. et par jour", "p"],
+    ["visites", "Visites", 110, 1, "par pers. · Rosenborg, Tivoli, Frederiksborg, Den Gamle By, ARoS", "p"]
+  ],
+  sections: { cph1: "Logements", vol: "Transports", repas: "Repas et visites" },
+  note: "Tous les montants sont modifiables. Les prix sont des estimations, à vérifier au moment de réserver. En avion, les repas sont comptés sur 8 jours, car le premier et le dernier sont incomplets. En train, les prix sont les plus bas annoncés&nbsp;: ils montent vite, surtout en août, et le séjour est plus long d’une ou deux nuits. Le vol de 9h30 est un peu moins cher que celui de 14h05. Avec deux nuits à Aarhus, la voiture est comptée un jour de plus au même prix, et il reste une seule nuit à Copenhague à la fin."
+};
+</script>
+<script src="./simulateur.js?v=20261229"></script>
+</body>
+</html>

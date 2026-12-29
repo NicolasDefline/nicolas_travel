@@ -1816,6 +1816,15 @@ body {
 .simulateur-page p.mut {
   margin-top: 8px;
 }
+.simulateur-page .budget-table tr.section th,
+.simulateur-page .budget-table tr.section td {
+  padding-top: 18px;
+  color: var(--primary);
+  font-weight: 700;
+}
+.simulateur-page .budget-table tr.section th {
+  font-size: 1.05rem;
+}
 /* Sur mobile, chaque poste devient une fiche : prix et quantité côte à côte, puis les montants */
 @media (max-width: 560px) {
   .simulateur-page .budget-table,
@@ -1847,6 +1856,17 @@ body {
   }
   .simulateur-page .budget-table td.base {
     grid-column: 1 / -1;
+  }
+  .simulateur-page .budget-table tr.section {
+    padding-top: 22px;
+  }
+  .simulateur-page .budget-table tr.section th {
+    grid-column: 1 / -1;
+    padding: 0;
+    border: 0;
+  }
+  .simulateur-page .budget-table tr.section td {
+    padding-top: 0;
   }
   .simulateur-page .budget-table td[data-label]::before {
     color: var(--text-muted);
