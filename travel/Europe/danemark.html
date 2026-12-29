@@ -5,18 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Danemark — Itinéraires de voyages</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Un road trip de 9 jours au Danemark, avec un city trip à Copenhague.">
+  <meta name="description" content="Neuf jours entre Copenhague, les falaises blanches de l’île de Møn et Aarhus.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Itinéraires de voyages">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Danemark">
-  <meta property="og:description" content="Un road trip de 9 jours au Danemark, avec un city trip à Copenhague.">
+  <meta property="og:description" content="Neuf jours entre Copenhague, les falaises blanches de l’île de Møn et Aarhus.">
   <meta property="og:url" content="https://nicolasdefline.github.io/nicolas_travel/travel/Europe/danemark.html">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="../../style.css?v=20261227">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    .voyage-day h3 {
+      margin-bottom: 8px;
+      font-family: var(--font-serif);
+    }
+    .voyage-day h3 .subtitle-muted {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      vertical-align: middle;
+    }
+    .voyage-day {
+      padding: 0;
+      border-bottom: 0;
+    }
+    .voyage-day + .voyage-day,
+    .voyage-day + .callout-box {
+      margin-top: 24px;
+    }
+    .voyage-day p {
+      margin: 0 0 10px;
+    }
+    #vols h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+    }
+    #vols > p {
+      margin-bottom: 12px;
+    }
+    #vols > p + h3 {
+      margin-top: 24px;
+    }
+    #vols ul {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-left: 20px;
+    }
+    .trip-content > .callout-box:first-child {
+      margin-top: 0;
+      margin-bottom: 32px;
+    }
+    .callout-box p:last-child {
+      margin-bottom: 0;
+    }
+    .voyage-map-frame {
+      display: block;
+      width: 100%;
+      height: 640px;
+      border: 0;
+    }
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -112,7 +167,7 @@
       <a href="../../index.html#voyages" class="back-link">&larr; Retour aux destinations</a>
       <ul class="trip-tags" aria-label="Tags du voyage"><li class="trip-tag"><span class="visually-hidden">Région : </span>Europe</li><li class="trip-tag"><span class="visually-hidden">Pays : </span>Danemark</li><li class="trip-tag"><span class="visually-hidden">Type : </span>Roadtrip</li><li class="trip-tag"><span class="visually-hidden">Type : </span>City Trip</li><li class="trip-tag"><span class="visually-hidden">Statut : </span>A venir</li></ul>
       <h1 class="hero-title">Danemark</h1>
-      <p class="hero-description">Un road trip de 9 jours au Danemark, avec un city trip à Copenhague.</p>
+      <p class="hero-description">Neuf jours entre Copenhague, les falaises blanches de l’île de Møn et Aarhus.</p>
     </div>
   </header>
 
@@ -121,15 +176,130 @@
       <div class="info-box">
         <h3>Repères du voyage</h3>
         <ul class="info-list">
-          <li><strong>Dates&nbsp;:</strong> à définir</li>
-          <li><strong>Durée&nbsp;:</strong> 9 jours</li>
-          <li><strong>Type&nbsp;:</strong> road trip et city trip à Copenhague</li>
+          <li><strong>Dates&nbsp;:</strong> samedi 14 au dimanche 22 août</li>
+          <li><strong>Durée&nbsp;:</strong> 9 jours, 8 nuits</li>
+          <li><strong>Voyageurs&nbsp;:</strong> 4 personnes</li>
+          <li><strong>Etapes&nbsp;:</strong> Copenhague, île de Møn, Aarhus</li>
+          <li><strong>Transport&nbsp;:</strong> avion, puis voiture de location du 17 au 20 août</li>
+          <li><strong>Budget&nbsp;:</strong> environ 1&nbsp;790&nbsp;€ par personne, repas, visites et imprévus compris</li>
         </ul>
+      </div>
+      <div class="info-box">
+        <h3>Sommaire</h3>
+        <nav class="toc-links">
+          <a href="#carte">Carte du voyage</a>
+          <a href="#vols">Avion ou train de nuit</a>
+          <a href="#copenhague">Copenhague</a>
+          <a href="#mon">Ile de Møn</a>
+          <a href="#aarhus">Aarhus</a>
+          <a href="#retour-copenhague">Retour à Copenhague</a>
+          <a href="#budget">Budget</a>
+        </nav>
       </div>
     </aside>
 
     <article class="trip-content">
-      <p class="lead-paragraph">L’itinéraire est en préparation&nbsp;: le programme, la carte et les photos seront ajoutés plus tard.</p>
+      <div class="callout-box">
+        <p>Une semaine partagée entre Copenhague et un petit road trip&nbsp;: le château de Frederiksborg, les falaises blanches de Møn, puis Aarhus. C’est encore une proposition&nbsp;: les visites indiquées chaque jour sont des idées, à adapter selon les envies et la météo.</p>
+      </div>
+
+      <section id="carte" class="trip-step">
+        <h2>Carte du voyage</h2>
+        <iframe id="danemark-map-frame" class="voyage-map-frame" src="../../carte/danemark-carte.html" title="Carte interactive du voyage au Danemark" loading="lazy"></iframe>
+      </section>
+
+      <section id="vols" class="trip-step">
+        <h2>Avion ou train de nuit</h2>
+        <h3>En avion</h3>
+        <p>Le séjour est court&nbsp;: l’avion permet de garder le maximum de temps sur place. C’est l’option retenue dans le programme ci-dessous.</p>
+        <ul>
+          <li><strong>Aller, option 1&nbsp;:</strong> samedi 14 août, départ de Paris-CDG à 9h30, arrivée à 11h25. C’est l’option la moins chère, et elle laisse l’après-midi à Copenhague.</li>
+          <li><strong>Aller, option 2&nbsp;:</strong> samedi 14 août, départ de Paris-CDG à 14h05, arrivée à 16h00.</li>
+          <li><strong>Retour&nbsp;:</strong> dimanche 22 août, départ à 16h55, arrivée à 18h55.</li>
+        </ul>
+        <p>Prix aller-retour par personne avec l’option 2&nbsp;: 293&nbsp;€ avec un petit sac, 373&nbsp;€ avec un bagage en soute.</p>
+        <h3>En train de nuit</h3>
+        <p>Il n’y a pas de train de nuit direct&nbsp;: on dort entre Paris et Hambourg, puis on prend un train de jour jusqu’à Copenhague. Le train de nuit part de Paris les mardis, jeudis et dimanches&nbsp;: pour être là le 14 août, il faut donc <strong>partir le jeudi 12 au soir</strong>.</p>
+        <ul>
+          <li><strong>Jeudi 12 août&nbsp;:</strong> départ de Paris-Nord vers 18h00, nuit en couchette.</li>
+          <li><strong>Vendredi 13 août&nbsp;:</strong> arrivée à Hambourg-Harburg entre 6h00 et 7h00, puis 16&nbsp;min de S-Bahn jusqu’à la gare centrale. Petit-déjeuner, train de 9h03 et arrivée à Copenhague à 13h47. Il faut une nuit de plus sur place.</li>
+          <li><strong>Retour de jour, dimanche 22 août&nbsp;:</strong> départ de Copenhague à 8h13, arrivée à Paris-Est à 22h52, avec deux changements.</li>
+          <li><strong>Ou retour de nuit, lundi 23 août&nbsp;:</strong> départ de Copenhague à 14h13, train de nuit vers 22h00 à Hambourg-Harburg, arrivée à Paris-Nord le mardi 24 vers 10h00. Il faut une deuxième nuit de plus.</li>
+        </ul>
+        <p>Prix de départ par personne&nbsp;: 60&nbsp;€ la couchette Paris – Hambourg, 29&nbsp;€ le train Hambourg – Copenhague et 50&nbsp;€ le train de jour Hambourg – Paris. Horaires relevés en décembre, à vérifier pour août (<a href="https://www.europeansleeper.eu/night-train-paris-hamburg" target="_blank" rel="noopener noreferrer">European Sleeper</a>, <a href="https://www.seat61.com/trains-and-routes/hamburg-to-copenhagen-by-train.htm" target="_blank" rel="noopener noreferrer">Hambourg – Copenhague</a>, <a href="https://vivreaudanemark.fr/voyage/train-paris-copenhague" target="_blank" rel="noopener noreferrer">guide du trajet</a>).</p>
+      </section>
+
+      <section id="copenhague" class="trip-step">
+        <h2>Copenhague <span class="subtitle-muted">Jours 1 à 4</span></h2>
+        <div class="voyage-day">
+          <h3>Arrivée à Copenhague <span class="subtitle-muted">Jour 1, samedi 14 août</span></h3>
+          <p>Installation à l’auberge, puis première balade vers <strong>Nyhavn</strong>, le canal bordé de façades colorées. Avec le vol du matin, il reste tout l’après-midi&nbsp;; avec celui de 14h05, seulement la soirée.</p>
+          <p><strong>Logement&nbsp;:</strong> auberge de jeunesse pour 4 nuits, en chambre de 4 avec lits superposés et salle de bain privée. Un Airbnb est possible aussi, mais nettement plus cher.</p>
+        </div>
+        <div class="voyage-day">
+          <h3>Le centre historique <span class="subtitle-muted">Jour 2, dimanche 15 août</span></h3>
+          <p>Le matin, le <strong>château de Rosenborg</strong>, construit par Christian IV au début du XVIIe siècle, où sont exposés les joyaux de la couronne. Il est entouré du Kongens Have, le jardin du roi.</p>
+          <p>Déjeuner aux halles de <strong>Torvehallerne</strong>, puis le Quartier latin et la Tour ronde, avec sa rampe en spirale. Le soir, les <strong>jardins de Tivoli</strong>.</p>
+        </div>
+        <div class="voyage-day">
+          <h3>Christianshavn et le port <span class="subtitle-muted">Jour 3, lundi 16 août</span></h3>
+          <p>Le matin, les canaux de <strong>Christianshavn</strong> et la ville vue de l’eau. L’après-midi, l’ancien quartier industriel de <strong>Refshaleøen</strong>, au bord du port. On y dîne au marché de street food Reffen, avant de rentrer en bateau-bus.</p>
+          <p>Ces deux journées s’inspirent de l’<a href="https://www.visitcopenhagen.com/copenhagen/planning/3-day-copenhagen-itinerary" target="_blank" rel="noopener noreferrer">itinéraire de 3 jours de l’office de tourisme</a>.</p>
+        </div>
+        <div class="voyage-day">
+          <h3>Château de Frederiksborg <span class="subtitle-muted">Jour 4, mardi 17 août</span></h3>
+          <p>Prise de la voiture de location à 10h00, dans le centre de Copenhague. Direction Hillerød, à environ 40&nbsp;km au nord. A quatre, louer la voiture dès ce jour-là change peu le budget, et l’on reste libre de ses mouvements.</p>
+          <p>Le <strong>château de Frederiksborg</strong>, bâti par Christian IV, est le plus grand château Renaissance des pays nordiques. Il abrite le musée d’histoire nationale et donne sur un jardin baroque (<a href="https://frederiksborg.dk/en/visit" target="_blank" rel="noopener noreferrer">site du château</a>).</p>
+          <p>Retour à Copenhague pour la quatrième nuit. Il faut prévoir où garer la voiture le soir.</p>
+        </div>
+      </section>
+
+      <section id="mon" class="trip-step">
+        <h2>Ile de Møn <span class="subtitle-muted">Jours 5 et 6</span></h2>
+        <div class="voyage-day">
+          <h3>Les falaises de Møns Klint <span class="subtitle-muted">Jour 5, mercredi 18 août</span></h3>
+          <p>Route vers l’île de Møn, au sud&nbsp;: environ 1h40.</p>
+          <p>Les falaises de craie de <strong>Møns Klint</strong> s’étirent sur 7&nbsp;km et montent jusqu’à 128&nbsp;m au-dessus d’une mer turquoise. On se gare au GeoCenter ou à Liselund, puis on marche. Sur la plage, on peut chercher des fossiles, comme des oursins ou des bélemnites (<a href="https://www.southzealand-mon.com/moensklint" target="_blank" rel="noopener noreferrer">site de l’office de tourisme</a>).</p>
+          <p><strong>Logement&nbsp;:</strong> une nuit en Airbnb, dans l’esprit cottage.</p>
+        </div>
+      </section>
+
+      <section id="aarhus" class="trip-step">
+        <h2>Aarhus <span class="subtitle-muted">Jours 6 et 7</span></h2>
+        <div class="voyage-day">
+          <h3>De Møn à Aarhus <span class="subtitle-muted">Jour 6, jeudi 19 août</span></h3>
+          <p>La plus longue route du voyage&nbsp;: environ 315&nbsp;km et 3h30, sans compter les pauses. On traverse le <strong>pont du Storebælt</strong>, à péage&nbsp;: 205&nbsp;couronnes par passage avec un ticket acheté en ligne, 235 par carte sur place (<a href="https://storebaelt.dk/en/prices-and-discounts/private/" target="_blank" rel="noopener noreferrer">tarifs 2026</a>).</p>
+          <p>Odense, à peu près à mi-chemin, peut faire une bonne pause. Le soir, balade et dîner dans Aarhus, la deuxième ville du pays.</p>
+          <p><strong>Logement&nbsp;:</strong> une nuit à l’hôtel, pour se faire plaisir.</p>
+        </div>
+        <div class="voyage-day">
+          <h3>Aarhus, puis la route du retour <span class="subtitle-muted">Jour 7, vendredi 20 août</span></h3>
+          <p>Le matin, <strong>Den Gamle By</strong>, un musée en plein air qui fait revivre les villes danoises à plusieurs époques, de 1864 à 2014. Ensuite, si le temps le permet, le musée d’art <strong>ARoS</strong> et son panorama arc-en-ciel sur le toit (<a href="https://www.visitaarhus.com/areas-and-cities/aarhus/see-and-do-in-aarhus/top-attractions" target="_blank" rel="noopener noreferrer">idées de l’office de tourisme</a>).</p>
+          <p>Retour à Copenhague&nbsp;: environ 305&nbsp;km et 3h00 de route, avec un second passage du pont. La voiture est à rendre au plus tard à 20h00&nbsp;: mieux vaut <strong>quitter Aarhus vers 15h30</strong>, pour garder de la marge et faire le plein.</p>
+        </div>
+        <div class="callout-box">
+          <p><strong>A décider&nbsp;: une deuxième nuit à Aarhus&nbsp;?</strong> Elle éviterait la route le vendredi soir, mais il faudrait prolonger la location de la voiture d’un jour et ne garder qu’une nuit à Copenhague à la fin.</p>
+        </div>
+      </section>
+
+      <section id="retour-copenhague" class="trip-step">
+        <h2>Retour à Copenhague <span class="subtitle-muted">Jours 7 à 9</span></h2>
+        <div class="voyage-day">
+          <h3>Nørrebro, Frederiksberg et Vesterbro <span class="subtitle-muted">Jour 8, samedi 21 août</span></h3>
+          <p>Une journée dans des quartiers plus éloignés du centre&nbsp;: la rue Jægersborggade et le cimetière Assistens à <strong>Nørrebro</strong>, puis les jardins de <strong>Frederiksberg</strong>. Le soir, dîner à <strong>Vesterbro</strong>.</p>
+          <p><strong>Logement&nbsp;:</strong> deux nuits, du 20 au 22 août, dans la même auberge qu’au début.</p>
+        </div>
+        <div class="voyage-day">
+          <h3>Dernière matinée et vol retour <span class="subtitle-muted">Jour 9, dimanche 22 août</span></h3>
+          <p>Matinée libre en ville, puis départ pour l’aéroport. Le vol décolle à 16h55.</p>
+        </div>
+      </section>
+
+      <section id="budget" class="trip-step">
+        <h2>Budget <span class="subtitle-muted">Estimation modifiable · 9 jours</span></h2>
+        <iframe class="trip-embed" src="../../budget/danemark-budget.html" title="Simulateur de budget pour le Danemark" loading="lazy"></iframe>
+        <p><a href="../../budget/danemark-budget.html" target="_blank" rel="noopener" class="card-link">Ouvrir le simulateur dans une nouvelle fenêtre &rarr;</a></p>
+      </section>
     </article>
   </main>
 
@@ -150,6 +320,30 @@
     </div>
   </footer>
 
+  <script>
+    const mapFrame = document.getElementById('danemark-map-frame');
+    window.addEventListener('message', event => {
+      if (event.source !== mapFrame.contentWindow || event.data?.type !== 'danemark-map-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 60 && height <= 10000) {
+        mapFrame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
+    // Le simulateur de budget indique sa hauteur pour éviter une barre de défilement.
+    window.addEventListener('message', event => {
+      const frame = [...document.querySelectorAll('.trip-embed')].find(item => item.contentWindow === event.source);
+      if (!frame || event.data?.type !== 'trip-embed-height') return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height >= 100 && height <= 4000) {
+        frame.style.height = `${Math.ceil(height)}px`;
+      }
+    });
+    document.querySelectorAll('.trip-embed').forEach(frame => {
+      const askHeight = () => frame.contentWindow?.postMessage({ type: 'trip-embed-ping' }, '*');
+      frame.addEventListener('load', askHeight);
+      askHeight();
+    });
+  </script>
   <script src="../../menu.js?v=20261222"></script>
 </body>
 </html>

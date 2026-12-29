@@ -7,11 +7,13 @@
 //   choix               [{ label, selected, options: [{ label, qte: { idPoste: quantité } }] }] (facultatif)
 //   postes              [[id, libellé, prix, quantité, base, type]]
 //                       type : "p" par personne, "v" par véhicule, "g" pour le groupe
+//   sections            { idPoste: titre } : titre et sous-total affichés avant ce poste, pour le groupe de postes qui suit (facultatif)
 //   note                texte affiché sous le total (HTML)
 (function () {
   const config = window.SIMULATEUR;
   const root = document.getElementById('simulateur');
   const places = config.placesParVehicule || 4;
+  const sections = config.sections || {};
   const euro = value => `${Math.round(value).toLocaleString('fr-FR')} €`;
   const escape = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -26,6 +28,10 @@
 
   let rows = '<tr class="head"><th>Poste</th><th class="r">Prix (€)</th><th class="r">Qté</th><th>Base</th><th class="r">Groupe</th><th class="r">Par pers.</th></tr>';
   config.postes.forEach(([id, label, , , base]) => {
+    if (sections[id]) {
+      rows += `<tr class="section"><th colspan="4" scope="rowgroup">${sections[id]}</th>`
+        + `<td class="r" data-label="Groupe" id="section-groupe-${id}"></td><td class="r" data-label="Par pers." id="section-pers-${id}"></td></tr>`;
+    }
     rows += `<tr><td class="poste">${label}</td>`
       + `<td class="r" data-label="Prix (€)"><input type="number" min="0" step="1" id="prix-${id}" aria-label="Prix, ${escape(label)}"></td>`
       + `<td class="r" data-label="Qté"><input type="number" min="0" step="1" id="qte-${id}" class="qty" aria-label="Quantité, ${escape(label)}"></td>`
@@ -47,12 +53,20 @@
     const travellers = Math.max(1, Math.floor(Number($('voyageurs').value) || 1));
     const vehicles = Math.ceil(travellers / places);
     let sum = 0;
+    let section = null;
+    const subtotals = {};
     config.postes.forEach(([id, , , , , type]) => {
       const units = type === 'p' ? travellers : type === 'v' ? vehicles : 1;
       const total = number(`prix-${id}`) * number(`qte-${id}`) * units;
       sum += total;
+      if (sections[id]) section = id;
+      if (section) subtotals[section] = (subtotals[section] || 0) + total;
       $(`groupe-${id}`).textContent = euro(total);
       $(`pers-${id}`).textContent = euro(total / travellers);
+    });
+    Object.entries(subtotals).forEach(([id, subtotal]) => {
+      $(`section-groupe-${id}`).textContent = euro(subtotal);
+      $(`section-pers-${id}`).textContent = euro(subtotal / travellers);
     });
     const percent = number('imprevus');
     const extra = sum * percent / 100;
