@@ -24,7 +24,7 @@
   "devDependencies": {
     "htmlhint": "^1.9.2",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "sharp": "^0.35.6"
   },
   "lint-staged": {
